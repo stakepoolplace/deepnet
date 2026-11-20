@@ -129,6 +129,34 @@ public final class Ops {
         return o;
     }
 
+    /** log(a + eps) élément par élément (a >= 0) : a priori de proximité stabilisé ; l'epsilon garantit une influence résiduelle non nulle. */
+    public static Mat logEps(Mat a, double eps) {
+        Mat o = out(a.r, a.c, a);
+        for (int i = 0; i < o.v.length; i++) o.v[i] = Math.log(Math.max(a.v[i], 0.0) + eps);
+        rec(o, () -> { if (a.needsGrad) for (int i = 0; i < o.g.length; i++) a.g[i] += o.g[i] / (Math.max(a.v[i], 0.0) + eps); });
+        return o;
+    }
+
+    /** Normalisation L1 de chaque ligne (entrées >= 0) : a_ij / (somme_j a_ij + 1e-12). */
+    public static Mat normRows(Mat a) {
+        Mat o = out(a.r, a.c, a);
+        final double[] s = new double[a.r];
+        for (int i = 0; i < a.r; i++) {
+            for (int j = 0; j < a.c; j++) s[i] += a.v[i * a.c + j];
+            s[i] += 1e-12;
+            for (int j = 0; j < a.c; j++) o.v[i * a.c + j] = a.v[i * a.c + j] / s[i];
+        }
+        rec(o, () -> {
+            if (!a.needsGrad) return;
+            for (int i = 0; i < a.r; i++) {
+                double dot = 0;
+                for (int j = 0; j < a.c; j++) dot += o.g[i * a.c + j] * o.v[i * a.c + j];
+                for (int j = 0; j < a.c; j++) a.g[i * a.c + j] += (o.g[i * a.c + j] - dot) / s[i];
+            }
+        });
+        return o;
+    }
+
     public static Mat transpose(Mat a) {
         Mat o = out(a.c, a.r, a);
         for (int i = 0; i < a.r; i++) for (int j = 0; j < a.c; j++) o.v[j * a.r + i] = a.v[i * a.c + j];
