@@ -42,4 +42,17 @@ public final class SkillRegistry {
     public Mat embeddings() { return Ops.sliceRows(table, 0, skills.size()); }
 
     public SkillEmbedding embedding(int i) { return new SkillEmbedding(skills.get(i).id(), i, Ops.sliceRows(table, i, i + 1)); }
+
+    /**
+     * JS : arité DÉRIVÉE du registre (jamais des noms) : une compétence qui supporte ADD/SUB/MUL/CMP exige DEUX opérandes ; sinon (CONV, NONE...)
+     * elle en exige UN. Retourne, pour chaque compétence enregistrée, vrai si elle exige un second opérande.
+     */
+    public boolean[] requiresSecondOperand() {
+        boolean[] r = new boolean[skills.size()];
+        for (int i = 0; i < r.length; i++) {
+            CognitiveSkill s = skills.get(i);
+            r[i] = s.supports(fr.rcrn.math.Operation.ADD) || s.supports(fr.rcrn.math.Operation.SUB) || s.supports(fr.rcrn.math.Operation.MUL) || s.supports(fr.rcrn.math.Operation.CMP);
+        }
+        return r;
+    }
 }

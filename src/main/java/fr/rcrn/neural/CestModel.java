@@ -58,6 +58,8 @@ public final class CestModel {
     /** Canal VECTEUR de la pensée réifiée (cfg.resultVector) : projection de l'embedding composé du résultat et porte (init 1). */
     public final Linear resultProj;
     public final Param resultGate;
+    /** JS : (jointStop) tête de compétence lisant les vecteurs de A et de B choisis ; null sinon. Créée en TOUT dernier. */
+    public final Mlp jsSkill;
 
     public static RelationSchema focusSchema() {
         RelationSchema s = new RelationSchema();
@@ -112,7 +114,10 @@ public final class CestModel {
             ctxAtt = new FocusAttention(ps, "focus.ctx", d, 1e-3, rnd);
         } else { absEmb = null; episodeNodes = null; purposes = null; zoom = null; keyAtt = null; opAtt = null; ctxAtt = null; }
         resultProj = (cfg.zoom && cfg.resultVector) ? new Linear(ps, "focus.resproj", d, d, rnd) : null;
-        resultGate = (cfg.zoom && cfg.resultVector) ? ps.add(Param.constant("focus.resgate", 1, d, 1.0)) : null;    }
+        resultGate = (cfg.zoom && cfg.resultVector) ? ps.add(Param.constant("focus.resgate", 1, d, 1.0)) : null;
+        // JS : paramètres de la sélection conjointe, créés à la toute fin et seulement si jointStop (n'altère pas les tirages des modèles existants)
+        jsSkill = cfg.jointStop ? new Mlp(ps, "js.skill", 2 * d, h, d, rnd) : null;
+    }
 
     public long parameterCount() { return ps.count(); }
 

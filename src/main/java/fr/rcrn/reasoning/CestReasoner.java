@@ -282,13 +282,12 @@ public final class CestReasoner {
             if (ablateCtx) zMix = new Mat(1, d);
 
             // ---------------------------------------------------------------------------------- compétence
-            Mat sl = m.skillNet.logits(zMix, gv, pooled);
+            Mat sl = cfg.jointStop ? null : m.skillNet.logits(zMix, gv, pooled);        // JS : en mode conjoint la compétence est déduite de B (plus bas)
             int goldSkill = gold == null ? -1 : m.skills.indexOf(gold.skill);
-            int predSkill = argmax(sl);
-            if (train) losses.add(Ops.crossEntropy(sl, goldSkill));
+            int predSkill = cfg.jointStop ? 0 : argmax(sl);                              // JS : valeur provisoire en mode conjoint
+            if (train && !cfg.jointStop) losses.add(Ops.crossEntropy(sl, goldSkill));
             int useSkill = tf ? goldSkill : predSkill;
             Mat skillEmb = m.skills.embedding(useSkill).vector();
-            if (created != null) created.skillsActivated.add(m.skills.skill(useSkill).id());
 
             StepTrace tr = new StepTrace();
             tr.step = t + 1;
@@ -297,9 +296,10 @@ public final class CestReasoner {
             tr.skillOk = gold != null && predSkill == goldSkill;
             tr.contextId = created == null ? null : created.conceptId;
             tr.gate = gateVal;
+            Mat noSkill = new Mat(1, d);                              // JS : vecteur de compétence nul dans les requêtes de A et de B (mode conjoint)
 
             // ---------------------------------------------------------------------------- opérande A
-            Mat qa = m.qA.forward(Ops.concatCols(List.of(zMix, gv, skillEmb, pooled)));
+            Mat qa = m.qA.forward(Ops.concatCols(List.of(zMix, gv, cfg.jointStop ? noSkill : skillEmb, pooled)));
             ContextualAttention.Result ra = m.ptrA.forward(qa, Kall, pointerFeatures(g, order, null), zMix, gv, maskA, null, cfg.zoom ? zc.focusBias(GOAL, order, ZoomBinding.FOCUS) : null);
             String goldA = gold == null ? null : refId(gold.a, resultIds);
             int predA = argmaxMasked(ra.weights, maskA);
@@ -315,7 +315,7 @@ public final class CestReasoner {
 
             // ---------------------------------------------------------------------------- opérande B
             String tip = tipOf(aNode, g);
-            Mat qb = m.qB.forward(Ops.concatCols(List.of(zMix, gv, skillEmb, nodeVec(aNode))));
+            Mat qb = m.qB.forward(Ops.concatCols(List.of(zMix, gv, cfg.jointStop ? noSkill : skillEmb, nodeVec(aNode))));
             ContextualAttention.Result rb = m.ptrB.forward(qb, Kall, pointerFeatures(g, order, tip), zMix, gv, maskB, null, cfg.zoom ? zc.focusBias(aNode.id, order, ZoomBinding.NEXT) : null);
             String goldB = gold == null ? null : (gold.b == GoldStep.NULL_REF ? NULL_ID : refId(gold.b, resultIds));
             int predB = argmaxMasked(rb.weights, maskB);
@@ -325,6 +325,24 @@ public final class CestReasoner {
             tr.bOk = goldB != null && order.get(predB).id.equals(goldB);
             tr.massGoldB = goldB == null ? 0 : rb.weights.v[indexOf(order, goldB)];
             ep.pointerBWeights.add(rb.weights.v.clone());
+
+            // JS : compétence DÉDUITE du choix joint de B et masquée par l'arité (dérivée du registre) : B = N0 (STOP) => un opérande ; sinon deux
+            if (cfg.jointStop) {
+                boolean stop = bNode.id.equals(NULL_ID);
+                boolean[] two = m.skills.requiresSecondOperand();
+                Mat mask = new Mat(1, two.length);
+                for (int k = 0; k < two.length; k++) mask.v[k] = (two[k] == stop) ? -1e9 : 0.0;            // compétence incohérente avec B : exclue
+                Mat vab = Ops.concatCols(List.of(nodeVec(aNode), nodeVec(bNode)));
+                Mat raw = Ops.add(m.skillNet.logits(zMix, gv, pooled), Ops.matmul(m.jsSkill.forward(vab), Ops.transpose(m.skills.embeddings())));
+                Mat jl = Ops.add(raw, mask);
+                predSkill = argmax(jl);
+                if (train && mask.v[goldSkill] == 0.0) losses.add(Ops.crossEntropy(jl, goldSkill));        // trace de référence incohérente (jamais attendu) : pas de perte
+                useSkill = tf ? goldSkill : predSkill;
+                skillEmb = m.skills.embedding(useSkill).vector();
+                tr.skillPred = m.skills.skill(predSkill).id();
+                tr.skillOk = gold != null && predSkill == goldSkill;
+            }
+            if (created != null) created.skillsActivated.add(m.skills.skill(useSkill).id());
 
             // ------------------------------------------------------------------------------- opération
             Mat ol = m.opSel.logits(z("opA", opVecOf(aNode)), z("opB", opVecOf(bNode)), z("opCtx", zMix), z("opSkill", skillEmb), z("opPool", pooled), ablateCtx ? new Mat(1, d) : recalled);
@@ -439,6 +457,7 @@ public final class CestReasoner {
         }
         if (m.cfg.recursive) { openResults = 0; results = 0; }   // V3a : l'état de progression ne dépend pas de l'historique des résultats
         Mat summary = Mat.row(pending / 3.0, openResults / 3.0, results / 4.0);
+        if (m.cfg.jointStop) return content;                    // JS : aucun résumé GLOBAL (comptes pending/openResults/results) en mode conjoint
         return Ops.add(content, m.summaryProj.forward(summary));
     }
 
