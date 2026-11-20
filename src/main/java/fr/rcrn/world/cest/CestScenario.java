@@ -22,6 +22,8 @@ public final class CestScenario {
     public Operation conventionOp;
     public boolean explicitOperatorGiven;
     public int depth = 0;
+    /** DIAGNOSTIC (vide par défaut) : indices de faits recevant une arête ABOUT depuis l'objectif en plus de ceux dont le sujet est celui de l'objectif. */
+    public final java.util.Set<Integer> diagAbout = new java.util.HashSet<>();
 
     public CestScenario(String family, String domain, String goalConcept, String goalSubject) {
         this.family = family; this.domain = domain; this.goalConcept = goalConcept; this.goalSubject = goalSubject;

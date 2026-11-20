@@ -85,6 +85,8 @@ public final class CestReasoner {
         public String skillPred, skillGold, aId, bId, opPred, opGold, contextId, error;
         public boolean skillOk, opOk, aOk, bOk, executed;
         public double gate, massGoldA, massGoldB;
+        /** DIAGNOSTIC : probabilité (softmax) de CONTINUER = somme des compétences autres que LOOKUP ; jamais lue par le raisonnement. */
+        public double pContinue = Double.NaN, contLogit = Double.NaN;
     }
 
     public static final class Episode {
@@ -116,6 +118,35 @@ public final class CestReasoner {
 
     /** DIAGNOSTIC uniquement (vide par défaut = comportement inchangé) : blocs d'entrée du sélecteur d'opération mis à zéro (opA, opB, opCtx, opSkill, opPool). */
     public Set<String> diagZero = Set.of();
+
+    /**
+     * DIAGNOSTIC uniquement (vide / null par défaut = comportement inchangé) : entrées de la décision de COMPÉTENCE seule (pas des pointeurs).
+     * Blocs : "zMix", "goal", "pooled" (tout le vecteur), "summary" (sortie de summaryProj retirée), "summaryIn" (comptages mis à 0, la projection garde son biais),
+     * "content" (partie attention du vecteur pooled retirée).
+     */
+    public Set<String> diagSkill = Set.of();
+    /** DIAGNOSTIC : remplace le nombre de modificateurs « en attente » vu par la décision de compétence (null = comptage global d'origine). */
+    public java.util.function.ToDoubleFunction<ConceptGraph> diagSkillPending;
+    /** DIAGNOSTIC : appelé après chaque résultat réifié (graphe, identifiant du résultat) ; sert à greffer des relations à l'accumulateur. */
+    public java.util.function.BiConsumer<ConceptGraph, String> diagOnResult;
+    private Mat lastContent, lastSummary;
+
+    private Mat skillLogits(ConceptGraph g, Mat zMix, Mat gv, Mat pooled) {
+        if (diagSkill.isEmpty() && diagSkillPending == null) return m.skillNet.logits(zMix, gv, pooled);
+        Mat zs = diagSkill.contains("zMix") ? new Mat(zMix.r, zMix.c) : zMix;
+        Mat gs = diagSkill.contains("goal") ? new Mat(gv.r, gv.c) : gv;
+        Mat ps = pooled;
+        if (diagSkill.contains("pooled")) ps = new Mat(pooled.r, pooled.c);
+        else {
+            Mat content = diagSkill.contains("content") ? new Mat(lastContent.r, lastContent.c) : lastContent;
+            Mat sum = lastSummary;
+            if (diagSkill.contains("summary")) sum = new Mat(lastSummary.r, lastSummary.c);
+            else if (diagSkill.contains("summaryIn")) sum = m.summaryProj.forward(Mat.row(0, 0, 0));
+            else if (diagSkillPending != null) sum = m.summaryProj.forward(Mat.row(diagSkillPending.applyAsDouble(g) / 3.0, 0, 0));
+            ps = Ops.add(content, sum);
+        }
+        return m.skillNet.logits(zs, gs, ps);
+    }
 
     private Mat z(String block, Mat x) { return diagZero.contains(block) ? new Mat(x.r, x.c) : x; }
 
@@ -166,7 +197,7 @@ public final class CestReasoner {
         g.add(new Concept(NULL_ID, CestVocabulary.NULL, ConceptType.ABSTRACTION, EpistemicStatus.FACT, m.encoder.embed(CestVocabulary.NULL)));
         Concept rootNode = new Concept(ROOT, sc.domain, ConceptType.ABSTRACTION, EpistemicStatus.FACT, m.encoder.embed(sc.domain));
         g.add(rootNode);
-        for (int j = 0; j < sc.facts.size(); j++) if (sc.facts.get(j).subject.equals(sc.goalSubject)) g.relate(GOAL, "F" + j, RelationType.ABOUT);
+        for (int j = 0; j < sc.facts.size(); j++) if (sc.facts.get(j).subject.equals(sc.goalSubject) || sc.diagAbout.contains(j)) g.relate(GOAL, "F" + j, RelationType.ABOUT);
         for (int[] e : sc.follows) g.relate("F" + e[0], "F" + e[1], RelationType.AFTER);
         for (int[] e : sc.cross) g.relate("F" + e[0], "F" + e[1], RelationType.CAUSES);
 
@@ -283,7 +314,7 @@ public final class CestReasoner {
             if (ablateCtx) zMix = new Mat(1, d);
 
             // ---------------------------------------------------------------------------------- compétence
-            Mat sl = cfg.jointStop ? null : m.skillNet.logits(zMix, gv, pooled);        // JS : en mode conjoint la compétence est déduite de B (plus bas)
+            Mat sl = cfg.jointStop ? null : skillLogits(g, zMix, gv, pooled);        // JS : en mode conjoint la compétence est déduite de B (plus bas) ; skillLogits = crochets de diagnostic inactifs par défaut
             int goldSkill = gold == null ? -1 : m.skills.indexOf(gold.skill);
             int predSkill = cfg.jointStop ? 0 : argmax(sl);                              // JS : valeur provisoire en mode conjoint
             if (train && !cfg.jointStop) losses.add(Ops.crossEntropy(sl, goldSkill));
@@ -296,6 +327,16 @@ public final class CestReasoner {
             tr.skillGold = gold == null ? null : gold.skill;
             tr.skillOk = gold != null && predSkill == goldSkill;
             tr.contextId = created == null ? null : created.conceptId;
+            if (sl != null) {   // DIAGNOSTIC : P(CONTINUER) = 1 - P(LOOKUP) (sans objet en mode conjoint : la compétence y est déduite de B)
+                double mx = Double.NEGATIVE_INFINITY, zsum = 0;
+                for (int q = 0; q < sl.c; q++) mx = Math.max(mx, sl.v[q]);
+                for (int q = 0; q < sl.c; q++) zsum += Math.exp(sl.v[q] - mx);
+                int li = m.skills.indexOf("LOOKUP");
+                tr.pContinue = 1.0 - Math.exp(sl.v[li] - mx) / zsum;
+                double others = 0;
+                for (int q = 0; q < sl.c; q++) if (q != li) others += Math.exp(sl.v[q] - mx);
+                tr.contLogit = Math.log(others) - (sl.v[li] - mx);     // log( P(continuer) / P(terminer) ), sans saturation
+            }
             tr.gate = gateVal;
             Mat noSkill = new Mat(1, d);                              // JS : vecteur de compétence nul dans les requêtes de A et de B (mode conjoint)
 
@@ -394,6 +435,7 @@ public final class CestReasoner {
                             for (String x : g.targets(aNode.id, RelationType.AFTER)) g.relate(res.id, x, RelationType.AFTER);
                             for (String s : g.sources(aNode.id, RelationType.AFTER)) if (!s.equals(res.id)) g.relate(s, res.id, RelationType.AFTER);
                         }
+                        if (diagOnResult != null) diagOnResult.accept(g, res.id);
                         tr.executed = true;
                     } catch (RuntimeException ex) {
                         ep.executionError = true;
@@ -468,8 +510,10 @@ public final class CestReasoner {
         }
         if (m.cfg.recursive) { openResults = 0; results = 0; }   // V3a : l'état de progression ne dépend pas de l'historique des résultats
         Mat summary = Mat.row(pending / 3.0, openResults / 3.0, results / 4.0);
-        if (m.cfg.jointStop) return content;                    // JS : aucun résumé GLOBAL (comptes pending/openResults/results) en mode conjoint
-        return Ops.add(content, m.summaryProj.forward(summary));
+        if (m.cfg.jointStop) { lastContent = content; return content; }   // JS : aucun résumé GLOBAL (comptes pending/openResults/results) en mode conjoint
+        Mat proj = m.summaryProj.forward(summary);
+        lastContent = content; lastSummary = proj;                        // crochets de diagnostic (inactifs par défaut)
+        return Ops.add(content, proj);
     }
 
     private static int indexOf(List<Concept> order, String id) {
