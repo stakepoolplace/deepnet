@@ -7,6 +7,8 @@ import fr.rcrn.graph.ThoughtReifier;
 import fr.rcrn.math.*;
 import fr.rcrn.neural.ad.*;
 import fr.rcrn.skill.*;
+import fr.rcrn.focus.*;
+import fr.rcrn.world.cest.CestOntology;
 import fr.rcrn.world.cest.CestVocabulary;
 
 import java.util.Random;
@@ -45,6 +47,19 @@ public final class CestModel {
     // FI (interface factorisée) : descripteur relationnel du mot de relation et gain du canal « concept »
     public final Linear relEnc;
     public final Param gate;
+    // Z (moteur de zoom) : table des abstractions, nœuds d'épisode partagés, vecteurs de « tâche », moteur et trois attentions focalisées
+    public static final int R_IS_A = 0, R_SLOT_SUBJ = 1, R_SLOT_PRED = 2, R_SLOT_UNIT = 3, R_SLOT_GOAL = 4, R_ABOUT = 5, R_AFTER = 6, R_DERIVED = 7, R_SIM = 8;
+    public final Embedding absEmb;
+    public final Param episodeNodes, purposes;      // lignes : fait, objectif, nul, résultat ; tâches : clé, opération, contexte, focus, suivant
+    public final ZoomEngine zoom;
+    public final FocusAttention keyAtt, opAtt, ctxAtt;
+
+    public static RelationSchema focusSchema() {
+        RelationSchema s = new RelationSchema();
+        s.register("IS_A", true);
+        for (String r : new String[] { "SLOT_SUBJ", "SLOT_PRED", "SLOT_UNIT", "SLOT_GOAL", "ABOUT", "AFTER", "DERIVED", "SIMILAR" }) s.register(r, false);
+        return s;
+    }
 
     public CestModel(CestConfig cfg) {
         this.cfg = cfg;
@@ -64,13 +79,13 @@ public final class CestModel {
         pooler = new ContextualAttention(ps, "pool", d, cfg.heads, NREL_PTR, true, false, rnd);   // résumé guidé par les relations du graphe
         qA = new Mlp(ps, "ptrA.q", 4 * d, h, d, rnd);
         qB = new Mlp(ps, "ptrB.q", 4 * d, h, d, rnd);
-        ptrA = new ContextualAttention(ps, "ptrA", d, cfg.heads, NREL_PTR, true, true, rnd);
-        ptrB = new ContextualAttention(ps, "ptrB", d, cfg.heads, NREL_PTR, true, true, rnd);
+        ptrA = new ContextualAttention(ps, "ptrA", d, cfg.heads, NREL_PTR, true, true, cfg.zoom, rnd);
+        ptrB = new ContextualAttention(ps, "ptrB", d, cfg.heads, NREL_PTR, true, true, cfg.zoom, rnd);
         rootProj = new Linear(ps, "root.proj", 2 * d, d, rnd);
         summaryProj = new Linear(ps, "summary.proj", 3, d, rnd);    // comptages structurels observables du graphe
         modulator = new ContextAttentionModulator(ps, d, rnd);
         ctxOpHead = new Linear(ps, "ctx.ophead", d, Operation.values().length, rnd);   // association contexte -> opération (supervision auxiliaire)
-        boolean emergent = cfg.variant == CestConfig.Variant.C_EMERGENT || cfg.variant == CestConfig.Variant.D_EMERGENT_MEMORY;
+        boolean emergent = cfg.variant == CestConfig.Variant.C_EMERGENT || cfg.variant == CestConfig.Variant.D_EMERGENT_MEMORY || cfg.zoomEmergence;
         emergence = emergent ? new ContextEmergenceNetwork(ps, d, h, cfg.heads, rnd) : null;
         boolean mem = cfg.variant == CestConfig.Variant.D_EMERGENT_MEMORY;
         memoryRead = mem ? new ContextualAttention(ps, "memread", d, cfg.heads, 0, false, false, rnd) : null;
@@ -80,7 +95,17 @@ public final class CestModel {
         relEnc = cfg.factored ? new Linear(ps, "fi.rel", d, d, rnd) : null;
         gate = cfg.factored ? ps.add(Param.constant("fi.gate", 1, d, 0.0)) : null;
         categories = routed ? ps.add(Param.normal("router.categories", cfg.routerCategories, d, 0.5, rnd)) : null;
-    }
+
+        // moteur de zoom : paramètres créés en DERNIER pour ne pas modifier l'initialisation des variantes existantes
+        if (cfg.zoom) {
+            absEmb = new Embedding(ps, "focus.abs", CestOntology.abstractionNames().size(), d, rnd);
+            episodeNodes = ps.add(Param.normal("focus.nodes", 4, d, 0.3, rnd));
+            purposes = ps.add(Param.normal("focus.purposes", 5, d, 0.5, rnd));
+            zoom = new ZoomEngine(ps, "focus.zoom", d, h, 9, cfg.zoomHops, rnd);
+            keyAtt = new FocusAttention(ps, "focus.key", d, 1e-3, rnd);
+            opAtt = new FocusAttention(ps, "focus.op", d, 1e-3, rnd);
+            ctxAtt = new FocusAttention(ps, "focus.ctx", d, 1e-3, rnd);
+        } else { absEmb = null; episodeNodes = null; purposes = null; zoom = null; keyAtt = null; opAtt = null; ctxAtt = null; }    }
 
     public long parameterCount() { return ps.count(); }
 

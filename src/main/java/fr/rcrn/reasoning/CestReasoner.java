@@ -32,7 +32,21 @@ public final class CestReasoner {
     private final Map<String, Mat> rho = new HashMap<>();      // FI : descripteur relationnel de chaque nœud opérande (par épisode)
     private final Map<String, Mat> relCache = new HashMap<>();
 
-    public CestReasoner(CestModel model) { this.m = model; this.maskRnd = new java.util.Random(model.cfg.seed * 7919L + 13); }
+    private ZoomBinding zb;
+    private ZoomBinding.Cycle zc;
+    /** Ontologie fournie au moteur de zoom (contrôles : permutée, sans arêtes temporelles). */
+    public CestOntology ontology = CestOntology.standard();
+
+    public CestReasoner(CestModel model) {
+        this.m = model;
+        this.maskRnd = new java.util.Random(model.cfg.seed * 7919L + 13);
+        if (model.cfg.zoom) zb = new ZoomBinding(model, ontology, model.cfg.seed);
+    }
+
+    private Mat opVecOf(Concept c) {
+        if (m.cfg.zoom && zc != null) { Mat v = zc.opVec(c.id); if (v != null) return v; }
+        return nodeVec(c);
+    }
 
     /** FI : descripteur relationnel d'un mot de relation (UNIQUEMENT le prédicat ; aucun sujet, unité, objectif ou domaine). */
     private Mat relVec(String token) {
@@ -41,6 +55,7 @@ public final class CestReasoner {
 
     /** Vecteur lu par les modules de décision : embedding composite (A, B, C, D) ou ρ + g ⊙ κ (FI). */
     private Mat nodeVec(Concept c) {
+        if (m.cfg.zoom && zc != null) { Mat v = zc.keyVec(c.id); if (v != null) return v; }
         if (!m.cfg.factored) return c.embedding;
         Mat r = rho.get(c.id);
         return r == null ? c.embedding : Ops.add(r, Ops.mul(m.gate, c.embedding));
@@ -74,7 +89,7 @@ public final class CestReasoner {
 
     // ==================================================================== session
     public List<Episode> runSession(CestSession s, Mode mode, boolean useMemory, boolean ablateContext) {
-        ContextMemory memory = (m.cfg.variant == CestConfig.Variant.D_EMERGENT_MEMORY && useMemory) ? new ContextMemory(m.cfg.memoryCapacity, m.cfg.d) : null;
+        ContextMemory memory = ((m.cfg.variant == CestConfig.Variant.D_EMERGENT_MEMORY || m.cfg.zoomMemory) && useMemory) ? new ContextMemory(m.cfg.memoryCapacity, m.cfg.d) : null;
         List<Episode> out = new ArrayList<>();
         for (CestScenario e : s.episodes) out.add(run(e, memory, mode, ablateContext));
         return out;
@@ -99,6 +114,7 @@ public final class CestReasoner {
         int d = cfg.d;
         rho.clear();
         relCache.clear();
+        if (cfg.zoom) { zb.setOntology(ontology); zb.beginEpisode(train); zc = null; }
         ConceptGraph g = new ConceptGraph(cfg.maxNodes);
         Episode ep = new Episode();
         ep.graph = g;
@@ -151,6 +167,12 @@ public final class CestReasoner {
             if (stack.repetitive()) { ep.executionError = true; ep.error = "transitions de contexte répétitives"; break; }
             List<Concept> order = g.concepts();
             int nk = order.size();
+            Mat gv = goalVec;
+            if (cfg.zoom) {
+                List<CognitiveContext> memNodes = (cfg.zoomMemory && memory != null && !memory.isEmpty()) ? memory.contexts() : null;
+                zc = zb.build(sc, g, order, memNodes);
+                gv = zc.ctx();                                    // l'objectif lu par le moteur (jeton, ancêtres, focales mémorisées)
+            }
             Mat Kall = embeddings(order);
             boolean[] maskA = new boolean[nk], maskB = new boolean[nk];
             for (int j = 0; j < nk; j++) {
@@ -159,24 +181,27 @@ public final class CestReasoner {
                 maskA[j] = operand;
                 maskB[j] = operand || c.id.equals(NULL_ID);
             }
-            Mat pooled = pool(g, order, goalVec);
+            Mat pooled = pool(g, order, gv);
 
             // ------------------------------------------------------------- contexte actif (selon la variante)
             Mat zMix;
             Mat recalled = new Mat(1, d);
             CognitiveContext created = null;
             double gateVal = 0;
-            if (var == CestConfig.Variant.A_INITIAL) {
-                zMix = m.modulator.mix(List.of(zRoot), new double[] { 1.0 }, goalVec).vector;
-            } else if (var == CestConfig.Variant.B_PREDEFINED_ROUTER) {
-                Mat pi = Ops.softmaxRows(m.router.forward(Ops.concatCols(List.of(rootNode.embedding, goalVec, pooled))));
+            boolean emergentPath = var == CestConfig.Variant.C_EMERGENT || var == CestConfig.Variant.D_EMERGENT_MEMORY || cfg.zoomEmergence;
+            if (cfg.zoom && !cfg.zoomEmergence) {
+                zMix = zc.ctx();                                  // contexte = lecture focalisée depuis l'objectif
+            } else if (!emergentPath && var == CestConfig.Variant.A_INITIAL) {
+                zMix = m.modulator.mix(List.of(zRoot), new double[] { 1.0 }, gv).vector;
+            } else if (!emergentPath && var == CestConfig.Variant.B_PREDEFINED_ROUTER) {
+                Mat pi = Ops.softmaxRows(m.router.forward(Ops.concatCols(List.of(rootNode.embedding, gv, pooled))));
                 Mat zCat = Ops.matmul(pi, m.categories);
-                zMix = m.modulator.mix(List.of(zCat), new double[] { 1.0 }, goalVec).vector;
+                zMix = m.modulator.mix(List.of(zCat), new double[] { 1.0 }, gv).vector;
             } else {
                 Mat retrieved = new Mat(1, d);
                 boolean haveMem = var == CestConfig.Variant.D_EMERGENT_MEMORY && memory != null && !memory.isEmpty();
                 if (haveMem) {
-                    Mat qm = m.memoryQuery.forward(Ops.concatCols(List.of(goalVec, pooled)));
+                    Mat qm = m.memoryQuery.forward(Ops.concatCols(List.of(gv, pooled)));
                     ContextualAttention.Result mr = m.memoryRead.forward(qm, memory.embeddings(), null, null, null, null);
                     retrieved = mr.out;
                     recalled = mr.out;
@@ -191,7 +216,7 @@ public final class CestReasoner {
                 List<Concept> em = new ArrayList<>();
                 for (Concept c : order) if (!c.id.equals(GOAL) && !c.id.equals(NULL_ID)) em.add(c);
                 Mat Kem = embeddings(em);
-                ContextEmergenceNetwork.Output eo = m.emergence.forward(Kem, emergenceFeatures(g, em), goalVec, zRoot, retrieved);
+                ContextEmergenceNetwork.Output eo = m.emergence.forward(Kem, emergenceFeatures(g, em), gv, cfg.zoom ? gv : zRoot, retrieved);
                 List<String> ids = new ArrayList<>();
                 List<Mat> embs = new ArrayList<>();
                 Integer[] idx = new Integer[em.size()];
@@ -212,7 +237,7 @@ public final class CestReasoner {
                 if (haveMem) { ctxs.add(retrieved); lv.add(1.0); }
                 double[] levels = new double[lv.size()];
                 for (int k = 0; k < levels.length; k++) levels[k] = lv.get(k);
-                zMix = m.modulator.mix(ctxs, levels, goalVec).vector;
+                zMix = cfg.zoom ? zc.ctxWithFocal(eNew, ids, alpha) : m.modulator.mix(ctxs, levels, gv).vector;
                 if (gateVal > cfg.gateThreshold) {
                     try {
                         Concept ctxNode = m.reifier.commit(g, composed, eNew, ConceptType.ABSTRACTION, "CTX_" + (t + 1), OP_CONTEXT, t + 1,
@@ -233,7 +258,7 @@ public final class CestReasoner {
             if (ablateCtx) zMix = new Mat(1, d);
 
             // ---------------------------------------------------------------------------------- compétence
-            Mat sl = m.skillNet.logits(zMix, goalVec, pooled);
+            Mat sl = m.skillNet.logits(zMix, gv, pooled);
             int goldSkill = gold == null ? -1 : m.skills.indexOf(gold.skill);
             int predSkill = argmax(sl);
             if (train) losses.add(Ops.crossEntropy(sl, goldSkill));
@@ -250,8 +275,8 @@ public final class CestReasoner {
             tr.gate = gateVal;
 
             // ---------------------------------------------------------------------------- opérande A
-            Mat qa = m.qA.forward(Ops.concatCols(List.of(zMix, goalVec, skillEmb, pooled)));
-            ContextualAttention.Result ra = m.ptrA.forward(qa, Kall, pointerFeatures(g, order, null), zMix, goalVec, maskA);
+            Mat qa = m.qA.forward(Ops.concatCols(List.of(zMix, gv, skillEmb, pooled)));
+            ContextualAttention.Result ra = m.ptrA.forward(qa, Kall, pointerFeatures(g, order, null), zMix, gv, maskA, null, cfg.zoom ? zc.focusBias(GOAL, order, ZoomBinding.FOCUS) : null);
             String goldA = gold == null ? null : refId(gold.a, resultIds);
             int predA = argmaxMasked(ra.weights, maskA);
             if (train) losses.add(Ops.nll(ra.weights, indexOf(order, goldA)));
@@ -266,8 +291,8 @@ public final class CestReasoner {
 
             // ---------------------------------------------------------------------------- opérande B
             String tip = tipOf(aNode, g);
-            Mat qb = m.qB.forward(Ops.concatCols(List.of(zMix, goalVec, skillEmb, nodeVec(aNode))));
-            ContextualAttention.Result rb = m.ptrB.forward(qb, Kall, pointerFeatures(g, order, tip), zMix, goalVec, maskB);
+            Mat qb = m.qB.forward(Ops.concatCols(List.of(zMix, gv, skillEmb, nodeVec(aNode))));
+            ContextualAttention.Result rb = m.ptrB.forward(qb, Kall, pointerFeatures(g, order, tip), zMix, gv, maskB, null, cfg.zoom ? zc.focusBias(aNode.id, order, ZoomBinding.NEXT) : null);
             String goldB = gold == null ? null : (gold.b == GoldStep.NULL_REF ? NULL_ID : refId(gold.b, resultIds));
             int predB = argmaxMasked(rb.weights, maskB);
             if (train) losses.add(Ops.nll(rb.weights, indexOf(order, goldB)));
@@ -278,7 +303,7 @@ public final class CestReasoner {
             ep.pointerBWeights.add(rb.weights.v.clone());
 
             // ------------------------------------------------------------------------------- opération
-            Mat ol = m.opSel.logits(z("opA", nodeVec(aNode)), z("opB", nodeVec(bNode)), z("opCtx", zMix), z("opSkill", skillEmb), z("opPool", pooled), ablateCtx ? new Mat(1, d) : recalled);
+            Mat ol = m.opSel.logits(z("opA", opVecOf(aNode)), z("opB", opVecOf(bNode)), z("opCtx", zMix), z("opSkill", skillEmb), z("opPool", pooled), ablateCtx ? new Mat(1, d) : recalled);
             if (train) {
                 losses.add(LossFunctions.weighted(Ops.crossEntropy(ol, gold.op.ordinal()), 0.5));
                 // supervision auxiliaire : le contexte actif doit permettre de retrouver l'opération qu'il favorise

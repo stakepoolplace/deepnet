@@ -22,6 +22,8 @@ public final class ContextualAttention {
     public final boolean useRel, useCtx;
     private final Param[] wq, wk, wv, wc, wg;
     private final Param wo, theta;
+    /** Poids appris (par tête) d'un biais additif DIFFÉRENTIABLE fourni à forward (a priori de focale) ; null si non demandé. */
+    private Param beta;
 
     public static final class Result {
         public Mat out;            // [nq × d]
@@ -53,6 +55,12 @@ public final class ContextualAttention {
         theta = this.useRel ? ps.add(Param.normal(name + ".theta", heads, nRel, 0.1, rnd)) : null;
     }
 
+    /** Variante avec biais de focale appris : ajoute le paramètre beta (1 x têtes, init 1). Les autres constructeurs sont inchangés. */
+    public ContextualAttention(ParamStore ps, String name, int d, int heads, int nRel, boolean useRel, boolean useCtx, boolean focusBias, Random rnd) {
+        this(ps, name, d, heads, nRel, useRel, useCtx, rnd);
+        if (focusBias) beta = ps.add(Param.constant(name + ".beta", 1, heads, 1.0));
+    }
+
     /**
      * @param q       requêtes [nq × d]
      * @param k       clés/valeurs (nœuds) [nk × d]
@@ -67,6 +75,11 @@ public final class ContextualAttention {
 
     /** Variante avec masque additif [nq × nk] (par ex. masque causal : -1e9 pour j > i). */
     public Result forward(Mat q, Mat k, double[][][] rel, Mat ctx, Mat goal, boolean[] keyMask, double[][] additive) {
+        return forward(q, k, rel, ctx, goal, keyMask, additive, null);
+    }
+
+    /** @param focusBias biais différentiable [nq x nk] (par ex. log de la proximité de focale), pondéré par beta[h] ; ignoré si beta n'existe pas */
+    public Result forward(Mat q, Mat k, double[][][] rel, Mat ctx, Mat goal, boolean[] keyMask, double[][] additive, Mat focusBias) {
         final int nq = q.r, nk = k.r;
         Mat addMat = null;
         if (additive != null) {
@@ -104,6 +117,7 @@ public final class ContextualAttention {
             if (useCtx && goal != null) s = Ops.addRow(s, Ops.matmul(Ops.matmul(goal, wg[h]), khT));
             if (maskRow != null) s = Ops.addRow(s, maskRow);
             if (addMat != null) s = Ops.add(s, addMat);
+            if (focusBias != null && beta != null) s = Ops.add(s, Ops.reshape(Ops.matmul(Ops.reshape(focusBias, nq * nk, 1), Ops.sliceCols(beta, h, h + 1)), nq, nk));
             Mat a = Ops.softmaxRows(s);
             hw[h] = a;
             outs.add(Ops.matmul(a, vh));

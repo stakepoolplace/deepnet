@@ -15,6 +15,8 @@ public final class CestData {
 
     public final List<CestSession> train = new ArrayList<>(), validation = new ArrayList<>();
     public final Map<String, List<CestSession>> tests = new LinkedHashMap<>();
+    /** Jeux AJOUTÉS après coup (n'interviennent ni dans l'exclusion ni dans la génération des anciens jeux) : TEMPORAL_NATIVE = mots BEFORE_BY / AFTER_BY. */
+    public final Map<String, List<CestSession>> extraTests = new LinkedHashMap<>();
     /** Épisodes du domaine NEW servant uniquement à l'ancrage (composition des faits), sans supervision de raisonnement. */
     public final List<CestScenario> exposure = new ArrayList<>();
 
@@ -101,6 +103,12 @@ public final class CestData {
         CestGenerator v = new CestGenerator(20_000 + seed);
         if (regime == Regime.MAIN) fill(validation, v, Math.max(20, n / 10), taken, false);
         else fillPhysicalOnly(validation, v, Math.max(20, n / 10), taken);
+        {
+            CestGenerator gnat = new CestGenerator(TEST_SEED + 6);
+            List<CestScenario> nat = new ArrayList<>();
+            for (int i = 0; i < 100; i++) nat.add(gnat.implicitTemp(CestGenerator.Surface.TRAIN, 1 + i % 2, false, false));
+            extraTests.put("TEMPORAL_NATIVE", singles(nat));
+        }
         // ---------------------------------------------------------------- exposition
         CestGenerator x = new CestGenerator(30_000 + seed);
         if (regime == Regime.PHYSICAL_ONLY) {            // ancrage (composition des faits) des concepts temporels, sans aucune supervision de raisonnement

@@ -29,8 +29,12 @@ public final class Stages {
     public double stepAcc(int t, int k) { return byStep[t][0] == 0 ? Double.NaN : (double) byStep[t][k] / byStep[t][0]; }
     private static double r(int a, int b) { return b == 0 ? Double.NaN : (double) a / b; }
 
-    public static Stages run(CestModel m, List<CestScenario> eps, Set<String> zeroBlocks) {
+    public static Stages run(CestModel m, List<CestScenario> eps, Set<String> zeroBlocks) { return run(m, eps, zeroBlocks, null); }
+
+    /** @param ontology ontologie fournie au moteur de zoom (null = standard) ; sans effet pour les variantes sans zoom */
+    public static Stages run(CestModel m, List<CestScenario> eps, Set<String> zeroBlocks, fr.rcrn.world.cest.CestOntology ontology) {
         CestReasoner rr = new CestReasoner(m);
+        if (ontology != null) rr.ontology = ontology;
         rr.diagZero = zeroBlocks;
         Stages s = new Stages();
         for (CestScenario sc : eps) {

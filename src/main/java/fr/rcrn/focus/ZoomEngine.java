@@ -90,7 +90,7 @@ public final class ZoomEngine {
     }
 
     /** scalaire [1 x 1] (différentiable) fois matrice. */
-    static Mat scaleBy(Mat s, Mat x) {
+    public static Mat scaleBy(Mat s, Mat x) {
         return Ops.reshape(Ops.matmul(s, Ops.reshape(x, 1, x.r * x.c)), x.r, x.c);
     }
 

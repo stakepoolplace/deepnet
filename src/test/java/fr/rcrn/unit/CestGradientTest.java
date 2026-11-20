@@ -117,4 +117,34 @@ public class CestGradientTest {
         for (Param p : m.ps.all()) if (p.name.startsWith("fi.rel")) for (double x : p.g) rel += Math.abs(x);
         assertTrue(g > 0 && rel > 0, "la porte et le descripteur relationnel reçoivent du gradient");
     }
+
+    private static CestModel zoomModel(boolean emergence, boolean memory, long seed) {
+        CestConfig c = new CestConfig();
+        c.variant = CestConfig.Variant.A_INITIAL;
+        c.d = 8; c.hidden = 16; c.heads = 2; c.seed = seed;
+        c.zoom = true; c.zoomEmergence = emergence; c.zoomMemory = memory;
+        return new CestModel(c);
+    }
+
+    @Test
+    public void testZoomVariantsHaveExactGradientsAndEveryFocusModuleLearns() {
+        for (boolean z2 : new boolean[] { false, true }) {
+            CestModel m = zoomModel(z2, z2, 31);
+            CestReasoner rr = new CestReasoner(m);
+            CestSession s = session(11, z2 ? "CONVENTION" : "NESTED");
+            double e = GradCheck.maxRelError(() -> CestReasoner.sessionLoss(rr.runSession(s, CestReasoner.Mode.TRAIN, true, false)), m.ps, 6, 3);
+            assertTrue(e < 1e-4, (z2 ? "Z2" : "Z0") + " : erreur relative des gradients " + e);
+            m.ps.zeroGrad();
+            for (int i = 0; i < 12; i++) {
+                Tape.reset();
+                Tape.backward(CestReasoner.sessionLoss(rr.runSession(session(200 + i, z2 ? "CONVENTION" : (i % 2 == 0 ? "NESTED" : "IMPL")), CestReasoner.Mode.TRAIN, true, false)));
+            }
+            Map<String, Double> by = new TreeMap<>();
+            for (Param p : m.ps.all()) { double sum = 0; for (double x : p.g) sum += Math.abs(x); by.merge(p.name.split("\\.")[0] + (p.name.startsWith("focus") ? "." + p.name.split("\\.")[1] : ""), sum, Double::sum); }
+            System.out.println("ZOOMGRAD " + (z2 ? "Z2 " : "Z0 ") + by);
+            for (String mod : List.of("focus.abs", "focus.nodes", "focus.purposes", "focus.zoom", "focus.key", "focus.op", "focus.ctx", "ptrA", "ptrB", "opsel", "skillnet"))
+                assertTrue(by.getOrDefault(mod, 0.0) > 0, (z2 ? "Z2" : "Z0") + " : module sans gradient : " + mod);
+            assertTrue(m.ps.allFinite());
+        }
+    }
 }
