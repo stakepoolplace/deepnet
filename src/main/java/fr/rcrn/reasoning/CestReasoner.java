@@ -28,7 +28,23 @@ public final class CestReasoner {
     private static final String GOAL = "G", NULL_ID = "N0", ROOT = "R0", OP_RESULT = "SKILL_RESULT", OP_CONTEXT = "EMERGE_CONTEXT";
     private final CestModel m;
 
-    public CestReasoner(CestModel model) { this.m = model; }
+    private final java.util.Random maskRnd;
+    private final Map<String, Mat> rho = new HashMap<>();      // FI : descripteur relationnel de chaque nœud opérande (par épisode)
+    private final Map<String, Mat> relCache = new HashMap<>();
+
+    public CestReasoner(CestModel model) { this.m = model; this.maskRnd = new java.util.Random(model.cfg.seed * 7919L + 13); }
+
+    /** FI : descripteur relationnel d'un mot de relation (UNIQUEMENT le prédicat ; aucun sujet, unité, objectif ou domaine). */
+    private Mat relVec(String token) {
+        return relCache.computeIfAbsent(token, t -> Ops.tanh(m.relEnc.forward(m.encoder.embed(t))));
+    }
+
+    /** Vecteur lu par les modules de décision : embedding composite (A, B, C, D) ou ρ + g ⊙ κ (FI). */
+    private Mat nodeVec(Concept c) {
+        if (!m.cfg.factored) return c.embedding;
+        Mat r = rho.get(c.id);
+        return r == null ? c.embedding : Ops.add(r, Ops.mul(m.gate, c.embedding));
+    }
 
     public static final class StepTrace {
         public int step;
@@ -81,6 +97,8 @@ public final class CestReasoner {
         boolean train = mode == Mode.TRAIN, tf = mode != Mode.FREE;
         CestConfig.Variant var = cfg.variant;
         int d = cfg.d;
+        rho.clear();
+        relCache.clear();
         ConceptGraph g = new ConceptGraph(cfg.maxNodes);
         Episode ep = new Episode();
         ep.graph = g;
@@ -91,14 +109,23 @@ public final class CestReasoner {
         // ---------------------------------------------------------- faits, objectif, nœud nul, contexte racine
         for (int i = 0; i < sc.facts.size(); i++) {
             CestFact f = sc.facts.get(i);
-            ConceptComposer.Composed c = m.composer.composeNames(f.slots());
+            List<String> slots = f.slots();
+            if (train && cfg.slotMask > 0) {                     // SM : sujet et unité masqués au hasard (jamais le prédicat ni la valeur)
+                slots = new ArrayList<>(slots);
+                if (maskRnd.nextDouble() < cfg.slotMask) slots.set(0, ConceptEncoder.EMPTY);
+                if (maskRnd.nextDouble() < cfg.slotMask) slots.set(3, ConceptEncoder.EMPTY);
+            }
+            ConceptComposer.Composed c = m.composer.composeNames(slots);
             Concept node = new Concept("F" + i, f.subject + ":" + f.valueConcept, ConceptType.PROPOSITION, EpistemicStatus.FACT, c.embedding);
             node.subject = f.subject; node.predicate = f.predicate; node.object = f.valueConcept;
             g.add(node);
             values.put(node.id, f.value);
-            if (train) losses.add(LossFunctions.weighted(LossFunctions.composition(m.composer, m.encoder, c, f.slots()), 0.3));
+            if (train) losses.add(LossFunctions.weighted(LossFunctions.composition(m.composer, m.encoder, c, slots), 0.3));
+            if (cfg.factored) rho.put("F" + i, relVec(f.predicate));
         }
-        ConceptComposer.Composed gc = m.composer.composeNames(List.of(sc.goalConcept, sc.goalSubject));
+        String goalTok = sc.goalConcept;
+        if (train && cfg.slotMask > 0 && (goalTok.equals("GOAL_COMPUTE") || goalTok.equals("GOAL_COMPARE")) && maskRnd.nextDouble() < cfg.slotMask) goalTok = ConceptEncoder.EMPTY;   // SM : objectif de calcul « sous-spécifié »
+        ConceptComposer.Composed gc = m.composer.composeNames(List.of(goalTok, sc.goalSubject));
         Concept goal = new Concept(GOAL, sc.goalConcept, ConceptType.ABSTRACTION, EpistemicStatus.GOAL, gc.embedding);
         g.add(goal);
         g.add(new Concept(NULL_ID, CestVocabulary.NULL, ConceptType.ABSTRACTION, EpistemicStatus.FACT, m.encoder.embed(CestVocabulary.NULL)));
@@ -239,7 +266,7 @@ public final class CestReasoner {
 
             // ---------------------------------------------------------------------------- opérande B
             String tip = tipOf(aNode, g);
-            Mat qb = m.qB.forward(Ops.concatCols(List.of(zMix, goalVec, skillEmb, aNode.embedding)));
+            Mat qb = m.qB.forward(Ops.concatCols(List.of(zMix, goalVec, skillEmb, nodeVec(aNode))));
             ContextualAttention.Result rb = m.ptrB.forward(qb, Kall, pointerFeatures(g, order, tip), zMix, goalVec, maskB);
             String goldB = gold == null ? null : (gold.b == GoldStep.NULL_REF ? NULL_ID : refId(gold.b, resultIds));
             int predB = argmaxMasked(rb.weights, maskB);
@@ -251,7 +278,7 @@ public final class CestReasoner {
             ep.pointerBWeights.add(rb.weights.v.clone());
 
             // ------------------------------------------------------------------------------- opération
-            Mat ol = m.opSel.logits(z("opA", aNode.embedding), z("opB", bNode.embedding), z("opCtx", zMix), z("opSkill", skillEmb), z("opPool", pooled), ablateCtx ? new Mat(1, d) : recalled);
+            Mat ol = m.opSel.logits(z("opA", nodeVec(aNode)), z("opB", nodeVec(bNode)), z("opCtx", zMix), z("opSkill", skillEmb), z("opPool", pooled), ablateCtx ? new Mat(1, d) : recalled);
             if (train) {
                 losses.add(LossFunctions.weighted(Ops.crossEntropy(ol, gold.op.ordinal()), 0.5));
                 // supervision auxiliaire : le contexte actif doit permettre de retrouver l'opération qu'il favorise
@@ -289,6 +316,7 @@ public final class CestReasoner {
                         Concept res = m.reifier.commit(g, rc, emb, ConceptType.PROPOSITION, "RESULTAT_" + (resultIds.size() + 1), OP_RESULT, t + 1,
                                 EpistemicStatus.PREDICTION, 1.0);
                         values.put(res.id, sr.value());
+                        if (cfg.factored) rho.put(res.id, relVec("RESULTAT"));
                         resultIds.add(res.id);
                         if (op == Operation.CONV) {                       // le résultat prend la place de l'opérande converti dans la chaîne
                             for (String x : g.targets(aNode.id, RelationType.AFTER)) g.relate(res.id, x, RelationType.AFTER);
@@ -337,9 +365,9 @@ public final class CestReasoner {
         return GoldStep.isResult(ref) ? resultIds.get(GoldStep.resultIndex(ref)) : "F" + ref;
     }
 
-    private static Mat embeddings(List<Concept> nodes) {
+    private Mat embeddings(List<Concept> nodes) {
         List<Mat> rows = new ArrayList<>();
-        for (Concept c : nodes) rows.add(c.embedding);
+        for (Concept c : nodes) rows.add(nodeVec(c));
         return Ops.concatRows(rows);
     }
 

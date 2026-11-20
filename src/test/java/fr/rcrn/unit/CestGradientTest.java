@@ -96,4 +96,25 @@ public class CestGradientTest {
         assertTrue(memread > 0, "lecture de mémoire entraînée");
         assertTrue(emerge > 0, "le réseau d'émergence reçoit du gradient depuis l'épisode suivant (via la mémoire)");
     }
+
+    @Test
+    public void testFactoredInterfaceGradientsExactAndGateReceivesGradient() {
+        CestConfig c = new CestConfig();
+        c.variant = CestConfig.Variant.A_INITIAL;
+        c.d = 8; c.hidden = 16; c.heads = 2; c.seed = 21; c.factored = true;
+        CestModel m = new CestModel(c);
+        // la porte est initialisée à 0 : on l'ouvre un peu pour que le canal « concept » compte dans la vérification
+        for (int i = 0; i < m.gate.v.length; i++) m.gate.v[i] = 0.1 * (i % 3 - 1);
+        CestReasoner rr = new CestReasoner(m);
+        CestSession s = session(9, "NESTED");
+        double e = GradCheck.maxRelError(() -> CestReasoner.sessionLoss(rr.runSession(s, CestReasoner.Mode.TRAIN, true, false)), m.ps, 6, 3);
+        assertTrue(e < 1e-4, "erreur relative des gradients (FI) " + e);
+        m.ps.zeroGrad();
+        Tape.reset();
+        Tape.backward(CestReasoner.sessionLoss(rr.runSession(s, CestReasoner.Mode.TRAIN, true, false)));
+        double g = 0, rel = 0;
+        for (double x : m.gate.g) g += Math.abs(x);
+        for (Param p : m.ps.all()) if (p.name.startsWith("fi.rel")) for (double x : p.g) rel += Math.abs(x);
+        assertTrue(g > 0 && rel > 0, "la porte et le descripteur relationnel reçoivent du gradient");
+    }
 }

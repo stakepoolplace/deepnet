@@ -42,6 +42,9 @@ public final class CestModel {
     public final Mlp memoryQuery;                                   // D
     public final Mlp router;                                        // B
     public final Param categories;                                  // B
+    // FI (interface factorisée) : descripteur relationnel du mot de relation et gain du canal « concept »
+    public final Linear relEnc;
+    public final Param gate;
 
     public CestModel(CestConfig cfg) {
         this.cfg = cfg;
@@ -74,6 +77,8 @@ public final class CestModel {
         memoryQuery = mem ? new Mlp(ps, "memread.q", 2 * d, h, d, rnd) : null;
         boolean routed = cfg.variant == CestConfig.Variant.B_PREDEFINED_ROUTER;
         router = routed ? new Mlp(ps, "router", 3 * d, h, cfg.routerCategories, rnd) : null;
+        relEnc = cfg.factored ? new Linear(ps, "fi.rel", d, d, rnd) : null;
+        gate = cfg.factored ? ps.add(Param.constant("fi.gate", 1, d, 0.0)) : null;
         categories = routed ? ps.add(Param.normal("router.categories", cfg.routerCategories, d, 0.5, rnd)) : null;
     }
 

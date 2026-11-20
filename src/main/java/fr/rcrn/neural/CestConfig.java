@@ -12,12 +12,15 @@ public class CestConfig {
     public long seed = 1;
     public double lr = 3e-3, clipNorm = 5.0;
     public int batchSize = 8;
+    /** FI : interface factorisée (descripteur relationnel + gain appris sur le canal « concept »). SM : probabilité de masquage des emplacements sujet/unité (et objectif de calcul) à l'entraînement. */
+    public boolean factored = false;
+    public double slotMask = 0.0;
 
     public CestConfig copy() {
         CestConfig c = new CestConfig();
         c.variant = variant; c.d = d; c.heads = heads; c.hidden = hidden; c.maxSteps = maxSteps; c.constituents = constituents;
         c.routerCategories = routerCategories; c.memoryCapacity = memoryCapacity; c.stackDepth = stackDepth; c.skillCapacity = skillCapacity;
-        c.maxNodes = maxNodes; c.gateThreshold = gateThreshold; c.seed = seed; c.lr = lr; c.clipNorm = clipNorm; c.batchSize = batchSize;
+        c.maxNodes = maxNodes; c.gateThreshold = gateThreshold; c.seed = seed; c.lr = lr; c.clipNorm = clipNorm; c.batchSize = batchSize; c.factored = factored; c.slotMask = slotMask;
         return c;
     }
 }
