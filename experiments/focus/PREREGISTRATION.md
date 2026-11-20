@@ -88,3 +88,14 @@ Paramètres, temps d'entraînement, temps d'inférence rapportés pour chaque va
 - **R8 (porte)** : E3b ≥ 0,90 après V3c.
 - **Attribution** : V3a contribue si S3(Z0R) − S3(Z0) ≥ 0,20.
 - Interprétation : 3 graines ; « net » seulement si les intervalles min–max ne se chevauchent pas. Un échec est rapporté tel quel ; aucune autre itération sur ces jeux sans nouvel amendement.
+
+---
+## AMENDEMENT 4 — V4 : réécriture de graphe complète (2026-11-20, rédigé AVANT tout entraînement V4)
+
+**Résultat V3 (physique seul, 3 graines ; `v3_results.md`)** : **R1 NON satisfait** (S3 = S4 = 0 % pour Z0R et Z2R), R2, R3, R4 non satisfaits ; R5 satisfait (S1 = 100/100/100 pour Z0R et Z2R, IID 100 %) ; R7 : V3b neutre (aucun changement). **V3a n'a eu aucun effet** : étages identiques à la v2 reproduite (structure 80, argument B 80 sur TEMPORAL_NATIVE). R4 : l'opération suit le graphe (permutée 0–2 %) mais plafonne à 0,66 à cause des chaînes de 2. Le régime principal V3 n'a PAS été exécuté (interrompu pour passer à V4).
+
+**Diagnostic de l'échec de V3a** : à l'entraînement physique (profondeur 1), le pas 2 contient toujours un résultat et des nœuds consommés, le pas 1 jamais ; le marqueur « résultat » (caractéristique `isResult` des pointeurs, vecteur propre aux résultats dans le graphe de focalisation) et les nœuds consommés restent visibles : « un résultat existe → terminer » est un prédicteur parfait, indépendant du nombre de modificateurs restants. La réécriture partielle de V3a ne rendait pas l'étape 2 identique à l'étape 1.
+
+**V4 (une seule modification, même famille)** : réécriture complète = (i) les nœuds consommés quittent l'ensemble actif lu par les décisions (ils restent dans le graphe pour la provenance) ; (ii) le résultat est un fait ordinaire : même vecteur de nœud que les faits, hérite des arêtes de jetons (sujet, prédicat, unité) de l'accumulateur qu'il remplace, plus ABOUT et AFTER déjà ajoutés en V3a ; (iii) aucun marqueur « résultat » ne parvient aux décisions. Variantes **Z0RW**, **Z2RW** (zoom, anonymisation 0,5, récursif + ensemble actif ; Z2RW ajoute émergence et mémoire). Z0R/Z2R (V3a) sont conservées comme référence.
+
+**Critères : R1 à R8 et attribution INCHANGÉS (amendement 3)**, sauf l'attribution, mesurée aussi contre V3a : S3(Z0RW) − S3(Z0R) ≥ 0,20. Un seul essai V4. Si R1 échoue, l'échec est rapporté ; la généralisation de longueur n'est alors pas obtenue par réécriture de graphe, et toute suite exigera un nouvel amendement. Rappel : le régime principal (R5/R6) est exécuté pour V4 ; les baselines Z0/Z2 en régime principal sont ré-entraînées (v2 reproduite).

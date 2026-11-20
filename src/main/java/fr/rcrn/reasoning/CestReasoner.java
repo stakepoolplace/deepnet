@@ -168,6 +168,7 @@ public final class CestReasoner {
             if (tf && gold == null) break;
             if (stack.repetitive()) { ep.executionError = true; ep.error = "transitions de contexte répétitives"; break; }
             List<Concept> order = g.concepts();
+            if (cfg.activeSet) order.removeIf(c -> (c.id.startsWith("F") || isResult(c)) && consumed(g, c.id));      // V4 : les nœuds consommés quittent l'ensemble actif
             int nk = order.size();
             Mat gv = goalVec;
             if (cfg.zoom) {
@@ -459,7 +460,7 @@ public final class CestReasoner {
         for (int j = 0; j < nk; j++) {
             Concept c = order.get(j);
             rel[0][0][j] = g.hasRelation(GOAL, c.id, RelationType.ABOUT) ? 1 : 0;
-            rel[1][0][j] = isResult(c) ? 1 : 0;
+            rel[1][0][j] = (!m.cfg.activeSet && isResult(c)) ? 1 : 0;     // V4 : un résultat est un fait ordinaire pour les décisions
             rel[2][0][j] = consumed(g, c.id) ? 1 : 0;
             rel[3][0][j] = c.id.equals(NULL_ID) ? 1 : 0;
             if (tip != null) rel[4][0][j] = g.hasRelation(c.id, tip, RelationType.AFTER) ? 1 : 0;

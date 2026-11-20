@@ -20,13 +20,15 @@ public class CestConfig {
     public int zoomHops = 3;
     /** V3a : raisonnement RÉCURSIF — le résultat réifié reprend le rôle relationnel de ce qu'il remplace (focus de l'objectif, successeurs dans la séquence) et l'état de progression ne dépend pas de l'historique. V3b : au TEST, les jetons jamais vus en raisonnement sont traités comme anonymisés. */
     public boolean recursive = false, unfamiliarAnon = false;
+    /** V4 : réécriture de graphe COMPLÈTE — les nœuds consommés quittent l'ensemble actif (ils restent dans le graphe pour la provenance) ; le résultat est un fait ordinaire qui hérite des jetons de l'accumulateur ; aucun marqueur « résultat » n'est visible des décisions. */
+    public boolean activeSet = false;
     public double nameDropout = 0.0;
 
     public CestConfig copy() {
         CestConfig c = new CestConfig();
         c.variant = variant; c.d = d; c.heads = heads; c.hidden = hidden; c.maxSteps = maxSteps; c.constituents = constituents;
         c.routerCategories = routerCategories; c.memoryCapacity = memoryCapacity; c.stackDepth = stackDepth; c.skillCapacity = skillCapacity;
-        c.maxNodes = maxNodes; c.gateThreshold = gateThreshold; c.seed = seed; c.lr = lr; c.clipNorm = clipNorm; c.batchSize = batchSize; c.factored = factored; c.slotMask = slotMask; c.zoom = zoom; c.zoomEmergence = zoomEmergence; c.zoomMemory = zoomMemory; c.zoomHops = zoomHops; c.recursive = recursive; c.unfamiliarAnon = unfamiliarAnon; c.nameDropout = nameDropout;
+        c.maxNodes = maxNodes; c.gateThreshold = gateThreshold; c.seed = seed; c.lr = lr; c.clipNorm = clipNorm; c.batchSize = batchSize; c.factored = factored; c.slotMask = slotMask; c.zoom = zoom; c.zoomEmergence = zoomEmergence; c.zoomMemory = zoomMemory; c.zoomHops = zoomHops; c.recursive = recursive; c.unfamiliarAnon = unfamiliarAnon; c.activeSet = activeSet; c.nameDropout = nameDropout;
         return c;
     }
 }

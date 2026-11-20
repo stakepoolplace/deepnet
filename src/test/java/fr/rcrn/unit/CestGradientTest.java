@@ -196,4 +196,26 @@ public class CestGradientTest {
         CestReasoner.Episode b = new CestReasoner(m).run(tmp, null, CestReasoner.Mode.TF, false);
         assertNotEquals(a.pointerAWeights.get(0)[0], b.pointerAWeights.get(0)[0], 0.0, "l'anonymisation des jetons non familiers modifie bien la lecture");
     }
+
+    @Test
+    public void testActiveSetRewritingHidesConsumedNodesAndKeepsProvenance() {
+        CestConfig c = new CestConfig();
+        c.variant = CestConfig.Variant.A_INITIAL;
+        c.d = 8; c.hidden = 16; c.heads = 2; c.seed = 61;
+        c.zoom = true; c.recursive = true; c.activeSet = true;
+        CestModel m = new CestModel(c);
+        CestScenario sc = new CestGenerator(79).implicitTemp(CestGenerator.Surface.TRAIN, 2, false, true);
+        Tape.reset();
+        CestReasoner.Episode ep = new CestReasoner(m).run(sc, null, CestReasoner.Mode.TF, false);
+        assertEquals(2, ep.resultIds.size());
+        assertTrue(ep.pointerNodes.get(0).contains("F0"), "au pas 1 tous les faits sont actifs");
+        String base = "F" + sc.gold.get(0).a, mod = "F" + sc.gold.get(0).b;
+        assertFalse(ep.pointerNodes.get(1).contains(base) || ep.pointerNodes.get(1).contains(mod), "au pas 2, les nœuds consommés ont quitté l'ensemble actif");
+        assertTrue(ep.pointerNodes.get(1).contains(ep.resultIds.get(0)), "le résultat est actif");
+        assertTrue(ep.graph.contains(base) && ep.graph.contains(mod) && ep.graph.hasRelation(ep.resultIds.get(0), base, fr.rcrn.graph.RelationType.DERIVED_FROM), "la provenance est conservée dans le graphe");
+        CestSession s = CestSession.single(sc);
+        CestReasoner rr = new CestReasoner(m);
+        double e = GradCheck.maxRelError(() -> CestReasoner.sessionLoss(rr.runSession(s, CestReasoner.Mode.TRAIN, true, false)), m.ps, 6, 3);
+        assertTrue(e < 1e-4, "gradients (ensemble actif) : " + e);
+    }
 }

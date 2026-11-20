@@ -20,14 +20,16 @@ import java.util.concurrent.*;
  *   report       : tableau + verdict des critères P1..P4
  */
 public final class TransferBenchmark {
-    record Spec(String label, boolean factored, double mask, boolean zoom, boolean emergence, boolean memory, double nameDropout, boolean recursive) {
-        Spec(String label, boolean factored, double mask) { this(label, factored, mask, false, false, false, 0.0, false); }
-        Spec(String label, boolean factored, double mask, boolean zoom, boolean emergence, boolean memory, double nameDropout) { this(label, factored, mask, zoom, emergence, memory, nameDropout, false); }
+    record Spec(String label, boolean factored, double mask, boolean zoom, boolean emergence, boolean memory, double nameDropout, boolean recursive, boolean activeSet) {
+        Spec(String label, boolean factored, double mask) { this(label, factored, mask, false, false, false, 0.0, false, false); }
+        Spec(String label, boolean factored, double mask, boolean zoom, boolean emergence, boolean memory, double nameDropout, boolean recursive) { this(label, factored, mask, zoom, emergence, memory, nameDropout, recursive, false); }
+        Spec(String label, boolean factored, double mask, boolean zoom, boolean emergence, boolean memory, double nameDropout) { this(label, factored, mask, zoom, emergence, memory, nameDropout, false, false); }
     }
 
     static final List<Spec> NEW = List.of(new Spec("A+SM", false, 0.3), new Spec("A+FI", true, 0.0), new Spec("A+FI+SM", true, 0.3));
     static final List<Spec> ZOOM = List.of(new Spec("Z0", false, 0, true, false, false, 0.5), new Spec("Z0-p0", false, 0, true, false, false, 0.0), new Spec("Z2", false, 0, true, true, true, 0.5));
     static final List<Spec> V3 = List.of(new Spec("Z0R", false, 0, true, false, false, 0.5, true), new Spec("Z2R", false, 0, true, true, true, 0.5, true));
+    static final List<Spec> V4 = List.of(new Spec("Z0RW", false, 0, true, false, false, 0.5, true, true), new Spec("Z2RW", false, 0, true, true, true, 0.5, true, true));
     static final long[] SEEDS = { 1, 2, 3 };
     static final int N = 500, EPOCHS = 24;
 
@@ -92,7 +94,7 @@ public final class TransferBenchmark {
         cfg.seed = seed;
         cfg.factored = sp.factored();
         cfg.slotMask = sp.mask();
-        cfg.zoom = sp.zoom(); cfg.zoomEmergence = sp.emergence(); cfg.zoomMemory = sp.memory(); cfg.nameDropout = sp.nameDropout(); cfg.recursive = sp.recursive();
+        cfg.zoom = sp.zoom(); cfg.zoomEmergence = sp.emergence(); cfg.zoomMemory = sp.memory(); cfg.nameDropout = sp.nameDropout(); cfg.recursive = sp.recursive(); cfg.activeSet = sp.activeSet();
         CestModel m = new CestModel(cfg);
         CestData.Regime rg = regime.equals("physical") ? CestData.Regime.PHYSICAL_ONLY : CestData.Regime.MAIN;
         CestData data = new CestData(seed, N, rg);
@@ -117,6 +119,7 @@ public final class TransferBenchmark {
         String task = args[0];
         if (task.equals("report")) { report(); return; }
         if (task.equals("zreport")) { zreport(); return; }
+        if (task.equals("vreport")) { vreport(); return; }
         if (task.equals("zsmoke")) {                                   // mesure de vitesse uniquement (aucun résultat d'étude)
             CestConfig cfg = new CestConfig();
             cfg.variant = CestConfig.Variant.A_INITIAL; cfg.seed = 1; cfg.zoom = true; cfg.zoomEmergence = args.length > 1; cfg.zoomMemory = args.length > 1; cfg.nameDropout = 0.5;
@@ -134,7 +137,7 @@ public final class TransferBenchmark {
         String regime = task.endsWith("physical") ? "physical" : "main";
         ExecutorService ex = Executors.newFixedThreadPool(8);
         List<Future<?>> fs = new ArrayList<>();
-        for (Spec sp : (task.startsWith("v") ? V3 : z ? ZOOM : NEW)) for (long seed : SEEDS) fs.add(ex.submit(() -> runOne(sp, regime, seed)));
+        for (Spec sp : (task.startsWith("w") ? V4 : task.startsWith("v") ? V3 : z ? ZOOM : NEW)) for (long seed : SEEDS) fs.add(ex.submit(() -> runOne(sp, regime, seed)));
         for (Future<?> f : fs) f.get();
         ex.shutdown();
     }
@@ -284,6 +287,64 @@ public final class TransferBenchmark {
             md.append(String.format(Locale.ROOT, "\nCritère E4c : avec mémoire ≥ 0,90 → %s [%.3f] ; sans mémoire ≤ 0,60 → %s [%.3f]\n", wm >= 0.90 ? "SATISFAIT" : "NON SATISFAIT", wm, nm <= 0.60 ? "SATISFAIT" : "NON SATISFAIT", nm));
         }
         Files.writeString(new File("experiments/focus/e5_e6_results.md").toPath(), md.toString());
+        System.out.println(md);
+    }
+
+    // ------------------------------------------------------------------------------------------------ rapport V3
+    static List<Spec> allV() { List<Spec> l = new ArrayList<>(V3); l.addAll(V4); return l; }
+
+    static boolean has(String label, String regime) { return cache(label, regime, 3).exists(); }
+
+    static void vreport() throws Exception {
+        Map<String, List<Map<String, Double>>> res = new LinkedHashMap<>();
+        res.put("A", baselineFile("experiments/models/strict_A_INITIAL_seed%s.json", SEEDS));
+        res.put("A+FI", baselineFile("experiments/models/transfer_A_FI_physical_seed%s.json", SEEDS));
+        for (Spec sp : ZOOM) if (has(sp.label(), "physical")) res.put(sp.label() + " (v2 reproduite)", loadRuns(sp.label(), "physical"));
+        for (Spec sp : allV()) if (has(sp.label(), "physical")) res.put(sp.label(), loadRuns(sp.label(), "physical"));
+        StringBuilder md = new StringBuilder("# V3 — raisonnement récursif et jetons non familiers (critères pré-enregistrés, amendement 3)\n\nPhysique seul, 3 graines, 24 epochs, n = 500. Cellule : % moyen (min–max).\n\n");
+        md.append("## Longueur de chaîne et jeux complets (bout-en-bout libre)\n\n| modèle | paramètres | S1 | S3 (chaîne 2) | S4 (chaîne 2 + distracteur) | TEMPORAL_RELWORDS complet | TEMPORAL_NATIVE complet |\n|---|---|---|---|---|---|---|\n");
+        for (Map.Entry<String, List<Map<String, Double>>> e : res.entrySet())
+            md.append(String.format(Locale.ROOT, "| %s | %.0f | %s | %s | %s | %s | %s |\n", e.getKey(), e.getValue().get(0).get("params"), cell(e.getValue(), "S1.free"), cell(e.getValue(), "S3.free"), cell(e.getValue(), "S4.free"), cell(e.getValue(), "ALL.free"), cell(e.getValue(), "NATIVE_std.free")));
+        md.append("\n## Étages sur TEMPORAL_NATIVE complet (forçage), selon l'ontologie fournie au test\n\n| modèle | argument A | argument B | structure | opération (correcte) | opération PERMUTÉE | opération SUPPRIMÉE | calcul |\n|---|---|---|---|---|---|---|---|\n");
+        for (Map.Entry<String, List<Map<String, Double>>> e : res.entrySet())
+            md.append(String.format("| %s | %s | %s | %s | %s | %s | %s | %s |\n", e.getKey(), cell(e.getValue(), "NATIVE_std.argA"), cell(e.getValue(), "NATIVE_std.argB"), cell(e.getValue(), "NATIVE_std.structure"), cell(e.getValue(), "NATIVE_std.op"), cell(e.getValue(), "NATIVE_swapped.op"), cell(e.getValue(), "NATIVE_dropped.op"), cell(e.getValue(), "NATIVE_std.compute")));
+        md.append("\n## V3b — jetons non familiers anonymisés au test (mêmes poids)\n\n| modèle | S1 sans / avec | S3 sans / avec | NATIVE complet sans / avec | physique IID sans / avec |\n|---|---|---|---|---|\n");
+        for (Spec sp : allV()) { if (!has(sp.label(), "physical")) continue; List<Map<String, Double>> r = res.get(sp.label()); md.append(String.format("| %s | %s / %s | %s / %s | %s / %s | %s / %s |\n", sp.label(), cell(r, "S1.free"), cell(r, "U_S1.free"), cell(r, "S3.free"), cell(r, "U_S3.free"), cell(r, "NATIVE_std.free"), cell(r, "U_NATIVE_std.free"), cell(r, "PHYS_IID.free"), cell(r, "U_PHYS_IID.free"))); }
+        md.append("\n## Contrôles\n\n| modèle | physique IID | NO_COMPUTE | CONTROL_LOOKUP | physique AVEC jetons temporels |\n|---|---|---|---|---|\n");
+        for (Map.Entry<String, List<Map<String, Double>>> e : res.entrySet())
+            md.append(String.format("| %s | %s | %s | %s | %s |\n", e.getKey(), cell(e.getValue(), "PHYS_IID.free"), cell(e.getValue(), "NO_COMPUTE.free"), cell(e.getValue(), "CONTROL_LOOKUP.free"), cell(e.getValue(), "PHYS_WITH_TEMPORAL_TOKENS.free")));
+        md.append("\n## Verdict des critères pré-enregistrés (physique seul)\n\n");
+        for (Spec sp : allV()) { if (!has(sp.label(), "physical")) continue;
+            List<Map<String, Double>> r = res.get(sp.label());
+            boolean r1 = mean(r, "S3.free") >= 0.5 && mean(r, "S4.free") >= 0.5;
+            boolean r2 = mean(r, "ALL.free") >= 0.6 && mean(r, "NATIVE_std.free") >= 0.6;
+            boolean r3 = mean(r, "NATIVE_std.argA") >= 0.9 && mean(r, "NATIVE_std.argB") >= 0.9 && mean(r, "NATIVE_std.structure") >= 0.9 && mean(r, "NATIVE_std.op") >= 0.9 && mean(r, "NATIVE_std.compute") >= 0.999;
+            boolean r4 = mean(r, "NATIVE_std.op") >= 0.9 && mean(r, "NATIVE_swapped.op") <= 0.3;
+            double minS1 = 9; for (Map<String, Double> m : r) minS1 = Math.min(minS1, m.get("S1.free"));
+            boolean r5 = mean(r, "S1.free") >= 0.95 && minS1 >= 0.90 && mean(r, "PHYS_IID.free") >= 0.97;
+            boolean r7 = minS1 >= 0.90 && Math.abs(mean(r, "U_S1.free") - mean(r, "S1.free")) <= 0.02 + 1e-9 || (mean(r, "U_S1.free") >= mean(r, "S1.free") - 0.02);
+            md.append(String.format(Locale.ROOT, "- **%s** : R1 (S3 ≥ 0,5 et S4 ≥ 0,5) %s [S3 %.2f, S4 %.2f] ; R2 (RELWORDS ≥ 0,6 et NATIVE ≥ 0,6) %s [%.2f, %.2f] ; R3 (étages NATIVE ≥ 0,9) %s ; R4 (op correcte ≥ 0,9 / permutée ≤ 0,3) %s [%.2f / %.2f] ; R5 (S1 ≥ 0,95, min ≥ 0,90, IID phys ≥ 0,97) %s [S1 %.2f, min %.2f] ; R7 (aucune graine S1 < 0,90 ; V3b ne dégrade pas) %s\n",
+                    sp.label(), r1 ? "SATISFAIT" : "NON SATISFAIT", mean(r, "S3.free"), mean(r, "S4.free"), r2 ? "SATISFAIT" : "NON SATISFAIT", mean(r, "ALL.free"), mean(r, "NATIVE_std.free"), r3 ? "SATISFAIT" : "NON SATISFAIT", r4 ? "SATISFAIT" : "NON SATISFAIT", mean(r, "NATIVE_std.op"), mean(r, "NATIVE_swapped.op"), r5 ? "SATISFAIT" : "NON SATISFAIT", mean(r, "S1.free"), minS1, (minS1 >= 0.90 && r7) ? "SATISFAIT" : "NON SATISFAIT"));
+        }
+        if (has("Z0RW", "physical") && has("Z0", "physical")) md.append(String.format(Locale.ROOT, "- **Attribution V4 (réécriture complète)** : S3(Z0RW) − S3(Z0 v2 reproduite) = %+.2f ; S3(Z0RW) − S3(Z0R, V3a) = %+.2f (seuil 0,20)\n", mean(res.get("Z0RW"), "S3.free") - mean(res.get("Z0 (v2 reproduite)"), "S3.free"), mean(res.get("Z0RW"), "S3.free") - mean(res.get("Z0R"), "S3.free")));
+        if (has("Z0", "physical") && has("Z0R", "physical")) md.append(String.format(Locale.ROOT, "- **Attribution V3a** : S3(Z0R) − S3(Z0 v2 reproduite) = %+.2f (seuil 0,20)\n", mean(res.get("Z0R"), "S3.free") - mean(res.get("Z0 (v2 reproduite)"), "S3.free")));
+        if (has("Z0R", "main")) {
+            md.append("\n# Régime principal (non-régression, composition, rappel)\n\n| modèle | IID sans / avec V3b | NEW_SURFACE | COMPOSITIONAL (CEST-15 = 50) | CONTROL_LOOKUP | rappel AVEC mémoire | SANS mémoire |\n|---|---|---|---|---|---|---|\n");
+            List<Spec> all = new ArrayList<>();
+            for (Spec sp : ZOOM) if (has(sp.label(), "main")) all.add(sp);
+            all.addAll(allV());
+            for (Spec sp : all) {
+                if (!has(sp.label(), "main")) continue;
+                List<Map<String, Double>> r = loadRuns(sp.label(), "main");
+                boolean u = r.get(0).containsKey("U_IID.free");
+                md.append(String.format("| %s | %s / %s | %s | %s | %s | %s | %s |\n", sp.label(), cell(r, "IID.free"), u ? cell(r, "U_IID.free") : "n/a", cell(r, "NEW_SURFACE.free"), cell(r, "COMPOSITIONAL.free"), cell(r, "CONTROL_LOOKUP.free"), cell(r, "CONVENTION.reuse"), cell(r, "CONVENTION.reuse_no_memory")));
+            }
+            for (Spec sp : allV()) if (has(sp.label(), "main")) {
+                List<Map<String, Double>> r = loadRuns(sp.label(), "main");
+                md.append(String.format(Locale.ROOT, "- **%s** : R5 (IID principal ≥ 0,97) %s [%.3f] ; R6 (COMPOSITIONAL ≥ 0,50) %s [%.3f]\n", sp.label(), mean(r, "IID.free") >= 0.97 ? "SATISFAIT" : "NON SATISFAIT", mean(r, "IID.free"), mean(r, "COMPOSITIONAL.free") >= 0.5 ? "SATISFAIT" : "NON SATISFAIT", mean(r, "COMPOSITIONAL.free")));
+            }
+        }
+        Files.writeString(new File("experiments/focus/v3_results.md").toPath(), md.toString());
         System.out.println(md);
     }
 }
