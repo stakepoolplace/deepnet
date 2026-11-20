@@ -61,6 +61,8 @@ public final class CestModel {
     /** GA (cfg.zoom && cfg.goalAttention) : attention relationnelle focalisée depuis l'objectif et vecteur de tâche [1 x d] (contrôle du réglage de zoom + terme de la requête). */
     public final FocusAttention relAtt;
     public final Param relTask;
+    /** JS : (jointStop) tête de compétence lisant les vecteurs de A et de B choisis ; null sinon. Créée en TOUT dernier. */
+    public final Mlp jsSkill;
 
     public static RelationSchema focusSchema() {
         RelationSchema s = new RelationSchema();
@@ -120,6 +122,8 @@ public final class CestModel {
         boolean ga = cfg.zoom && cfg.goalAttention;
         relAtt = ga ? new FocusAttention(ps, "focus.rel", d, 1e-3, rnd) : null;
         relTask = ga ? ps.add(Param.normal("focus.relTask", 1, d, 0.5, rnd)) : null;
+        // JS : paramètres de la sélection conjointe, créés à la toute fin et seulement si jointStop (n'altère pas les tirages des modèles existants)
+        jsSkill = cfg.jointStop ? new Mlp(ps, "js.skill", 2 * d, h, d, rnd) : null;
     }
 
     public long parameterCount() { return ps.count(); }
