@@ -9,10 +9,10 @@ import java.util.*;
  * Moteur de zoom attentionnel, générique. Il n'utilise que : les embeddings, la structure typée du graphe, un vecteur de CONTRÔLE
  * (objectif, tâche, résultats antérieurs…) et des paramètres appris. Aucun nom de concept, aucun domaine, aucune condition.
  *
- * Une focale est une distribution f sur les nœuds. Un réglage de zoom = (mu, lambda) :
- *   mu  = mélange (reste, monter, descendre, latéral) -> DIRECTION de déplacement dans la hiérarchie ;
- *   lambda = résolution : poids des marches de longueur m, w_m = softmax_m(-lambda m) -> ÉTENDUE (continue, non discrète).
- * Proximité structurelle : rho = sum_m w_m f P^m, avec P = mu_0 I + mu_1 U + mu_2 D + mu_3 L. P est une marche aléatoire : elle est
+ * Une focale est une distribution f sur les nœuds. Un réglage de zoom (v2) = (mus, w) :
+ *   mus = pour CHAQUE saut t, un mélange (reste, monter, descendre, latéral) -> DIRECTION de déplacement (parcours non stationnaire) ;
+ *   w   = profil de résolution sur les longueurs de marche m (softmax de logits appris) -> ÉTENDUE (continue, non discrète).
+ * Proximité structurelle : rho = sum_m w_m f P_1 ... P_m, avec P_t = mu_t0 I + mu_t1 U + mu_t2 D + mu_t3 L. P_t est une marche aléatoire : elle est
  * définie pour n'importe quel graphe (plusieurs parents, relations transversales, cycles) et reste bornée (sous-stochastique).
  * Les opérateurs U/D/L sont des sommes de matrices par type de relation pondérées par des portes APPRISES sigmoid(g_r).
  */
@@ -22,7 +22,8 @@ public final class ZoomEngine {
     private final Param gateUp, gateDown, gateLat;
     private final Mlp policy;
 
-    public record Setting(Mat mu, Mat lambda) { }
+    /** Réglage : un mélange de directions PAR SAUT (mus[t-1], t = 1..hops ; chacun [1 x 4]) et un profil de résolution w [1 x (hops+1)] sur les sauts. */
+    public record Setting(Mat[] mus, Mat w) { }
 
     public ZoomEngine(ParamStore ps, String name, int d, int hidden, int relationTypes, int hops, Random rnd) {
         this.d = d;
@@ -30,21 +31,43 @@ public final class ZoomEngine {
         gateUp = ps.add(Param.constant(name + ".gateUp", 1, relationTypes, 2.0));
         gateDown = ps.add(Param.constant(name + ".gateDown", 1, relationTypes, 2.0));
         gateLat = ps.add(Param.constant(name + ".gateLat", 1, relationTypes, 2.0));
-        policy = new Mlp(ps, name + ".policy", d, hidden, DIRECTIONS + 1, rnd);
+        policy = new Mlp(ps, name + ".policy", d, hidden, hops * DIRECTIONS + hops + 1, rnd);
     }
 
-    /** Politique de zoom appris : contrôle [1 x d] -> (mu, lambda). */
+    /** Politique de zoom apprise : contrôle [1 x d] -> directions par saut + profil de résolution. */
     public Setting setting(Mat control) {
         Mat out = policy.forward(control);
-        Mat mu = Ops.softmaxRows(Ops.sliceCols(out, 0, DIRECTIONS));
-        Mat lambda = Ops.add(Ops.scale(Ops.sigmoid(Ops.sliceCols(out, DIRECTIONS, DIRECTIONS + 1)), 3.0), constant(1, 1, 0.1));
-        return new Setting(mu, lambda);
+        Mat[] mus = new Mat[hops];
+        for (int t = 0; t < hops; t++) mus[t] = Ops.softmaxRows(Ops.sliceCols(out, t * DIRECTIONS, (t + 1) * DIRECTIONS));
+        Mat w = Ops.softmaxRows(Ops.sliceCols(out, hops * DIRECTIONS, hops * DIRECTIONS + hops + 1));
+        return new Setting(mus, w);
     }
 
-    /** Réglage explicite (tests, navigation par commande). */
+    /** Réglage explicite stationnaire (profil v1 : poids des sauts softmax(-lambda m)). */
     public static Setting fixed(double stay, double up, double down, double lateral, double lambda) {
+        return fixed(stay, up, down, lateral, lambda, 12);
+    }
+
+    public static Setting fixed(double stay, double up, double down, double lateral, double lambda, int hops) {
         double s = stay + up + down + lateral;
-        return new Setting(Mat.row(stay / s, up / s, down / s, lateral / s), Mat.row(lambda));
+        Mat[] mus = new Mat[hops];
+        for (int t = 0; t < hops; t++) mus[t] = Mat.row(stay / s, up / s, down / s, lateral / s);
+        Mat w = new Mat(1, hops + 1);
+        double z = 0;
+        for (int m = 0; m <= hops; m++) { w.v[m] = Math.exp(-lambda * m); z += w.v[m]; }
+        for (int m = 0; m <= hops; m++) w.v[m] /= z;
+        return new Setting(mus, w);
+    }
+
+    /** Réglage explicite à parcours donné : directions par saut et profil de résolution. */
+    public static Setting path(double[][] mus, double[] w) {
+        Mat[] ms = new Mat[mus.length];
+        for (int t = 0; t < mus.length; t++) { double z = 0; for (double x : mus[t]) z += x; double[] r = mus[t].clone(); for (int i = 0; i < r.length; i++) r[i] /= z; ms[t] = Mat.row(r); }
+        double z = 0;
+        for (double x : w) z += x;
+        double[] ww = w.clone();
+        for (int i = 0; i < ww.length; i++) ww[i] /= z;
+        return new Setting(ms, Mat.row(ww));
     }
 
     private static Mat constant(int r, int c, double x) {
@@ -66,26 +89,18 @@ public final class ZoomEngine {
         return Ops.reshape(Ops.matmul(mu, stack), n, n);
     }
 
-    /** Poids des marches [1 x (hops+1)] : softmax(-lambda m). lambda grand = focale étroite, petit = large. */
-    public Mat kernelWeights(Mat lambda) {
-        Mat neg = new Mat(1, hops + 1);
-        for (int m = 0; m <= hops; m++) neg.v[m] = -m;
-        return Ops.softmaxRows(Ops.matmul(lambda, neg));
-    }
-
     /** scalaire [1 x 1] (différentiable) fois matrice. */
     static Mat scaleBy(Mat s, Mat x) {
         return Ops.reshape(Ops.matmul(s, Ops.reshape(x, 1, x.r * x.c)), x.r, x.c);
     }
 
-    /** Proximité structurelle rho [m x n] de focales F0 [m x n] (une focale par ligne). */
+    /** Proximité structurelle rho [m x n] de focales F0 [m x n] (une focale par ligne) : rho = sum_m w_m F0 P_1 ... P_m. */
     public Mat proximity(FocusGraph g, Mat F0, Setting s) {
-        Mat P = operator(g, s.mu());
-        Mat w = kernelWeights(s.lambda());
-        Mat cur = F0, acc = scaleBy(Ops.sliceCols(w, 0, 1), cur);
-        for (int m = 1; m <= hops; m++) {
-            cur = Ops.matmul(cur, P);
-            acc = Ops.add(acc, scaleBy(Ops.sliceCols(w, m, m + 1), cur));
+        int T = Math.min(hops, s.mus().length), maxHop = s.w().c - 1;
+        Mat cur = F0, acc = scaleBy(Ops.sliceCols(s.w(), 0, 1), cur);
+        for (int m = 1; m <= Math.min(T, maxHop); m++) {
+            cur = Ops.matmul(cur, operator(g, s.mus()[m - 1]));
+            acc = Ops.add(acc, scaleBy(Ops.sliceCols(s.w(), m, m + 1), cur));
         }
         return acc;
     }

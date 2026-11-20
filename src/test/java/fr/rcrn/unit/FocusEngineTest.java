@@ -390,4 +390,30 @@ public class FocusEngineTest {
         }, ps, 15, 5);
         assertTrue(err < 1e-5, "gradient logEps/normRows : " + err);
     }
+
+    @Test
+    public void zoom20_pathSettingExpressesExactHopTargetsAndNonStationaryRoutes() {
+        // v2 : directions par saut + profil libre. « 2 sauts exactement vers le haut » et « monter puis descendre » (frères)
+        ParamStore ps = new ParamStore();
+        ZoomEngine e = engine(ps, 3);
+        FocusGraph g = tree(40, "n");
+        double[] up = { 0, 1, 0, 0 }, down = { 0, 0, 1, 0 };
+        Mat rhoUp2 = e.proximity(g, g.oneHot(3), ZoomEngine.path(new double[][] { up, up, up }, new double[] { 0, 0, 1, 0 }));
+        assertTrue(rhoUp2.v[0] > 0 && mass(rhoUp2, 1, 2, 3, 4, 5, 6) == 0.0, "profil piqué à 2 sauts : seul le grand-parent reçoit de la masse");
+        Mat rhoSib = e.proximity(g, g.oneHot(3), ZoomEngine.path(new double[][] { up, down, up }, new double[] { 0, 0, 1, 0 }));
+        assertEquals(rhoSib.v[3], rhoSib.v[4], 1e-12);
+        assertTrue(rhoSib.v[4] > 0 && mass(rhoSib, 0, 1, 2, 5, 6) == 0.0, "monter puis descendre : les frères (et la focale), jamais le grand-parent");
+        // le noyau v1 (décroissant) ne peut pas viser le grand-parent plutôt que le parent : cas limite documenté
+        Mat v1 = e.proximity(g, g.oneHot(3), ZoomEngine.fixed(0, 1, 0, 0, 1.0));
+        assertTrue(v1.v[1] > v1.v[0]);
+        // gradient exact avec la politique apprise v2
+        Mat control = randomEmb(new Random(41)), target = randomEmb(new Random(42));
+        FocusAttention att = new FocusAttention(ps, "att2", D, 1e-3, new Random(43));
+        double err = GradCheck.maxRelError(() -> {
+            Tape.reset();
+            Mat rho = e.proximity(g, g.oneHot(3), e.setting(control));
+            return Ops.mse(att.forward(randomEmb(new Random(44)), g.embeddings(), rho, null).out, target);
+        }, ps, 12, 4);
+        assertTrue(err < 1e-5, "gradient (v2) : " + err);
+    }
 }

@@ -42,3 +42,23 @@ Jeu COMPOSITIONAL d'origine, critère d'acceptation d'origine CEST-15 = 0,50 INC
 
 ## Coûts
 Paramètres, temps d'entraînement, temps d'inférence rapportés pour chaque variante. Aucun réglage d'hyperparamètre sur les jeux de test ; un seul réglage par variante (déclaré dans le code et ci-dessus).
+
+---
+## AMENDEMENT 1 (2026-11-20, après lecture des résultats E1/E2 de la version 1 du moteur — conservés dans `e1e2_results_v1_FAILED.md`)
+
+**Résultat v1 (critères H1/H2 NON satisfaits)** : commandes à 1 saut (IN, OUT, REL) top-1 = 1,00 ; commandes à 2 sauts OUT2 = 0,06, SIB = 0,01 (sous le hasard 0,10/0,14) ; masse de ρ sur la cible OUT2 0,36, SIB 0,12. M1 (relations 1 saut) : OUT2 0,32, SIB 0,08 ; M1+ (traits 2 sauts fournis à la main) : 1,00.
+
+**Diagnostic (mathématique, pas un défaut d'entraînement)** : (i) le profil de résolution `w_m = softmax(−λm)` est décroissant : un nœud à m = 2 ne peut jamais dépasser un nœud à m = 1 → impossible de viser « exactement 2 sauts » ; (ii) un mélange de directions STATIONNAIRE (même μ à chaque saut) ne peut pas exprimer « monter puis descendre » sans placer autant de masse sur « monter deux fois » (le grand-parent, de masse 1, bat chaque frère, de masse 1/|frères|).
+
+**Amendement unique (moteur v2)** : la politique de zoom produit (a) un mélange de directions PAR SAUT, μ_1…μ_T (parcours non stationnaire : `ρ = Σ_m w_m f P_1 … P_m`) et (b) un profil de résolution w libre sur les sauts (softmax de logits appris), qui remplace λ (le profil v1 reste disponible via `fixed`). Reste générique (aucun nom, aucun domaine), continu, différentiable, borné (sous-stochastique).
+
+**Garde-fous** : les critères H1/H2a/H2b/H2c sont INCHANGÉS ; un seul ré-essai, sur de NOUVEAUX épisodes de test (graines différentes) ; la v1 reste rapportée comme échec ; si la v2 échoue aussi, l'échec est rapporté. Risque reconnu : le moteur a été modifié après observation de ces mondes synthétiques ; E5/E6 (monde CEST) n'ont pas été lancés et utiliseront la v2 sans autre modification. Si M1+ (traits fournis à la main) égale la v2, l'apport de la v2 est l'AUTOMATISATION de la composition de sauts, pas une capacité nouvelle.
+
+---
+## AMENDEMENT 2 (2026-11-20, après lecture des résultats E3/E4 v1 — conservés dans `e3e4_results_v1_FAILED.md`)
+
+**Résultat v1 (H3a, H3b, H4 NON satisfaites ; H3c satisfaite)** : retrouve le bon prototype 0,93 (baseline moyenne des constituants 1,00 → la non-infériorité H3a échoue) ; porte 0,47 (hasard) ; rappel avec mémoire 0,19 (sans mémoire 0,32) ; validité structurelle 1,00. Diagnostic : cos(embedding créé, prototype) = 0,47 seulement ; 0,41 arête de similarité créée en moyenne.
+
+**Causes identifiées (défauts de PROTOCOLE et de conception, pas de seuil)** : (i) l'entraînement n'utilisait que 10 prototypes : le compositeur les a mémorisés au lieu d'apprendre à composer → mauvaise généralisation aux catégories inédites, donc embedding mal aligné, donc peu d'arêtes de similarité (donc E4 sous le hasard : une focale sans arête n'atteint rien) ; (ii) la porte est un Linear de la MOYENNE des constituants : elle ne peut pas mesurer la dispersion, c'est-à-dire la cohérence → précision de porte ≈ hasard par construction.
+
+**Amendement unique (E3/E4 seulement ; E1/E2 et le moteur de zoom ne changent pas)** : (a) prototypes tirés à NEUF à chaque épisode d'entraînement (diversité de catégories non bornée) ; (b) l'entrée de la porte du `FocalComposer` ajoute la dispersion pondérée des constituants (statistique générique du second ordre, calculée à partir des seuls embeddings et poids). Critères H3a/H3b/H3c/H4 INCHANGÉS ; un seul ré-essai ; la v1 reste rapportée comme échec ; si la v2 échoue, l'échec est rapporté.

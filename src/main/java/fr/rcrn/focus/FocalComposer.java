@@ -20,7 +20,7 @@ public final class FocalComposer {
     public FocalComposer(ParamStore ps, String name, int d, int hidden, Random rnd) {
         this.d = d;
         compose = new Mlp(ps, name + ".compose", d, hidden, d, rnd);
-        gate = new Linear(ps, name + ".gate", d, 1, rnd);
+        gate = new Linear(ps, name + ".gate", d + 1, 1, rnd);
     }
 
     /** Calcule l'embedding candidat et la porte d'acceptation à partir des poids d'attention [1 x n] sur les nœuds du graphe. */
@@ -29,7 +29,18 @@ public final class FocalComposer {
     public Candidate propose(FocusGraph g, Mat weights, int topK) {
         Mat pooled = Ops.matmul(weights, g.embeddings());
         Mat cand = Ops.tanh(compose.forward(pooled));
-        Mat gt = Ops.sigmoid(gate.forward(pooled));
+        // statistique du second ordre : dispersion pondérée des embeddings autour de leur moyenne (cohérence du jeu activé)
+        double disp = 0, wsum = 1e-12;
+        Mat K = g.embeddings();
+        for (int i = 0; i < g.size(); i++) {
+            double sq = 0;
+            for (int j = 0; j < d; j++) { double x = K.v[i * d + j] - pooled.v[j]; sq += x * x; }
+            disp += weights.v[i] * sq;
+            wsum += weights.v[i];
+        }
+        Mat dm = new Mat(1, 1);
+        dm.v[0] = disp / wsum;
+        Mat gt = Ops.sigmoid(gate.forward(Ops.concatCols(List.of(pooled, dm))));
         Integer[] idx = new Integer[g.size()];
         for (int i = 0; i < idx.length; i++) idx[i] = i;
         Arrays.sort(idx, (a, b) -> Double.compare(weights.v[b], weights.v[a]));
