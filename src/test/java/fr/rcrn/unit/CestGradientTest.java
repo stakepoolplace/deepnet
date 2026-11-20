@@ -1,0 +1,99 @@
+package fr.rcrn.unit;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import fr.rcrn.neural.*;
+import fr.rcrn.neural.ad.*;
+import fr.rcrn.reasoning.CestReasoner;
+import fr.rcrn.world.cest.*;
+
+import java.util.*;
+
+import org.junit.jupiter.api.Test;
+
+/** Gradients des modules CEST : exactitude par différences finies et couverture (chaque module reçoit un gradient non nul et fini). */
+public class CestGradientTest {
+
+    private static CestModel tiny(CestConfig.Variant v, long seed) {
+        CestConfig c = new CestConfig();
+        c.variant = v;
+        c.d = 8; c.hidden = 16; c.heads = 2; c.seed = seed;
+        return new CestModel(c);
+    }
+
+    private static CestSession session(long seed, String family) {
+        CestGenerator g = new CestGenerator(seed);
+        return switch (family) {
+            case "NESTED" -> CestSession.single(g.nested(CestGenerator.Surface.TRAIN));
+            case "CONVENTION" -> g.convention(CestGenerator.Surface.TRAIN, false, 1);
+            default -> CestSession.single(g.implicitTemp(CestGenerator.Surface.TRAIN, 2, false, false));
+        };
+    }
+
+    @Test
+    public void testFiniteDifferencesMatchForEveryVariant() {
+        for (CestConfig.Variant v : CestConfig.Variant.values()) {
+            CestModel m = tiny(v, 11);
+            CestReasoner rr = new CestReasoner(m);
+            CestSession s = session(5, v == CestConfig.Variant.D_EMERGENT_MEMORY ? "CONVENTION" : "NESTED");
+            double e = GradCheck.maxRelError(() -> CestReasoner.sessionLoss(rr.runSession(s, CestReasoner.Mode.TRAIN, true, false)), m.ps, 6, 3);
+            assertTrue(e < 1e-4, v + " : erreur relative des gradients " + e);
+        }
+    }
+
+    @Test
+    public void testEveryModuleReceivesNonZeroFiniteGradients() {
+        for (CestConfig.Variant v : CestConfig.Variant.values()) {
+            CestModel m = tiny(v, 13);
+            CestReasoner rr = new CestReasoner(m);
+            m.ps.zeroGrad();
+            for (int i = 0; i < 24; i++) {
+                String fam = i % 3 == 0 ? "NESTED" : i % 3 == 1 ? "CONVENTION" : "IMPL";
+                CestSession s = session(100 + i, fam);
+                Tape.reset();
+                Tape.backward(CestReasoner.sessionLoss(rr.runSession(s, CestReasoner.Mode.TRAIN, true, false)));
+            }
+            assertTrue(m.ps.allFinite(), v + " : gradients finis");
+            Map<String, Double> byModule = new TreeMap<>();
+            for (Param p : m.ps.all()) {
+                double sum = 0;
+                for (double x : p.g) sum += Math.abs(x);
+                String module = p.name.split("\\.")[0];
+                byModule.merge(module, sum, Double::sum);
+            }
+            System.out.println("CESTGRAD " + v + " somme |gradient| par module : " + byModule);
+            List<String> expected = new ArrayList<>(List.of("enc", "comp", "reify", "skill", "skillnet", "opsel", "pool", "ptrA", "ptrB", "summary", "ctx"));
+            // B : le routeur produit le contexte à partir des catégories fixes ; la projection racine (domaine+objectif) n'est pas utilisée -> inerte
+            if (v == CestConfig.Variant.B_PREDEFINED_ROUTER) { expected.add("router"); assertEquals(0.0, byModule.getOrDefault("root", 0.0), 1e-12, "B : root.proj inerte"); }
+            else expected.add("root");
+            // A et B ne combinent qu'UN contexte : un softmax sur un seul élément vaut 1, le modulateur est donc inerte par construction
+            // (aucun gradient attendu) ; il ne sert que lorsque PLUSIEURS contextes sont actifs (C, D).
+            if (v == CestConfig.Variant.C_EMERGENT || v == CestConfig.Variant.D_EMERGENT_MEMORY) { expected.add("emerge"); expected.add("modulator"); }
+            else assertEquals(0.0, byModule.getOrDefault("modulator", 0.0), 1e-12, v + " : modulateur inerte avec un seul contexte");
+            if (v == CestConfig.Variant.D_EMERGENT_MEMORY) expected.add("memread");
+            for (String mod : expected) assertTrue(byModule.getOrDefault(mod, 0.0) > 0, v + " : module sans gradient : " + mod);
+        }
+    }
+
+    @Test
+    public void testMemoryPathCarriesGradientFromLaterEpisodeToEarlierContext() {
+        // le gradient de la perte du 2e épisode (qui lit la mémoire) atteint le réseau d'émergence ayant construit le contexte du 1er
+        CestModel m = tiny(CestConfig.Variant.D_EMERGENT_MEMORY, 17);
+        CestReasoner rr = new CestReasoner(m);
+        CestSession s = session(7, "CONVENTION");
+        Tape.reset();
+        m.ps.zeroGrad();
+        List<CestReasoner.Episode> eps = rr.runSession(s, CestReasoner.Mode.TRAIN, true, false);
+        assertTrue(eps.get(1).retrievedMemory, "le 2e épisode lit la mémoire");
+        Tape.backward(eps.get(1).loss);              // uniquement la perte du 2e épisode
+        double emerge = 0, memread = 0;
+        for (Param p : m.ps.all()) {
+            double sum = 0;
+            for (double x : p.g) sum += Math.abs(x);
+            if (p.name.startsWith("emerge")) emerge += sum;
+            if (p.name.startsWith("memread")) memread += sum;
+        }
+        assertTrue(memread > 0, "lecture de mémoire entraînée");
+        assertTrue(emerge > 0, "le réseau d'émergence reçoit du gradient depuis l'épisode suivant (via la mémoire)");
+    }
+}

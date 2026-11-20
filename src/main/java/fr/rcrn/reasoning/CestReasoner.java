@@ -1,0 +1,426 @@
+package fr.rcrn.reasoning;
+
+import fr.rcrn.attention.ContextualAttention;
+import fr.rcrn.concept.*;
+import fr.rcrn.context.*;
+import fr.rcrn.graph.*;
+import fr.rcrn.math.*;
+import fr.rcrn.neural.*;
+import fr.rcrn.neural.ad.*;
+import fr.rcrn.skill.*;
+import fr.rcrn.world.cest.*;
+
+import java.util.*;
+
+/**
+ * Boucle de raisonnement CEST. À chaque cycle :
+ *   1. le contexte actif est construit selon la variante (A : domaine+objectif ; B : routeur à catégories fixes ;
+ *      C/D : ÉMERGENCE par composition de concepts actifs, réifiée comme un concept du graphe ; D : + contexte rappelé de la mémoire) ;
+ *   2. le contexte (éventuellement plusieurs contextes actifs) module l'attention (terme B_contexte) ;
+ *   3. le réseau active une compétence, désigne les opérandes et choisit l'opération ;
+ *   4. l'exécuteur déterministe applique (sans choisir) ; 5. le résultat est RÉIFIÉ comme nouveau concept ;
+ *   6. le contexte émergent est dépilé (retour au contexte initial) ; les pensées créées restent dans le graphe.
+ * Modes : TRAIN (forçage par la trace de référence + pertes), TF (forçage, mesures diagnostiques), FREE (déroulement libre).
+ */
+public final class CestReasoner {
+    public enum Mode { TRAIN, TF, FREE }
+
+    private static final String GOAL = "G", NULL_ID = "N0", ROOT = "R0", OP_RESULT = "SKILL_RESULT", OP_CONTEXT = "EMERGE_CONTEXT";
+    private final CestModel m;
+
+    public CestReasoner(CestModel model) { this.m = model; }
+
+    public static final class StepTrace {
+        public int step;
+        public String skillPred, skillGold, aId, bId, opPred, opGold, contextId, error;
+        public boolean skillOk, opOk, aOk, bOk, executed;
+        public double gate, massGoldA, massGoldB;
+    }
+
+    public static final class Episode {
+        public Mat loss;
+        public boolean finished, correct, executionError, composedFromContext, retrievedMemory, returnedToRoot, resultsPreserved = true;
+        public String error, answerNode;
+        public TypedValue answer;
+        public final List<StepTrace> steps = new ArrayList<>();
+        public final List<CognitiveContext> created = new ArrayList<>();
+        public ConceptGraph graph;
+        public ContextStack stack;
+        public int resultNodes, contextNodes;
+        public List<String> resultIds = new ArrayList<>();
+        /** Valeurs typées des faits et des résultats réifiés (pour l'inspection ; jamais lues par le réseau). */
+        public final Map<String, TypedValue> values = new HashMap<>();
+        /** Contextes rappelés de la mémoire : "identifiant:poids" à chaque cycle où la mémoire a été lue. */
+        public final List<String> retrievedContexts = new ArrayList<>();
+        public final List<double[]> pointerAWeights = new ArrayList<>(), pointerBWeights = new ArrayList<>();
+        public final List<List<String>> pointerNodes = new ArrayList<>();
+    }
+
+    // ==================================================================== session
+    public List<Episode> runSession(CestSession s, Mode mode, boolean useMemory, boolean ablateContext) {
+        ContextMemory memory = (m.cfg.variant == CestConfig.Variant.D_EMERGENT_MEMORY && useMemory) ? new ContextMemory(m.cfg.memoryCapacity, m.cfg.d) : null;
+        List<Episode> out = new ArrayList<>();
+        for (CestScenario e : s.episodes) out.add(run(e, memory, mode, ablateContext));
+        return out;
+    }
+
+    public static Mat sessionLoss(List<Episode> eps) {
+        List<Mat> l = new ArrayList<>();
+        for (Episode e : eps) if (e.loss != null) l.add(e.loss);
+        return LossFunctions.sum(l);
+    }
+
+    // ===================================================================== épisode
+    public Episode run(CestScenario sc, ContextMemory memory, Mode mode, boolean ablateCtx) {
+        CestConfig cfg = m.cfg;
+        boolean train = mode == Mode.TRAIN, tf = mode != Mode.FREE;
+        CestConfig.Variant var = cfg.variant;
+        int d = cfg.d;
+        ConceptGraph g = new ConceptGraph(cfg.maxNodes);
+        Episode ep = new Episode();
+        ep.graph = g;
+        List<Mat> losses = new ArrayList<>();
+        Map<String, TypedValue> values = ep.values;
+        List<String> resultIds = ep.resultIds;
+
+        // ---------------------------------------------------------- faits, objectif, nœud nul, contexte racine
+        for (int i = 0; i < sc.facts.size(); i++) {
+            CestFact f = sc.facts.get(i);
+            ConceptComposer.Composed c = m.composer.composeNames(f.slots());
+            Concept node = new Concept("F" + i, f.subject + ":" + f.valueConcept, ConceptType.PROPOSITION, EpistemicStatus.FACT, c.embedding);
+            node.subject = f.subject; node.predicate = f.predicate; node.object = f.valueConcept;
+            g.add(node);
+            values.put(node.id, f.value);
+            if (train) losses.add(LossFunctions.weighted(LossFunctions.composition(m.composer, m.encoder, c, f.slots()), 0.3));
+        }
+        ConceptComposer.Composed gc = m.composer.composeNames(List.of(sc.goalConcept, sc.goalSubject));
+        Concept goal = new Concept(GOAL, sc.goalConcept, ConceptType.ABSTRACTION, EpistemicStatus.GOAL, gc.embedding);
+        g.add(goal);
+        g.add(new Concept(NULL_ID, CestVocabulary.NULL, ConceptType.ABSTRACTION, EpistemicStatus.FACT, m.encoder.embed(CestVocabulary.NULL)));
+        Concept rootNode = new Concept(ROOT, sc.domain, ConceptType.ABSTRACTION, EpistemicStatus.FACT, m.encoder.embed(sc.domain));
+        g.add(rootNode);
+        for (int j = 0; j < sc.facts.size(); j++) if (sc.facts.get(j).subject.equals(sc.goalSubject)) g.relate(GOAL, "F" + j, RelationType.ABOUT);
+        for (int[] e : sc.follows) g.relate("F" + e[0], "F" + e[1], RelationType.AFTER);
+
+        CognitiveContext rootCtx = new CognitiveContext(ROOT, rootNode.embedding, List.of(), List.of(), "ROOT", EpistemicStatus.FACT, 1.0, 0);
+        ContextStack stack = new ContextStack(rootCtx, cfg.stackDepth, 4);
+        ep.stack = stack;
+        ContextActivation act = new ContextActivation();
+        act.set(ROOT, 1.0);
+        stack.preserve("goal", GOAL);
+        Mat goalVec = goal.embedding;
+        Mat zRoot = Ops.tanh(m.rootProj.forward(Ops.concatCols(List.of(rootNode.embedding, goalVec))));
+
+        int steps = 0;
+        boolean done = false;
+        for (int t = 0; t < cfg.maxSteps && !done && !ep.executionError; t++) {
+            GoldStep gold = tf ? (t < sc.gold.size() ? sc.gold.get(t) : null) : null;
+            if (tf && gold == null) break;
+            if (stack.repetitive()) { ep.executionError = true; ep.error = "transitions de contexte répétitives"; break; }
+            List<Concept> order = g.concepts();
+            int nk = order.size();
+            Mat Kall = embeddings(order);
+            boolean[] maskA = new boolean[nk], maskB = new boolean[nk];
+            for (int j = 0; j < nk; j++) {
+                Concept c = order.get(j);
+                boolean operand = c.id.startsWith("F") || isResult(c);
+                maskA[j] = operand;
+                maskB[j] = operand || c.id.equals(NULL_ID);
+            }
+            Mat pooled = pool(g, order, goalVec);
+
+            // ------------------------------------------------------------- contexte actif (selon la variante)
+            Mat zMix;
+            Mat recalled = new Mat(1, d);
+            CognitiveContext created = null;
+            double gateVal = 0;
+            if (var == CestConfig.Variant.A_INITIAL) {
+                zMix = m.modulator.mix(List.of(zRoot), new double[] { 1.0 }, goalVec).vector;
+            } else if (var == CestConfig.Variant.B_PREDEFINED_ROUTER) {
+                Mat pi = Ops.softmaxRows(m.router.forward(Ops.concatCols(List.of(rootNode.embedding, goalVec, pooled))));
+                Mat zCat = Ops.matmul(pi, m.categories);
+                zMix = m.modulator.mix(List.of(zCat), new double[] { 1.0 }, goalVec).vector;
+            } else {
+                Mat retrieved = new Mat(1, d);
+                boolean haveMem = var == CestConfig.Variant.D_EMERGENT_MEMORY && memory != null && !memory.isEmpty();
+                if (haveMem) {
+                    Mat qm = m.memoryQuery.forward(Ops.concatCols(List.of(goalVec, pooled)));
+                    ContextualAttention.Result mr = m.memoryRead.forward(qm, memory.embeddings(), null, null, null, null);
+                    retrieved = mr.out;
+                    recalled = mr.out;
+                    List<CognitiveContext> items = memory.contexts();
+                    for (int k = 0; k < items.size(); k++) {
+                        ep.retrievedContexts.add(items.get(k).conceptId + ":" + String.format(java.util.Locale.ROOT, "%.2f", mr.weights.v[k]));
+                        if (mr.weights.v[k] > 0.2) memory.touch(items.get(k).conceptId);
+                    }
+                    ep.retrievedMemory = true;
+                }
+                // concepts actifs : faits, résultats, contextes précédents et contexte racine (pas l'objectif ni le nœud nul)
+                List<Concept> em = new ArrayList<>();
+                for (Concept c : order) if (!c.id.equals(GOAL) && !c.id.equals(NULL_ID)) em.add(c);
+                Mat Kem = embeddings(em);
+                ContextEmergenceNetwork.Output eo = m.emergence.forward(Kem, emergenceFeatures(g, em), goalVec, zRoot, retrieved);
+                List<String> ids = new ArrayList<>();
+                List<Mat> embs = new ArrayList<>();
+                Integer[] idx = new Integer[em.size()];
+                for (int k = 0; k < idx.length; k++) idx[k] = k;
+                final Mat w = eo.weights;
+                Arrays.sort(idx, (x, y) -> Double.compare(w.v[y], w.v[x]));
+                for (int k = 0; k < Math.min(cfg.constituents, idx.length); k++) { ids.add(em.get(idx[k]).id); embs.add(em.get(idx[k]).embedding); }
+                embs.add(eo.candidate);                                     // 4e emplacement : la proposition candidate
+                ConceptComposer.Composed composed = m.composer.compose(ids, embs);
+                Mat eNew = m.reifier.project(composed);
+                Mat alpha = eo.gate;
+                Mat one = new Mat(1, 1);
+                one.v[0] = 1.0;
+                Mat zNew = Ops.add(Ops.matmul(alpha, eNew), Ops.matmul(Ops.sub(one, alpha), zRoot));
+                gateVal = alpha.v[0];
+                List<Mat> ctxs = new ArrayList<>(List.of(zNew, rootNode.embedding));
+                List<Double> lv = new ArrayList<>(List.of(1.0, 0.5));
+                if (haveMem) { ctxs.add(retrieved); lv.add(1.0); }
+                double[] levels = new double[lv.size()];
+                for (int k = 0; k < levels.length; k++) levels[k] = lv.get(k);
+                zMix = m.modulator.mix(ctxs, levels, goalVec).vector;
+                if (gateVal > cfg.gateThreshold) {
+                    try {
+                        Concept ctxNode = m.reifier.commit(g, composed, eNew, ConceptType.ABSTRACTION, "CTX_" + (t + 1), OP_CONTEXT, t + 1,
+                                EpistemicStatus.HYPOTHESIS, gateVal);
+                        List<String> parents = new ArrayList<>();
+                        for (String id : ids) if (g.get(id).provenance != null && OP_CONTEXT.equals(g.get(id).provenance.operation())) parents.add(id);
+                        created = new CognitiveContext(ctxNode.id, ctxNode.embedding, ids, parents, OP_CONTEXT, EpistemicStatus.HYPOTHESIS, gateVal, t + 1);
+                        stack.push(created, t + 1, gateVal);
+                        act.set(created.conceptId, gateVal);
+                        ep.created.add(created);
+                        ep.contextNodes++;
+                        if (!parents.isEmpty()) ep.composedFromContext = true;
+                    } catch (IllegalStateException ex) {                   // pile pleine, cycle ou graphe saturé : on poursuit sans nouveau nœud
+                        created = null;
+                    }
+                }
+            }
+            if (ablateCtx) zMix = new Mat(1, d);
+
+            // ---------------------------------------------------------------------------------- compétence
+            Mat sl = m.skillNet.logits(zMix, goalVec, pooled);
+            int goldSkill = gold == null ? -1 : m.skills.indexOf(gold.skill);
+            int predSkill = argmax(sl);
+            if (train) losses.add(Ops.crossEntropy(sl, goldSkill));
+            int useSkill = tf ? goldSkill : predSkill;
+            Mat skillEmb = m.skills.embedding(useSkill).vector();
+            if (created != null) created.skillsActivated.add(m.skills.skill(useSkill).id());
+
+            StepTrace tr = new StepTrace();
+            tr.step = t + 1;
+            tr.skillPred = m.skills.skill(predSkill).id();
+            tr.skillGold = gold == null ? null : gold.skill;
+            tr.skillOk = gold != null && predSkill == goldSkill;
+            tr.contextId = created == null ? null : created.conceptId;
+            tr.gate = gateVal;
+
+            // ---------------------------------------------------------------------------- opérande A
+            Mat qa = m.qA.forward(Ops.concatCols(List.of(zMix, goalVec, skillEmb, pooled)));
+            ContextualAttention.Result ra = m.ptrA.forward(qa, Kall, pointerFeatures(g, order, null), zMix, goalVec, maskA);
+            String goldA = gold == null ? null : refId(gold.a, resultIds);
+            int predA = argmaxMasked(ra.weights, maskA);
+            if (train) losses.add(Ops.nll(ra.weights, indexOf(order, goldA)));
+            Concept aNode = tf ? g.get(goldA) : order.get(predA);
+            tr.aId = order.get(predA).id;
+            tr.aOk = goldA != null && order.get(predA).id.equals(goldA);
+            tr.massGoldA = goldA == null ? 0 : ra.weights.v[indexOf(order, goldA)];
+            ep.pointerAWeights.add(ra.weights.v.clone());
+            List<String> nodeIds = new ArrayList<>();
+            for (Concept c : order) nodeIds.add(c.id);
+            ep.pointerNodes.add(nodeIds);
+
+            // ---------------------------------------------------------------------------- opérande B
+            String tip = tipOf(aNode, g);
+            Mat qb = m.qB.forward(Ops.concatCols(List.of(zMix, goalVec, skillEmb, aNode.embedding)));
+            ContextualAttention.Result rb = m.ptrB.forward(qb, Kall, pointerFeatures(g, order, tip), zMix, goalVec, maskB);
+            String goldB = gold == null ? null : (gold.b == GoldStep.NULL_REF ? NULL_ID : refId(gold.b, resultIds));
+            int predB = argmaxMasked(rb.weights, maskB);
+            if (train) losses.add(Ops.nll(rb.weights, indexOf(order, goldB)));
+            Concept bNode = tf ? g.get(goldB) : order.get(predB);
+            tr.bId = order.get(predB).id;
+            tr.bOk = goldB != null && order.get(predB).id.equals(goldB);
+            tr.massGoldB = goldB == null ? 0 : rb.weights.v[indexOf(order, goldB)];
+            ep.pointerBWeights.add(rb.weights.v.clone());
+
+            // ------------------------------------------------------------------------------- opération
+            Mat ol = m.opSel.logits(aNode.embedding, bNode.embedding, zMix, skillEmb, pooled, ablateCtx ? new Mat(1, d) : recalled);
+            if (train) {
+                losses.add(LossFunctions.weighted(Ops.crossEntropy(ol, gold.op.ordinal()), 0.5));
+                // supervision auxiliaire : le contexte actif doit permettre de retrouver l'opération qu'il favorise
+                losses.add(LossFunctions.weighted(Ops.crossEntropy(m.ctxOpHead.forward(zMix), gold.op.ordinal()), 0.3));
+            }
+            Operation predOp = MathematicalOperationSelector.decode(ol);
+            Operation op = tf ? gold.op : predOp;
+            tr.opPred = predOp.name();
+            tr.opGold = gold == null ? null : gold.op.name();
+            tr.opOk = gold != null && predOp == gold.op;
+            steps++;
+
+            // ------------------------------------------------------------------- exécution et réification
+            if (m.skills.skill(useSkill).supports(Operation.NONE) && op == Operation.NONE || useSkill == m.skills.indexOf("LOOKUP")) {
+                ep.answerNode = aNode.id;
+                ep.answer = values.get(aNode.id);
+                ep.finished = true;
+                done = true;
+                tr.executed = true;
+            } else {
+                TypedValue va = values.get(aNode.id), vb = bNode.id.equals(NULL_ID) ? null : values.get(bNode.id);
+                SkillResult sr = SkillExecutor.run(m.skills.skill(useSkill), op, va, vb);
+                if (!sr.success()) {
+                    ep.executionError = true;
+                    ep.error = sr.error();
+                    tr.error = sr.error();
+                } else {
+                    try {
+                        List<String> slots = MathematicalConceptEncoder.resultSlots(sr.value());
+                        List<String> compIds = bNode.id.equals(NULL_ID) ? List.of(aNode.id) : List.of(aNode.id, bNode.id);
+                        List<Mat> slotEmbs = new ArrayList<>();
+                        for (String s : slots) slotEmbs.add(m.encoder.embed(s));
+                        ConceptComposer.Composed rc = m.composer.compose(compIds, slotEmbs);
+                        Mat emb = m.reifier.project(rc);
+                        Concept res = m.reifier.commit(g, rc, emb, ConceptType.PROPOSITION, "RESULTAT_" + (resultIds.size() + 1), OP_RESULT, t + 1,
+                                EpistemicStatus.PREDICTION, 1.0);
+                        values.put(res.id, sr.value());
+                        resultIds.add(res.id);
+                        if (op == Operation.CONV) {                       // le résultat prend la place de l'opérande converti dans la chaîne
+                            for (String x : g.targets(aNode.id, RelationType.AFTER)) g.relate(res.id, x, RelationType.AFTER);
+                            for (String s : g.sources(aNode.id, RelationType.AFTER)) if (!s.equals(res.id)) g.relate(s, res.id, RelationType.AFTER);
+                        }
+                        tr.executed = true;
+                    } catch (RuntimeException ex) {
+                        ep.executionError = true;
+                        ep.error = ex.getMessage();
+                        tr.error = ex.getMessage();
+                    }
+                }
+            }
+            ep.steps.add(tr);
+            if (created != null && stack.depth() > 1) stack.pop(t + 1);         // retour au contexte précédent : les pensées restent dans le graphe
+            act.decay(0.5);
+        }
+
+        // ------------------------------------------------------------------------------------ bilan de l'épisode
+        ep.resultNodes = resultIds.size();
+        ep.returnedToRoot = stack.depth() == 1;
+        for (String id : resultIds) if (!g.contains(id)) ep.resultsPreserved = false;
+        if (ep.finished && !ep.executionError) {
+            if (sc.answerFact >= 0) ep.correct = ep.answerNode.equals("F" + sc.answerFact);
+            else ep.correct = ep.answer != null && ep.answer.equals(sc.answer);
+        }
+        if (memory != null && ep.finished && !ep.executionError) {
+            // politique de consolidation EXPLICITE : on ne conserve que les contextes qui ont activé une compétence de CALCUL
+            // (pas ceux du pas final de simple lecture), dans les épisodes menés à terme sans erreur d'exécution
+            for (CognitiveContext c : ep.created) {
+                boolean computed = false;
+                for (String sk : c.skillsActivated) computed |= !sk.equals("LOOKUP");
+                if (computed) { memory.add(c); c.consolidated = true; }
+            }
+        }
+        if (train) ep.loss = Ops.scale(LossFunctions.sum(losses), 1.0 / Math.max(1, steps));
+        return ep;
+    }
+
+    // ================================================================== utilitaires
+    private static boolean isResult(Concept c) { return c.provenance != null && OP_RESULT.equals(c.provenance.operation()); }
+
+    private static boolean isContext(Concept c) { return c.id.equals(ROOT) || (c.provenance != null && OP_CONTEXT.equals(c.provenance.operation())); }
+
+    private static String refId(int ref, List<String> resultIds) {
+        return GoldStep.isResult(ref) ? resultIds.get(GoldStep.resultIndex(ref)) : "F" + ref;
+    }
+
+    private static Mat embeddings(List<Concept> nodes) {
+        List<Mat> rows = new ArrayList<>();
+        for (Concept c : nodes) rows.add(c.embedding);
+        return Ops.concatRows(rows);
+    }
+
+    /** Résumé des concepts actifs : attention guidée par les relations OBSERVABLES du graphe (consommé, dérivé, suit un nœud...). */
+    private Mat pool(ConceptGraph g, List<Concept> order, Mat goalVec) {
+        List<Concept> ops = new ArrayList<>();
+        for (Concept c : order) if (c.id.startsWith("F") || isResult(c)) ops.add(c);
+        Mat q = m.poolQuery.forward(goalVec);
+        Mat content = m.pooler.forward(q, embeddings(ops), pointerFeatures(g, ops, null), null, null, null).out;
+        // comptages STRUCTURELS observables : modificateurs en attente (suivent un nœud, non consommés), résultats non consommés, résultats produits
+        double pending = 0, openResults = 0, results = 0;
+        for (Concept c : ops) {
+            boolean cons = consumed(g, c.id);
+            if (!g.targets(c.id, RelationType.AFTER).isEmpty() && !cons) pending++;
+            if (isResult(c)) { results++; if (!cons) openResults++; }
+        }
+        Mat summary = Mat.row(pending / 3.0, openResults / 3.0, results / 4.0);
+        return Ops.add(content, m.summaryProj.forward(summary));
+    }
+
+    private static int indexOf(List<Concept> order, String id) {
+        for (int i = 0; i < order.size(); i++) if (order.get(i).id.equals(id)) return i;
+        throw new IllegalStateException("nœud introuvable : " + id);
+    }
+
+    private static int argmax(Mat row) {
+        int b = 0;
+        for (int j = 1; j < row.c; j++) if (row.v[j] > row.v[b]) b = j;
+        return b;
+    }
+
+    private static int argmaxMasked(Mat row, boolean[] mask) {
+        int b = -1;
+        for (int j = 0; j < row.c; j++) if (mask[j] && (b < 0 || row.v[j] > row.v[b])) b = j;
+        return b;
+    }
+
+    private static boolean consumed(ConceptGraph g, String id) {
+        for (String s : g.sources(id, RelationType.DERIVED_FROM)) {
+            Concept c = g.get(s);
+            if (isResult(c)) return true;
+        }
+        return false;
+    }
+
+    /** Dernier opérande « modificateur » consommé par la dérivation qui a produit ce nœud (le nœud lui-même s'il est un fait de base). */
+    private static String tipOf(Concept a, ConceptGraph g) {
+        if (isResult(a) && a.provenance.sources().size() >= 2) return a.provenance.sources().get(1);
+        return a.id;
+    }
+
+    /** Caractéristiques OBSERVABLES du graphe pour les pointeurs : FOCUS, DERIVED, CONSUMED, NULL, NEXT(tip). */
+    private double[][][] pointerFeatures(ConceptGraph g, List<Concept> order, String tip) {
+        int nk = order.size();
+        double[][][] rel = new double[CestModel.NREL_PTR][1][nk];
+        for (int j = 0; j < nk; j++) {
+            Concept c = order.get(j);
+            rel[0][0][j] = g.hasRelation(GOAL, c.id, RelationType.ABOUT) ? 1 : 0;
+            rel[1][0][j] = isResult(c) ? 1 : 0;
+            rel[2][0][j] = consumed(g, c.id) ? 1 : 0;
+            rel[3][0][j] = c.id.equals(NULL_ID) ? 1 : 0;
+            if (tip != null) rel[4][0][j] = g.hasRelation(c.id, tip, RelationType.AFTER) ? 1 : 0;
+            rel[5][0][j] = g.targets(c.id, RelationType.AFTER).isEmpty() ? 0 : 1;
+        }
+        return rel;
+    }
+
+    private double[][][] emergenceFeatures(ConceptGraph g, List<Concept> nodes) {
+        int n = nodes.size();
+        double[][][] rel = new double[ContextEmergenceNetwork.NREL][1][n];
+        for (int j = 0; j < n; j++) {
+            Concept c = nodes.get(j);
+            rel[0][0][j] = g.hasRelation(GOAL, c.id, RelationType.ABOUT) ? 1 : 0;
+            rel[1][0][j] = isResult(c) ? 1 : 0;
+            rel[2][0][j] = consumed(g, c.id) ? 1 : 0;
+            rel[3][0][j] = isContext(c) ? 1 : 0;
+        }
+        return rel;
+    }
+
+    /** Perte d'ancrage seule (composition des faits et de l'objectif) : expose le modèle à des concepts sans supervision de raisonnement. */
+    public Mat groundingLoss(CestScenario sc) {
+        List<Mat> l = new ArrayList<>();
+        for (CestFact f : sc.facts) l.add(LossFunctions.composition(m.composer, m.encoder, m.composer.composeNames(f.slots()), f.slots()));
+        List<String> gs = List.of(sc.goalConcept, sc.goalSubject);
+        l.add(LossFunctions.composition(m.composer, m.encoder, m.composer.composeNames(gs), gs));
+        return LossFunctions.sum(l);
+    }
+}

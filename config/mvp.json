@@ -1,0 +1,15 @@
+{
+  "d": 32,
+  "heads": 4,
+  "hidden": 64,
+  "useRelations": true,
+  "useContext": true,
+  "useRecurrentState": false,
+  "maxSteps": 10,
+  "evaluatorCandidates": 2,
+  "useEvaluator": true,
+  "seed": 1,
+  "lr": 0.003,
+  "batchSize": 16,
+  "clipNorm": 5.0
+}

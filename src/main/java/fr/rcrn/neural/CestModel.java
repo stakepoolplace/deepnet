@@ -1,0 +1,88 @@
+package fr.rcrn.neural;
+
+import fr.rcrn.attention.ContextualAttention;
+import fr.rcrn.concept.*;
+import fr.rcrn.context.*;
+import fr.rcrn.graph.ThoughtReifier;
+import fr.rcrn.math.*;
+import fr.rcrn.neural.ad.*;
+import fr.rcrn.skill.*;
+import fr.rcrn.world.cest.CestVocabulary;
+
+import java.util.Random;
+
+/**
+ * Modèle CEST. Tous les modules partagent l'encodeur de concepts, le moteur de composition et le réificateur de RCRN ; les
+ * variantes ne diffèrent QUE par la façon dont le contexte actif est produit :
+ *   A : contexte = f(domaine, objectif)            (RCRN initial, aucune création de nœud contextuel)
+ *   B : contexte = mélange d'une LISTE FERMÉE de catégories apprises (routeur)
+ *   C : contexte = composition de concepts actifs, réifiée comme un nouveau concept (émergence)
+ *   D : C + lecture d'une mémoire de contextes construits dans des épisodes précédents
+ */
+public final class CestModel {
+    public static final int NREL_PTR = 6;       // FOCUS, DERIVED, CONSUMED, NULL, NEXT, SUIT_UN_NOEUD
+    public static final String[] SKILLS = { "ARITHMETIC", "COMPARISON", "CONVERSION", "LOOKUP" };
+
+    public final CestConfig cfg;
+    public final ParamStore ps = new ParamStore();
+    public final Random rnd;
+    public final ConceptEncoder encoder;
+    public final ConceptComposer composer;
+    public final ThoughtReifier reifier;
+    public final SkillRegistry skills;
+    public final SkillActivationNetwork skillNet;
+    public final MathematicalOperationSelector opSel;
+    public final ContextualAttention pooler, ptrA, ptrB;
+    public final Mlp poolQuery, qA, qB;
+    public final Linear rootProj, summaryProj, ctxOpHead;
+    public final ContextAttentionModulator modulator;
+    // variantes
+    public final ContextEmergenceNetwork emergence;                 // C, D
+    public final ContextualAttention memoryRead;                    // D
+    public final Mlp memoryQuery;                                   // D
+    public final Mlp router;                                        // B
+    public final Param categories;                                  // B
+
+    public CestModel(CestConfig cfg) {
+        this.cfg = cfg;
+        this.rnd = new Random(cfg.seed);
+        int d = cfg.d, h = cfg.hidden;
+        encoder = new ConceptEncoder(ps, d, CestVocabulary.entries(), rnd);
+        composer = new ConceptComposer(ps, encoder, h, rnd);
+        reifier = new ThoughtReifier(ps, d, rnd);
+        skills = new SkillRegistry(ps, d, cfg.skillCapacity, rnd);
+        skills.register(MathematicalReasoningSkill.arithmetic());
+        skills.register(MathematicalReasoningSkill.comparison());
+        skills.register(MathematicalReasoningSkill.conversion());
+        skills.register(new LookupSkill());
+        skillNet = new SkillActivationNetwork(ps, skills, d, h, rnd);
+        opSel = new MathematicalOperationSelector(ps, d, h, rnd);
+        poolQuery = new Mlp(ps, "pool.q", d, h, d, rnd);
+        pooler = new ContextualAttention(ps, "pool", d, cfg.heads, NREL_PTR, true, false, rnd);   // résumé guidé par les relations du graphe
+        qA = new Mlp(ps, "ptrA.q", 4 * d, h, d, rnd);
+        qB = new Mlp(ps, "ptrB.q", 4 * d, h, d, rnd);
+        ptrA = new ContextualAttention(ps, "ptrA", d, cfg.heads, NREL_PTR, true, true, rnd);
+        ptrB = new ContextualAttention(ps, "ptrB", d, cfg.heads, NREL_PTR, true, true, rnd);
+        rootProj = new Linear(ps, "root.proj", 2 * d, d, rnd);
+        summaryProj = new Linear(ps, "summary.proj", 3, d, rnd);    // comptages structurels observables du graphe
+        modulator = new ContextAttentionModulator(ps, d, rnd);
+        ctxOpHead = new Linear(ps, "ctx.ophead", d, Operation.values().length, rnd);   // association contexte -> opération (supervision auxiliaire)
+        boolean emergent = cfg.variant == CestConfig.Variant.C_EMERGENT || cfg.variant == CestConfig.Variant.D_EMERGENT_MEMORY;
+        emergence = emergent ? new ContextEmergenceNetwork(ps, d, h, cfg.heads, rnd) : null;
+        boolean mem = cfg.variant == CestConfig.Variant.D_EMERGENT_MEMORY;
+        memoryRead = mem ? new ContextualAttention(ps, "memread", d, cfg.heads, 0, false, false, rnd) : null;
+        memoryQuery = mem ? new Mlp(ps, "memread.q", 2 * d, h, d, rnd) : null;
+        boolean routed = cfg.variant == CestConfig.Variant.B_PREDEFINED_ROUTER;
+        router = routed ? new Mlp(ps, "router", 3 * d, h, cfg.routerCategories, rnd) : null;
+        categories = routed ? ps.add(Param.normal("router.categories", cfg.routerCategories, d, 0.5, rnd)) : null;
+    }
+
+    public long parameterCount() { return ps.count(); }
+
+    /** Compétence « lecture » : désigne un concept existant, sans calcul. */
+    static final class LookupSkill implements CognitiveSkill {
+        @Override public String id() { return "LOOKUP"; }
+        @Override public boolean supports(Operation op) { return op == Operation.NONE; }
+        @Override public SkillResult execute(Operation op, TypedValue a, TypedValue b) { return SkillResult.ok(a); }
+    }
+}

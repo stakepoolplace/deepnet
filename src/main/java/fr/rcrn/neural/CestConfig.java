@@ -1,0 +1,23 @@
+package fr.rcrn.neural;
+
+/** Configuration de l'extension CEST. */
+public class CestConfig {
+    /** A : RCRN initial (contexte = domaine + objectif) ; B : routeur à catégories PRÉDÉFINIES ; C : contextes émergents ; D : C + mémoire. */
+    public enum Variant { A_INITIAL, B_PREDEFINED_ROUTER, C_EMERGENT, D_EMERGENT_MEMORY }
+
+    public Variant variant = Variant.C_EMERGENT;
+    public int d = 32, heads = 4, hidden = 64;
+    public int maxSteps = 8, constituents = 3, routerCategories = 4, memoryCapacity = 16, stackDepth = 6, skillCapacity = 12, maxNodes = 400;
+    public double gateThreshold = 0.5;
+    public long seed = 1;
+    public double lr = 3e-3, clipNorm = 5.0;
+    public int batchSize = 8;
+
+    public CestConfig copy() {
+        CestConfig c = new CestConfig();
+        c.variant = variant; c.d = d; c.heads = heads; c.hidden = hidden; c.maxSteps = maxSteps; c.constituents = constituents;
+        c.routerCategories = routerCategories; c.memoryCapacity = memoryCapacity; c.stackDepth = stackDepth; c.skillCapacity = skillCapacity;
+        c.maxNodes = maxNodes; c.gateThreshold = gateThreshold; c.seed = seed; c.lr = lr; c.clipNorm = clipNorm; c.batchSize = batchSize;
+        return c;
+    }
+}
