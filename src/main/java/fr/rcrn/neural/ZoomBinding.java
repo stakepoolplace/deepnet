@@ -219,6 +219,19 @@ public final class ZoomBinding {
             return m.ctxAtt.forward(control(CTX), fg.embeddings(), rho, null).out;
         }
 
+        /**
+         * GA : lecture par attention focalisée DEPUIS L'OBJECTIF. Focale initiale = nœud objectif ; réglage du zoom appris à partir du vecteur de tâche ;
+         * requête = tâche + contexte de l'objectif ; clés = vecteurs de décision des candidats (+ nœud « rien ») ; a priori log(rho + eps) restreint aux candidats.
+         * @param cands candidats (faits/résultats actifs et nœud « rien ») ; @param keys leurs vecteurs de décision [k x d] ; @param goalCtx contexte de l'objectif [1 x d]
+         * @return [1 x d]
+         */
+        public Mat goalRead(List<Concept> cands, Mat keys, Mat goalCtx) {
+            Mat rho = m.zoom.proximity(fg, fg.oneHot(goalIdx), m.zoom.setting(m.relTask));
+            Mat sel = new Mat(fg.size(), cands.size());
+            for (int j = 0; j < cands.size(); j++) sel.v[idx.get(cands.get(j).id) * cands.size() + j] = 1.0;
+            return m.relAtt.forward(Ops.add(m.relTask, goalCtx), keys, Ops.matmul(rho, sel), null).out;
+        }
+
         /** Biais de focale [1 x nk] sur les nœuds de {@code order} : log(proximité depuis la focale + eps). */
         public Mat focusBias(String focalId, List<Concept> order, int purpose) {
             Mat rho = m.zoom.proximity(fg, fg.oneHot(idx.get(focalId)), m.zoom.setting(control(purpose)));

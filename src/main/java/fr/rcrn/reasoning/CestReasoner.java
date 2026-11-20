@@ -205,7 +205,8 @@ public final class CestReasoner {
                 maskA[j] = operand;
                 maskB[j] = operand || c.id.equals(NULL_ID);
             }
-            Mat pooled = pool(g, order, gv);
+            Mat pooled = (cfg.zoom && cfg.goalAttention) ? goalPooled(order, gv) : pool(g, order, gv);   // GA : lecture focalisée depuis l'objectif, sans comptes globaux
+            if (t == 0) firstPooled = pooled;   // GA : exposé pour les tests
 
             // ------------------------------------------------------------- contexte actif (selon la variante)
             Mat zMix;
@@ -422,6 +423,16 @@ public final class CestReasoner {
         List<Mat> rows = new ArrayList<>();
         for (Concept c : nodes) rows.add(nodeVec(c));
         return Ops.concatRows(rows);
+    }
+
+    /** GA : dernier « pooled » du premier cycle de l'épisode courant (diagnostic/tests ; jamais lu par le réseau). */
+    public Mat firstPooled;
+
+    /** GA : lecture [1 x d] par attention depuis l'objectif sur les concepts candidats (faits et résultats actifs + nœud « rien »). Aucun compte global, aucune règle de graphe. */
+    private Mat goalPooled(List<Concept> order, Mat gv) {
+        List<Concept> cands = new ArrayList<>();
+        for (Concept c : order) if (c.id.startsWith("F") || isResult(c) || c.id.equals(NULL_ID)) cands.add(c);
+        return zc.goalRead(cands, embeddings(cands), gv);
     }
 
     /** Résumé des concepts actifs : attention guidée par les relations OBSERVABLES du graphe (consommé, dérivé, suit un nœud...). */
