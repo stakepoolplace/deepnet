@@ -277,10 +277,13 @@ public final class GoalGenerator {
     }
 
     /** Une cellule : {@code count} épisodes inédits (aucune signature existante, aucun doublon dans la cellule). Vide si non applicable. */
-    public static List<GoalEpisode> cell(Cond cond, CestGenerator.Dom dom, String fam, int len, int count, Set<String> taken) {
+    public static List<GoalEpisode> cell(Cond cond, CestGenerator.Dom dom, String fam, int len, int count, Set<String> taken) { return cell(cond, dom, fam, len, count, taken, BASE_SEED); }
+
+    /** Idem avec une graine de base DIFFÉRENTE (validation structurelle : 9 500 000 ; corpus secondaire : 9 600 000) : mêmes familles, mêmes cellules, épisodes distincts. */
+    public static List<GoalEpisode> cell(Cond cond, CestGenerator.Dom dom, String fam, int len, int count, Set<String> taken, long baseSeed) {
         List<GoalEpisode> out = new ArrayList<>();
         if (!applicable(fam, len)) return out;
-        Gen g = new Gen(cellSeed(cond, dom, fam, len));
+        Gen g = new Gen(baseSeed + (cellSeed(cond, dom, fam, len) - BASE_SEED));
         Set<String> seen = new HashSet<>();
         for (int i = 0; i < count; i++) {
             GoalEpisode e = null;

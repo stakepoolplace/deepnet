@@ -496,6 +496,25 @@ public final class CestReasoner {
     }
 
     /** Résumé des concepts actifs : attention guidée par les relations OBSERVABLES du graphe (consommé, dérivé, suit un nœud...). */
+    /** Nombre de nœuds non consommés ayant une arête AFTER sortante dont la chaîne de séquence atteint un nœud non consommé lié à l'objectif (ABOUT). */
+    private double reachablePending(ConceptGraph g, List<Concept> ops) {
+        int n = 0;
+        for (Concept c : ops) {
+            if (consumed(g, c.id) || afterTargets(g, c).isEmpty()) continue;
+            Deque<String> q = new ArrayDeque<>(afterTargets(g, c));
+            Set<String> seen = new HashSet<>(q);
+            seen.add(c.id);
+            boolean reach = false;
+            while (!q.isEmpty() && !reach) {
+                String y = q.poll();
+                if (!consumed(g, y) && g.hasRelation(GOAL, y, RelationType.ABOUT)) reach = true;
+                else for (String z : g.targets(y, RelationType.AFTER)) if (seen.add(z)) q.add(z);
+            }
+            if (reach) n++;
+        }
+        return n;
+    }
+
     private Mat pool(ConceptGraph g, List<Concept> order, Mat goalVec) {
         List<Concept> ops = new ArrayList<>();
         for (Concept c : order) if (c.id.startsWith("F") || isResult(c)) ops.add(c);
@@ -508,6 +527,7 @@ public final class CestReasoner {
             if (!afterTargets(g, c).isEmpty() && !cons) pending++;
             if (isResult(c)) { results++; if (!cons) openResults++; }
         }
+        if (m.cfg.reachCount) pending = reachablePending(g, ops);        // PLAFOND de diagnostic : modificateurs en attente ATTEIGNABLES depuis l'accumulateur par AFTER
         if (m.cfg.recursive) { openResults = 0; results = 0; }   // V3a : l'état de progression ne dépend pas de l'historique des résultats
         Mat summary = Mat.row(pending / 3.0, openResults / 3.0, results / 4.0);
         if (m.cfg.jointStop) { lastContent = content; return content; }   // JS : aucun résumé GLOBAL (comptes pending/openResults/results) en mode conjoint

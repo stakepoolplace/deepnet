@@ -20,12 +20,13 @@ import java.util.concurrent.*;
  *   report       : tableau + verdict des critères P1..P4
  */
 public final class TransferBenchmark {
-    record Spec(String label, boolean factored, double mask, boolean zoom, boolean emergence, boolean memory, double nameDropout, boolean recursive, boolean activeSet, boolean structure, boolean vector, boolean goalAttention, boolean jointStop) {
-        Spec(String label, boolean factored, double mask, boolean zoom, boolean emergence, boolean memory, double nameDropout, boolean recursive, boolean activeSet, boolean structure, boolean vector) { this(label, factored, mask, zoom, emergence, memory, nameDropout, recursive, activeSet, structure, vector, false, false); }
-        Spec(String label, boolean factored, double mask) { this(label, factored, mask, false, false, false, 0.0, false, false, true, false, false, false); }
-        Spec(String label, boolean factored, double mask, boolean zoom, boolean emergence, boolean memory, double nameDropout) { this(label, factored, mask, zoom, emergence, memory, nameDropout, false, false, true, false, false, false); }
-        Spec(String label, boolean factored, double mask, boolean zoom, boolean emergence, boolean memory, double nameDropout, boolean recursive) { this(label, factored, mask, zoom, emergence, memory, nameDropout, recursive, false, true, false, false, false); }
-        Spec(String label, boolean factored, double mask, boolean zoom, boolean emergence, boolean memory, double nameDropout, boolean recursive, boolean activeSet) { this(label, factored, mask, zoom, emergence, memory, nameDropout, recursive, activeSet, true, false, false, false); }
+    record Spec(String label, boolean factored, double mask, boolean zoom, boolean emergence, boolean memory, double nameDropout, boolean recursive, boolean activeSet, boolean structure, boolean vector, boolean goalAttention, boolean jointStop, double relEps, double focusEps, boolean reachCount) {
+        Spec(String label, boolean factored, double mask, boolean zoom, boolean emergence, boolean memory, double nameDropout, boolean recursive, boolean activeSet, boolean structure, boolean vector) { this(label, factored, mask, zoom, emergence, memory, nameDropout, recursive, activeSet, structure, vector, false, false, 1e-3, 1e-3, false); }
+        Spec(String label, boolean factored, double mask, boolean zoom, boolean emergence, boolean memory, double nameDropout, boolean recursive, boolean activeSet, boolean structure, boolean vector, boolean goalAttention, boolean jointStop) { this(label, factored, mask, zoom, emergence, memory, nameDropout, recursive, activeSet, structure, vector, goalAttention, jointStop, 1e-3, 1e-3, false); }
+        Spec(String label, boolean factored, double mask) { this(label, factored, mask, false, false, false, 0.0, false, false, true, false, false, false, 1e-3, 1e-3, false); }
+        Spec(String label, boolean factored, double mask, boolean zoom, boolean emergence, boolean memory, double nameDropout) { this(label, factored, mask, zoom, emergence, memory, nameDropout, false, false, true, false, false, false, 1e-3, 1e-3, false); }
+        Spec(String label, boolean factored, double mask, boolean zoom, boolean emergence, boolean memory, double nameDropout, boolean recursive) { this(label, factored, mask, zoom, emergence, memory, nameDropout, recursive, false, true, false, false, false, 1e-3, 1e-3, false); }
+        Spec(String label, boolean factored, double mask, boolean zoom, boolean emergence, boolean memory, double nameDropout, boolean recursive, boolean activeSet) { this(label, factored, mask, zoom, emergence, memory, nameDropout, recursive, activeSet, true, false, false, false, 1e-3, 1e-3, false); }
     }
 
     static final List<Spec> NEW = List.of(new Spec("A+SM", false, 0.3), new Spec("A+FI", true, 0.0), new Spec("A+FI+SM", true, 0.3));
@@ -42,6 +43,15 @@ public final class TransferBenchmark {
     static final Spec SPEC_D = new Spec("Z0RW-GAJS", false, 0, true, false, false, 0.5, true, true, true, false, true, true);
     static final List<Spec> GOAL_BC = List.of(SPEC_B, SPEC_C);
     static final List<Spec> GOAL_D = List.of(SPEC_D);
+    /** Pertinence non compensable (pré-enregistrement GOAL_PRIOR) : B-H = lecture de l'objectif à a priori quasi dur ; B-HH = idem pour toutes les attentions ; O = plafond (compteur d'atteignabilité). */
+    static final Spec SPEC_BH = new Spec("Z0RW-GAH", false, 0, true, false, false, 0.5, true, true, true, false, true, false, 1e-9, 1e-3, false);
+    static final Spec SPEC_BHH = new Spec("Z0RW-GAHH", false, 0, true, false, false, 0.5, true, true, true, false, true, false, 1e-9, 1e-9, false);
+    static final Spec SPEC_O = new Spec("Z0RW-RC", false, 0, true, false, false, 0.5, true, true, true, false, false, false, 1e-3, 1e-3, true);
+    static final Spec SPEC_A = new Spec("Z0RW", false, 0, true, false, false, 0.5, true, true, true, false, false, false, 1e-3, 1e-3, false);
+    static final List<Spec> PRIOR_NEW = List.of(SPEC_BH, SPEC_BHH, SPEC_O);
+    static final List<Spec> PRIOR_BASE = List.of(SPEC_A, SPEC_B);
+    /** Graines d'ENTRAÎNEMENT (propriété -Dseeds=1,2,... ; défaut 1,2,3). */
+    static final long[] TRAIN_SEEDS = java.util.Arrays.stream(System.getProperty("seeds", "1,2,3").split(",")).mapToLong(x -> Long.parseLong(x.trim())).toArray();
     static String regimeOverride = null;
     static List<Spec> fixP() { List<Spec> l = new ArrayList<>(List.of(ZOOM.get(0), ZOOM.get(2))); l.addAll(V3); l.addAll(V4); return l; }
     static List<Spec> fixM() { List<Spec> l = new ArrayList<>(List.of(ZOOM.get(0), ZOOM.get(2))); l.addAll(V4); return l; }
@@ -109,7 +119,7 @@ public final class TransferBenchmark {
         cfg.seed = seed;
         cfg.factored = sp.factored();
         cfg.slotMask = sp.mask();
-        cfg.zoom = sp.zoom(); cfg.zoomEmergence = sp.emergence(); cfg.zoomMemory = sp.memory(); cfg.nameDropout = sp.nameDropout(); cfg.recursive = sp.recursive(); cfg.activeSet = sp.activeSet(); cfg.resultStructure = sp.structure(); cfg.resultVector = sp.vector(); cfg.goalAttention = sp.goalAttention(); cfg.jointStop = sp.jointStop();
+        cfg.zoom = sp.zoom(); cfg.zoomEmergence = sp.emergence(); cfg.zoomMemory = sp.memory(); cfg.nameDropout = sp.nameDropout(); cfg.recursive = sp.recursive(); cfg.activeSet = sp.activeSet(); cfg.resultStructure = sp.structure(); cfg.resultVector = sp.vector(); cfg.goalAttention = sp.goalAttention(); cfg.jointStop = sp.jointStop(); cfg.relEps = sp.relEps(); cfg.focusEps = sp.focusEps(); cfg.reachCount = sp.reachCount();
         CestModel m = new CestModel(cfg);
         CestData.Regime rg = regime.equals("physical") ? (sp.label().endsWith("-D") ? CestData.Regime.PHYSICAL_ONLY_DISTRACTORS : CestData.Regime.PHYSICAL_ONLY) : CestData.Regime.MAIN;
         CestData data = new CestData(seed, N, rg);
@@ -155,7 +165,7 @@ public final class TransferBenchmark {
         String regime = task.endsWith("physical") ? "physical" : "main";
         ExecutorService ex = Executors.newFixedThreadPool(8);
         List<Future<?>> fs = new ArrayList<>();
-        for (Spec sp : (task.equals("gphysical") ? GOAL_BC : task.equals("g2physical") ? GOAL_D : task.equals("rphysical") ? REIF : task.equals("dphysical") ? DIST : task.equals("fphysical") ? fixP() : task.equals("fmain") ? fixM() : task.startsWith("w") ? V4 : task.startsWith("v") ? V3 : z ? ZOOM : NEW)) for (long seed : SEEDS) fs.add(ex.submit(() -> runOne(sp, regime, seed)));
+        for (Spec sp : (task.equals("pnew") ? PRIOR_NEW : task.equals("pbase") ? PRIOR_BASE : task.equals("gphysical") ? GOAL_BC : task.equals("g2physical") ? GOAL_D : task.equals("rphysical") ? REIF : task.equals("dphysical") ? DIST : task.equals("fphysical") ? fixP() : task.equals("fmain") ? fixM() : task.startsWith("w") ? V4 : task.startsWith("v") ? V3 : z ? ZOOM : NEW)) for (long seed : TRAIN_SEEDS) fs.add(ex.submit(() -> runOne(sp, regime, seed)));
         for (Future<?> f : fs) f.get();
         ex.shutdown();
     }

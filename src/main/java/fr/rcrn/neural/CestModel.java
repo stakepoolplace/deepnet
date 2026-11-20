@@ -112,15 +112,15 @@ public final class CestModel {
             episodeNodes = ps.add(Param.normal("focus.nodes", 4, d, 0.3, rnd));
             purposes = ps.add(Param.normal("focus.purposes", 5, d, 0.5, rnd));
             zoom = new ZoomEngine(ps, "focus.zoom", d, h, 9, cfg.zoomHops, rnd);
-            keyAtt = new FocusAttention(ps, "focus.key", d, 1e-3, rnd);
-            opAtt = new FocusAttention(ps, "focus.op", d, 1e-3, rnd);
-            ctxAtt = new FocusAttention(ps, "focus.ctx", d, 1e-3, rnd);
+            keyAtt = new FocusAttention(ps, "focus.key", d, cfg.focusEps, rnd);
+            opAtt = new FocusAttention(ps, "focus.op", d, cfg.focusEps, rnd);
+            ctxAtt = new FocusAttention(ps, "focus.ctx", d, cfg.focusEps, rnd);
         } else { absEmb = null; episodeNodes = null; purposes = null; zoom = null; keyAtt = null; opAtt = null; ctxAtt = null; }
         resultProj = (cfg.zoom && cfg.resultVector) ? new Linear(ps, "focus.resproj", d, d, rnd) : null;
         resultGate = (cfg.zoom && cfg.resultVector) ? ps.add(Param.constant("focus.resgate", 1, d, 1.0)) : null;
         // GA : paramètres créés TOUT À LA FIN (aucun tirage antérieur n'est modifié) et seulement si le drapeau est actif
         boolean ga = cfg.zoom && cfg.goalAttention;
-        relAtt = ga ? new FocusAttention(ps, "focus.rel", d, 1e-3, rnd) : null;
+        relAtt = ga ? new FocusAttention(ps, "focus.rel", d, cfg.relEps, rnd) : null;
         relTask = ga ? ps.add(Param.normal("focus.relTask", 1, d, 0.5, rnd)) : null;
         // JS : paramètres de la sélection conjointe, créés à la toute fin et seulement si jointStop (n'altère pas les tirages des modèles existants)
         jsSkill = cfg.jointStop ? new Mlp(ps, "js.skill", 2 * d, h, d, rnd) : null;

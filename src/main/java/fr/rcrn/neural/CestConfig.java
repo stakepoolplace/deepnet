@@ -27,6 +27,10 @@ public class CestConfig {
     public double nameDropout = 0.0;
     /** GA (variante B) : la lecture « pooled » (compétence, pointeurs, opération) est une attention relationnelle focalisée depuis l'OBJECTIF (focus.rel) ; les comptes globaux pending/open/results ne sont plus lus. Exige zoom. */
     public boolean goalAttention = false;
+    /** Constantes epsilon des a priori de focale log(rho + eps) : relEps = lecture de l'objectif (goalAttention), focusEps = clés / opération / contexte. Défaut 1e-3 (comportement historique). */
+    public double relEps = 1e-3, focusEps = 1e-3;
+    /** PLAFOND de diagnostic : le compte `pending` du résumé structurel devient le nombre de modificateurs non consommés ATTEIGNABLES depuis l'accumulateur par AFTER (parcours Java). */
+    public boolean reachCount = false;
     /** JS : sélection CONJOINTE NEXT/STOP — A sans compétence ; un seul pointeur B (nœud « rien » = STOP) sans compétence ni comptes globaux ; compétence déduite de B et masquée par arité. */
     public boolean jointStop = false;
 
@@ -34,7 +38,7 @@ public class CestConfig {
         CestConfig c = new CestConfig();
         c.variant = variant; c.d = d; c.heads = heads; c.hidden = hidden; c.maxSteps = maxSteps; c.constituents = constituents;
         c.routerCategories = routerCategories; c.memoryCapacity = memoryCapacity; c.stackDepth = stackDepth; c.skillCapacity = skillCapacity;
-        c.maxNodes = maxNodes; c.gateThreshold = gateThreshold; c.seed = seed; c.lr = lr; c.clipNorm = clipNorm; c.batchSize = batchSize; c.factored = factored; c.slotMask = slotMask; c.zoom = zoom; c.zoomEmergence = zoomEmergence; c.zoomMemory = zoomMemory; c.zoomHops = zoomHops; c.recursive = recursive; c.unfamiliarAnon = unfamiliarAnon; c.activeSet = activeSet; c.resultStructure = resultStructure; c.resultVector = resultVector; c.nameDropout = nameDropout; c.goalAttention = goalAttention; c.jointStop = jointStop;
+        c.maxNodes = maxNodes; c.gateThreshold = gateThreshold; c.seed = seed; c.lr = lr; c.clipNorm = clipNorm; c.batchSize = batchSize; c.factored = factored; c.slotMask = slotMask; c.zoom = zoom; c.zoomEmergence = zoomEmergence; c.zoomMemory = zoomMemory; c.zoomHops = zoomHops; c.recursive = recursive; c.unfamiliarAnon = unfamiliarAnon; c.activeSet = activeSet; c.resultStructure = resultStructure; c.resultVector = resultVector; c.nameDropout = nameDropout; c.goalAttention = goalAttention; c.relEps = relEps; c.focusEps = focusEps; c.reachCount = reachCount; c.jointStop = jointStop;
         return c;
     }
 }
