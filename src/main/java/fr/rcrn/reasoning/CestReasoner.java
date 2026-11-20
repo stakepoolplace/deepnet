@@ -64,6 +64,11 @@ public final class CestReasoner {
         return out;
     }
 
+    /** DIAGNOSTIC uniquement (vide par défaut = comportement inchangé) : blocs d'entrée du sélecteur d'opération mis à zéro (opA, opB, opCtx, opSkill, opPool). */
+    public Set<String> diagZero = Set.of();
+
+    private Mat z(String block, Mat x) { return diagZero.contains(block) ? new Mat(x.r, x.c) : x; }
+
     public static Mat sessionLoss(List<Episode> eps) {
         List<Mat> l = new ArrayList<>();
         for (Episode e : eps) if (e.loss != null) l.add(e.loss);
@@ -246,7 +251,7 @@ public final class CestReasoner {
             ep.pointerBWeights.add(rb.weights.v.clone());
 
             // ------------------------------------------------------------------------------- opération
-            Mat ol = m.opSel.logits(aNode.embedding, bNode.embedding, zMix, skillEmb, pooled, ablateCtx ? new Mat(1, d) : recalled);
+            Mat ol = m.opSel.logits(z("opA", aNode.embedding), z("opB", bNode.embedding), z("opCtx", zMix), z("opSkill", skillEmb), z("opPool", pooled), ablateCtx ? new Mat(1, d) : recalled);
             if (train) {
                 losses.add(LossFunctions.weighted(Ops.crossEntropy(ol, gold.op.ordinal()), 0.5));
                 // supervision auxiliaire : le contexte actif doit permettre de retrouver l'opération qu'il favorise
