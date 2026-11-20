@@ -158,6 +158,24 @@ public final class TransferBenchmark {
         }
         double sa = mean(res.get("A"), "S1.free"), sm = mean(res.get("A+SM"), "S1.free"), fi = mean(res.get("A+FI"), "S1.free"), both = mean(res.get("A+FI+SM"), "S1.free");
         md.append(String.format(Locale.ROOT, "- **P4 attribution** : SM %+.2f (%s) ; FI %+.2f (%s) ; synergie %+.2f (%s) (seuil 0,10 chacun)\n", sm - sa, sm - sa >= 0.10 ? "contribue" : "ne contribue pas", fi - sa, fi - sa >= 0.10 ? "contribue" : "ne contribue pas", both - Math.max(sm, fi), both - Math.max(sm, fi) >= 0.10 ? "synergie" : "pas de synergie"));
+        // non-régression en régime principal (baselines A, C : benchmark CEST déjà exécuté, mêmes graines/données/budget)
+        md.append("\n## Non-régression en régime principal (jeux de test d'origine, bout-en-bout libre, %)\n\n| modèle | IID | NEW_SURFACE | COMPOSITIONAL (critère CEST-15 = 50) | CONTROL_LOOKUP | CONTROL_COMPUTE |\n|---|---|---|---|---|---|\n");
+        ObjectMapper om = new ObjectMapper();
+        for (String v : List.of("A_INITIAL", "C_EMERGENT")) {
+            List<Map<String, Double>> rs = new ArrayList<>();
+            for (long sd : SEEDS) {
+                com.fasterxml.jackson.databind.JsonNode n = om.readTree(new File("experiments/runs/cest/MAIN_" + v + "_seed" + sd + "_n500_e24.json")).get("m");
+                Map<String, Double> r = new LinkedHashMap<>();
+                for (String t : List.of("IID", "NEW_SURFACE", "COMPOSITIONAL", "CONTROL_LOOKUP", "CONTROL_COMPUTE")) r.put(t + ".free", n.get(t + ".end_to_end").asDouble());
+                rs.add(r);
+            }
+            md.append(String.format("| %s | %s | %s | %s | %s | %s |\n", v.substring(0, 1), cell(rs, "IID.free"), cell(rs, "NEW_SURFACE.free"), cell(rs, "COMPOSITIONAL.free"), cell(rs, "CONTROL_LOOKUP.free"), cell(rs, "CONTROL_COMPUTE.free")));
+        }
+        for (Spec sp : NEW) {
+            List<Map<String, Double>> rs = loadRuns(sp.label(), "main");
+            md.append(String.format("| %s | %s | %s | %s | %s | %s |\n", sp.label(), cell(rs, "IID.free"), cell(rs, "NEW_SURFACE.free"), cell(rs, "COMPOSITIONAL.free"), cell(rs, "CONTROL_LOOKUP.free"), cell(rs, "CONTROL_COMPUTE.free")));
+        }
+        for (Spec sp : NEW) md.append(String.format(Locale.ROOT, "- P3 régime principal, %s : IID ≥ 0,97 → %s [%.3f]\n", sp.label(), mean(loadRuns(sp.label(), "main"), "IID.free") >= 0.97 ? "SATISFAIT" : "NON SATISFAIT", mean(loadRuns(sp.label(), "main"), "IID.free")));
         Files.writeString(new File("experiments/diagnostics/evolution_results.md").toPath(), md.toString());
         System.out.println(md);
     }

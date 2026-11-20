@@ -27,7 +27,9 @@ public final class TransferDiagnostics {
     static File modelFile(CestConfig.Variant v, long seed) { return new File("experiments/models/strict_" + v + "_seed" + seed + ".json"); }
 
     public static void main(String[] args) throws Exception {
-        if (args.length > 0 && args[0].equals("train")) train(); else analyze();
+        if (args.length > 0 && args[0].equals("train")) train();
+        else if (args.length > 0 && args[0].equals("residual")) residual();
+        else analyze();
     }
 
     static void train() throws Exception {
@@ -48,6 +50,32 @@ public final class TransferDiagnostics {
         }
         for (Future<?> f : fs) f.get();
         ex.shutdown();
+    }
+
+    /** Diagnostic RÉSIDUEL des modèles évolués sur S1 (pas de réglage : lecture seule, pour dire ce qui reste en cause). */
+    static void residual() throws Exception {
+        CestData data = new CestData(1, N, CestData.Regime.PHYSICAL_ONLY);
+        List<CestScenario> s1 = TransferBenchmark.subsets(data).get("S1");
+        StringBuilder md = new StringBuilder("# Diagnostic résiduel des modèles évolués (S1, substitution temporel → vocabulaire physique)\n\nLecture seule : aucun réglage n'est fait à partir de ces tableaux ; toute évolution ultérieure exigerait un nouveau pré-enregistrement.\n\n");
+        for (String label : List.of("A_FI", "A_FI_SM")) {
+            List<CestModel> ms = new ArrayList<>();
+            for (long sd : SEEDS) ms.add(CestModelSerializer.load(new File("experiments/models/transfer_" + label + "_physical_seed" + sd + ".json")));
+            md.append("## ").append(label).append("\n\n").append(STAGE_HEAD);
+            md.append(stageRow("S1 inchangé (jetons temporels)", map(ms, m -> Stages.run(m, s1, Set.of()))));
+            for (String f : ScenarioSwap.FACTORS) md.append(stageRow("seulement " + f + " -> physique", map(ms, m -> Stages.run(m, ScenarioSwap.swapAll(s1, Set.of(f), true), Set.of()))));
+            md.append(stageRow("TOUT -> physique", map(ms, m -> Stages.run(m, ScenarioSwap.swapAll(s1, ScenarioSwap.FACTORS, true), Set.of()))));
+            for (String f : ScenarioSwap.FACTORS) {
+                Set<String> all = new LinkedHashSet<>(ScenarioSwap.FACTORS);
+                all.remove(f);
+                md.append(stageRow("tout SAUF " + f, map(ms, m -> Stages.run(m, ScenarioSwap.swapAll(s1, all, true), Set.of()))));
+            }
+            double[] gate = new double[ms.size()];
+            for (int k = 0; k < gate.length; k++) { double a = 0; for (double x : ms.get(k).gate.v) a += Math.abs(x); gate[k] = a / ms.get(k).gate.v.length; }
+            md.append("\nGain moyen |g| du canal concept (init 0) : ").append(cellRaw(gate)).append("\n\n");
+        }
+        new File("experiments/diagnostics").mkdirs();
+        Files.writeString(new File("experiments/diagnostics/residual_evolved.md").toPath(), md.toString());
+        System.out.println(md);
     }
 
     // ------------------------------------------------------------------------------------------------ utilitaires
