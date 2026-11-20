@@ -27,6 +27,11 @@ public final class GoalGenerator {
     public static final List<String> FAMILIES = List.of("G-1", "G-2a", "G-2b", "G-3", "G-4", "G-5", "G-6", "G-7", "G-8", "G-9", "G-10");
     public static final List<CestGenerator.Dom> DOMS = List.of(CestGenerator.Dom.PHYS, CestGenerator.Dom.TEMP_NATIVE);
     public static final int MAX_LEN = 5;
+    /** Familles STRUCTURELLES INÉDITES (pré-enregistrement RELATIONAL_RELIABILITY) : absentes de tout corpus d'entraînement. */
+    public static final List<String> FAMILIES_H = List.of("H-1", "H-2", "H-3", "H-4", "H-5", "H-6");
+    public static final long H_BASE_SEED = 9_700_000L;
+    /** Longueurs évaluées par famille H (H-5 : 6 et 7 ; la limite maxSteps = 8 interdit 8 pas arithmétiques + la lecture finale). */
+    public static List<Integer> lengthsH(String fam) { return fam.equals("H-5") ? List.of(6, 7) : List.of(2, 3, 4); }
 
     /** Conditions : jetons d'entraînement ou NEW (identifiants inédits), topologie usuelle (mélange uniforme) ou inédite. */
     public enum Cond {
@@ -47,6 +52,7 @@ public final class GoalGenerator {
     public static String cellKey(Cond c, CestGenerator.Dom d, String fam, int len) { return c + "|" + d + "|" + fam + "|L" + len; }
 
     public static long cellSeed(Cond c, CestGenerator.Dom d, String fam, int len) {
+        if (FAMILIES_H.contains(fam)) return BASE_SEED + 1000 + ((c.ordinal() * DOMS.size() + DOMS.indexOf(d)) * FAMILIES_H.size() + FAMILIES_H.indexOf(fam)) * 10 + len;
         int idx = ((c.ordinal() * DOMS.size() + DOMS.indexOf(d)) * FAMILIES.size() + FAMILIES.indexOf(fam)) * MAX_LEN + (len - 1);
         return BASE_SEED + idx;
     }
@@ -92,6 +98,8 @@ public final class GoalGenerator {
         return new CestFact(subject, predicate, CestVocabulary.num(v.number()), CestVocabulary.unitConcept(v.unit()), v);
     }
 
+    private static final List<String> ROLES_MIXED = CestVocabulary.ROLES_TRAIN;
+
     private static final class Build {
         final List<CestFact> logical = new ArrayList<>();
         final List<int[]> follows = new ArrayList<>();   // sur indices logiques : {suivant, précédent}
@@ -114,7 +122,7 @@ public final class GoalGenerator {
     }
 
     /** Chaîne concurrente (base d'un AUTRE sujet) ; en topologie inédite, ajoute une branche imbriquée (second successeur d'un nœud). */
-    private static void competing(Gen g, Build b, CestGenerator.Dom dom, String subject, String unit, int len, List<String> roles, boolean nested) {
+    private static List<Integer> competing(Gen g, Build b, CestGenerator.Dom dom, String subject, String unit, int len, List<String> roles, boolean nested) {
         int prev = b.add(baseFact(g, dom, subject, unit));
         List<Integer> nodes = new ArrayList<>(List.of(prev));
         for (int i = 0; i < len; i++) {
@@ -128,6 +136,7 @@ public final class GoalGenerator {
             int side = b.add(modifier(g, dom, g.r.nextBoolean(), unit, roles));
             b.follows.add(new int[] { side, nodes.get(j) });
         }
+        return nodes;
     }
 
     private static GoalEpisode make(Cond cond, CestGenerator.Dom dom, String fam, int len, Gen g, int idx) {
@@ -174,7 +183,9 @@ public final class GoalGenerator {
                     b.follows.removeIf(f -> f[0] == cut);
                 }
                 // ---- éléments propres à la famille
-                int distractorMods = 0, unrelated = 0, cross = 0, bare = 0, cycle = 0;
+                int distractorMods = 0, unrelated = 0, cross = 0, bare = 0, cycle = 0, forcedCross = 0;
+                boolean sameUnit = false, compCycle = false, mixed = false;
+                List<Integer> compNodes = new ArrayList<>();
                 int[] comp = new int[0];
                 switch (fam) {
                     case "G-1", "G-9" -> { }
@@ -187,12 +198,26 @@ public final class GoalGenerator {
                     case "G-7" -> cycle = 2 + idx % 2;
                     case "G-8" -> { comp = new int[] { 1, len, len + 2 }; }
                     case "G-10" -> bare = 2;
+                    case "H-1" -> { comp = new int[] { len }; sameUnit = true; }                                  // concurrente aux MÊMES mots et unités
+                    case "H-2" -> { comp = new int[] { len + 3 + idx % 3 }; compCycle = true; }                    // concurrente longue, avec cycle interne
+                    case "H-3" -> { comp = new int[] { len }; cross = 6; forcedCross = 2; }                        // bruit relationnel dense, y compris entre chaîne pertinente et concurrente
+                    case "H-4" -> { distractorMods = 6; comp = new int[] { len, len + 1 }; unrelated = 2; }       // forte densité
+                    case "H-5" -> comp = idx % 2 == 0 ? new int[0] : new int[] { len };                           // chaînes longues, propres ou avec un concurrent
+                    case "H-6" -> { comp = new int[] { len }; mixed = true; }                                      // concurrente d'un AUTRE domaine
                     default -> throw new IllegalArgumentException(fam);
                 }
                 int ns = 1;                                                       // prochain sujet de base libre
                 for (int cl : comp) {
                     String s2 = subjects.get(ns++);
-                    competing(g, b, dom, s2, temporal ? null : units.get(s2), cl, roles, cond.novelTopology);
+                    List<Integer> cn;
+                    if (mixed) {                                                    // H-6 : chaîne concurrente d'un autre domaine
+                        CestGenerator.Dom od = temporal ? CestGenerator.Dom.PHYS : CestGenerator.Dom.TEMP_NATIVE;
+                        List<String> ps = new ArrayList<>(CestVocabulary.PHYS_TRAIN.keySet());
+                        String os = temporal ? ps.get(g.r.nextInt(ps.size())) : CestVocabulary.EVENTS_TRAIN.get(g.r.nextInt(CestVocabulary.EVENTS_TRAIN.size()));
+                        cn = competing(g, b, od, os, temporal ? CestVocabulary.PHYS_TRAIN.get(os) : null, cl, ROLES_MIXED, false);
+                    } else cn = competing(g, b, dom, s2, temporal ? null : (sameUnit ? unit : units.get(s2)), cl, roles, cond.novelTopology);
+                    if (compCycle && cn.size() > 2) b.follows.add(new int[] { cn.get(1), cn.get(cn.size() - 1) });   // le premier modificateur suit le dernier : cycle
+                    compNodes.addAll(cn);
                 }
                 for (int i = 0; i < bare; i++) { String s2 = subjects.get(ns++); b.add(baseFact(g, dom, s2, temporal ? null : units.get(s2))); }
                 for (int i = 0; i < distractorMods; i++) b.add(modifier(g, dom, g.r.nextBoolean(), unit, roles));
@@ -208,6 +233,10 @@ public final class GoalGenerator {
                 }
                 int n = b.logical.size();
                 List<int[]> crossL = new ArrayList<>();
+                if (forcedCross > 0 && !compNodes.isEmpty()) {
+                    List<Integer> rel = new ArrayList<>(); rel.add(base); rel.addAll(mods);
+                    for (int i = 0; i < forcedCross; i++) crossL.add(new int[] { rel.get(g.r.nextInt(rel.size())), compNodes.get(g.r.nextInt(compNodes.size())) });
+                }
                 for (int tries = 0; crossL.size() < cross && n >= 4 && tries < 200; tries++) {      // exactement `cross` relations transversales distinctes, entre faits non consécutifs
                     int i = g.r.nextInt(n), j = g.r.nextInt(n);
                     if (i == j) continue;
@@ -306,5 +335,51 @@ public final class GoalGenerator {
         for (Cond c : conds) for (CestGenerator.Dom d : DOMS) for (String f : FAMILIES) for (int L = 1; L <= MAX_LEN; L++)
             if (applicable(f, L)) t.put(cellKey(c, d, f, L), cell(c, d, f, L, perCell, taken));
         return t;
+    }
+
+    /** Jeu H (familles INÉDITES, STD) : cellules {dom, famille H, longueur}, graine de base {@link #H_BASE_SEED}. */
+    public static Map<String, List<GoalEpisode>> buildH(int perCell) {
+        Set<String> taken = new HashSet<>(existingSignatures());
+        Map<String, List<GoalEpisode>> t = new LinkedHashMap<>();
+        for (CestGenerator.Dom d : DOMS) for (String f : FAMILIES_H) for (int L : lengthsH(f)) {
+            List<GoalEpisode> l = cell(Cond.STD, d, f, L, perCell, taken, H_BASE_SEED);
+            for (GoalEpisode e : l) taken.add(signature(e.sc()));
+            t.put(cellKey(Cond.STD, d, f, L), l);
+        }
+        return t;
+    }
+
+    /** Familles et longueurs du corpus STRUCTUREL d'entraînement (D, E) : PHYS, STD, longueurs 1 à 3 ; hors G-1, G-6, G-10 et familles H. */
+    public static final List<String> TRAIN_FAMILIES = List.of("G-2a", "G-2b", "G-3", "G-4", "G-5", "G-7", "G-8", "G-9");
+    public static final long CORPUS_BASE_SEED = 9_600_000L;
+
+    private static Set<String> heldOut;
+
+    /** Signatures de TOUT ce que le corpus structurel doit exclure : jeux historiques, test G (STD, TOPO, 100 par cellule), validation structurelle, test H. */
+    public static synchronized Set<String> heldOutSignatures() {
+        if (heldOut != null) return heldOut;
+        Set<String> t = new HashSet<>(existingSignatures());
+        for (List<GoalEpisode> l : build(List.of(Cond.STD, Cond.TOPO), 100).values()) for (GoalEpisode e : l) t.add(signature(e.sc()));
+        for (List<GoalEpisode> l : buildH(100).values()) for (GoalEpisode e : l) t.add(signature(e.sc()));
+        for (CestGenerator.Dom d : DOMS) for (String f : List.of("G-2a", "G-2b", "G-3", "G-4", "G-5", "G-6", "G-7", "G-8", "G-9")) for (int L : new int[] { 2, 3 })
+            for (GoalEpisode e : cell(Cond.STD, d, f, L, 30, t, 9_500_000L)) t.add(signature(e.sc()));
+        heldOut = t;
+        return t;
+    }
+
+    /** Sessions du corpus structurel pour la graine d'entraînement {@code seed} : {@code n} épisodes PHYS (réparti sur les cellules), distincts du test. */
+    public static List<CestSession> structuralSessions(long seed, int n) {
+        Set<String> taken = new HashSet<>(heldOutSignatures());
+        List<int[]> cells = new ArrayList<>();
+        List<String> fams = new ArrayList<>();
+        for (String f : TRAIN_FAMILIES) for (int L = 1; L <= 3; L++) if (applicable(f, L)) { fams.add(f); cells.add(new int[] { L }); }
+        int per = (n + cells.size() - 1) / cells.size();
+        List<CestScenario> all = new ArrayList<>();
+        for (int i = 0; i < cells.size(); i++)
+            for (GoalEpisode e : cell(Cond.STD, CestGenerator.Dom.PHYS, fams.get(i), cells.get(i)[0], per, taken, CORPUS_BASE_SEED + 1000L * seed)) { all.add(e.sc()); taken.add(signature(e.sc())); }
+        Collections.shuffle(all, new Random(77 + seed));
+        List<CestSession> out = new ArrayList<>();
+        for (int i = 0; i < Math.min(n, all.size()); i++) out.add(CestSession.single(all.get(i)));
+        return out;
     }
 }

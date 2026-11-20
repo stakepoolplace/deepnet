@@ -163,9 +163,10 @@ public final class TransferBenchmark {
         if (task.equals("fphysical")) regimeOverride = "physical";
         if (task.equals("fmain")) regimeOverride = "main";
         String regime = task.endsWith("physical") ? "physical" : "main";
+        System.out.println("TÂCHE " + task + " ; RÉGIME " + regime + " ; graines " + java.util.Arrays.toString(TRAIN_SEEDS));
         ExecutorService ex = Executors.newFixedThreadPool(8);
         List<Future<?>> fs = new ArrayList<>();
-        for (Spec sp : (task.equals("pnew") ? PRIOR_NEW : task.equals("pbase") ? PRIOR_BASE : task.equals("gphysical") ? GOAL_BC : task.equals("g2physical") ? GOAL_D : task.equals("rphysical") ? REIF : task.equals("dphysical") ? DIST : task.equals("fphysical") ? fixP() : task.equals("fmain") ? fixM() : task.startsWith("w") ? V4 : task.startsWith("v") ? V3 : z ? ZOOM : NEW)) for (long seed : TRAIN_SEEDS) fs.add(ex.submit(() -> runOne(sp, regime, seed)));
+        for (Spec sp : (task.equals("pnewphysical") ? PRIOR_NEW : task.equals("pbasephysical") ? PRIOR_BASE : task.equals("gphysical") ? GOAL_BC : task.equals("g2physical") ? GOAL_D : task.equals("rphysical") ? REIF : task.equals("dphysical") ? DIST : task.equals("fphysical") ? fixP() : task.equals("fmain") ? fixM() : task.startsWith("w") ? V4 : task.startsWith("v") ? V3 : z ? ZOOM : NEW)) for (long seed : TRAIN_SEEDS) fs.add(ex.submit(() -> runOne(sp, regime, seed)));
         for (Future<?> f : fs) f.get();
         ex.shutdown();
     }

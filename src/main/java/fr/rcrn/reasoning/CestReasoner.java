@@ -106,6 +106,8 @@ public final class CestReasoner {
         public final List<String> retrievedContexts = new ArrayList<>();
         public final List<double[]> pointerAWeights = new ArrayList<>(), pointerBWeights = new ArrayList<>();
         public final List<List<String>> pointerNodes = new ArrayList<>();
+        /** ENTRAÎNEMENT (contrainte d'invariance) : distributions DIFFÉRENTIABLES à chaque pas (logits de compétence ; poids des pointeurs A et B). */
+        public final List<Mat> stepSkillLogits = new ArrayList<>(), stepPtrA = new ArrayList<>(), stepPtrB = new ArrayList<>();
     }
 
     // ==================================================================== session
@@ -351,6 +353,8 @@ public final class CestReasoner {
             tr.aOk = goldA != null && order.get(predA).id.equals(goldA);
             tr.massGoldA = goldA == null ? 0 : ra.weights.v[indexOf(order, goldA)];
             ep.pointerAWeights.add(ra.weights.v.clone());
+            ep.stepPtrA.add(ra.weights);
+            ep.stepSkillLogits.add(sl);
             List<String> nodeIds = new ArrayList<>();
             for (Concept c : order) nodeIds.add(c.id);
             ep.pointerNodes.add(nodeIds);
@@ -367,6 +371,7 @@ public final class CestReasoner {
             tr.bOk = goldB != null && order.get(predB).id.equals(goldB);
             tr.massGoldB = goldB == null ? 0 : rb.weights.v[indexOf(order, goldB)];
             ep.pointerBWeights.add(rb.weights.v.clone());
+            ep.stepPtrB.add(rb.weights);
 
             // JS : compétence DÉDUITE du choix joint de B et masquée par l'arité (dérivée du registre) : B = N0 (STOP) => un opérande ; sinon deux
             if (cfg.jointStop) {
