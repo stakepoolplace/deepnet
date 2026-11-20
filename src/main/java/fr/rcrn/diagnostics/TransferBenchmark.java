@@ -110,16 +110,22 @@ public final class TransferBenchmark {
         return r;
     }
 
-    static Map<String, Double> runOne(Spec sp, String regime, long seed) throws Exception {
-        ObjectMapper om = new ObjectMapper();
-        File f = cache(sp.label(), regime, seed);
-        if (f.exists()) return om.readValue(f, new com.fasterxml.jackson.core.type.TypeReference<LinkedHashMap<String, Double>>() { });
+    /** Configuration d'un Spec (extraite de runOne : réutilisée par RelBenchmark). */
+    static CestConfig configOf(Spec sp, long seed) {
         CestConfig cfg = new CestConfig();
         cfg.variant = CestConfig.Variant.A_INITIAL;
         cfg.seed = seed;
         cfg.factored = sp.factored();
         cfg.slotMask = sp.mask();
         cfg.zoom = sp.zoom(); cfg.zoomEmergence = sp.emergence(); cfg.zoomMemory = sp.memory(); cfg.nameDropout = sp.nameDropout(); cfg.recursive = sp.recursive(); cfg.activeSet = sp.activeSet(); cfg.resultStructure = sp.structure(); cfg.resultVector = sp.vector(); cfg.goalAttention = sp.goalAttention(); cfg.jointStop = sp.jointStop(); cfg.relEps = sp.relEps(); cfg.focusEps = sp.focusEps(); cfg.reachCount = sp.reachCount();
+        return cfg;
+    }
+
+    static Map<String, Double> runOne(Spec sp, String regime, long seed) throws Exception {
+        ObjectMapper om = new ObjectMapper();
+        File f = cache(sp.label(), regime, seed);
+        if (f.exists()) return om.readValue(f, new com.fasterxml.jackson.core.type.TypeReference<LinkedHashMap<String, Double>>() { });
+        CestConfig cfg = configOf(sp, seed);
         CestModel m = new CestModel(cfg);
         CestData.Regime rg = regime.equals("physical") ? (sp.label().endsWith("-D") ? CestData.Regime.PHYSICAL_ONLY_DISTRACTORS : CestData.Regime.PHYSICAL_ONLY) : CestData.Regime.MAIN;
         CestData data = new CestData(seed, N, rg);

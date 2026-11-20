@@ -84,7 +84,7 @@ public final class GoalBenchmark {
         return new Config(per, conds, causal);
     }
 
-    static Map<String, String> args(String[] args) {
+    public static Map<String, String> args(String[] args) {
         Map<String, String> m = new LinkedHashMap<>();
         for (int i = 1; i < args.length; i++) { int k = args[i].indexOf('='); if (k > 0) m.put(args[i].substring(0, k), args[i].substring(k + 1)); }
         return m;
