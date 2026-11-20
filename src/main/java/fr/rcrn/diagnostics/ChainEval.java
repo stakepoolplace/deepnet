@@ -16,7 +16,7 @@ public final class ChainEval {
     /** Accumulateur de moyennes par clé. */
     public static final class Agg {
         final Map<String, double[]> m = new TreeMap<>();
-        void add(String k, double v) { double[] a = m.computeIfAbsent(k, x -> new double[2]); a[0] += v; a[1]++; }
+        public void add(String k, double v) { double[] a = m.computeIfAbsent(k, x -> new double[2]); a[0] += v; a[1]++; }
         public double mean(String k) { double[] a = m.get(k); return a == null || a[1] == 0 ? Double.NaN : a[0] / a[1]; }
         public double count(String k) { double[] a = m.get(k); return a == null ? 0 : a[1]; }
         public void into(Map<String, Double> out, String prefix) {
