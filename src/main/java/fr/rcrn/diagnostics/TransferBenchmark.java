@@ -30,6 +30,9 @@ public final class TransferBenchmark {
     static final List<Spec> ZOOM = List.of(new Spec("Z0", false, 0, true, false, false, 0.5), new Spec("Z0-p0", false, 0, true, false, false, 0.0), new Spec("Z2", false, 0, true, true, true, 0.5));
     static final List<Spec> V3 = List.of(new Spec("Z0R", false, 0, true, false, false, 0.5, true), new Spec("Z2R", false, 0, true, true, true, 0.5, true));
     static final List<Spec> V4 = List.of(new Spec("Z0RW", false, 0, true, false, false, 0.5, true, true), new Spec("Z2RW", false, 0, true, true, true, 0.5, true, true));
+    static String regimeOverride = null;
+    static List<Spec> fixP() { List<Spec> l = new ArrayList<>(List.of(ZOOM.get(0), ZOOM.get(2))); l.addAll(V3); l.addAll(V4); return l; }
+    static List<Spec> fixM() { List<Spec> l = new ArrayList<>(List.of(ZOOM.get(0), ZOOM.get(2))); l.addAll(V4); return l; }
     static final long[] SEEDS = { 1, 2, 3 };
     static final int N = 500, EPOCHS = 24;
 
@@ -134,10 +137,12 @@ public final class TransferBenchmark {
             return;
         }
         boolean z = task.startsWith("z");
+        if (task.equals("fphysical")) regimeOverride = "physical";
+        if (task.equals("fmain")) regimeOverride = "main";
         String regime = task.endsWith("physical") ? "physical" : "main";
         ExecutorService ex = Executors.newFixedThreadPool(8);
         List<Future<?>> fs = new ArrayList<>();
-        for (Spec sp : (task.startsWith("w") ? V4 : task.startsWith("v") ? V3 : z ? ZOOM : NEW)) for (long seed : SEEDS) fs.add(ex.submit(() -> runOne(sp, regime, seed)));
+        for (Spec sp : (task.equals("fphysical") ? fixP() : task.equals("fmain") ? fixM() : task.startsWith("w") ? V4 : task.startsWith("v") ? V3 : z ? ZOOM : NEW)) for (long seed : SEEDS) fs.add(ex.submit(() -> runOne(sp, regime, seed)));
         for (Future<?> f : fs) f.get();
         ex.shutdown();
     }

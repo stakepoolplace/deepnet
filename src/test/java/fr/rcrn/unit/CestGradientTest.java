@@ -218,4 +218,29 @@ public class CestGradientTest {
         double e = GradCheck.maxRelError(() -> CestReasoner.sessionLoss(rr.runSession(s, CestReasoner.Mode.TRAIN, true, false)), m.ps, 6, 3);
         assertTrue(e < 1e-4, "gradients (ensemble actif) : " + e);
     }
+
+    @Test
+    public void testResultNodesReceiveZoomVectorsAndInheritTokens() {
+        CestConfig c = new CestConfig();
+        c.variant = CestConfig.Variant.A_INITIAL;
+        c.d = 8; c.hidden = 16; c.heads = 2; c.seed = 71;
+        c.zoom = true; c.recursive = true; c.activeSet = true;
+        CestModel m = new CestModel(c);
+        CestScenario sc = new CestGenerator(80).implicitTemp(CestGenerator.Surface.TRAIN, 2, false, true);
+        Tape.reset();
+        CestReasoner.Episode ep = new CestReasoner(m).run(sc, null, CestReasoner.Mode.TF, false);
+        String r1 = ep.resultIds.get(0);
+        // régression : les résultats (identifiants « C… ») doivent apparaître dans le graphe de focalisation avec des liens vers des jetons
+        fr.rcrn.neural.ZoomBinding zb = new fr.rcrn.neural.ZoomBinding(m, fr.rcrn.world.cest.CestOntology.standard(), 1);
+        zb.beginEpisode(false);
+        java.util.List<fr.rcrn.concept.Concept> order = new java.util.ArrayList<>();
+        for (fr.rcrn.concept.Concept x : ep.graph.concepts()) if (!x.id.startsWith("F") || x.id.equals("F" + sc.gold.get(1).b)) order.add(x);
+        Tape.reset();
+        fr.rcrn.neural.ZoomBinding.Cycle cy = zb.build(sc, ep.graph, order, null);
+        assertNotNull(cy.keyVec(r1), "le résultat a un vecteur de clé issu du zoom");
+        assertNotNull(cy.opVec(r1), "le résultat a un vecteur d'opération issu du zoom");
+        int resultTokenEdges = 0;
+        for (fr.rcrn.focus.FocusGraph.Edge e : cy.fg.edges()) if (cy.fg.label(e.src()).equals(r1) && e.type() >= CestModel.R_SLOT_SUBJ && e.type() <= CestModel.R_SLOT_UNIT) resultTokenEdges++;
+        assertEquals(3, resultTokenEdges, "en réécriture complète, le résultat hérite des 3 jetons (sujet, prédicat, unité) de l'accumulateur");
+    }
 }

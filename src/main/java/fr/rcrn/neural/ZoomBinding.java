@@ -40,6 +40,9 @@ public final class ZoomBinding {
 
     public void beginEpisode(boolean train) { this.train = train; dropVec.clear(); }
 
+    /** Un nœud est un résultat s'il a été produit par une compétence (provenance), PAS d'après son identifiant. */
+    static boolean isResultNode(Concept c) { return c.provenance != null && "SKILL_RESULT".equals(c.provenance.operation()); }
+
     private Mat control(int purpose) { return Ops.gatherRows(m.purposes, new int[] { purpose }); }
 
     private Mat random() {
@@ -82,7 +85,20 @@ public final class ZoomBinding {
                     fg.addEdge(gi, token(sc.goalConcept), CestModel.R_SLOT_GOAL, 1);
                     fg.addEdge(gi, token(sc.goalSubject), CestModel.R_SLOT_SUBJ, 1);
                 } else if (id.equals("N0")) idx.put(id, fg.addNode(nullV, id));
-                else if (id.startsWith("RESULTAT")) idx.put(id, fg.addNode(resV, id));
+                else if (isResultNode(c)) {
+                    int n = fg.addNode(m.cfg.activeSet ? factV : resV, id);           // V4 : même vecteur que les faits
+                    idx.put(id, n);
+                    if (m.cfg.activeSet) {                                              // V4 : le résultat hérite des jetons de l'accumulateur qu'il remplace
+                        Concept src = c;
+                        while (src != null && isResultNode(src) && src.provenance != null && !src.provenance.sources().isEmpty()) src = g.get(src.provenance.sources().get(0));
+                        if (src != null && src.id.startsWith("F")) {
+                            CestFact f = sc.facts.get(Integer.parseInt(src.id.substring(1)));
+                            fg.addEdge(n, token(f.subject), CestModel.R_SLOT_SUBJ, 1);
+                            fg.addEdge(n, token(f.predicate), CestModel.R_SLOT_PRED, 1);
+                            fg.addEdge(n, token(f.unitConcept), CestModel.R_SLOT_UNIT, 1);
+                        }
+                    }
+                }
                 else idx.put(id, fg.addNode(c.embedding, id));                       // contextes émergents : leur embedding réifié
             }
             goalIdx = gi;
@@ -133,7 +149,7 @@ public final class ZoomBinding {
 
         private void compute(List<Concept> order) {
             List<Concept> ops = new ArrayList<>();
-            for (Concept c : order) if (c.id.startsWith("F") || c.id.startsWith("RESULTAT")) ops.add(c);
+            for (Concept c : order) if (c.id.startsWith("F") || isResultNode(c)) ops.add(c);
             Mat K = fg.embeddings();
             if (!ops.isEmpty()) {
                 List<Integer> nodes = new ArrayList<>();
