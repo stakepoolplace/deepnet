@@ -61,7 +61,18 @@ mvn -o -q compile ; mvn -o -q dependency:build-classpath -Dmdep.outputFile=/tmp/
 flock -w 7200 /tmp/deepnet-heavy.lock java -Xmx3g -cp target/classes:$(cat /tmp/bench_cp.txt) fr.rcrn.diagnostics.GoalBenchmark run \
    variants=Z0RW,Z0RW-D,Z0,B,C seeds=1,2,3 perCell=100 threads=3 [conds=STD,NEWID,TOPO,NEWID_TOPO] [causal=G-1,G-3,G-8|none] [force=true]
 ```
-Commandes : `eval` (évalue et met en cache), `report` (rapport seul, `out=` pour le chemin), `run` (les deux). Modèles : `experiments/models/transfer_<variante>_physical_seed<graine>.json` (`Z0RW@main` : régime `main` ; `A_INITIAL` : `strict_A_INITIAL_...`), cherchés aussi sous `experiments/models/models/` (lien en lecture seule). Modèles absents : ignorés, signalés. Cache : `experiments/runs/goal/<variante>_seed<graine>.json` (invalidé si `perCell`, conditions ou familles causales changent). Coût : environ 0,4 s par épisode-pas de cellule ; une évaluation complète (4 conditions, 100 épisodes par cellule) d'un modèle zoom dure environ une demi-heure.
+Commandes : `eval` (évalue et met en cache), `report` (rapport seul, `out=` pour le chemin), `run` (les deux). Modèles : `experiments/models/transfer_<variante>_physical_seed<graine>.json` (`Z0RW@main` : régime `main` ; `A_INITIAL` : `strict_A_INITIAL_...`), cherchés aussi sous `experiments/models/models/` (lien en lecture seule). Modèles absents : ignorés, signalés. Cache : `experiments/runs/goal/<variante>_seed<graine>.json` (invalidé si `perCell`, conditions ou familles causales changent). Coût (mesuré sur Z0RW, modèle zoom, 1 cœur, contrefactuels sur G-1/G-3/G-8 inclus) : ~0,04 s par épisode ; une condition = 106 cellules, donc ~106 x perCell épisodes. Par modèle et par graine : perCell=20 -> ~1,5 min par condition ; perCell=50 -> ~3,5 min ; perCell=100 -> ~7 min par condition (4 conditions : ~28 min). Multiplier par le nombre de graines ; `threads=N` parallélise les couples (variante, graine) (RAM : ~1 Go par fil). Périmètre conseillé : STD seule pour les critères principaux, NEWID/TOPO/NEWID_TOPO en sous-ensemble (`conds=`), `causal=none` pour retirer les contrefactuels (~-15 %). Toujours sous `flock -w 7200 /tmp/deepnet-heavy.lock` si > 1 min.
 
 ## 6. Validation sur les baselines
 Voir `GOAL_BENCHMARK_RESULTS.md` (généré) et la section « Résumé de validation » ci-dessous.
+
+### Résumé de validation (réduite : condition STD, perCell=20, graine 1 ; rapport complet dans `GOAL_BENCHMARK_RESULTS.md`)
+Le run complet (3 graines, 4 conditions, 100 épisodes par cellule) n'a PAS été exécuté (demande de coordination : verrou lourd) ; les chiffres ci-dessous sont indicatifs (1 graine, 20 épisodes par cellule).
+
+| variante | e2e | stopExact | next | stop | premature | overrun | A / B / op |
+|---|---|---|---|---|---|---|---|
+| Z0RW | 24 | 19 | 100 | 19 | 0 | 69 | 100 / 100 / 100 |
+| Z0RW-D | 53 | 51 | 100 | 51 | 0 | 37 | 100 / 100 / 100 |
+| Z0 | 28 | 21 | 34 | 100 | 79 | 0 | 61 / 34 / 75 |
+
+Lecture : Z0RW et Z0RW-D choisissent correctement les arguments (A, B, op, branche à 100 %, donc pas d'erreur de sélection de branche) mais CONTINUENT à tort (overrun) dès qu'une chaîne concurrente ou un distracteur existe (Z0RW : G-2a/G-3 à ~0 % d'arrêt exact ; Z0RW-D est robuste aux distracteurs G-2 mais pas aux chaînes concurrentes G-3). Z0 (sans récursion apprise) s'arrête trop tôt (premature 79 %). G-1 : Z0RW et Z0RW-D 100 % pour L=1..5 ; Z0 27 %. Causal (G-1) : l'accord des B avec l'ancienne trace après permutation est 0 % pour Z0RW/Z0RW-D (suivent la nouvelle structure : dépendance causale aux relations) contre 68 % pour Z0 (indifférent à la structure). Ces résultats confirment les échecs documentés (S-2, S-4..S-6) et montrent que la métrique d'arrêt STOP est le point faible à cibler par la variante C.
