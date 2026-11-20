@@ -62,3 +62,29 @@ Paramètres, temps d'entraînement, temps d'inférence rapportés pour chaque va
 **Causes identifiées (défauts de PROTOCOLE et de conception, pas de seuil)** : (i) l'entraînement n'utilisait que 10 prototypes : le compositeur les a mémorisés au lieu d'apprendre à composer → mauvaise généralisation aux catégories inédites, donc embedding mal aligné, donc peu d'arêtes de similarité (donc E4 sous le hasard : une focale sans arête n'atteint rien) ; (ii) la porte est un Linear de la MOYENNE des constituants : elle ne peut pas mesurer la dispersion, c'est-à-dire la cohérence → précision de porte ≈ hasard par construction.
 
 **Amendement unique (E3/E4 seulement ; E1/E2 et le moteur de zoom ne changent pas)** : (a) prototypes tirés à NEUF à chaque épisode d'entraînement (diversité de catégories non bornée) ; (b) l'entrée de la porte du `FocalComposer` ajoute la dispersion pondérée des constituants (statistique générique du second ordre, calculée à partir des seuls embeddings et poids). Critères H3a/H3b/H3c/H4 INCHANGÉS ; un seul ré-essai ; la v1 reste rapportée comme échec ; si la v2 échoue, l'échec est rapporté.
+
+---
+## AMENDEMENT 3 — V3 : raisonnement récursif et jetons non familiers (2026-11-20, rédigé AVANT tout entraînement V3)
+
+**Événement préalable (bug corrigé, à connaître pour lire les résultats E5/E6 de la v2)** : la liste statique des noms d'abstractions (`CestOntology`) était remplie en parallèle par 8 threads pendant l'entraînement : 36 lignes au lieu de 24, ordre non déterministe. Les résultats E5/E6 publiés (Z0 : S1 = 0/100/100) restent exacts pour leur JVM mais ne sont pas reproductibles (modèles sauvegardés non rechargeables, archivés dans `experiments/models/v2_original_unreloadable/`, runs dans `experiments/runs/transfer_v2_original/`). **Ré-entraînement dans une JVM déterministe** (même code, mêmes graines, régime physique) : Z0 S1 = 100/100/100, Z2 = 100/100/17, Z0-p0 = 0/0/0. L'instabilité rapportée était donc en grande partie un artefact du bug. Les chiffres de la v2 « reproduite » font désormais foi ; les anciens sont conservés comme historique.
+
+**Diagnostic des échecs résiduels (`zoom_failure_diagnostic.md`)** : (1) mots temporels NATIFS (BEFORE_BY / AFTER_BY, jamais vus en raisonnement) : chaînes de 1 modificateur = 100 % sur toutes les graines, ADD et SUB (le transfert fonctionne) ; toute la perte d'opération « 0,67 » vient des chaînes de 2. (2) Chaînes de 2 : au 2ᵉ pas, la compétence prédit « terminer » et le pointeur B échoue (0 %) : l'état de progression (comptes de résultats) et les indices (un résultat comme opérande A) n'ont jamais été rencontrés à l'entraînement physique (profondeur 1). (3) Z2 graine 3 : compétence fausse au pas 1 tant que les jetons non familiers perturbent la lecture (0,17 → 0,80 quand on les anonymise au test).
+
+**Modifications V3 (décidées sur ce diagnostic)** :
+- **V3a — raisonnement récursif** : le résultat réifié reprend le rôle relationnel de ce qu'il remplace (arête ABOUT de l'objectif ; les faits qui suivaient le modificateur consommé le suivent) ; l'accumulateur sert de repère « suivant » ; l'état de progression retire les comptes de résultats (il ne dépend plus de l'historique). L'étape 2 devient structurellement identique à l'étape 1. C'est une propriété du CYCLE de raisonnement RCRN (réécriture de graphe), indépendante du domaine et du moteur de zoom.
+- **V3b — jetons non familiers** : au TEST, les jetons jamais vus en raisonnement (suivi par le modèle, sérialisé) sont anonymisés comme à l'entraînement. Évalué activé et désactivé sur les mêmes modèles.
+- **V3c — porte de focale** : l'entrée de la porte du compositeur utilise la dispersion des constituants RETENUS (pas de tous les nœuds). E3/E4 rejoués.
+
+**Variantes** : Z0R (zoom + récursif, p = 0,5), Z2R (+ émergence + mémoire). Mêmes données, 24 epochs, n = 500, 3 graines, physique seul et régime principal. Comparées à Z0/Z2 (v2 reproduite), A, C, A+FI.
+
+**Critères (fixés maintenant)**, moyennes sur 3 graines :
+- **R1 (longueur, principal)** : bout-en-bout libre sur S3 ≥ 0,50 ET sur S4 ≥ 0,50 (physique seul ; v2 : 0).
+- **R2** : TEMPORAL_RELWORDS complet ≥ 0,60 ET TEMPORAL_NATIVE complet (ontologie correcte) ≥ 0,60.
+- **R3 (étages)** : sur TEMPORAL_NATIVE complet, argument A, argument B, structure, opération ≥ 0,90 ; calcul 100 %.
+- **R4 (suit le graphe)** : opération NATIVE avec ontologie correcte ≥ 0,90 ; PERMUTÉE ≤ 0,30.
+- **R5 (non-régression)** : S1 ≥ 0,95 en moyenne avec minimum ≥ 0,90 ; IID physique ≥ 0,97 ; IID du régime principal ≥ 0,97.
+- **R6 (composition)** : COMPOSITIONAL (régime principal) ≥ 0,50 (critère CEST-15 d'origine, INCHANGÉ).
+- **R7 (robustesse)** : aucune graine avec S1 < 0,90 ; V3b ne dégrade pas S1 ni IID de plus de 0,02 ; l'effet de V3b est rapporté.
+- **R8 (porte)** : E3b ≥ 0,90 après V3c.
+- **Attribution** : V3a contribue si S3(Z0R) − S3(Z0) ≥ 0,20.
+- Interprétation : 3 graines ; « net » seulement si les intervalles min–max ne se chevauchent pas. Un échec est rapporté tel quel ; aucune autre itération sur ces jeux sans nouvel amendement.

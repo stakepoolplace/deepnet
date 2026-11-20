@@ -147,4 +147,53 @@ public class CestGradientTest {
             assertTrue(m.ps.allFinite());
         }
     }
+
+    @Test
+    public void testRecursiveResultInheritsRoleAndGradientsStayExact() {
+        CestConfig c = new CestConfig();
+        c.variant = CestConfig.Variant.A_INITIAL;
+        c.d = 8; c.hidden = 16; c.heads = 2; c.seed = 51;
+        c.zoom = true; c.recursive = true;
+        CestModel m = new CestModel(c);
+        CestGenerator g = new CestGenerator(77);
+        CestScenario sc = g.implicitTemp(CestGenerator.Surface.TRAIN, 2, false, true);
+        Tape.reset();
+        CestReasoner.Episode ep = new CestReasoner(m).run(sc, null, CestReasoner.Mode.TF, false);
+        assertEquals(2, ep.resultIds.size());
+        String r1 = ep.resultIds.get(0);
+        assertTrue(ep.graph.hasRelation("G", r1, fr.rcrn.graph.RelationType.ABOUT), "le résultat reprend le focus de l'objectif");
+        boolean successorRewired = false;
+        for (fr.rcrn.graph.ConceptRelation rel : ep.graph.relations()) if (rel.type() == fr.rcrn.graph.RelationType.AFTER && rel.target().equals(r1)) successorRewired = true;
+        assertTrue(successorRewired, "le modificateur suivant suit désormais le résultat (étape auto-similaire)");
+        CestSession s = CestSession.single(sc);
+        CestReasoner rr = new CestReasoner(m);
+        double e = GradCheck.maxRelError(() -> CestReasoner.sessionLoss(rr.runSession(s, CestReasoner.Mode.TRAIN, true, false)), m.ps, 6, 3);
+        assertTrue(e < 1e-4, "gradients (récursif) : " + e);
+    }
+
+    @Test
+    public void testUnfamiliarTokensAreTrackedAndAnonymisedAtInference() throws Exception {
+        CestConfig c = new CestConfig();
+        c.variant = CestConfig.Variant.A_INITIAL;
+        c.d = 8; c.hidden = 16; c.heads = 2; c.seed = 52;
+        c.zoom = true; c.unfamiliarAnon = true;
+        CestModel m = new CestModel(c);
+        CestGenerator g = new CestGenerator(78);
+        CestScenario phys = g.implicitPhys(CestGenerator.Surface.TRAIN);
+        Tape.reset();
+        new CestReasoner(m).run(phys, null, CestReasoner.Mode.TRAIN, false);
+        assertTrue(m.reasoningTokens.contains(phys.facts.get(0).predicate), "les jetons du raisonnement sont mémorisés");
+        assertFalse(m.reasoningTokens.contains("GOAL_ARRIVAL_TIME"), "un jeton jamais vu en raisonnement n'est pas familier");
+        java.io.File f = new java.io.File("target/unfamiliar_roundtrip.json");
+        CestModelSerializer.save(m, f);
+        assertEquals(m.reasoningTokens, CestModelSerializer.load(f).reasoningTokens);
+        // au test, un épisode temporel (jetons non familiers) est traité différemment avec et sans anonymisation
+        CestScenario tmp = g.implicitTemp(CestGenerator.Surface.TRAIN, 1, false, true);
+        Tape.reset();
+        CestReasoner.Episode a = new CestReasoner(m).run(tmp, null, CestReasoner.Mode.TF, false);
+        c.unfamiliarAnon = false;
+        Tape.reset();
+        CestReasoner.Episode b = new CestReasoner(m).run(tmp, null, CestReasoner.Mode.TF, false);
+        assertNotEquals(a.pointerAWeights.get(0)[0], b.pointerAWeights.get(0)[0], 0.0, "l'anonymisation des jetons non familiers modifie bien la lecture");
+    }
 }

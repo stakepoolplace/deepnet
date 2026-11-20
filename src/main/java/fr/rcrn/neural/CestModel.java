@@ -11,7 +11,7 @@ import fr.rcrn.focus.*;
 import fr.rcrn.world.cest.CestOntology;
 import fr.rcrn.world.cest.CestVocabulary;
 
-import java.util.Random;
+import java.util.*;
 
 /**
  * Modèle CEST. Tous les modules partagent l'encodeur de concepts, le moteur de composition et le réificateur de RCRN ; les
@@ -49,6 +49,8 @@ public final class CestModel {
     public final Param gate;
     // Z (moteur de zoom) : table des abstractions, nœuds d'épisode partagés, vecteurs de « tâche », moteur et trois attentions focalisées
     public static final int R_IS_A = 0, R_SLOT_SUBJ = 1, R_SLOT_PRED = 2, R_SLOT_UNIT = 3, R_SLOT_GOAL = 4, R_ABOUT = 5, R_AFTER = 6, R_DERIVED = 7, R_SIM = 8;
+    /** Jetons rencontrés dans le RAISONNEMENT pendant l'entraînement (pas dans l'ancrage) : sert à reconnaître les jetons non familiers au test. */
+    public final Set<String> reasoningTokens = new HashSet<>();
     public final Embedding absEmb;
     public final Param episodeNodes, purposes;      // lignes : fait, objectif, nul, résultat ; tâches : clé, opération, contexte, focus, suivant
     public final ZoomEngine zoom;

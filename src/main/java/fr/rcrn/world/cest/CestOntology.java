@@ -12,14 +12,9 @@ import java.util.*;
 public final class CestOntology {
     public record Edge(String child, String parent) { }
 
-    public static final List<String> ABSTRACTIONS = new ArrayList<>();
     private final List<Edge> edges = new ArrayList<>();
 
-    private void add(String child, String parent) {
-        edges.add(new Edge(child, parent));
-        if (parent.startsWith("ABS_") && !ABSTRACTIONS.contains(parent)) ABSTRACTIONS.add(parent);
-        if (child.startsWith("ABS_") && !ABSTRACTIONS.contains(child)) ABSTRACTIONS.add(child);
-    }
+    private void add(String child, String parent) { edges.add(new Edge(child, parent)); }
 
     public List<Edge> edges() { return Collections.unmodifiableList(edges); }
 
@@ -33,11 +28,18 @@ public final class CestOntology {
         TEMPORAL_TOKENS.addAll(CestVocabulary.ROLES_NEW);
     }
 
-    /** Noms des abstractions (ordre stable). */
-    public static List<String> abstractionNames() {
-        build(false, false);
-        return Collections.unmodifiableList(ABSTRACTIONS);
+    /** Noms des abstractions : ordre DÉTERMINISTE (ordre d'apparition dans l'ontologie standard), calculé une seule fois à l'initialisation de la classe (sûr entre threads). */
+    private static final List<String> NAMES;
+    static {
+        List<String> names = new ArrayList<>();
+        for (Edge e : build(false, false).edges) {
+            if (e.child().startsWith("ABS_") && !names.contains(e.child())) names.add(e.child());
+            if (e.parent().startsWith("ABS_") && !names.contains(e.parent())) names.add(e.parent());
+        }
+        NAMES = Collections.unmodifiableList(names);
     }
+
+    public static List<String> abstractionNames() { return NAMES; }
 
     public static CestOntology standard() { return build(false, false); }
 

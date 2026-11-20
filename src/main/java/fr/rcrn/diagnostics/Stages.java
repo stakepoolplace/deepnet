@@ -32,8 +32,11 @@ public final class Stages {
     public static Stages run(CestModel m, List<CestScenario> eps, Set<String> zeroBlocks) { return run(m, eps, zeroBlocks, null); }
 
     /** @param ontology ontologie fournie au moteur de zoom (null = standard) ; sans effet pour les variantes sans zoom */
-    public static Stages run(CestModel m, List<CestScenario> eps, Set<String> zeroBlocks, fr.rcrn.world.cest.CestOntology ontology) {
+    public static Stages run(CestModel m, List<CestScenario> eps, Set<String> zeroBlocks, fr.rcrn.world.cest.CestOntology ontology) { return run(m, eps, zeroBlocks, ontology, Set.of()); }
+
+    public static Stages run(CestModel m, List<CestScenario> eps, Set<String> zeroBlocks, fr.rcrn.world.cest.CestOntology ontology, Set<String> unfamiliar) {
         CestReasoner rr = new CestReasoner(m);
+        rr.setUnfamiliar(unfamiliar);
         if (ontology != null) rr.ontology = ontology;
         rr.diagZero = zeroBlocks;
         Stages s = new Stages();

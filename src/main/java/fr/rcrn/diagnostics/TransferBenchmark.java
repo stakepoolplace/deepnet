@@ -20,12 +20,14 @@ import java.util.concurrent.*;
  *   report       : tableau + verdict des critères P1..P4
  */
 public final class TransferBenchmark {
-    record Spec(String label, boolean factored, double mask, boolean zoom, boolean emergence, boolean memory, double nameDropout) {
-        Spec(String label, boolean factored, double mask) { this(label, factored, mask, false, false, false, 0.0); }
+    record Spec(String label, boolean factored, double mask, boolean zoom, boolean emergence, boolean memory, double nameDropout, boolean recursive) {
+        Spec(String label, boolean factored, double mask) { this(label, factored, mask, false, false, false, 0.0, false); }
+        Spec(String label, boolean factored, double mask, boolean zoom, boolean emergence, boolean memory, double nameDropout) { this(label, factored, mask, zoom, emergence, memory, nameDropout, false); }
     }
 
     static final List<Spec> NEW = List.of(new Spec("A+SM", false, 0.3), new Spec("A+FI", true, 0.0), new Spec("A+FI+SM", true, 0.3));
     static final List<Spec> ZOOM = List.of(new Spec("Z0", false, 0, true, false, false, 0.5), new Spec("Z0-p0", false, 0, true, false, false, 0.0), new Spec("Z2", false, 0, true, true, true, 0.5));
+    static final List<Spec> V3 = List.of(new Spec("Z0R", false, 0, true, false, false, 0.5, true), new Spec("Z2R", false, 0, true, true, true, 0.5, true));
     static final long[] SEEDS = { 1, 2, 3 };
     static final int N = 500, EPOCHS = 24;
 
@@ -90,7 +92,7 @@ public final class TransferBenchmark {
         cfg.seed = seed;
         cfg.factored = sp.factored();
         cfg.slotMask = sp.mask();
-        cfg.zoom = sp.zoom(); cfg.zoomEmergence = sp.emergence(); cfg.zoomMemory = sp.memory(); cfg.nameDropout = sp.nameDropout();
+        cfg.zoom = sp.zoom(); cfg.zoomEmergence = sp.emergence(); cfg.zoomMemory = sp.memory(); cfg.nameDropout = sp.nameDropout(); cfg.recursive = sp.recursive();
         CestModel m = new CestModel(cfg);
         CestData.Regime rg = regime.equals("physical") ? CestData.Regime.PHYSICAL_ONLY : CestData.Regime.MAIN;
         CestData data = new CestData(seed, N, rg);
@@ -98,6 +100,12 @@ public final class TransferBenchmark {
         CestTraining.train(m, data, EPOCHS, true, null);
         CestModelSerializer.save(m, new File("experiments/models/transfer_" + sp.label().replace("+", "_") + "_" + regime + "_seed" + seed + ".json"));
         Map<String, Double> r = regime.equals("physical") ? evalPhysical(m, data) : evalMain(m, data);
+        if (sp.zoom()) {                                           // V3b : mêmes poids, jetons non familiers anonymisés au test
+            m.cfg.unfamiliarAnon = true;
+            Map<String, Double> u = regime.equals("physical") ? evalPhysical(m, data) : evalMain(m, data);
+            m.cfg.unfamiliarAnon = false;
+            for (Map.Entry<String, Double> e : u.entrySet()) r.put("U_" + e.getKey(), e.getValue());
+        }
         r.put("train_seconds", (System.nanoTime() - t0) / 1e9);
         f.getParentFile().mkdirs();
         om.writeValue(f, r);
@@ -126,7 +134,7 @@ public final class TransferBenchmark {
         String regime = task.endsWith("physical") ? "physical" : "main";
         ExecutorService ex = Executors.newFixedThreadPool(8);
         List<Future<?>> fs = new ArrayList<>();
-        for (Spec sp : (z ? ZOOM : NEW)) for (long seed : SEEDS) fs.add(ex.submit(() -> runOne(sp, regime, seed)));
+        for (Spec sp : (task.startsWith("v") ? V3 : z ? ZOOM : NEW)) for (long seed : SEEDS) fs.add(ex.submit(() -> runOne(sp, regime, seed)));
         for (Future<?> f : fs) f.get();
         ex.shutdown();
     }

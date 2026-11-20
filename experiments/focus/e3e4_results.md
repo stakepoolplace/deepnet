@@ -6,7 +6,7 @@
 |---|---|
 | E3a retrouve le bon prototype parmi 10 (focale créée) | 1.00 (1.00–1.00) |
 | E3a baseline : moyenne des constituants | 1.00 (1.00–1.00) |
-| E3b porte ouverte ↔ jeu cohérent | 0.82 (0.76–0.89) |
+| E3b porte ouverte ↔ jeu cohérent | 1.00 (1.00–1.00) |
 | E3c validité structurelle (nœud + 4 arêtes) | 1.00 (1.00–1.00) |
 | diagnostic : cos(embedding de la focale créée, vrai prototype) | 0.98 (0.98–0.98) |
 | diagnostic : arêtes de similarité créées par la focale rappelée (moyenne) | 4.00 (4.00–4.01) |

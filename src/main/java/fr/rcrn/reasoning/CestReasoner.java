@@ -43,6 +43,8 @@ public final class CestReasoner {
         if (model.cfg.zoom) zb = new ZoomBinding(model, ontology, model.cfg.seed);
     }
 
+    public void setUnfamiliar(Set<String> tokens) { if (zb != null) zb.unfamiliar = tokens; }
+
     private Mat opVecOf(Concept c) {
         if (m.cfg.zoom && zc != null) { Mat v = zc.opVec(c.id); if (v != null) return v; }
         return nodeVec(c);
@@ -343,6 +345,10 @@ public final class CestReasoner {
                         values.put(res.id, sr.value());
                         if (cfg.factored) rho.put(res.id, relVec("RESULTAT"));
                         resultIds.add(res.id);
+                        if (cfg.recursive) {                              // V3a : le résultat reprend le rôle relationnel de l'accumulateur (focus) et les successeurs du modificateur consommé
+                            if (g.hasRelation(GOAL, aNode.id, RelationType.ABOUT)) g.relate(GOAL, res.id, RelationType.ABOUT);
+                            if (!bNode.id.equals(NULL_ID)) for (String x : g.sources(bNode.id, RelationType.AFTER)) if (!x.equals(res.id)) g.relate(x, res.id, RelationType.AFTER);
+                        }
                         if (op == Operation.CONV) {                       // le résultat prend la place de l'opérande converti dans la chaîne
                             for (String x : g.targets(aNode.id, RelationType.AFTER)) g.relate(res.id, x, RelationType.AFTER);
                             for (String s : g.sources(aNode.id, RelationType.AFTER)) if (!s.equals(res.id)) g.relate(s, res.id, RelationType.AFTER);
@@ -409,6 +415,7 @@ public final class CestReasoner {
             if (!g.targets(c.id, RelationType.AFTER).isEmpty() && !cons) pending++;
             if (isResult(c)) { results++; if (!cons) openResults++; }
         }
+        if (m.cfg.recursive) { openResults = 0; results = 0; }   // V3a : l'état de progression ne dépend pas de l'historique des résultats
         Mat summary = Mat.row(pending / 3.0, openResults / 3.0, results / 4.0);
         return Ops.add(content, m.summaryProj.forward(summary));
     }
@@ -439,7 +446,8 @@ public final class CestReasoner {
     }
 
     /** Dernier opérande « modificateur » consommé par la dérivation qui a produit ce nœud (le nœud lui-même s'il est un fait de base). */
-    private static String tipOf(Concept a, ConceptGraph g) {
+    private String tipOf(Concept a, ConceptGraph g) {
+        if (m.cfg.recursive) return a.id;                       // V3a : les successeurs sont rattachés à l'accumulateur lui-même
         if (isResult(a) && a.provenance.sources().size() >= 2) return a.provenance.sources().get(1);
         return a.id;
     }

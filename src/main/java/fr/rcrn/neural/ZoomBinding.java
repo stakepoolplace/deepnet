@@ -25,6 +25,8 @@ public final class ZoomBinding {
     private final CestModel m;
     private final Random rnd;
     private CestOntology ontology;
+    /** Jetons « peu familiers » : traités au TEST comme des jetons anonymisés (même traitement que la suppression d'identité à l'entraînement). */
+    public Set<String> unfamiliar = Set.of();
     private boolean train;
     private final Map<String, Mat> dropVec = new HashMap<>();
 
@@ -106,10 +108,12 @@ public final class ZoomBinding {
             Integer have = tok.get(name);
             if (have != null) return have;
             Mat e;
+            if (train && !name.startsWith("ABS_")) m.reasoningTokens.add(name);
+            boolean unfamiliarNow = !train && !name.startsWith("ABS_") && (unfamiliar.contains(name) || (m.cfg.unfamiliarAnon && !m.reasoningTokens.contains(name)));
             if (name.startsWith("ABS_")) e = m.absEmb.lookup(CestOntology.abstractionNames().indexOf(name));
-            else if (train && m.cfg.nameDropout > 0) {
+            else if ((train && m.cfg.nameDropout > 0) || unfamiliarNow) {
                 Mat dv = dropVec.get(name);
-                if (dv == null) { dv = rnd.nextDouble() < m.cfg.nameDropout ? random() : null; dropVec.put(name, dv == null ? new Mat(0, 0) : dv); }
+                if (dv == null) { dv = (!train || rnd.nextDouble() < m.cfg.nameDropout) ? random() : null; dropVec.put(name, dv == null ? new Mat(0, 0) : dv); }
                 e = (dv != null && dv.r != 0) ? dv : m.encoder.embed(name);
             } else e = m.encoder.embed(name);
             int n = fg.addNode(e, name);

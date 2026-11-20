@@ -18,13 +18,15 @@ public class CestConfig {
     /** Moteur de zoom (fr.rcrn.focus) : décisions lues sur des vecteurs focalisés ; nameDropout = probabilité d'anonymiser un jeton feuille par épisode (entraînement). */
     public boolean zoom = false, zoomEmergence = false, zoomMemory = false;
     public int zoomHops = 3;
+    /** V3a : raisonnement RÉCURSIF — le résultat réifié reprend le rôle relationnel de ce qu'il remplace (focus de l'objectif, successeurs dans la séquence) et l'état de progression ne dépend pas de l'historique. V3b : au TEST, les jetons jamais vus en raisonnement sont traités comme anonymisés. */
+    public boolean recursive = false, unfamiliarAnon = false;
     public double nameDropout = 0.0;
 
     public CestConfig copy() {
         CestConfig c = new CestConfig();
         c.variant = variant; c.d = d; c.heads = heads; c.hidden = hidden; c.maxSteps = maxSteps; c.constituents = constituents;
         c.routerCategories = routerCategories; c.memoryCapacity = memoryCapacity; c.stackDepth = stackDepth; c.skillCapacity = skillCapacity;
-        c.maxNodes = maxNodes; c.gateThreshold = gateThreshold; c.seed = seed; c.lr = lr; c.clipNorm = clipNorm; c.batchSize = batchSize; c.factored = factored; c.slotMask = slotMask; c.zoom = zoom; c.zoomEmergence = zoomEmergence; c.zoomMemory = zoomMemory; c.zoomHops = zoomHops; c.nameDropout = nameDropout;
+        c.maxNodes = maxNodes; c.gateThreshold = gateThreshold; c.seed = seed; c.lr = lr; c.clipNorm = clipNorm; c.batchSize = batchSize; c.factored = factored; c.slotMask = slotMask; c.zoom = zoom; c.zoomEmergence = zoomEmergence; c.zoomMemory = zoomMemory; c.zoomHops = zoomHops; c.recursive = recursive; c.unfamiliarAnon = unfamiliarAnon; c.nameDropout = nameDropout;
         return c;
     }
 }
