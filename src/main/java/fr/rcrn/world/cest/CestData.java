@@ -39,7 +39,7 @@ public final class CestData {
     }
 
     /** Régime d'entraînement : MAIN (tous les domaines) ou PHYSICAL_ONLY (quantités physiques seulement : transfert STRICT vers le temps). */
-    public enum Regime { MAIN, PHYSICAL_ONLY }
+    public enum Regime { MAIN, PHYSICAL_ONLY, PHYSICAL_ONLY_DISTRACTORS }
 
     public CestData(long seed, int n) { this(seed, n, Regime.MAIN); }
 
@@ -98,7 +98,7 @@ public final class CestData {
         // ------------------------------------------------------------------ TRAIN
         CestGenerator t = new CestGenerator(10_000 + seed);
         if (regime == Regime.MAIN) fill(train, t, n, taken, true);
-        else fillPhysicalOnly(train, t, n, taken);
+        else { fillPhysicalOnly(train, t, n, taken); if (regime == Regime.PHYSICAL_ONLY_DISTRACTORS) addModifierDistractors(train, t, n / 2, taken); }
         // ------------------------------------------------------------- VALIDATION
         CestGenerator v = new CestGenerator(20_000 + seed);
         if (regime == Regime.MAIN) fill(validation, v, Math.max(20, n / 10), taken, false);
@@ -111,7 +111,7 @@ public final class CestData {
         }
         // ---------------------------------------------------------------- exposition
         CestGenerator x = new CestGenerator(30_000 + seed);
-        if (regime == Regime.PHYSICAL_ONLY) {            // ancrage (composition des faits) des concepts temporels, sans aucune supervision de raisonnement
+        if (regime != Regime.MAIN) {            // ancrage (composition des faits) des concepts temporels, sans aucune supervision de raisonnement
             for (int i = 0; i < 60; i++) exposure.add(x.implicitTemp(CestGenerator.Surface.TRAIN, 1 + i % 2, false, i % 2 == 0));
             exposure.removeIf(e -> taken.contains(signature(e)));
             return;
@@ -156,5 +156,14 @@ public final class CestData {
         for (int i = 0; i < n; i++) { CestScenario s = g.implicitPhys(T); if (taken.contains(signature(s))) { i--; continue; } bases.add(s); add(out, CestSession.single(s), taken); }
         for (int i = 0; i < n / 2; i++) { CestScenario s = g.noCompute(T); if (taken.contains(signature(s))) { i--; continue; } add(out, CestSession.single(s), taken); }
         for (int i = 0; i < Math.min(n / 2, bases.size()); i++) { CestScenario c = g.control(bases.get(i)); if (taken.contains(signature(c))) continue; add(out, CestSession.single(c), taken); }
+    }
+
+    /** Amendement 6 : modificateurs distracteurs (même forme qu'un modificateur, hors chaîne) dans le corpus PHYSIQUE ; ajoutés, rien n'est retiré. */
+    private void addModifierDistractors(List<CestSession> out, CestGenerator g, int n, Set<String> taken) {
+        for (int i = 0; i < n; i++) {
+            CestScenario s = g.physWithModifierDistractor(CestGenerator.Surface.TRAIN, i % 2 == 0);
+            if (taken.contains(signature(s))) { i--; continue; }
+            add(out, CestSession.single(s), taken);
+        }
     }
 }

@@ -11,9 +11,12 @@ import java.util.*;
 /** Trace pas à pas d'un épisode de chaîne 2 (forçage par la trace de référence) : ce que le modèle choisit au 2e pas. */
 public final class Chain2Trace {
     public static void main(String[] args) throws Exception {
-        CestModel m = CestModelSerializer.load(new File("experiments/models/transfer_" + args[0] + "_physical_seed" + args[1] + ".json"));
-        CestData data = new CestData(Long.parseLong(args[1]), 500, CestData.Regime.PHYSICAL_ONLY);
-        List<CestScenario> s3 = TransferBenchmark.subsets(data).get("S3");
+        boolean mainRegime = args.length > 2 && args[2].equals("NESTED_MAIN");
+        CestModel m = CestModelSerializer.load(new File("experiments/models/transfer_" + args[0] + (mainRegime ? "_main" : "_physical") + "_seed" + args[1] + ".json"));
+        CestData data = new CestData(Long.parseLong(args[1]), 500, mainRegime ? CestData.Regime.MAIN : CestData.Regime.PHYSICAL_ONLY);
+        List<CestScenario> s3 = new ArrayList<>();
+        if (mainRegime) { for (CestSession ss : data.tests.get("IID")) if (ss.episodes.get(0).family.equals("NESTED")) s3.add(ss.episodes.get(0)); }
+        else s3 = TransferBenchmark.subsets(data).get(args.length > 2 ? args[2] : "S3");
         int shown = 0;
         for (CestScenario sc : s3) {
             if (shown++ >= 2) break;

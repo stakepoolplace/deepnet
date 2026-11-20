@@ -115,6 +115,28 @@ public final class CestGenerator {
         throw new IllegalStateException("implicitPhys : génération impossible");
     }
 
+    /** Calcul explicite ou implicite sur quantités AVEC un fait « modificateur » distracteur : même forme qu'un modificateur (mot de relation, valeur) mais SANS lien de séquence avec la chaîne. */
+    public CestScenario physWithModifierDistractor(Surface sf, boolean explicitWords) {
+        for (int attempt = 0; attempt < 1000; attempt++) {
+            try {
+                String subj = pick(new ArrayList<>(phys(sf).keySet()));
+                String unit = phys(sf).get(subj);
+                List<String> words = explicitWords ? List.of("OP_ADD", "OP_SUB") : List.of("REL_PLUS", "REL_MINUS", "TAKEN_AWAY", "ADDED_TO");
+                String word = pick(words);
+                Operation op = CestVocabulary.WORD_OP.get(word);
+                String subject = explicitWords ? CestVocabulary.EXPR : CestVocabulary.AJUST;
+                CestFact base = fact(subj, CestVocabulary.HAS_VALUE, TypedValue.quantity(rnd(3, 30), unit), null);
+                CestFact mod = fact(subject, word, TypedValue.quantity(rnd(1, 20), unit), null);
+                String dword = pick(words);
+                CestFact distractor = fact(subject, dword, TypedValue.quantity(rnd(1, 20), unit), null);   // même forme, hors chaîne
+                List<CestFact> dist = new ArrayList<>(physDistractors(sf, subj));
+                dist.add(distractor);
+                return chain(explicitWords ? "EXPLICIT" : "IMPLICIT_PHYS", pick(physDomains()), "GOAL_COMPUTE", base, List.of(mod), List.of(op), dist, true);
+            } catch (IncompatibleOperandsException e) { /* nouvel essai */ }
+        }
+        throw new IllegalStateException("physWithModifierDistractor : génération impossible");
+    }
+
     /** Calcul implicite temporel : « décollage à 11H, arriver 2H avant, trajet de 2H... ». */
     public CestScenario implicitTemp(Surface sf, int chainLen, boolean mixedOps, boolean useRelWords) {
         List<String> events = sf == Surface.TRAIN ? CestVocabulary.EVENTS_TRAIN : CestVocabulary.EVENTS_NEW;
@@ -312,4 +334,126 @@ public final class CestGenerator {
         }
         throw new IllegalStateException("convention : génération impossible");
     }
+
+    // =============================================================================================== protocole récursif (longueurs, distracteurs, branches)
+    public enum Dom { PHYS, TEMP_REL, TEMP_NATIVE }
+
+    /**
+     * Spécification d'une famille de chaînes : longueur de la chaîne PERTINENTE (celle de l'objectif), modificateurs distracteurs (même forme,
+     * sans lien de séquence), faits sans rapport, chaîne CONCURRENTE (autre base, longueur competingLen ; 0 = aucune), relations transversales,
+     * cycles de séquence entre faits distracteurs. Opérations ADD/SUB mélangées. Aucun traitement par longueur dans le modèle.
+     */
+    public record ChainSpec(Dom dom, int length, int distractorMods, int unrelatedFacts, int competingLen, int cross, boolean cyclic) {
+        public static ChainSpec clean(Dom dom, int length) { return new ChainSpec(dom, length, 0, 0, 0, 0, false); }
+    }
+
+    private String relWord(Dom dom, boolean sub) {
+        return switch (dom) {
+            case PHYS -> sub ? pick(List.of("REL_MINUS", "TAKEN_AWAY")) : pick(List.of("REL_PLUS", "ADDED_TO"));
+            case TEMP_REL -> sub ? "REL_MINUS" : "REL_PLUS";
+            case TEMP_NATIVE -> sub ? "BEFORE_BY" : "AFTER_BY";
+        };
+    }
+
+    public CestScenario chainFamily(ChainSpec sp) {
+        boolean temporal = sp.dom() != Dom.PHYS;
+        for (int attempt = 0; attempt < 20000; attempt++) {
+            try {
+                List<CestFact> logical = new ArrayList<>();
+                List<int[]> follows = new ArrayList<>();                       // sur indices logiques : {suivant, précédent}
+                List<String> roles = new ArrayList<>(CestVocabulary.ROLES_TRAIN);
+                List<String> events = new ArrayList<>(CestVocabulary.EVENTS_TRAIN);
+                List<String> subjects = new ArrayList<>(CestVocabulary.PHYS_TRAIN.keySet());
+                Collections.shuffle(events, r);
+                Collections.shuffle(subjects, r);
+                String goalSubject, unit = null, domain, goal;
+                CestFact base;
+                if (temporal) {
+                    goalSubject = events.get(0);
+                    base = fact(goalSubject, CestVocabulary.AT_TIME, TypedValue.clock(rnd(8, 16)), null);
+                    domain = "ORGANISER_VOYAGE"; goal = "GOAL_ARRIVAL_TIME";
+                } else {
+                    goalSubject = subjects.get(0);
+                    unit = CestVocabulary.PHYS_TRAIN.get(goalSubject);
+                    base = fact(goalSubject, CestVocabulary.HAS_VALUE, TypedValue.quantity(rnd(15, 30), unit), null);
+                    domain = pick(physDomains()); goal = "GOAL_COMPUTE";
+                }
+                logical.add(base);
+                List<Operation> ops = new ArrayList<>();
+                int prev = 0;
+                for (int i = 0; i < sp.length(); i++) {
+                    boolean sub = r.nextBoolean();
+                    ops.add(sub ? Operation.SUB : Operation.ADD);
+                    logical.add(modifier(sp.dom(), sub, unit, roles));
+                    follows.add(new int[] { logical.size() - 1, prev });
+                    prev = logical.size() - 1;
+                }
+                for (int i = 0; i < sp.distractorMods(); i++) logical.add(modifier(sp.dom(), r.nextBoolean(), unit, roles));       // hors chaîne
+                for (int i = 0; i < sp.unrelatedFacts(); i++) {
+                    if (temporal) logical.add(fact(events.get(1 + i % 2), CestVocabulary.AT_TIME, TypedValue.clock(rnd(0, 23)), null));
+                    else { String o = subjects.get(1 + i % (subjects.size() - 1)); logical.add(fact(o, CestVocabulary.HAS_VALUE, TypedValue.quantity(rnd(1, 30), CestVocabulary.PHYS_TRAIN.get(o)), null)); }
+                }
+                if (sp.competingLen() > 0) {                                        // autre chaîne, autre base, sans lien avec l'objectif
+                    CestFact b2;
+                    String u2 = null;
+                    if (temporal) b2 = fact(events.get(1), CestVocabulary.AT_TIME, TypedValue.clock(rnd(8, 16)), null);
+                    else { String o = subjects.get(1); u2 = CestVocabulary.PHYS_TRAIN.get(o); b2 = fact(o, CestVocabulary.HAS_VALUE, TypedValue.quantity(rnd(15, 30), u2), null); }
+                    logical.add(b2);
+                    int p2 = logical.size() - 1;
+                    for (int i = 0; i < sp.competingLen(); i++) {
+                        logical.add(modifier(sp.dom(), r.nextBoolean(), u2, roles));
+                        follows.add(new int[] { logical.size() - 1, p2 });
+                        p2 = logical.size() - 1;
+                    }
+                }
+                if (sp.cyclic()) {                                                  // deux modificateurs distracteurs qui se « suivent » mutuellement
+                    logical.add(modifier(sp.dom(), r.nextBoolean(), unit, roles));
+                    logical.add(modifier(sp.dom(), r.nextBoolean(), unit, roles));
+                    int a = logical.size() - 2, b = logical.size() - 1;
+                    follows.add(new int[] { a, b });
+                    follows.add(new int[] { b, a });
+                }
+                int n = logical.size();
+                List<int[]> crossL = new ArrayList<>();
+                for (int k = 0; k < sp.cross() && n >= 4; k++) {
+                    int i = r.nextInt(n), j = r.nextInt(n);
+                    if (i == j) continue;
+                    boolean consecutive = false;
+                    for (int[] f : follows) if ((f[0] == i && f[1] == j) || (f[0] == j && f[1] == i)) consecutive = true;
+                    if (!consecutive) crossL.add(new int[] { i, j });
+                }
+                Integer[] perm = new Integer[n];
+                for (int i = 0; i < n; i++) perm[i] = i;
+                Collections.shuffle(Arrays.asList(perm), r);
+                int[] pos = new int[n];
+                for (int p = 0; p < n; p++) pos[perm[p]] = p;
+                CestScenario s = new CestScenario("CHAIN", domain, goal, goalSubject);
+                for (int p = 0; p < n; p++) s.facts.add(logical.get(perm[p]));
+                for (int[] f : follows) s.follows.add(new int[] { pos[f[0]], pos[f[1]] });
+                for (int[] c : crossL) s.cross.add(new int[] { pos[c[0]], pos[c[1]] });
+                TypedValue acc = base.value;
+                int accRef = pos[0], k = 0;
+                for (int i = 0; i < sp.length(); i++) {
+                    TypedValue res = ArithmeticExecutor.execute(ops.get(i), acc, logical.get(1 + i).value);
+                    s.gold.add(new GoldStep("ARITHMETIC", ops.get(i), accRef, pos[1 + i], res));
+                    acc = res;
+                    accRef = GoldStep.resultRef(k++);
+                }
+                s.gold.add(new GoldStep("LOOKUP", Operation.NONE, accRef, GoldStep.NULL_REF, null));
+                s.answer = acc;
+                s.depth = sp.length();
+                return s;
+            } catch (IncompatibleOperandsException e) { /* nouvel essai */ }
+        }
+        throw new IllegalStateException("chainFamily : génération impossible " + sp);
+    }
+
+    private CestFact modifier(Dom dom, boolean sub, String unit, List<String> roles) {
+        String word = relWord(dom, sub);
+        if (dom == Dom.PHYS) return fact(CestVocabulary.AJUST, word, TypedValue.quantity(rnd(1, 5), unit), null);
+        return fact(pick(roles), word, TypedValue.duration(rnd(1, 2), "HEURES"), null);
+    }
+
+    /** Épisode de démonstration d'une session de convention avec une convention IMPOSÉE (condition « contenu modifié » de la mémoire). */
+    public CestScenario conventionDemo(Surface sf, boolean temporal, Operation conv) { return conventionEpisode(sf, temporal, conv, true); }
 }

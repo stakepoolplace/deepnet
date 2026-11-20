@@ -22,13 +22,15 @@ public class CestConfig {
     public boolean recursive = false, unfamiliarAnon = false;
     /** V4 : réécriture de graphe COMPLÈTE — les nœuds consommés quittent l'ensemble actif (ils restent dans le graphe pour la provenance) ; le résultat est un fait ordinaire qui hérite des jetons de l'accumulateur ; aucun marqueur « résultat » n'est visible des décisions. */
     public boolean activeSet = false;
+    /** Canaux de la pensée réifiée (protocole récursif) : STRUCTURE = relations ABOUT/AFTER et jetons hérités par le résultat ; VECTEUR = embedding composé du résultat, projeté et injecté dans son vecteur de décision. */
+    public boolean resultStructure = true, resultVector = false;
     public double nameDropout = 0.0;
 
     public CestConfig copy() {
         CestConfig c = new CestConfig();
         c.variant = variant; c.d = d; c.heads = heads; c.hidden = hidden; c.maxSteps = maxSteps; c.constituents = constituents;
         c.routerCategories = routerCategories; c.memoryCapacity = memoryCapacity; c.stackDepth = stackDepth; c.skillCapacity = skillCapacity;
-        c.maxNodes = maxNodes; c.gateThreshold = gateThreshold; c.seed = seed; c.lr = lr; c.clipNorm = clipNorm; c.batchSize = batchSize; c.factored = factored; c.slotMask = slotMask; c.zoom = zoom; c.zoomEmergence = zoomEmergence; c.zoomMemory = zoomMemory; c.zoomHops = zoomHops; c.recursive = recursive; c.unfamiliarAnon = unfamiliarAnon; c.activeSet = activeSet; c.nameDropout = nameDropout;
+        c.maxNodes = maxNodes; c.gateThreshold = gateThreshold; c.seed = seed; c.lr = lr; c.clipNorm = clipNorm; c.batchSize = batchSize; c.factored = factored; c.slotMask = slotMask; c.zoom = zoom; c.zoomEmergence = zoomEmergence; c.zoomMemory = zoomMemory; c.zoomHops = zoomHops; c.recursive = recursive; c.unfamiliarAnon = unfamiliarAnon; c.activeSet = activeSet; c.resultStructure = resultStructure; c.resultVector = resultVector; c.nameDropout = nameDropout;
         return c;
     }
 }

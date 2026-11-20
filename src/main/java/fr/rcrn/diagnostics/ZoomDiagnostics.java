@@ -24,6 +24,7 @@ public final class ZoomDiagnostics {
     }
 
     public static void main(String[] args) throws Exception {
+        if (args.length > 0 && args[0].equals("families")) { families(); return; }
         StringBuilder md = new StringBuilder("# Diagnostic des échecs résiduels du moteur de zoom\n\n");
         // (1) structure : quelle décision de compétence échoue (indice de pas) et que prédit-on ?
         md.append("## 1. Décision de compétence sur S1 (physique seul) : précision par indice de pas\n\nS1 = 2 pas de référence : pas 1 = ARITHMETIC, pas 2 = LOOKUP.\n\n| modèle | graine | pas 1 | pas 2 | prédit au pas 1 | prédit au pas 2 |\n|---|---|---|---|---|---|\n");
@@ -70,7 +71,7 @@ public final class ZoomDiagnostics {
         }
         // (3) coût de l'anonymisation en régime principal : quelle famille perd ?
         md.append("\n## 3. Régime principal : réussite par famille (IID), Z0 (anonymisation 0,5) contre Z0-p0\n\n| modèle | graine | EXPLICIT | IMPLICIT_PHYS | IMPLICIT_TEMP | NESTED | NO_COMPUTE |\n|---|---|---|---|---|---|---|\n");
-        for (String lab : List.of("Z0", "Z0-p0")) for (long s : SEEDS) {
+        for (String lab : List.of("Z0", "Z0RW", "Z2RW")) for (long s : SEEDS) {
             File fm = new File("experiments/models/transfer_" + lab + "_main_seed" + s + ".json");
             if (!fm.exists()) continue;
             CestModel m = CestModelSerializer.load(fm);
@@ -90,6 +91,17 @@ public final class ZoomDiagnostics {
             for (int t = 0; t < 5; t++) if (st.byStep[t][0] > 0) md.append(String.format(Locale.ROOT, "| %s | %d | %d | %d | %.2f | %.2f | %.2f | %.2f |\n", lab, s, t + 1, st.byStep[t][0], st.stepAcc(t, 2), st.stepAcc(t, 3), st.stepAcc(t, 1), st.stepAcc(t, 4)));
         }
         Files.writeString(new File("experiments/focus/zoom_failure_diagnostic.md").toPath(), md.toString());
+        System.out.println(md);
+    }
+
+    static void families() throws Exception {
+        StringBuilder md = new StringBuilder("## IID du régime principal : réussite par famille\n\n| modèle | graine | EXPLICIT | IMPLICIT_PHYS | IMPLICIT_TEMP | NESTED | NO_COMPUTE |\n|---|---|---|---|---|---|---|\n");
+        for (String lab : List.of("Z0", "Z0RW", "Z2RW")) for (long s : SEEDS) {
+            File fm = new File("experiments/models/transfer_" + lab + "_main_seed" + s + ".json");
+            if (!fm.exists()) continue;
+            CestMetrics.Result r = CestMetrics.evaluate(CestModelSerializer.load(fm), new CestData(s, 500, CestData.Regime.MAIN).tests.get("IID"), true, false);
+            md.append(String.format(Locale.ROOT, "| %s | %d | %.2f | %.2f | %.2f | %.2f | %.2f |\n", lab, s, r.family("EXPLICIT"), r.family("IMPLICIT_PHYS"), r.family("IMPLICIT_TEMP"), r.family("NESTED"), r.family("NO_COMPUTE")));
+        }
         System.out.println(md);
     }
 }

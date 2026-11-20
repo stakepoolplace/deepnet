@@ -38,6 +38,22 @@ public final class ZoomBinding {
 
     public void setOntology(CestOntology o) { this.ontology = o; }
 
+    /** Interventions sur la PENSÉE RÉIFIÉE (nœuds résultat) à partir de l'étape fromStep : vecteur, structure, ou les deux. */
+    public enum Mode { NONE, VEC_ZERO, VEC_RANDOM, STRUCT_REMOVE, STRUCT_SWAP, BOTH }
+
+    public static final class Intervention {
+        public final Mode mode;
+        public final int fromStep;
+        public Intervention(Mode mode, int fromStep) { this.mode = mode; this.fromStep = fromStep; }
+        public boolean vector() { return mode == Mode.VEC_ZERO || mode == Mode.VEC_RANDOM || mode == Mode.BOTH; }
+        public boolean structure() { return mode == Mode.STRUCT_REMOVE || mode == Mode.STRUCT_SWAP || mode == Mode.BOTH; }
+    }
+
+    public Intervention intervention;
+    /** Faux : les focales mémorisées sont présentes dans le graphe mais SANS relation avec le reste (condition « relations modifiées »). */
+    public boolean memoryLinks = true;
+    private int curStep;
+
     public void beginEpisode(boolean train) { this.train = train; dropVec.clear(); }
 
     /** Un nœud est un résultat s'il a été produit par une compétence (provenance), PAS d'après son identifiant. */
@@ -61,6 +77,7 @@ public final class ZoomBinding {
         final Map<String, Mat> keyVec = new HashMap<>(), opVec = new HashMap<>();
         Mat baseRho, baseCtx;
         ZoomEngine.Setting ctxSetting;
+        final Set<Integer> resultNodes = new HashSet<>();
 
         Cycle(CestScenario sc, ConceptGraph g, List<Concept> order, List<CognitiveContext> memory) {
             fg = new FocusGraph(CestModel.focusSchema(), m.cfg.d);
@@ -86,13 +103,26 @@ public final class ZoomBinding {
                     fg.addEdge(gi, token(sc.goalSubject), CestModel.R_SLOT_SUBJ, 1);
                 } else if (id.equals("N0")) idx.put(id, fg.addNode(nullV, id));
                 else if (isResultNode(c)) {
-                    int n = fg.addNode(m.cfg.activeSet ? factV : resV, id);           // V4 : même vecteur que les faits
+                    boolean iv = intervention != null && intervention.mode != Mode.NONE && curStep >= intervention.fromStep;
+                    Mat nodeV = m.cfg.activeSet ? factV : resV;                       // V4 : même vecteur que les faits
+                    if (m.cfg.resultVector) {                                           // canal VECTEUR : l'embedding composé du résultat entre dans sa représentation de décision
+                        Mat kappa = c.embedding;
+                        if (iv && intervention.vector()) {
+                            if (intervention.mode == Mode.VEC_ZERO) kappa = new Mat(1, m.cfg.d);
+                            else { kappa = new Mat(1, m.cfg.d); Random rr = new Random(31L * id.hashCode() + 17); for (int q = 0; q < kappa.v.length; q++) kappa.v[q] = rr.nextGaussian(); }
+                        }
+                        nodeV = Ops.add(nodeV, Ops.mul(m.resultGate, m.resultProj.forward(kappa)));
+                    }
+                    int n = fg.addNode(nodeV, id);
                     idx.put(id, n);
-                    if (m.cfg.activeSet) {                                              // V4 : le résultat hérite des jetons de l'accumulateur qu'il remplace
+                    resultNodes.add(n);
+                    if (m.cfg.activeSet && m.cfg.resultStructure && !(iv && intervention.structure() && intervention.mode != Mode.STRUCT_SWAP && intervention.mode != Mode.BOTH)) {   // canal STRUCTURE : jetons de l'accumulateur remplacé
                         Concept src = c;
                         while (src != null && isResultNode(src) && src.provenance != null && !src.provenance.sources().isEmpty()) src = g.get(src.provenance.sources().get(0));
                         if (src != null && src.id.startsWith("F")) {
-                            CestFact f = sc.facts.get(Integer.parseInt(src.id.substring(1)));
+                            int fi = Integer.parseInt(src.id.substring(1));
+                            if (iv && (intervention.mode == Mode.STRUCT_SWAP || intervention.mode == Mode.BOTH)) fi = (fi + 1) % sc.facts.size();   // jetons d'un AUTRE fait
+                            CestFact f = sc.facts.get(fi);
                             fg.addEdge(n, token(f.subject), CestModel.R_SLOT_SUBJ, 1);
                             fg.addEdge(n, token(f.predicate), CestModel.R_SLOT_PRED, 1);
                             fg.addEdge(n, token(f.unitConcept), CestModel.R_SLOT_UNIT, 1);
@@ -105,16 +135,19 @@ public final class ZoomBinding {
             for (ConceptRelation r : g.relations()) {
                 Integer a = idx.get(r.source()), b = idx.get(r.target());
                 if (a == null || b == null || a.equals(b)) continue;
+                boolean touchesResult = resultNodes.contains(a) || resultNodes.contains(b);
+                boolean hide = touchesResult && intervention != null && intervention.structure() && curStep >= intervention.fromStep;
                 switch (r.type()) {
-                    case ABOUT -> fg.addEdge(a, b, CestModel.R_ABOUT, 1);
-                    case AFTER -> fg.addEdge(a, b, CestModel.R_AFTER, 1);
+                    case ABOUT -> { if (!hide) fg.addEdge(a, b, CestModel.R_ABOUT, 1); }
+                    case AFTER -> { if (!hide) fg.addEdge(a, b, CestModel.R_AFTER, 1); }
+                    case CAUSES -> fg.addEdge(a, b, CestModel.R_SIM, 1);         // relation transversale (bruit relationnel)
                     case DERIVED_FROM -> fg.addEdge(a, b, CestModel.R_DERIVED, 1);
                     default -> { }
                 }
             }
             if (memory != null) for (CognitiveContext mc : memory) {                 // focales mémorisées : nœuds ordinaires associés à l'objectif courant
                 int n = fg.addNode(mc.embedding, "mémoire");
-                fg.addEdge(n, goalIdx, CestModel.R_SIM, 1);
+                if (memoryLinks) fg.addEdge(n, goalIdx, CestModel.R_SIM, 1);
             }
             compute(order);
         }
@@ -195,5 +228,10 @@ public final class ZoomBinding {
         }
     }
 
-    public Cycle build(CestScenario sc, ConceptGraph g, List<Concept> order, List<CognitiveContext> memory) { return new Cycle(sc, g, order, memory); }
+    public Cycle build(CestScenario sc, ConceptGraph g, List<Concept> order, List<CognitiveContext> memory) { return build(sc, g, order, memory, 0); }
+
+    public Cycle build(CestScenario sc, ConceptGraph g, List<Concept> order, List<CognitiveContext> memory, int step) {
+        this.curStep = step;
+        return new Cycle(sc, g, order, memory);
+    }
 }

@@ -12,6 +12,8 @@ public final class CestScenario {
     public final List<CestFact> facts = new ArrayList<>();
     /** Arêtes de séquence : {suivant, précédent} (le fait « suivant » vient après le fait « précédent »). */
     public final List<int[]> follows = new ArrayList<>();
+    /** Relations TRANSVERSALES entre faits {i, j} : latérales, sans valeur de séquence ni lien avec l'objectif (bruit relationnel). */
+    public final List<int[]> cross = new ArrayList<>();
     public final List<GoldStep> gold = new ArrayList<>();
     /** Réponse attendue : valeur typée (calcul) ou, pour une recherche, indice du fait à désigner (answerFact >= 0). */
     public TypedValue answer;
