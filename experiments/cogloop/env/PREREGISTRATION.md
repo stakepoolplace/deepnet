@@ -101,3 +101,11 @@ Bras SECONDAIRE optionnel : `gemma4:e4b` (8 B, Q4, 9,6 Go) sur TEST seulement, n
 `/tmp/deepnet-heavy.lock` et jamais avec un autre JVM lourd, modèle libéré ensuite (`keep_alive` 0) ; exécuté seulement si le temps le permet, sinon « NON EXÉCUTÉ ».
 Bras optionnel « Transformer local (petit) » (`RN.transformer`, entraîné depuis zéro par imitation) : infrastructure implémentée (`LocalFormat`, `LocalTransformerClient`,
 `LocalTrainer`), NON ENTRAÎNÉ ni évalué à ce stade ; déclaré NON EXÉCUTÉ.
+
+### Amendement 2 (2026-11-21, avant l'évaluation de VAL_CAL et TEST par les bras LLM) — effectifs réduits, gemma4 retiré
+Motif, purement de calcul et non conditionné au résultat : le débit réel de la boucle d'évaluation est ≈ 30 s/épisode (jusqu'à 250 appels par épisode, jetons de prompt élevés), soit ≈ 5 fois
+plus lent que l'estimation de l'amendement 1 (10–20 s mesurés sur les épisodes de développement, qui s'arrêtaient tôt en STUCK). L'évaluation de 400 épisodes prendrait plusieurs heures.
+Transparence : au moment de cet amendement, 41 épisodes VAL_ID du bras (d) et 15 du bras (e) avaient été exécutés (0 succès, aucun épisode exclu) ; VAL_CAL et TEST n'avaient pas été exécutés.
+Nouveaux effectifs FIXES : VAL_ID = 30 (les 30 premières instances), VAL_CAL = 20, TEST = 40 (20 TAILLE + 20 FORME, premières instances du jeu, ordre alterné) ; 1 graine ; 2 bras ; au plus 250 appels/épisode.
+Les épisodes VAL_ID déjà exécutés au-delà de 30 sont conservés dans le journal et exclus des agrégats. Tout le reste de l'amendement 1 est inchangé.
+Bras `gemma4:e4b` : RETIRÉ (décision de l'utilisateur : trop lourd pour cette machine) ; déclaré NON EXÉCUTÉ.

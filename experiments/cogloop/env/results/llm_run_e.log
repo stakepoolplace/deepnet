@@ -1,0 +1,15 @@
+e_VAL_ID_qwen2.5_3b validation-0 success=false status=STUCK calls=22 rej=21 11s
+e_VAL_ID_qwen2.5_3b validation-1 success=false status=STUCK calls=23 rej=21 15s
+e_VAL_ID_qwen2.5_3b validation-2 success=false status=STUCK calls=22 rej=21 15s
+e_VAL_ID_qwen2.5_3b validation-3 success=false status=STUCK calls=22 rej=21 23s
+e_VAL_ID_qwen2.5_3b validation-4 success=false status=STUCK calls=23 rej=21 21s
+e_VAL_ID_qwen2.5_3b validation-5 success=false status=STUCK calls=22 rej=21 19s
+e_VAL_ID_qwen2.5_3b validation-6 success=false status=STUCK calls=23 rej=21 21s
+e_VAL_ID_qwen2.5_3b validation-7 success=false status=STUCK calls=23 rej=21 23s
+e_VAL_ID_qwen2.5_3b validation-8 success=false status=STUCK calls=23 rej=21 22s
+e_VAL_ID_qwen2.5_3b validation-9 success=false status=STUCK calls=23 rej=21 32s
+e_VAL_ID_qwen2.5_3b validation-10 success=false status=STUCK calls=23 rej=21 41s
+e_VAL_ID_qwen2.5_3b validation-11 success=false status=STUCK calls=23 rej=21 41s
+e_VAL_ID_qwen2.5_3b validation-12 success=false status=STUCK calls=23 rej=21 51s
+e_VAL_ID_qwen2.5_3b validation-13 success=false status=STUCK calls=23 rej=21 52s
+e_VAL_ID_qwen2.5_3b validation-14 success=false status=STUCK calls=23 rej=21 90s

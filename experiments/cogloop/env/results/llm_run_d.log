@@ -1,0 +1,7 @@
+d_VAL_ID_qwen2.5_3b validation-34 success=false status=STUCK calls=71 rej=59 53s
+d_VAL_ID_qwen2.5_3b validation-35 success=false status=STUCK calls=50 rej=41 40s
+d_VAL_ID_qwen2.5_3b validation-36 success=false status=FAILED calls=33 rej=22 28s
+d_VAL_ID_qwen2.5_3b validation-37 success=false status=FAILED calls=47 rej=32 45s
+d_VAL_ID_qwen2.5_3b validation-38 success=false status=FAILED calls=54 rej=41 85s
+d_VAL_ID_qwen2.5_3b validation-39 success=false status=FAILED calls=22 rej=10 45s
+d_VAL_ID_qwen2.5_3b validation-40 success=false status=STUCK calls=48 rej=42 140s
