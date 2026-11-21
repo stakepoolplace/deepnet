@@ -2,7 +2,7 @@
 
 Rédigé et commité AVANT toute évaluation comparée. État au moment de la rédaction : le code (`fr.rcrn.cogloop.state`),
 les tests JUnit et le harnais existent ; seuls des tests unitaires ont été exécutés (invariants, générateur, extracteurs
-sur lignes écrites à la main, et la cohérence oracle du générateur avec le bras STATE sur 6 épisodes). AUCUNE métrique
+sur lignes écrites à la main, et la cohérence oracle du générateur avec le bras STATE sur 2 épisodes, un par type de surface). AUCUNE métrique
 des bras de contrôle textuel n'a été calculée sur un jeu d'épisodes, aucune calibration n'a été lancée.
 
 ## 1. Question
