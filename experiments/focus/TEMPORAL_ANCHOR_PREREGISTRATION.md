@@ -14,3 +14,10 @@ Les effondrements temporels viennent d'un manque d'ancrage : le raisonnement n'e
 Lecture : P1 et P2 tenues → l'effondrement est un manque d'ancrage temporel (réparable par quelques épisodes supervisés) ; P1 non tenue → il reste des effondrements malgré l'ancrage : limite de l'architecture ou de l'optimisation. Un taux 9/10 ne se distingue pas de 8/10 à 10 graines : on conclut surtout sur P1 (nombre d'effondrements) et sur la nature des échecs restants.
 ## Limites
 Exploratoire ; 10 graines ; un seul volume d'ancrage (100 épisodes) ; mélange avec la recette DX (changement d'un facteur à la fois : l'effet de l'exemption est déjà mesuré par DX) ; ne dit rien du transfert zéro-coup.
+
+## Résultats (DXT, 10 graines ; tableaux : RELATIONAL_RELIABILITY_RESULTS.md)
+- **P1 TENUE** : aucune graine ne s'effondre en TEMP_NATIVE (arrêt exact moyen G en TEMP_NATIVE ≥ 0,96 pour les 10 graines ; DX : 0,00 pour la graine 5). La graine 5, qui s'effondrait avec DX, est saine (S1 1,00 contre 0,31).
+- **P2 TENUE** : taux SS2 = **9/10** (Wilson 0,60–0,98), 10/10 sur la relation, l'arrêt et la non-régression (« G seul »). Premier bras à atteindre le critère ≥ 0,9. Différence avec DX (8/10) non significative à 10 graines.
+- **P3 TENUE** : NO_COMPUTE = 1,00 sur les 10 graines ; score G PHYS 1,00 ; score H moyen 0,99.
+- Seul échec : graine 9 sur H-4 (forte densité) en TEMP_NATIVE (score 0,91 sur la cellule, sous le seuil 0,70 pré-enregistré sur au moins une sous-cellule ; le modèle est sain sur tout le reste).
+- **Lecture** : l'effondrement temporel est, dans ces données, un manque d'ancrage (H-T soutenue) : 100 épisodes temporels supervisés simples (longueurs 1–2, sans distracteur) suffisent à le supprimer sur 10/10 graines, alors que les familles G/H en TEMP (chaînes concurrentes, cycles, ruptures, densité) restent inédites dans ce domaine et sont réussies. Limites : ce n'est plus un transfert zéro-coup ; 10 graines ; un seul volume d'ancrage (100) ; une défaillance résiduelle de densité (H-4) à une graine.

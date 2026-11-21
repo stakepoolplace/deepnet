@@ -39,3 +39,9 @@ Monde synthétique ; 10 graines (8/10 et 9/10 ne se distinguent pas) ; la robust
 2. Évaluer la robustesse de F2 et C′ ; et 20 graines pour distinguer 8/10 de 9/10.
 3. Traiter les échecs préexistants des tests RCRN de base.
 4. L'agent de simulation multi-trajectoires (branche sim-multi-trajectory, experiments/sim/REPORT.md) n'a pas démontré d'avantage : benchmark plafonné ; à reprendre sur un benchmark plus difficile.
+
+## 8. Addendum (2026-11-21) : diagnostic des échecs de D et bras DXT
+- Les graines 5 et 6 de D échouent sur NO_COMPUTE parce que l'anonymisation (50 %) des jetons GOAL_* et des prédicats HAS_ID / ARRIVES_AT (même abstraction d'ontologie) supprime l'information qui sépare les deux objectifs de recherche ; l'exempter (bras DX, `dropoutExemptGoalPred`) donne NO_COMPUTE = 1,00 sur 10/10 graines (NO_COMPUTE_DIAGNOSIS_PREREGISTRATION.md).
+- Les défaillances restantes étaient des effondrements du transfert physique → temporel (une composante structurelle par modèle ; l'anonymisation de jetons temporels au test ne change rien : TEMPORAL_COLLAPSE_ANALYSIS.md).
+- **Bras DXT (DX + 100 épisodes temporels supervisés remplaçant 100 sessions d'origine, budget identique) : 9/10 en SS2, 10/10 sur la relation et l'arrêt, aucun effondrement temporel, NO_COMPUTE 1,00** (TEMPORAL_ANCHOR_PREREGISTRATION.md, prédictions P1–P3 toutes tenues). Premier bras ≥ 0,9. Réserve : DXT n'est plus un transfert zéro-coup (il voit du raisonnement temporel supervisé) ; la généralisation aux structures concurrentes en TEMP reste inédite.
+- **Recette recommandée mise à jour** : `STRUCTURAL_TEMPORAL` avec `dropoutExemptGoalPred = true` quand un ancrage temporel supervisé est acceptable ; sinon `STRUCTURAL_CORPUS` (D) avec la défaillance NO_COMPUTE connue.
