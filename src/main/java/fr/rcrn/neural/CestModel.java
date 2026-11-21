@@ -63,6 +63,8 @@ public final class CestModel {
     public final Param relTask;
     /** JS : (jointStop) tête de compétence lisant les vecteurs de A et de B choisis ; null sinon. Créée en TOUT dernier. */
     public final Mlp jsSkill;
+    /** RB : liaison rôle / entité (cfg.roleBinding) ; null sinon. Créée en TOUT dernier (aucun tirage antérieur n'est modifié). */
+    public final RoleBinder roleBinder;
 
     public static RelationSchema focusSchema() {
         RelationSchema s = new RelationSchema();
@@ -124,6 +126,8 @@ public final class CestModel {
         relTask = ga ? ps.add(Param.normal("focus.relTask", 1, d, 0.5, rnd)) : null;
         // JS : paramètres de la sélection conjointe, créés à la toute fin et seulement si jointStop (n'altère pas les tirages des modèles existants)
         jsSkill = cfg.jointStop ? new Mlp(ps, "js.skill", 2 * d, h, d, rnd) : null;
+        if (cfg.roleBinding && !(cfg.zoom && cfg.goalAttention)) throw new IllegalArgumentException("roleBinding exige zoom et goalAttention");
+        roleBinder = cfg.roleBinding ? new RoleBinder(ps, d, cfg, rnd) : null;
     }
 
     public long parameterCount() { return ps.count(); }

@@ -33,12 +33,20 @@ public class CestConfig {
     public boolean reachCount = false;
     /** JS : sélection CONJOINTE NEXT/STOP — A sans compétence ; un seul pointeur B (nœud « rien » = STOP) sans compétence ni comptes globaux ; compétence déduite de B et masquée par arité. */
     public boolean jointStop = false;
+    /**
+     * RB (liaison rôle / entité) : voie STRUCTURE (mot de relation + indicateurs du graphe -> distribution sur roleSlots rôles latents) séparée de la voie CONTENU (sujet),
+     * liées par une mémoire clé-valeur temporaire dont le score biaise le pointeur A et dont la lecture est ajoutée au « pooled ». Exige zoom et goalAttention.
+     * roleRawTokens : la voie structure lit les embeddings BRUTS du prédicat et du jeton d'objectif (true) ou les vecteurs du graphe de zoom, anonymisables (false).
+     */
+    public boolean roleBinding = false, roleRawTokens = true;
+    public int roleSlots = 4, roleDim = 16;
+    public double roleEps = 0.01;
 
     public CestConfig copy() {
         CestConfig c = new CestConfig();
         c.variant = variant; c.d = d; c.heads = heads; c.hidden = hidden; c.maxSteps = maxSteps; c.constituents = constituents;
         c.routerCategories = routerCategories; c.memoryCapacity = memoryCapacity; c.stackDepth = stackDepth; c.skillCapacity = skillCapacity;
-        c.maxNodes = maxNodes; c.gateThreshold = gateThreshold; c.seed = seed; c.lr = lr; c.clipNorm = clipNorm; c.batchSize = batchSize; c.factored = factored; c.slotMask = slotMask; c.zoom = zoom; c.zoomEmergence = zoomEmergence; c.zoomMemory = zoomMemory; c.zoomHops = zoomHops; c.recursive = recursive; c.unfamiliarAnon = unfamiliarAnon; c.activeSet = activeSet; c.resultStructure = resultStructure; c.resultVector = resultVector; c.nameDropout = nameDropout; c.goalAttention = goalAttention; c.relEps = relEps; c.focusEps = focusEps; c.reachCount = reachCount; c.jointStop = jointStop;
+        c.maxNodes = maxNodes; c.gateThreshold = gateThreshold; c.seed = seed; c.lr = lr; c.clipNorm = clipNorm; c.batchSize = batchSize; c.factored = factored; c.slotMask = slotMask; c.zoom = zoom; c.zoomEmergence = zoomEmergence; c.zoomMemory = zoomMemory; c.zoomHops = zoomHops; c.recursive = recursive; c.unfamiliarAnon = unfamiliarAnon; c.activeSet = activeSet; c.resultStructure = resultStructure; c.resultVector = resultVector; c.nameDropout = nameDropout; c.goalAttention = goalAttention; c.relEps = relEps; c.focusEps = focusEps; c.reachCount = reachCount; c.jointStop = jointStop; c.roleBinding = roleBinding; c.roleRawTokens = roleRawTokens; c.roleSlots = roleSlots; c.roleDim = roleDim; c.roleEps = roleEps;
         return c;
     }
 }

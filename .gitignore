@@ -1,2 +1,4 @@
 /bin/
 /target/
+experiments/roles/models/
+experiments/roles/runs/
