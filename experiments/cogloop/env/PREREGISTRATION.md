@@ -1,0 +1,77 @@
+# Pré-enregistrement — MVP 0 « contrat et contrôles » (paquet `fr.rcrn.cogloop.env`)
+
+Date : 2026-11-21. Branche `cog-env` (worktree `/home/eric/git/deepnet-cog-env`). Ce document est commité AVANT toute évaluation de bras
+(calibration comprise). Aucun seuil n'est modifié après observation ; tout écart ultérieur sera un amendement daté, jamais une réécriture.
+Les essais de développement (graine de génération 9, jamais utilisée par les jeux : 24 instances × quelques tailles) ont servi uniquement à
+déboguer et à choisir la grille de calibration ci-dessous ; ils ne sont pas des résultats.
+
+## 1. Objet
+Définir le contrat (domaine, événements, actions, exécuteur, solveur, jeux, métriques) et construire les CONTRÔLES. Aucun mécanisme « cognitif » ici.
+Contexte (experiments/sim/REPORT.md) : un benchmark plafonné et une recherche exacte à budget égal aussi bonne ont déjà invalidé un mécanisme ;
+chaque mécanisme futur doit donc gagner sa place contre ces contrôles, sur des tailles où ils ne plafonnent pas.
+
+## 2. Domaine (résumé ; détails dans la Javadoc de `ExecState`)
+Tâches avec prérequis, 1–2 modes (durée, demande en ressources renouvelables), consommation de stock au démarrage et production à la
+terminaison ; interruptions : baisse temporaire de capacité (`RESOURCE_DOWN`), annulation (`TASK_CANCELLED`), retard (`TASK_DELAYED`) ;
+changements d'objectif (`GOAL_CHANGE` : ajout/retrait de buts, nouvelle échéance). Actions : `START(tâche, mode)`, `ABORT(tâche)`, `WAIT`.
+Le succès exige l'objectif final atteint avant l'échéance en vigueur, après le dernier événement planifié. L'exécuteur n'a pas de stratégie ;
+une action illégale est rejetée sans effet (compte comme violation). Énoncé agent : table des tâches (avec tâches inutiles, ordre et
+identifiants permutés), ressources, stocks, objectif, échéance. Il ne contient NI `required`, NI `chainIndex`, NI plan, NI distance au but.
+Information indirecte assumée : l'échéance vaut `ceil(T*(1+marge))` où T* est l'optimum rétrospectif (une borne, pas un plan).
+
+## 3. Jeux
+Graines : train 1001, validation 2002, test 3003. Signature structurelle (Weisfeiler–Lehman, invariante aux renommages ; échéances exclues),
+générés dans l'ordre train → validation → test avec rejet des signatures déjà vues. Identifiants/ressources/stocks : réservoirs disjoints par jeu.
+- TRAIN : 200 instances, 4–7 tâches nécessaires, formes CHAIN_FORK, LAYERED, DIAMOND.
+- VAL_ID : 60 instances, mêmes tailles, + forme INTREE (inédite au train).
+- VAL_CAL : 40 instances par taille de l'échelle {8,10,12,14,16,18} (n..n+1 tâches nécessaires), formes de VAL_ID. Sert à calibrer.
+- TEST : 100 instances à la taille calibrée (n..n+1) : moitié « TAILLE » (formes connues, plus grandes, structures inédites), moitié « FORME »
+  (LATTICE, SKIP : jamais vues). Distribution d'événements identique partout : profils NONE 10 %, INTERRUPT 30 %, GOAL 20 %, BOTH 40 %.
+Un oracle exact rétrospectif (connaissance complète du scénario) prouve la faisabilité et T* ; toute instance non prouvée est rejetée (biais
+vers des instances où la preuve est atteignable : limite documentée, budget d'oracle 3·10^6 évaluations).
+
+## 4. Bras
+(a) `RANDOM_VALID` : uniforme sur les actions légales (plancher structurel attendu ≈ 0 % dès ~8 tâches) ; `RANDOM_FOCUSED` : uniforme sur les START légaux
+de la fermeture de l'objectif + WAIT (référence aléatoire non plancher) ; 5 graines d'agent chacun.
+(b) `GREEDY_LOCAL` : tâche nécessaire démarrable la plus longue d'abord, mode faisable le plus court, sans anticipation.
+(c) `SEARCH_B<b>` : recherche exacte (DFS + bornes + mémoïsation) via l'exécuteur, budget TOTAL d'évaluations par épisode, replanification à chaque
+événement exogène, moitié du budget restant par planification, repli glouton si épuisé. Budgets : 100, 300, 1000, 5000 ; référence de calibration
+B_ref = 300 ; plafond en ligne `SEARCH_B300000` (informatif).
+(d)/(e) bras LLM : spécifiés dans un AMENDEMENT daté (section 9) avant leur évaluation. Tant que l'amendement n'est pas exécuté : NON EXÉCUTÉS.
+
+## 5. Métriques
+Succès (but atteint avant échéance, STUCK = échec), respect des contraintes (succès avec 0 action rejetée ; rejets moyens), coût (actions START+ABORT,
+WAIT, évaluations), ratio temps de fin / T* sur les succès, récupération après interruption (succès conditionnel aux épisodes avec ≥ 1 interruption),
+succès avec changement d'objectif, succès sans événement, transfert (TAILLE vs FORME), variance entre graines d'agent (écart-type des taux par graine)
+et entre blocs de 20 instances, intervalle de Wilson 95 % sur les épisodes.
+
+## 6. Calibration (VALIDATION uniquement, jamais le test)
+Grille : taille ∈ {8,10,12,14,16,18} × marge ∈ {0,05 ; 0,1 ; 0,2 ; 0,4 ; 0,8} ; 40 instances par taille (mêmes structures pour toutes les marges). Mesurer
+RANDOM_VALID, RANDOM_FOCUSED, GREEDY_LOCAL, SEARCH_B300. Une cellule est de niveau :
+- 1 si RANDOM_FOCUSED a au moins un succès ET au moins un échec, et GREEDY_LOCAL et SEARCH_B300 sont dans [5 %, 95 %] ;
+- 2 si seuls GREEDY_LOCAL et SEARCH_B300 sont dans [5 %, 95 %] (RANDOM_* alors déclarés « plancher ») ;
+- 3 sinon.
+Choix : le meilleur niveau atteint ; à niveau égal, la plus grande taille, puis la plus petite marge. Si aucune cellule de niveau 1–2 : calibration
+déclarée ÉCHOUÉE, la cellule la moins mauvaise (min du max des écarts à 50 % de GREEDY et SEARCH_B300) est utilisée et signalée. La taille et la marge
+choisies s'appliquent à tous les jeux (train, validation, test). Le test n'est PAS utilisé pour ajuster quoi que ce soit ; si les contrôles y
+plafonnent (0 % ou 100 %), cela sera rapporté tel quel.
+RANDOM_VALID est rapporté mais ne conditionne pas le choix (plancher à 0 % attendu dès 8 tâches).
+
+## 7. Hypothèses (non-directionnelles sur la valeur absolue)
+H1 exécuteur : 0 divergence entre l'exécuteur et le vérificateur indépendant (tests JUnit) ; les plans de l'oracle se rejouent à l'identique.
+H2 non-fuite : aucun mot interdit / ordre de solution dans les sorties agent (tests JUnit).
+H3 ordre des contrôles sur la cellule calibrée (VAL_CAL) : SEARCH_B5000 ≥ SEARCH_B300 ≥ GREEDY_LOCAL ≥ RANDOM_FOCUSED en taux de succès.
+H4 le budget compte : SEARCH_B100 < SEARCH_B1000 de façon visible (intervalles de Wilson disjoints) à la cellule calibrée.
+H5 interruptions : les contrôles réussissent moins avec interruption que sans (taux_interr < taux_plain), l'écart de SEARCH étant inférieur à celui de GREEDY.
+H6 transfert : les contrôles agnostiques à la structure n'ont pas d'écart TAILLE/FORME au-delà de leurs intervalles de Wilson.
+Critères de validité du MVP 0 : H1 et H2 satisfaites (bloquantes) ; calibration de niveau ≤ 2 ; sinon le MVP 0 est déclaré incomplet.
+Résultat honnête attendu possible : H3–H6 réfutées ; elles seront rapportées comme telles.
+
+## 8. Limites connues (déclarées d'avance)
+Oracle rétrospectif ≠ optimum en ligne (les événements sont inconnus à l'avance : SEARCH_B300000 donne le plafond en ligne, qui peut être < 100 %) ;
+restriction de l'espace d'actions de l'oracle (pas d'ABORT volontaire d'une tâche utile hors surcharge) validée contre une force brute complète sur
+petites instances seulement ; collision de hachage 64 bits de la mémoïsation négligée ; signature WL = invariant, pas un test d'isomorphisme ;
+échéance dérivée de T* ; tâches ≤ 18 nécessaires (ladder borné par le coût de l'oracle) ; un domaine d'ordonnancement ne prouve rien sur d'autres domaines.
+
+## 9. Amendements
+(à venir : bras LLM d/e avant évaluation)

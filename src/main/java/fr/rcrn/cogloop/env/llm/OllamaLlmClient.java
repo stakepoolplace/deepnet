@@ -33,7 +33,7 @@ public final class OllamaLlmClient implements LlmClient {
     }
     public static OllamaLlmClient fromEnvironment() {
         String b = System.getenv("COGLOOP_OLLAMA_URL"), m = System.getenv("COGLOOP_OLLAMA_MODEL");
-        return new OllamaLlmClient(b == null ? "http://localhost:11434" : b, m == null ? "gemma4:e4b" : m, 16384, 42, "10m");
+        return new OllamaLlmClient(b == null ? "http://localhost:11434" : b, m == null ? "qwen2.5:3b" : m, 16384, 42, "10m");
     }
     public void setLog(Path f) { this.logFile = f; }
     public void setContext(String c) { this.context = c; }
