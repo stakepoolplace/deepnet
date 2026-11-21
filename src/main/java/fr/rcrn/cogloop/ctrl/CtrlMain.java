@@ -65,6 +65,7 @@ public final class CtrlMain {
         List<Future<?>> fs = new ArrayList<>();
         for (int seed = s0; seed <= s1; seed++) for (Arm arm : arms) {
             final int sd = seed; final Arm ar = arm;
+            if (modelFile(ar, sd).exists()) { System.out.printf("[%s s%d] modele deja entraine (pilote) : reutilise%n", ar, sd); continue; }
             fs.add(ex.submit(() -> {
                 try {
                     long t = System.currentTimeMillis();
