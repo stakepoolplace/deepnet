@@ -68,3 +68,8 @@ Résultats négatifs rapportés tels quels, avec variance par graine et p exacts
 Utilité-but = proxy calculé (pas une mesure causale) ; régression à une étape (pas de crédit temporel) ; bruit injecté (pas naturel) ; une seule famille de sondes figée ;
 l'oracle est une borne heuristique (régression à noyau) pas un optimum ; les signaux utilisent l'état courant du modèle (non stationnaire) ; extrapolation aux tâches
 non ordonnancement non testée ; les ES peuvent sur-ajuster la méta-validation (c'est pourquoi le test est séparé).
+
+## Amendement 1 (2026-11-21, avant le test ; aucune donnee de test observee)
+Calibration et selection du scorer executees sur VALIDATION uniquement (results/calibration.md, scorer_selection.md, chosen.properties) : cellule K=96, N=600, bruit 0,30, jeu de traits A ;
+scorer MLP4 (4->4->1). Precisions d'implementation non specifiees plus haut : pente du glissement = pool de 400 instances (A) / 250 (B), echeance slack 0,5, blocs de 200 episodes x 30 pas de rejeu + 150 pas finaux,
+lot 24 + 48 references, Adam lr 0,01, tete 16 unites, cles dimension 8 ; sondes 4 etats/instance (~275 etats par famille). Le test (10 graines) sera lance une fois avec ces valeurs.
