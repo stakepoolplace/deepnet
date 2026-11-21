@@ -222,7 +222,7 @@ public class RelationalReliabilityTest {
         assertTrue(RelReport.fisher(3, 10, 2, 10) > 0.5);
         Set<String> labels = new HashSet<>();
         for (var e : RelBenchmark.ARMS.entrySet()) assertTrue(labels.add(e.getValue().label()));
-        assertEquals(10, RelBenchmark.ARMS.size());
+        assertEquals(11, RelBenchmark.ARMS.size());
         assertEquals(3, RelBenchmark.ARMS.get("B3").mult());
         assertTrue(RelBenchmark.ARMS.get("D").structural() && RelBenchmark.ARMS.get("E").structural() && !RelBenchmark.ARMS.get("C").structural());
         assertEquals(RelationalTraining.Mode.CONSISTENCY, RelBenchmark.ARMS.get("E").mode());
@@ -264,4 +264,27 @@ public class RelationalReliabilityTest {
     }
 
     private static double maxDiff(double[] a, double[] b) { double d = 0; for (int i = 0; i < a.length; i++) d = Math.max(d, Math.abs(a[i] - b[i])); return d; }
+
+    @Test
+    public void temporalAnchorSessionsAreDisjointDeterministicAndKeepTheBudget() {
+        Set<String> held = GoalGenerator.heldOutSignatures();
+        CestData data = new CestData(5, 500, CestData.Regime.PHYSICAL_ONLY);
+        for (long seed : new long[] { 1, 5, 10 }) {
+            List<CestSession> t = fr.rcrn.evaluation.CestTraining.temporalSessions(seed, 100), t2 = fr.rcrn.evaluation.CestTraining.temporalSessions(seed, 100);
+            assertEquals(100, t.size());
+            Set<String> seen = new HashSet<>();
+            for (int i = 0; i < t.size(); i++) {
+                CestScenario s = t.get(i).episodes.get(0);
+                assertEquals(GoalGenerator.signature(s), GoalGenerator.signature(t2.get(i).episodes.get(0)));
+                assertFalse(held.contains(GoalGenerator.signature(s)), "épisode temporel d'entraînement présent dans un jeu d'évaluation");
+                assertTrue(seen.add(GoalGenerator.signature(s)));
+                assertFalse(s.gold.isEmpty());
+                assertGoldConsistent(s);
+            }
+        }
+        List<CestSession> all = fr.rcrn.evaluation.CestTraining.sessionsFor(fr.rcrn.evaluation.CestTraining.Recipe.STRUCTURAL_TEMPORAL, data, 5);
+        assertEquals(1500, all.size(), "budget inchangé : 900 + 500 + 100");
+        assertEquals(1500, RelBenchmark.sessions(RelBenchmark.ARMS.get("DXT"), data, 5).size());
+        assertTrue(RelBenchmark.ARMS.get("DXT").exempt());
+    }
 }

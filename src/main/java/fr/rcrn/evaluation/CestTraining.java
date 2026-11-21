@@ -27,12 +27,24 @@ public final class CestTraining {
      * BASELINE = recette d'origine ; STRUCTURAL_CORPUS = 1000 sessions d'origine + 500 sessions à chaînes concurrentes (bras D) ;
      * SUPERVISED_AUGMENTATION = partenaires étiquetés (distracteurs, identifiants permutés, relation modifiée ; bras C') ; STRUCTURAL_AUGMENTED = les deux (bras F1).
      */
-    public enum Recipe { BASELINE, STRUCTURAL_CORPUS, SUPERVISED_AUGMENTATION, STRUCTURAL_AUGMENTED }
+    public enum Recipe { BASELINE, STRUCTURAL_CORPUS, SUPERVISED_AUGMENTATION, STRUCTURAL_AUGMENTED, STRUCTURAL_TEMPORAL }
 
-    public static boolean usesStructuralCorpus(Recipe r) { return r == Recipe.STRUCTURAL_CORPUS || r == Recipe.STRUCTURAL_AUGMENTED; }
+    public static boolean usesStructuralCorpus(Recipe r) { return r == Recipe.STRUCTURAL_CORPUS || r == Recipe.STRUCTURAL_AUGMENTED || r == Recipe.STRUCTURAL_TEMPORAL; }
 
     public static RelationalTraining.Mode partnerMode(Recipe r) {
         return r == Recipe.SUPERVISED_AUGMENTATION || r == Recipe.STRUCTURAL_AUGMENTED ? RelationalTraining.Mode.SUPERVISED_AUGMENTATION : RelationalTraining.Mode.NONE;
+    }
+
+    /** Sessions temporelles SUPERVISÉES (bras DXT) : chaînes temporelles de longueur 1 ou 2, mots natifs, graine propre, disjointes par signature de tous les jeux d'évaluation. */
+    public static List<CestSession> temporalSessions(long seed, int n) {
+        Set<String> taken = new HashSet<>(GoalGenerator.heldOutSignatures());
+        CestGenerator g = new CestGenerator(40_000L + seed);
+        List<CestSession> out = new ArrayList<>();
+        for (int i = 0; out.size() < n; i++) {
+            CestScenario sc = g.implicitTemp(CestGenerator.Surface.TRAIN, 1 + i % 2, false, false);
+            if (taken.add(GoalGenerator.signature(sc))) out.add(CestSession.single(sc));
+        }
+        return out;
     }
 
     /** Sessions d'entraînement d'une recette (déterministe pour (data, seed)). */
@@ -40,8 +52,10 @@ public final class CestTraining {
         List<CestSession> s = new ArrayList<>(data.train);
         if (!usesStructuralCorpus(r)) return s;
         Collections.shuffle(s, new Random(1000 + seed));
-        List<CestSession> out = new ArrayList<>(s.subList(0, 1000));
+        boolean temporal = r == Recipe.STRUCTURAL_TEMPORAL;
+        List<CestSession> out = new ArrayList<>(s.subList(0, temporal ? 900 : 1000));
         out.addAll(GoalGenerator.structuralSessions(seed, 500));
+        if (temporal) out.addAll(temporalSessions(seed, 100));
         return out;
     }
 

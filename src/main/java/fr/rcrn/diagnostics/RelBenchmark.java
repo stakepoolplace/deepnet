@@ -44,6 +44,7 @@ public final class RelBenchmark {
         // intégration (INTEGRATION_PREREGISTRATION.md) : F1 = corpus de D + augmentation supervisée ; F2 = corpus de D + liaison rôle/entité
         add("F1", "Z0RW-GA-F1", TransferBenchmark.SPEC_B, true, RelationalTraining.Mode.SUPERVISED_AUGMENTATION, 1);
         ARMS.put("DX", new Arm("DX", "Z0RW-GA-DX", relabel(TransferBenchmark.SPEC_B, "Z0RW-GA-DX"), true, RelationalTraining.Mode.NONE, 1, false, true));
+        ARMS.put("DXT", new Arm("DXT", "Z0RW-GA-DXT", relabel(TransferBenchmark.SPEC_B, "Z0RW-GA-DXT"), true, RelationalTraining.Mode.NONE, 1, false, true));
         ARMS.put("F2", new Arm("F2", "Z0RW-GA-F2", relabel(TransferBenchmark.SPEC_B, "Z0RW-GA-F2"), true, RelationalTraining.Mode.NONE, 1, true));
     }
     static void add(String key, String label, Spec base, boolean structural, RelationalTraining.Mode mode, int mult) { ARMS.put(key, new Arm(key, label, relabel(base, label), structural, mode, mult)); }
@@ -55,7 +56,9 @@ public final class RelBenchmark {
 
     /** Sessions d'entraînement d'un bras pour une graine (D, E : 1000 sessions d'origine tirées uniformément + 500 structurelles). */
     public static List<CestSession> sessions(Arm a, CestData data, long seed) {
-        return fr.rcrn.evaluation.CestTraining.sessionsFor(a.structural() ? fr.rcrn.evaluation.CestTraining.Recipe.STRUCTURAL_CORPUS : fr.rcrn.evaluation.CestTraining.Recipe.BASELINE, data, seed);
+        fr.rcrn.evaluation.CestTraining.Recipe r = a.key().equals("DXT") ? fr.rcrn.evaluation.CestTraining.Recipe.STRUCTURAL_TEMPORAL
+                : a.structural() ? fr.rcrn.evaluation.CestTraining.Recipe.STRUCTURAL_CORPUS : fr.rcrn.evaluation.CestTraining.Recipe.BASELINE;
+        return fr.rcrn.evaluation.CestTraining.sessionsFor(r, data, seed);
     }
 
     static void trainOne(Arm a, long seed) throws Exception {
