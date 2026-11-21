@@ -1,0 +1,37 @@
+tier 8 genere (40 instances, 9 s)
+  slack 0.05 : RV=0.00 RF=0.10 GR=0.80 SB300=0.90
+  slack 0.10 : RV=0.00 RF=0.16 GR=0.90 SB300=0.93
+  slack 0.20 : RV=0.00 RF=0.30 GR=0.95 SB300=0.95
+  slack 0.40 : RV=0.00 RF=0.59 GR=0.98 SB300=0.98
+  slack 0.80 : RV=0.00 RF=0.92 GR=0.98 SB300=0.98
+tier 10 genere (40 instances, 10 s)
+  slack 0.05 : RV=0.00 RF=0.07 GR=0.70 SB300=0.83
+  slack 0.10 : RV=0.00 RF=0.13 GR=0.80 SB300=0.88
+  slack 0.20 : RV=0.00 RF=0.23 GR=0.85 SB300=0.90
+  slack 0.40 : RV=0.00 RF=0.56 GR=0.90 SB300=0.93
+  slack 0.80 : RV=0.01 RF=0.92 GR=0.90 SB300=0.93
+tier 12 genere (40 instances, 12 s)
+  slack 0.05 : RV=0.00 RF=0.01 GR=0.73 SB300=0.83
+  slack 0.10 : RV=0.00 RF=0.05 GR=0.75 SB300=0.90
+  slack 0.20 : RV=0.00 RF=0.13 GR=0.85 SB300=0.95
+  slack 0.40 : RV=0.00 RF=0.46 GR=0.95 SB300=0.98
+  slack 0.80 : RV=0.00 RF=0.87 GR=0.98 SB300=0.98
+tier 14 genere (40 instances, 24 s)
+  slack 0.05 : RV=0.00 RF=0.01 GR=0.58 SB300=0.78
+  slack 0.10 : RV=0.00 RF=0.02 GR=0.68 SB300=0.85
+  slack 0.20 : RV=0.00 RF=0.08 GR=0.85 SB300=0.95
+  slack 0.40 : RV=0.00 RF=0.40 GR=0.98 SB300=1.00
+  slack 0.80 : RV=0.00 RF=0.83 GR=1.00 SB300=1.00
+tier 16 genere (40 instances, 49 s)
+  slack 0.05 : RV=0.00 RF=0.02 GR=0.65 SB300=0.80
+  slack 0.10 : RV=0.00 RF=0.05 GR=0.68 SB300=0.83
+  slack 0.20 : RV=0.00 RF=0.12 GR=0.90 SB300=0.85
+  slack 0.40 : RV=0.00 RF=0.45 GR=0.95 SB300=0.95
+  slack 0.80 : RV=0.02 RF=0.85 GR=0.98 SB300=0.95
+tier 18 genere (40 instances, 60 s)
+  slack 0.05 : RV=0.01 RF=0.03 GR=0.70 SB300=0.83
+  slack 0.10 : RV=0.01 RF=0.06 GR=0.78 SB300=0.85
+  slack 0.20 : RV=0.01 RF=0.10 GR=0.85 SB300=0.90
+  slack 0.40 : RV=0.02 RF=0.45 GR=0.93 SB300=0.90
+  slack 0.80 : RV=0.02 RF=0.88 GR=0.93 SB300=0.93
+CHOISI : testN=18 slack=0.05 level=1 
