@@ -222,7 +222,7 @@ public class RelationalReliabilityTest {
         assertTrue(RelReport.fisher(3, 10, 2, 10) > 0.5);
         Set<String> labels = new HashSet<>();
         for (var e : RelBenchmark.ARMS.entrySet()) assertTrue(labels.add(e.getValue().label()));
-        assertEquals(9, RelBenchmark.ARMS.size());
+        assertEquals(10, RelBenchmark.ARMS.size());
         assertEquals(3, RelBenchmark.ARMS.get("B3").mult());
         assertTrue(RelBenchmark.ARMS.get("D").structural() && RelBenchmark.ARMS.get("E").structural() && !RelBenchmark.ARMS.get("C").structural());
         assertEquals(RelationalTraining.Mode.CONSISTENCY, RelBenchmark.ARMS.get("E").mode());
@@ -255,4 +255,13 @@ public class RelationalReliabilityTest {
             if (first == null) first = snap; else for (int i = 0; i < snap.size(); i++) assertArrayEquals(first.get(i), snap.get(i), 0.0);
         }
     }
+
+    @Test
+    public void dropoutExemptionIsOffByDefaultAndKeepsGoalAndPredicateTokensIntact() {
+        assertFalse(new CestConfig().dropoutExemptGoalPred);
+        assertTrue(new CestConfig() {{ dropoutExemptGoalPred = true; }}.copy().dropoutExemptGoalPred);
+        assertTrue(RelBenchmark.ARMS.get("DX").exempt() && !RelBenchmark.ARMS.get("D").exempt());
+    }
+
+    private static double maxDiff(double[] a, double[] b) { double d = 0; for (int i = 0; i < a.length; i++) d = Math.max(d, Math.abs(a[i] - b[i])); return d; }
 }

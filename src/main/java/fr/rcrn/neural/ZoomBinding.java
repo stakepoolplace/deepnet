@@ -160,6 +160,7 @@ public final class ZoomBinding {
             if (train && !name.startsWith("ABS_")) m.reasoningTokens.add(name);
             boolean unfamiliarNow = !train && !name.startsWith("ABS_") && (unfamiliar.contains(name) || (m.cfg.unfamiliarAnon && !m.reasoningTokens.contains(name)));
             if (name.startsWith("ABS_")) e = m.absEmb.lookup(CestOntology.abstractionNames().indexOf(name));
+            else if (m.cfg.dropoutExemptGoalPred && train && (name.startsWith("GOAL_") || name.equals("HAS_ID") || name.equals("ARRIVES_AT"))) e = m.encoder.embed(name);   // DX : jamais anonymisés
             else if ((train && m.cfg.nameDropout > 0) || unfamiliarNow) {
                 Mat dv = dropVec.get(name);
                 if (dv == null) { dv = (!train || rnd.nextDouble() < m.cfg.nameDropout) ? random() : null; dropVec.put(name, dv == null ? new Mat(0, 0) : dv); }

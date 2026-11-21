@@ -23,7 +23,8 @@ public final class RelBenchmark {
     static final double LAMBDA = 1.0;
     static final int EPOCHS = TransferBenchmark.EPOCHS, N = TransferBenchmark.N;
 
-    public record Arm(String key, String label, Spec spec, boolean structural, RelationalTraining.Mode mode, int mult, boolean roles) {
+    public record Arm(String key, String label, Spec spec, boolean structural, RelationalTraining.Mode mode, int mult, boolean roles, boolean exempt) {
+        public Arm(String key, String label, Spec spec, boolean structural, RelationalTraining.Mode mode, int mult, boolean roles) { this(key, label, spec, structural, mode, mult, roles, false); }
         public Arm(String key, String label, Spec spec, boolean structural, RelationalTraining.Mode mode, int mult) { this(key, label, spec, structural, mode, mult, false); }
     }
 
@@ -42,6 +43,7 @@ public final class RelBenchmark {
         add("B3", "Z0RW-GA-B3", TransferBenchmark.SPEC_B, false, RelationalTraining.Mode.NONE, 3);
         // intégration (INTEGRATION_PREREGISTRATION.md) : F1 = corpus de D + augmentation supervisée ; F2 = corpus de D + liaison rôle/entité
         add("F1", "Z0RW-GA-F1", TransferBenchmark.SPEC_B, true, RelationalTraining.Mode.SUPERVISED_AUGMENTATION, 1);
+        ARMS.put("DX", new Arm("DX", "Z0RW-GA-DX", relabel(TransferBenchmark.SPEC_B, "Z0RW-GA-DX"), true, RelationalTraining.Mode.NONE, 1, false, true));
         ARMS.put("F2", new Arm("F2", "Z0RW-GA-F2", relabel(TransferBenchmark.SPEC_B, "Z0RW-GA-F2"), true, RelationalTraining.Mode.NONE, 1, true));
     }
     static void add(String key, String label, Spec base, boolean structural, RelationalTraining.Mode mode, int mult) { ARMS.put(key, new Arm(key, label, relabel(base, label), structural, mode, mult)); }
@@ -62,6 +64,7 @@ public final class RelBenchmark {
         long t0 = System.nanoTime();
         CestConfig cfg = TransferBenchmark.configOf(a.spec(), seed);
         if (a.roles()) cfg.roleBinding = true;
+        if (a.exempt()) cfg.dropoutExemptGoalPred = true;
         CestModel m = new CestModel(cfg);
         CestData data = new CestData(seed, N, CestData.Regime.PHYSICAL_ONLY);
         List<CestSession> ses = sessions(a, data, seed);
