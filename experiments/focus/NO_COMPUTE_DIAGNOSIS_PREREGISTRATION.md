@@ -16,3 +16,10 @@ Bras **DX** = bras D (même corpus, même budget, mêmes graines 1–10, dernier
 - P2 : le taux SS2 de DX ≥ 0,9 (≥ 9/10).
 - P3 (contrôle) : aucune dégradation de la relation/arrêt (score G ≥ 0,99, score H ≥ 0,97 en moyenne) ni de la robustesse aux identifiants inédits (inchangé car les noms d'entités restent anonymisés).
 Verdict : H-X est soutenue si P1 tient ; si P1 échoue (≥ 1 graine sous 0,90 pour NO_COMPUTE), H-X est réfutée comme cause suffisante. Limites : 10 graines ; un seul prédicat/objectif exempté ; ne teste pas les autres jetons de raisonnement (opérateurs REL_PLUS…, prédicats temporels).
+
+## Résultats (DX, 10 graines ; tableaux : RELATIONAL_RELIABILITY_RESULTS.md)
+- **P1 TENUE** : NO_COMPUTE.free = 1,00 pour les 10 graines de DX (D : 0,49 et 0,51 aux graines 5 et 6). **H-X est soutenue** : l'anonymisation des jetons d'objectif et de prédicat est une cause suffisante de la défaillance NO_COMPUTE de D ; l'exempter la supprime sur toutes les graines, y compris les deux défaillantes.
+- **P2 NON tenue** : taux SS2 de DX = 8/10 (≥ 9 attendu) ; G seul (relation, arrêt, non-régression) : 9/10 car une des deux graines défaillantes l'est sur un critère H.
+- **P3 NON tenue en moyenne** (score G 0,95, H 0,94 pour DX contre 1,00 et 1,00 pour D) à cause d'UNE graine : la graine 5 s'effondre en TEMP_NATIVE (arrêt exact 0,50 sur toutes les familles G, e2e G-1 TEMP effondré), alors qu'elle est parfaite en PHYS ; la graine 8 échoue seulement H-4 en TEMP_NATIVE (0,94 de score H mais sous 0,70 sur une cellule).
+- **Lecture** : on a déplacé la défaillance, pas supprimé toute la variabilité. Les échecs résiduels de tous les bras efficaces sont désormais des effondrements du TRANSFERT PHYSIQUE → TEMPOREL (DX graine 5 ; F2 graine 3 ; F1 graine 4), un seul modèle sur dix par bras, alors que la relation en PHYS est parfaite. Ce transfert est le point faible connu de l'entraînement en régime physique seul (S1 de A, graine 7, déjà à 0,11 dans les protocoles précédents).
+- Limites : exploratoire, 10 graines, un seul groupe de jetons exempté ; la cause de l'effondrement temporel n'est pas expliquée ici.
