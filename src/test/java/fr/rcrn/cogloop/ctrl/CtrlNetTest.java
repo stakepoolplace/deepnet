@@ -18,7 +18,7 @@ public class CtrlNetTest {
 
     private static double loss(CtrlNet net, List<Step> st) {
         Tape.reset();
-        Mat l = Trainer.episodeLoss(net, st, 0.3, null);
+        Mat l = Trainer.episodeLoss(net, st, 0.3, 0.5, null);
         return l.scalar();
     }
 
@@ -31,7 +31,7 @@ public class CtrlNetTest {
             List<Step> st = steps(arm);
             net.ps.zeroGrad();
             Tape.reset();
-            Mat l = Trainer.episodeLoss(net, st, 0.3, null);
+            Mat l = Trainer.episodeLoss(net, st, 0.3, 0.5, null);
             Tape.backward(l);
             Random pick = new Random(7);
             int checked = 0, nonzero = 0; double worst = 0;

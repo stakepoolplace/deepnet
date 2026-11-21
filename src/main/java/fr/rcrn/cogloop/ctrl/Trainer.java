@@ -13,21 +13,25 @@ public final class Trainer {
     public static final class Config {
         public int d = 32, hidden = 48, rounds = 8, slots = 4;
         public int epochs0 = 10, dagRounds = 2, epochsPerRound = 5, dagEpisodes = 120, batch = 4;
-        public double lr0 = 2e-3, lr1 = 1e-3, lambdaHypo = 0.3, clip = 1.0;
+        public double lr0 = 2e-3, lr1 = 1e-3, lambdaHypo = 0.3, clip = 1.0, mu = 0.0;
         public long labelBudget = 20_000;
+        /** MVP 2b : K=12 tours, non-vraisemblance mu=0,5, 8 epoques puis 3 tours DAgger de 100 episodes x 3 epoques. */
+        public static Config v2b() { Config c = new Config(); c.rounds = 12; c.mu = 0.5; c.epochs0 = 8; c.dagRounds = 3; c.dagEpisodes = 100; c.epochsPerRound = 3; return c; }
     }
 
     public static CtrlNet newNet(Arm arm, long seed, Config c) { return new CtrlNet(arm, seed, c.d, c.hidden, c.rounds, c.slots); }
 
     /** Une perte d'episode (moyenne sur les pas etiquetes) ; la retropropagation est faite par l'appelant. Retourne null si aucun pas. */
-    public static Mat episodeLoss(CtrlNet net, List<Step> steps, double lambdaHypo, double[] stats) {
+    public static Mat episodeLoss(CtrlNet net, List<Step> steps, double lambdaHypo, double[] stats) { return episodeLoss(net, steps, lambdaHypo, 0, stats); }
+
+    public static Mat episodeLoss(CtrlNet net, List<Step> steps, double lambdaHypo, double mu, double[] stats) {
         CtrlNet.Rec rec = null;
         Mat total = null; int k = 0;
         for (Step st : steps) {
             CtrlNet.Out o = net.forward(st, rec);
             rec = o.next;
             if (st.target == null) continue;
-            Mat l = net.stepLoss(o, st, lambdaHypo);
+            Mat l = net.stepLoss(o, st, lambdaHypo, mu);
             total = total == null ? l : Ops.add(total, l);
             k++;
             if (stats != null) {
@@ -69,7 +73,7 @@ public final class Trainer {
             int cnt = 0;
             for (int j = b; j < Math.min(order.size(), b + c.batch); j++) {
                 Tape.reset();
-                Mat l = episodeLoss(net, data.get(order.get(j)), c.lambdaHypo, st);
+                Mat l = episodeLoss(net, data.get(order.get(j)), c.lambdaHypo, c.mu, st);
                 if (l == null) continue;
                 lossSum += l.scalar(); lossN++; cnt++;
                 Tape.backward(l);

@@ -143,8 +143,25 @@ public final class CtrlNet {
     }
 
     /** Perte d'un pas : entropie croisee douce sur les actions + lambda * BCE de l'hypothese (cibles = executeur, entrainement seulement). */
-    public Mat stepLoss(Out o, Step st, double lambdaHypo) {
+    public Mat stepLoss(Out o, Step st, double lambdaHypo) { return stepLoss(o, st, lambdaHypo, 0); }
+
+    /**
+     * MVP 2b : + mu * terme de « non-vraisemblance » -mean(log(1 - p_j)) sur les actions START/ABORT BIEN FORMEES dont la cible est nulle
+     * (le solveur ne les veut pas) : penalise la masse de probabilite sur des demarrages/abandons non voulus (piétinement). Entrainement seulement.
+     */
+    public Mat stepLoss(Out o, Step st, double lambdaHypo, double mu) {
         Mat ce = Ops.softCrossEntropyRows(o.logits, new double[][] {st.target});
+        if (mu > 0) {
+            int L = st.logits(); double[] mk = new double[L]; int cnt = 0;
+            for (int j = 1; j < L; j++) if (st.valid[j] && st.target[j] == 0) { mk[j] = 1; cnt++; }
+            if (cnt > 0) {
+                Mat p = Ops.softmaxRows(o.logits);
+                Mat one = new Mat(1, L); Arrays.fill(one.v, 1.0);
+                Mat lq = Ops.logEps(Ops.sub(one, p), 1e-6);
+                Mat u = Ops.scale(Ops.sumAll(Ops.mul(lq, constRow(mk))), -1.0 / cnt);
+                ce = Ops.add(ce, Ops.scale(u, mu));
+            }
+        }
         if (lambdaHypo <= 0 || st.ready == null) return ce;
         Mat bce = Ops.bceLogits(Ops.reshape(o.hypo, 1, 2 * st.n), st.ready);
         return Ops.add(ce, Ops.scale(bce, lambdaHypo));

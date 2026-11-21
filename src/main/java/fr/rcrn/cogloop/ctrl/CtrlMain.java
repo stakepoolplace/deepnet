@@ -20,14 +20,16 @@ import java.util.function.Supplier;
  */
 public final class CtrlMain {
     static String tag = "";
-    static final Path OUT = Paths.get("experiments/cogloop/ctrl/results"), MODELS = Paths.get("experiments/cogloop/ctrl/models");
+    /** Version : -Dctrl.v=2b (MVP 2b) ; defaut = MVP 2. */
+    static final boolean V2B = "2b".equals(System.getProperty("ctrl.v"));
+    static final Path OUT = Paths.get("experiments/cogloop/ctrl/results"), MODELS = Paths.get(V2B ? "experiments/cogloop/ctrl/models_2b" : "experiments/cogloop/ctrl/models");
 
     static List<Arm> arms(String s) { return s.equals("ALL") ? List.of(Arm.values()) : Arrays.stream(s.split(",")).map(Arm::valueOf).toList(); }
 
     public static void main(String[] a) throws Exception {
         Files.createDirectories(OUT); Files.createDirectories(MODELS);
         String cmd = a[0]; List<Arm> arms = arms(a[1]); int s0 = Integer.parseInt(a[2]), s1 = Integer.parseInt(a[3]);
-        tag = "_s" + s0 + "-" + s1;
+        tag = (V2B ? "_2b" : "") + "_s" + s0 + "-" + s1;
         switch (cmd) {
             case "train" -> train(arms, s0, s1);
             case "eval" -> eval(arms, s0, s1);
@@ -36,12 +38,13 @@ public final class CtrlMain {
         }
     }
 
-    public static Trainer.Config config() { return new Trainer.Config(); }
+    public static Trainer.Config config() { return V2B ? Trainer.Config.v2b() : new Trainer.Config(); }
     public static File modelFile(Arm arm, int seed) { return MODELS.resolve(arm + "_s" + seed + ".bin").toFile(); }
 
     static void train(List<Arm> arms, int s0, int s1) throws Exception {
         long t0 = System.currentTimeMillis();
         Map<String, List<Instance>> sets = DataSets.all();
+        if (V2B) DataSets.addExtra2(sets);
         List<Instance> pool = DataSets.trainPool(sets);
         System.out.printf("jeux construits (%d s) : pool d'entrainement %d instances%n", (System.currentTimeMillis() - t0) / 1000, pool.size());
         Trainer.Config cfg = config();
@@ -65,7 +68,7 @@ public final class CtrlMain {
             fs.add(ex.submit(() -> {
                 try {
                     long t = System.currentTimeMillis();
-                    PrintStream log = new PrintStream(new FileOutputStream(OUT.resolve("train_" + ar + "_s" + sd + ".log").toFile()), true);
+                    PrintStream log = new PrintStream(new FileOutputStream(OUT.resolve("train" + (V2B ? "2b" : "") + "_" + ar + "_s" + sd + ".log").toFile()), true);
                     CtrlNet net = Trainer.train(ar, sd, expert.get(ar.useGoal), pool, cfg, log);
                     Trainer.save(net, modelFile(ar, sd));
                     log.printf("TERMINE en %d s%n", (System.currentTimeMillis() - t) / 1000);
@@ -92,7 +95,7 @@ public final class CtrlMain {
         Map<String, Supplier<Agent>> controls = new LinkedHashMap<>();
         controls.put("GREEDY_LOCAL", GreedyAgent::new);
         for (int b : new int[]{100, 300, 1000, 5000}) { final int bb = b; controls.put("SEARCH_B" + b, () -> new SearchAgent(bb)); }
-        for (String set : List.of("VAL_ID", "VAL_CAL", "TEST")) {
+        for (String set : (Boolean.getBoolean("ctrl.valonly") ? List.of("VAL_ID", "VAL_CAL") : List.of("VAL_ID", "VAL_CAL", "TEST"))) {
             List<Instance> inst = sets.get(set);
             for (var e : controls.entrySet()) {
                 List<Evaluation.Run> runs = Evaluation.run(inst, e.getValue(), 1, 3, Renderer.Paraphrases.TRAIN);
