@@ -29,8 +29,8 @@ public final class CtrlAnalysis {
             public void begin(Statement s, long seed) { st = s; sb = new StepBuilder(s, true); }
             public Action act(Observation obs) {
                 Step step = sb.build(Blind.of(obs));
-                double[] tg = out.size() >= Collector.MAX_STEPS ? null : Teacher.targets(st, obs.state(), sb, LABEL_BUDGET);
-                int idx = tg == null ? Collector.firstValid(step) : firstSupport(tg);
+                Teacher.Label lb = out.size() >= Collector.MAX_STEPS ? null : Teacher.labelOf(st, obs.state(), sb, LABEL_BUDGET);
+                int idx = lb == null ? Collector.firstValid(step) : lb.first();
                 Action act = sb.decode(idx);
                 sb.record(act);
                 out.add(new TraceStep(obs.time, obs.newTick, obs.events, obs.state(), idx));
@@ -83,13 +83,15 @@ public final class CtrlAnalysis {
             for (int k = 0; k < tr.size(); k += STRIDE) {
                 StateView v = tr.get(k).view();
                 List<String> g = new ArrayList<>(v.goal());
-                double[] tg = Teacher.targets(st, v, enc, LABEL_BUDGET);
-                if (tg == null) continue;
+                Teacher.Label lbg = Teacher.labelOf(st, v, enc, LABEL_BUDGET);
+                if (lbg == null) continue;
+                double[] tg = lbg.target();
                 String drop = null;
                 if (g.size() >= 2) for (String x : g) if (!v.isDone(x)) { drop = x; break; }
                 if (drop != null) {
                     List<String> g2 = new ArrayList<>(g); g2.remove(drop);
-                    double[] t2 = Teacher.targets(st, withGoal(v, g2), enc, LABEL_BUDGET);
+                    Teacher.Label l2 = Teacher.labelOf(st, withGoal(v, g2), enc, LABEL_BUDGET);
+                    double[] t2 = l2 == null ? null : l2.target();
                     if (t2 != null) out.add(new Pair(in, tr, k, "DROP", List.of(Event.goalChange(v.time(), List.of(), List.of(drop), -1)), tg, t2));
                 }
                 String add = null;
@@ -99,7 +101,8 @@ public final class CtrlAnalysis {
                 }
                 if (add != null) {
                     List<String> g2 = new ArrayList<>(g); g2.add(add);
-                    double[] t2 = Teacher.targets(st, withGoal(v, g2), enc, LABEL_BUDGET);
+                    Teacher.Label l3 = Teacher.labelOf(st, withGoal(v, g2), enc, LABEL_BUDGET);
+                    double[] t2 = l3 == null ? null : l3.target();
                     if (t2 != null) out.add(new Pair(in, tr, k, "ADD", List.of(Event.goalChange(v.time(), List.of(add), List.of(), -1)), tg, t2));
                 }
             }

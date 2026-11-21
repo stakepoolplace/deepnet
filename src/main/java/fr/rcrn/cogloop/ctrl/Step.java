@@ -17,6 +17,7 @@ public final class Step {
     public double[] target;             // distribution sur les logits (somme 1) ou null
     public double[] ready;              // 2n : l'executeur accepterait START(i,m) maintenant (cible de l'hypothese) ou null
     public boolean teacherFound;
+    public int expert = -1;             // premiere action executable du plan (collecte experte)
 
     public static final int NODE_F = 21, GLOBAL_F = 30;
 

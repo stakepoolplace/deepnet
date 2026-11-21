@@ -12,6 +12,27 @@ import java.util.*;
 public final class Teacher {
     private Teacher() {}
 
+    /** Etiquette : distribution cible et premiere action EXECUTABLE dans l'ordre du plan (ordre qui compte : abandon avant demarrage). */
+    public record Label(double[] target, int first) {}
+
+    private static Label make(ExecState cur, ExactSolver.Result r, Statement st, int time, StepBuilder enc, boolean[] valid) {
+        if (!r.found) return null;
+        List<Integer> idx = new ArrayList<>();
+        for (ExactSolver.Timed t : r.plan) {
+            if (t.time() != time) continue;
+            Action a = t.action();
+            // executable maintenant : un abandon l'est toujours ; un demarrage doit etre accepte par l'executeur (ordre du plan : les abandons precedent)
+            if (a.type() == ActionType.START && cur.startRejection(st.taskIndex(a.task()), a.mode()) != null) continue;
+            int j = enc.encode(a);
+            if (valid != null && !valid[j]) continue;
+            idx.add(j);
+        }
+        double[] tg = new double[1 + 3 * st.tasks().size()];
+        if (idx.isEmpty()) { tg[0] = 1; if (valid != null && !valid[0]) return null; return new Label(tg, 0); }
+        for (int j : idx) tg[j] += 1.0 / idx.size();
+        return new Label(tg, idx.get(0));
+    }
+
     public static void label(Statement st, StateView v, StepBuilder sb, Step step, long budget) {
         ExecState cur = ExecState.fromView(st, v);
         int n = st.tasks().size();
@@ -19,25 +40,16 @@ public final class Teacher {
         for (int i = 0; i < n; i++) for (int m = 0; m < st.tasks().get(i).modes().size(); m++) ready[2 * i + m] = cur.startRejection(i, m) == null ? 1 : 0;
         step.ready = ready;
         ExactSolver.Result r = ExactSolver.solveOnline(cur, budget);
-        step.teacherFound = r.found;
-        if (!r.found) { step.target = null; return; }
-        List<Integer> idx = new ArrayList<>();
-        for (ExactSolver.Timed t : r.plan) if (t.time() == v.time()) idx.add(sb.encode(t.action()));
-        double[] tg = new double[step.logits()];
-        if (idx.isEmpty()) tg[0] = 1;
-        else for (int j : idx) tg[j] += 1.0 / idx.size();
-        step.target = tg;
+        Label l = make(cur, r, st, v.time(), sb, step.valid);
+        step.teacherFound = l != null;
+        step.target = l == null ? null : l.target();
+        step.expert = l == null ? -1 : l.first();
     }
 
     /** Distribution cible depuis une vue (eventuellement contrefactuelle) ; null si le solveur ne trouve aucun plan. */
-    public static double[] targets(Statement st, StateView v, StepBuilder enc, long budget) {
-        ExactSolver.Result r = ExactSolver.solveOnline(ExecState.fromView(st, v), budget);
-        if (!r.found) return null;
-        double[] tg = new double[1 + 3 * st.tasks().size()];
-        List<Integer> idx = new ArrayList<>();
-        for (ExactSolver.Timed t : r.plan) if (t.time() == v.time()) idx.add(enc.encode(t.action()));
-        if (idx.isEmpty()) tg[0] = 1; else for (int j : idx) tg[j] += 1.0 / idx.size();
-        return tg;
+    public static Label labelOf(Statement st, StateView v, StepBuilder enc, long budget) {
+        ExecState cur = ExecState.fromView(st, v);
+        return make(cur, ExactSolver.solveOnline(cur, budget), st, v.time(), enc, null);
     }
 
     /** Premiere action de l'etiquette (deterministe) : sert de politique experte pour la collecte. */

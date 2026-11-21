@@ -22,7 +22,7 @@ public final class Collector {
                 if (out.size() >= MAX_STEPS) return Action.WAIT;
                 Teacher.label(st, obs.state(), sb, step, labelBudget);
                 out.add(step);
-                int idx = step.target == null ? firstValid(step) : Teacher.firstAction(step);
+                int idx = step.target == null ? firstValid(step) : step.expert;
                 Action act = sb.decode(idx);
                 sb.record(act);
                 return act;

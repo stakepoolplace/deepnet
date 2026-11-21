@@ -100,4 +100,9 @@ flock -w 43200 /tmp/deepnet-heavy.lock java -Xmx6g -XX:ActiveProcessorCount=3 -c
 flock -w 43200 /tmp/deepnet-heavy.lock java -Xmx6g -XX:ActiveProcessorCount=3 -cp "$CP" fr.rcrn.cogloop.ctrl.CtrlMain analyze ALL 1 5
 ```
 ## 10. Amendements
-(aucun)
+### Amendement 1 (2026-11-21) — correction d'un BUG d'étiquetage, avant tout résultat d'évaluation
+Un premier lancement d'entraînement (arrêté après 3 époques du bras FULL graine 1, journal supprimé, aucun modèle sauvegardé, aucune évaluation) a montré une perte moyenne de ≈ 161 : le solveur
+étiquetait comme cibles des actions simultanées du plan prises dans l'ordre des indices et non dans l'ordre du plan (un démarrage placé avant l'abandon qui le rend possible était rejeté par l'exécuteur, puis
+masqué par la mémoire des rejets, mais restait cible : masse sur une action masquée = perte ≈ 10^4, gradient écrasé par le clipping). Correction : la cible = actions du plan à l'instant courant EXÉCUTABLES maintenant
+(abandon toujours ; démarrage accepté par l'exécuteur — usage d'entraînement seulement), non masquées ; l'action de l'expert = la première de ces actions dans l'ORDRE DU PLAN ; WAIT si aucune. Aucun hyperparamètre,
+seuil ou critère n'est modifié ; l'entraînement est relancé de zéro. Vérifié sur 40 instances EXTRA : 0 cible sur action masquée (20/1251 avant).
