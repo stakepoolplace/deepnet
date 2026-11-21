@@ -17,7 +17,8 @@ public final class LlmSummary {
             List<Path> files = new ArrayList<>(); ds.forEach(files::add); Collections.sort(files);
             for (Path f : files) {
                 List<JsonNode> all = new ArrayList<>();
-                for (String l : Files.readAllLines(f)) all.add(m.readTree(l));
+                int limit = f.getFileName().toString().contains("_VAL_ID_") ? 30 : f.getFileName().toString().contains("_VAL_CAL_") ? 20 : 40; // effectifs de l'amendement 2
+                for (String l : Files.readAllLines(f)) { if (all.size() < limit) all.add(m.readTree(l)); }
                 Map<String, List<JsonNode>> groups = new LinkedHashMap<>(); groups.put("ALL", all);
                 if (f.getFileName().toString().contains("_TEST_")) {
                     groups.put("TAILLE", all.stream().filter(n -> !nov(n)).toList()); groups.put("FORME", all.stream().filter(LlmSummary::nov).toList());
