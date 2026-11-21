@@ -19,3 +19,5 @@
 [NO_GATE s?] R2.16 perte=0.2829 acc_pas=0.930 (430 s)
 [NO_GATE s?] R2.17 perte=0.2692 acc_pas=0.934 (464 s)
 [NO_GATE s?] R2.18 perte=0.2606 acc_pas=0.941 (502 s)
+[NO_GATE s?] R2.19 perte=0.2548 acc_pas=0.943 (541 s)
+TERMINE en 541 s
