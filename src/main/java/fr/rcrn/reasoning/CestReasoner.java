@@ -240,6 +240,12 @@ public final class CestReasoner {
             }
             Mat pooled = (cfg.zoom && cfg.goalAttention) ? goalPooled(order, gv) : pool(g, order, gv);   // GA : lecture focalisée depuis l'objectif, sans comptes globaux
             if (t == 0) firstPooled = pooled;   // GA : exposé pour les tests
+            Mat roleScores = null;                // RB : biais de la mémoire clé-valeur sur le pointeur A (null = option éteinte)
+            if (cfg.roleBinding) {
+                RoleBinder.Binding rb = roleBind(sc, g, order, maskA);
+                lastBinding = rb;
+                if (rb != null) { pooled = Ops.add(pooled, rb.pooledAdd); roleScores = lastRoleScoresAll; }
+            }
 
             // ------------------------------------------------------------- contexte actif (selon la variante)
             Mat zMix;
@@ -344,7 +350,7 @@ public final class CestReasoner {
 
             // ---------------------------------------------------------------------------- opérande A
             Mat qa = m.qA.forward(Ops.concatCols(List.of(zMix, gv, cfg.jointStop ? noSkill : skillEmb, pooled)));
-            ContextualAttention.Result ra = m.ptrA.forward(qa, Kall, pointerFeatures(g, order, null), zMix, gv, maskA, null, cfg.zoom ? zc.focusBias(GOAL, order, ZoomBinding.FOCUS) : null);
+            ContextualAttention.Result ra = m.ptrA.forward(qa, Kall, pointerFeatures(g, order, null), zMix, gv, maskA, null, cfg.zoom ? withRole(zc.focusBias(GOAL, order, ZoomBinding.FOCUS), roleScores) : null);
             String goldA = gold == null ? null : refId(gold.a, resultIds);
             int predA = argmaxMasked(ra.weights, maskA);
             if (train) losses.add(Ops.nll(ra.weights, indexOf(order, goldA)));
@@ -488,6 +494,56 @@ public final class CestReasoner {
         List<Mat> rows = new ArrayList<>();
         for (Concept c : nodes) rows.add(nodeVec(c));
         return Ops.concatRows(rows);
+    }
+
+    /** RB : dernière liaison calculée (diagnostic/tests ; jamais lue par le réseau) et identifiants des candidats correspondants. */
+    public RoleBinder.Binding lastBinding;
+    public List<String> lastBindingIds = new ArrayList<>();
+    private Mat lastRoleScoresAll;
+
+    private static Mat withRole(Mat bias, Mat role) { return role == null ? bias : Ops.add(bias, role); }
+
+    /** Fait « descripteur » d'un candidat : le fait lui-même, ou (résultat réifié, canal structure) le fait de l'accumulateur remplacé ; null sinon. */
+    private CestFact descriptorFact(CestScenario sc, ConceptGraph g, Concept c) {
+        if (c.id.startsWith("F")) return sc.facts.get(Integer.parseInt(c.id.substring(1)));
+        if (m.cfg.activeSet && m.cfg.resultStructure) {
+            Concept src = c;
+            while (src != null && isResult(src) && src.provenance != null && !src.provenance.sources().isEmpty()) src = g.get(src.provenance.sources().get(0));
+            if (src != null && src.id.startsWith("F")) return sc.facts.get(Integer.parseInt(src.id.substring(1)));
+        }
+        return null;
+    }
+
+    /**
+     * RB : liaison rôle / entité sur les candidats opérandes. La voie STRUCTURE reçoit le mot de relation (embedding brut, ou vecteur de zoom si roleRawTokens est faux)
+     * et 4 indicateurs observables ; la voie CONTENU reçoit le sujet (vecteur de zoom). Aucune affectation de rôle n'est lue nulle part.
+     * Remplit {@link #lastRoleScoresAll} ([1 x nk], zéros hors candidats) ; renvoie null s'il n'y a aucun candidat.
+     */
+    private RoleBinder.Binding roleBind(CestScenario sc, ConceptGraph g, List<Concept> order, boolean[] maskA) {
+        List<Integer> pos = new ArrayList<>();
+        for (int j = 0; j < order.size(); j++) if (maskA[j]) pos.add(j);
+        lastBindingIds = new ArrayList<>();
+        if (pos.isEmpty()) { lastRoleScoresAll = null; return null; }
+        double[][][] pf = pointerFeatures(g, order, null);
+        int k = pos.size();
+        Mat flags = new Mat(k, RoleBinder.NFLAGS);
+        List<Mat> preds = new ArrayList<>(), subjs = new ArrayList<>();
+        boolean raw = m.cfg.roleRawTokens;
+        for (int r = 0; r < k; r++) {
+            int j = pos.get(r);
+            Concept c = order.get(j);
+            lastBindingIds.add(c.id);
+            flags.v[r * 4] = pf[0][0][j]; flags.v[r * 4 + 1] = pf[1][0][j]; flags.v[r * 4 + 2] = pf[2][0][j]; flags.v[r * 4 + 3] = pf[5][0][j];
+            CestFact f = descriptorFact(sc, g, c);
+            if (f == null) { preds.add(m.encoder.embed("RESULTAT")); subjs.add(m.encoder.embed(CestVocabulary.NULL)); }
+            else { preds.add(raw ? m.encoder.embed(f.predicate) : zc.tokenVec(f.predicate)); subjs.add(zc.tokenVec(f.subject)); }
+        }
+        Mat goalTok = raw ? m.encoder.embed(sc.goalConcept) : zc.tokenVec(sc.goalConcept);
+        RoleBinder.Binding rb = m.roleBinder.bind(Ops.concatRows(preds), flags, Ops.concatRows(subjs), goalTok, zc.tokenVec(sc.goalSubject));
+        Mat sel = new Mat(k, order.size());
+        for (int r = 0; r < k; r++) sel.v[r * order.size() + pos.get(r)] = 1.0;
+        lastRoleScoresAll = Ops.matmul(rb.scores, sel);
+        return rb;
     }
 
     /** GA : dernier « pooled » du premier cycle de l'épisode courant (diagnostic/tests ; jamais lu par le réseau). */

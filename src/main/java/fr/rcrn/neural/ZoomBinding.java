@@ -201,6 +201,13 @@ public final class ZoomBinding {
             baseCtx = m.ctxAtt.forward(ctl, K, baseRho, null).out;
         }
 
+        /** Vecteur [1 x d] du jeton dans le graphe de zoom (anonymisé en entraînement selon nameDropout). Le jeton doit avoir été rencontré dans l'épisode. */
+        public Mat tokenVec(String name) {
+            Integer n = tok.get(name);
+            if (n == null) throw new IllegalStateException("jeton absent du graphe de zoom : " + name);
+            return Ops.sliceRows(fg.embeddings(), n, n + 1);
+        }
+
         public Mat keyVec(String id) { return keyVec.get(id); }
         public Mat opVec(String id) { return opVec.get(id); }
         /** Contexte actif = lecture focalisée depuis l'objectif (inclut les focales mémorisées présentes dans le graphe). */
