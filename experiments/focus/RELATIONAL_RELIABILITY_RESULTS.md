@@ -11,6 +11,8 @@ SS2 = (i) arrêt exact ≥ 0,80 poolé sur G-2a..G-9 dans chaque domaine, aucune
 | C | 10 | 3 | 0.30 (0.11–0.60) | 3 | 0.30 (0.11–0.60) | 1.00 ± 0.01 (0.98–1.00) | 0.98 ± 0.02 (0.92–1.00) | 1.00 |
 | D | 10 | 8 | 0.80 (0.49–0.94) | 8 | 0.80 (0.49–0.94) | 1.00 ± 0.00 (1.00–1.00) | 1.00 ± 0.01 (0.98–1.00) | 1.00 |
 | E | 10 | 5 | 0.50 (0.24–0.76) | 5 | 0.50 (0.24–0.76) | 1.00 ± 0.00 (1.00–1.00) | 0.99 ± 0.01 (0.98–1.00) | 1.00 |
+| Cp | 10 | 8 | 0.80 (0.49–0.94) | 9 | 0.90 (0.60–0.98) | 0.97 ± 0.09 (0.71–1.00) | 0.92 ± 0.18 (0.42–1.00) | 0.90 |
+| B3 | 10 | 0 | 0.00 (0.00–0.28) | 0 | 0.00 (0.00–0.28) | 0.02 ± 0.03 (0.00–0.09) | 0.08 ± 0.01 (0.07–0.12) | 1.00 |
 
 ## Détail par graine (score G = arrêt exact moyen G-2a..G-9 ; score H = arrêt exact moyen H-1..H-6 ; critères en échec)
 
@@ -41,7 +43,7 @@ SS2 = (i) arrêt exact ≥ 0,80 poolé sur G-2a..G-9 dans chaque domaine, aucune
 | C | 3 | 0.98 | 1.00 | 0.97 | oui | — |
 | C | 4 | 1.00 | 1.00 | 1.00 | oui | — |
 | C | 5 | 0.98 | 1.00 | 0.98 | non | NO_COMPUTE.free |
-| C | 6 | 1.00 | 1.00 | 1.00 | non | PHYS_IID.free, NO_COMPUTE.free |
+| C | 6 | 1.00 | 1.00 | 1.00 | non | NO_COMPUTE.free, PHYS_IID.free |
 | C | 7 | 0.75 | 0.98 | 0.92 | non | G-1 e2e PHYS, NO_COMPUTE.free, H-4 PHYS |
 | C | 8 | 1.00 | 1.00 | 0.99 | non | NO_COMPUTE.free |
 | C | 9 | 0.33 | 0.99 | 0.96 | non | G-1 e2e PHYS, G-1 e2e TEMP_NATIVE |
@@ -66,6 +68,26 @@ SS2 = (i) arrêt exact ≥ 0,80 poolé sur G-2a..G-9 dans chaque domaine, aucune
 | E | 8 | 0.98 | 1.00 | 0.98 | oui | — |
 | E | 9 | 0.99 | 1.00 | 0.99 | non | NO_COMPUTE.free |
 | E | 10 | 1.00 | 1.00 | 1.00 | oui | — |
+| Cp | 1 | 0.97 | 0.99 | 0.96 | oui | — |
+| Cp | 2 | 0.98 | 1.00 | 0.97 | oui | — |
+| Cp | 3 | 0.98 | 1.00 | 0.98 | oui | — |
+| Cp | 4 | 0.98 | 1.00 | 0.98 | oui | — |
+| Cp | 5 | 0.98 | 1.00 | 0.89 | non | H-3 PHYS, H-6 PHYS |
+| Cp | 6 | 1.00 | 1.00 | 1.00 | oui | — |
+| Cp | 7 | 0.99 | 1.00 | 1.00 | oui | — |
+| Cp | 8 | 0.79 | 0.71 | 0.42 | non | G-arrêt PHYS, G-5 <0,5 PHYS, G-8 <0,5 PHYS, G-arrêt TEMP_NATIVE, G-5 <0,5 TEMP_NATIVE, G-8 <0,5 TEMP_NATIVE, H-1 PHYS, H-2 PHYS, H-3 PHYS, H-4 PHYS, H-5 PHYS, H-6 PHYS, H-1 TEMP_NATIVE, H-2 TEMP_NATIVE, H-3 TEMP_NATIVE, H-4 TEMP_NATIVE, H-5 TEMP_NATIVE |
+| Cp | 9 | 1.00 | 1.00 | 1.00 | oui | — |
+| Cp | 10 | 1.00 | 1.00 | 1.00 | oui | — |
+| B3 | 1 | 0.11 | 0.06 | 0.08 | non | G-arrêt PHYS, G-2a <0,5 PHYS, G-2b <0,5 PHYS, G-3 <0,5 PHYS, G-4 <0,5 PHYS, G-5 <0,5 PHYS, G-7 <0,5 PHYS, G-8 <0,5 PHYS, G-9 <0,5 PHYS, G-arrêt TEMP_NATIVE, G-2b <0,5 TEMP_NATIVE, G-3 <0,5 TEMP_NATIVE, G-4 <0,5 TEMP_NATIVE, G-5 <0,5 TEMP_NATIVE, G-7 <0,5 TEMP_NATIVE, G-8 <0,5 TEMP_NATIVE, G-9 <0,5 TEMP_NATIVE, H-1 PHYS, H-2 PHYS, H-3 PHYS, H-4 PHYS, H-5 PHYS, H-6 PHYS, H-1 TEMP_NATIVE, H-2 TEMP_NATIVE, H-3 TEMP_NATIVE, H-4 TEMP_NATIVE, H-5 TEMP_NATIVE, H-6 TEMP_NATIVE |
+| B3 | 2 | 0.18 | 0.09 | 0.12 | non | G-arrêt PHYS, G-2a <0,5 PHYS, G-2b <0,5 PHYS, G-3 <0,5 PHYS, G-4 <0,5 PHYS, G-5 <0,5 PHYS, G-7 <0,5 PHYS, G-8 <0,5 PHYS, G-9 <0,5 PHYS, G-arrêt TEMP_NATIVE, G-2a <0,5 TEMP_NATIVE, G-2b <0,5 TEMP_NATIVE, G-3 <0,5 TEMP_NATIVE, G-4 <0,5 TEMP_NATIVE, G-5 <0,5 TEMP_NATIVE, G-7 <0,5 TEMP_NATIVE, G-8 <0,5 TEMP_NATIVE, G-9 <0,5 TEMP_NATIVE, H-1 PHYS, H-2 PHYS, H-3 PHYS, H-4 PHYS, H-5 PHYS, H-6 PHYS, H-1 TEMP_NATIVE, H-2 TEMP_NATIVE, H-3 TEMP_NATIVE, H-4 TEMP_NATIVE, H-5 TEMP_NATIVE, H-6 TEMP_NATIVE |
+| B3 | 3 | 0.06 | 0.00 | 0.08 | non | G-arrêt PHYS, G-2a <0,5 PHYS, G-2b <0,5 PHYS, G-3 <0,5 PHYS, G-4 <0,5 PHYS, G-5 <0,5 PHYS, G-7 <0,5 PHYS, G-8 <0,5 PHYS, G-9 <0,5 PHYS, G-arrêt TEMP_NATIVE, G-2a <0,5 TEMP_NATIVE, G-2b <0,5 TEMP_NATIVE, G-3 <0,5 TEMP_NATIVE, G-4 <0,5 TEMP_NATIVE, G-5 <0,5 TEMP_NATIVE, G-7 <0,5 TEMP_NATIVE, G-8 <0,5 TEMP_NATIVE, G-9 <0,5 TEMP_NATIVE, H-1 PHYS, H-2 PHYS, H-3 PHYS, H-4 PHYS, H-5 PHYS, H-6 PHYS, H-1 TEMP_NATIVE, H-2 TEMP_NATIVE, H-3 TEMP_NATIVE, H-4 TEMP_NATIVE, H-5 TEMP_NATIVE, H-6 TEMP_NATIVE |
+| B3 | 4 | 0.01 | 0.00 | 0.07 | non | G-arrêt PHYS, G-2a <0,5 PHYS, G-2b <0,5 PHYS, G-3 <0,5 PHYS, G-4 <0,5 PHYS, G-5 <0,5 PHYS, G-7 <0,5 PHYS, G-8 <0,5 PHYS, G-9 <0,5 PHYS, G-1 e2e PHYS, G-arrêt TEMP_NATIVE, G-2a <0,5 TEMP_NATIVE, G-2b <0,5 TEMP_NATIVE, G-3 <0,5 TEMP_NATIVE, G-4 <0,5 TEMP_NATIVE, G-5 <0,5 TEMP_NATIVE, G-7 <0,5 TEMP_NATIVE, G-8 <0,5 TEMP_NATIVE, G-9 <0,5 TEMP_NATIVE, G-1 e2e TEMP_NATIVE, H-1 PHYS, H-2 PHYS, H-3 PHYS, H-4 PHYS, H-5 PHYS, H-6 PHYS, H-1 TEMP_NATIVE, H-2 TEMP_NATIVE, H-3 TEMP_NATIVE, H-4 TEMP_NATIVE, H-5 TEMP_NATIVE, H-6 TEMP_NATIVE |
+| B3 | 5 | 0.06 | 0.00 | 0.08 | non | G-arrêt PHYS, G-2a <0,5 PHYS, G-2b <0,5 PHYS, G-3 <0,5 PHYS, G-4 <0,5 PHYS, G-5 <0,5 PHYS, G-7 <0,5 PHYS, G-8 <0,5 PHYS, G-9 <0,5 PHYS, G-arrêt TEMP_NATIVE, G-2a <0,5 TEMP_NATIVE, G-2b <0,5 TEMP_NATIVE, G-3 <0,5 TEMP_NATIVE, G-4 <0,5 TEMP_NATIVE, G-5 <0,5 TEMP_NATIVE, G-7 <0,5 TEMP_NATIVE, G-8 <0,5 TEMP_NATIVE, G-9 <0,5 TEMP_NATIVE, NO_COMPUTE.free, H-1 PHYS, H-2 PHYS, H-3 PHYS, H-4 PHYS, H-5 PHYS, H-6 PHYS, H-1 TEMP_NATIVE, H-2 TEMP_NATIVE, H-3 TEMP_NATIVE, H-4 TEMP_NATIVE, H-5 TEMP_NATIVE, H-6 TEMP_NATIVE |
+| B3 | 6 | 0.06 | 0.00 | 0.08 | non | G-arrêt PHYS, G-2a <0,5 PHYS, G-2b <0,5 PHYS, G-3 <0,5 PHYS, G-4 <0,5 PHYS, G-5 <0,5 PHYS, G-7 <0,5 PHYS, G-8 <0,5 PHYS, G-9 <0,5 PHYS, G-arrêt TEMP_NATIVE, G-2a <0,5 TEMP_NATIVE, G-2b <0,5 TEMP_NATIVE, G-3 <0,5 TEMP_NATIVE, G-4 <0,5 TEMP_NATIVE, G-5 <0,5 TEMP_NATIVE, G-7 <0,5 TEMP_NATIVE, G-8 <0,5 TEMP_NATIVE, G-9 <0,5 TEMP_NATIVE, H-1 PHYS, H-2 PHYS, H-3 PHYS, H-4 PHYS, H-5 PHYS, H-6 PHYS, H-1 TEMP_NATIVE, H-2 TEMP_NATIVE, H-3 TEMP_NATIVE, H-4 TEMP_NATIVE, H-5 TEMP_NATIVE, H-6 TEMP_NATIVE |
+| B3 | 7 | 0.03 | 0.00 | 0.07 | non | G-arrêt PHYS, G-2a <0,5 PHYS, G-2b <0,5 PHYS, G-3 <0,5 PHYS, G-4 <0,5 PHYS, G-5 <0,5 PHYS, G-7 <0,5 PHYS, G-8 <0,5 PHYS, G-9 <0,5 PHYS, G-1 e2e PHYS, G-arrêt TEMP_NATIVE, G-2a <0,5 TEMP_NATIVE, G-2b <0,5 TEMP_NATIVE, G-3 <0,5 TEMP_NATIVE, G-4 <0,5 TEMP_NATIVE, G-5 <0,5 TEMP_NATIVE, G-7 <0,5 TEMP_NATIVE, G-8 <0,5 TEMP_NATIVE, G-9 <0,5 TEMP_NATIVE, G-1 e2e TEMP_NATIVE, H-1 PHYS, H-2 PHYS, H-3 PHYS, H-4 PHYS, H-5 PHYS, H-6 PHYS, H-1 TEMP_NATIVE, H-2 TEMP_NATIVE, H-3 TEMP_NATIVE, H-4 TEMP_NATIVE, H-5 TEMP_NATIVE, H-6 TEMP_NATIVE |
+| B3 | 8 | 0.09 | 0.03 | 0.08 | non | G-arrêt PHYS, G-2a <0,5 PHYS, G-2b <0,5 PHYS, G-3 <0,5 PHYS, G-4 <0,5 PHYS, G-5 <0,5 PHYS, G-7 <0,5 PHYS, G-8 <0,5 PHYS, G-9 <0,5 PHYS, G-arrêt TEMP_NATIVE, G-2a <0,5 TEMP_NATIVE, G-2b <0,5 TEMP_NATIVE, G-3 <0,5 TEMP_NATIVE, G-4 <0,5 TEMP_NATIVE, G-5 <0,5 TEMP_NATIVE, G-7 <0,5 TEMP_NATIVE, G-8 <0,5 TEMP_NATIVE, G-9 <0,5 TEMP_NATIVE, H-1 PHYS, H-2 PHYS, H-3 PHYS, H-4 PHYS, H-5 PHYS, H-6 PHYS, H-1 TEMP_NATIVE, H-2 TEMP_NATIVE, H-3 TEMP_NATIVE, H-4 TEMP_NATIVE, H-5 TEMP_NATIVE, H-6 TEMP_NATIVE |
+| B3 | 9 | 0.06 | 0.00 | 0.08 | non | G-arrêt PHYS, G-2a <0,5 PHYS, G-2b <0,5 PHYS, G-3 <0,5 PHYS, G-4 <0,5 PHYS, G-5 <0,5 PHYS, G-7 <0,5 PHYS, G-8 <0,5 PHYS, G-9 <0,5 PHYS, G-arrêt TEMP_NATIVE, G-2a <0,5 TEMP_NATIVE, G-2b <0,5 TEMP_NATIVE, G-3 <0,5 TEMP_NATIVE, G-4 <0,5 TEMP_NATIVE, G-5 <0,5 TEMP_NATIVE, G-7 <0,5 TEMP_NATIVE, G-8 <0,5 TEMP_NATIVE, G-9 <0,5 TEMP_NATIVE, H-1 PHYS, H-2 PHYS, H-3 PHYS, H-4 PHYS, H-5 PHYS, H-6 PHYS, H-1 TEMP_NATIVE, H-2 TEMP_NATIVE, H-3 TEMP_NATIVE, H-4 TEMP_NATIVE, H-5 TEMP_NATIVE, H-6 TEMP_NATIVE |
+| B3 | 10 | 0.06 | 0.00 | 0.08 | non | G-arrêt PHYS, G-2a <0,5 PHYS, G-2b <0,5 PHYS, G-3 <0,5 PHYS, G-4 <0,5 PHYS, G-5 <0,5 PHYS, G-7 <0,5 PHYS, G-8 <0,5 PHYS, G-9 <0,5 PHYS, G-arrêt TEMP_NATIVE, G-2a <0,5 TEMP_NATIVE, G-2b <0,5 TEMP_NATIVE, G-3 <0,5 TEMP_NATIVE, G-4 <0,5 TEMP_NATIVE, G-5 <0,5 TEMP_NATIVE, G-7 <0,5 TEMP_NATIVE, G-8 <0,5 TEMP_NATIVE, G-9 <0,5 TEMP_NATIVE, H-1 PHYS, H-2 PHYS, H-3 PHYS, H-4 PHYS, H-5 PHYS, H-6 PHYS, H-1 TEMP_NATIVE, H-2 TEMP_NATIVE, H-3 TEMP_NATIVE, H-4 TEMP_NATIVE, H-5 TEMP_NATIVE, H-6 TEMP_NATIVE |
 
 ## Mesures séparées (moyennes sur toutes les graines du bras, STD ; PHYS / TEMP_NATIVE)
 
@@ -76,6 +98,8 @@ SS2 = (i) arrêt exact ≥ 0,80 poolé sur G-2a..G-9 dans chaque domaine, aucune
 | C | 0.00 / 0.00 | 0.00 / 0.00 | 1.00 / 1.00 | 0.93 / 0.96 | 0.83 / 0.91 | 0.95 / 1.00 | 1.00 / 1.00 |
 | D | 0.00 / 0.00 | 0.00 / 0.00 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 |
 | E | 0.00 / 0.00 | 0.00 / 0.00 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 |
+| Cp | 0.00 / 0.00 | 0.01 / 0.03 | 1.00 / 1.00 | 1.00 / 1.00 | 0.95 / 0.95 | 0.90 / 0.90 | 1.00 / 1.00 |
+| B3 | 0.00 / 0.00 | 0.65 / 0.96 | 0.99 / 1.00 | 0.89 / 0.91 | 0.41 / 0.41 | 0.00 / 0.00 | 0.00 / 0.01 |
 
 ## Généralisation récursive : e2e de G-1 par longueur (PHYS / TEMP_NATIVE, moyenne des graines)
 
@@ -86,6 +110,8 @@ SS2 = (i) arrêt exact ≥ 0,80 poolé sur G-2a..G-9 dans chaque domaine, aucune
 | C | 1.00 / 1.00 | 0.98 / 0.98 | 0.90 / 0.96 | 0.90 / 0.92 | 0.86 / 0.93 |
 | D | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 |
 | E | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 |
+| Cp | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 |
+| B3 | 1.00 / 1.00 | 0.91 / 0.93 | 0.86 / 0.88 | 0.86 / 0.87 | 0.83 / 0.85 |
 
 ## Comparaisons entre bras (test exact de Fisher bilatéral sur les graines SS2)
 
@@ -96,6 +122,8 @@ SS2 = (i) arrêt exact ≥ 0,80 poolé sur G-2a..G-9 dans chaque domaine, aucune
 | E contre B2 | 5/10 | 0/10 | 0.033 |
 | E contre C | 5/10 | 3/10 | 0.650 |
 | E contre D | 5/10 | 8/10 | 0.350 |
+| C contre B3 | 3/10 | 0/10 | 0.211 |
+| C contre Cp | 3/10 | 8/10 | 0.070 |
 | B2 contre A2 | 0/10 | 0/10 | 1.000 |
 
 ## Verdict des hypothèses pré-enregistrées
@@ -104,7 +132,8 @@ SS2 = (i) arrêt exact ≥ 0,80 poolé sur G-2a..G-9 dans chaque domaine, aucune
 - **H-R2** (D ≥ B2 + 0,3 et p < 0,05) : **SOUTENUE** [D 0.80, B2 0.00, p=0.001]
 - **H-R3** (E ≥ max(C, D), E ≥ 0,8, écart-type du score G ≤ 0,15) : **NON SOUTENUE** [E 0.50, C 0.30, D 0.80, écart-type 0.00]
 - **H-R4** (taux SS2 cohérent avec G seul, écart ≤ 0,2 pour C, D, E) : **SOUTENUE** [ C : G seul 0.30 / SS2 0.30 ; D : G seul 0.80 / SS2 0.80 ; E : G seul 0.50 / SS2 0.50 ; ]
-- **H-R6** (Spearman validation structurelle ↔ score H ≥ 0,7, toutes graines de tous les bras) : **SOUTENUE** [rho = 1.00, n = 50]
+- **H-R5** (attribution : C meilleur que B2×3 et C′ avec p < 0,05) : **NON SOUTENUE** [C 0.30, B2×3 0.00 (p=0.211), C′ 0.80 (p=0.070)]
+- **H-R6** (Spearman validation structurelle ↔ score H ≥ 0,7, toutes graines de tous les bras) : **SOUTENUE** [rho = 0.99, n = 70]
 
 ## Coût d'entraînement
 
@@ -115,6 +144,8 @@ SS2 = (i) arrêt exact ≥ 0,80 poolé sur G-2a..G-9 dans chaque domaine, aucune
 | C | 1500 | 24 | 1260 |
 | D | 1500 | 24 | 518 |
 | E | 1500 | 24 | 1767 |
+| Cp | 1500 | 24 | 1269 |
+| B3 | 1500 | 72 | 820 |
 
 ## Graines SS2 : robustesse (identifiants inédits, topologies inédites, contrefactuels)
 
@@ -136,3 +167,11 @@ SS2 = (i) arrêt exact ≥ 0,80 poolé sur G-2a..G-9 dans chaque domaine, aucune
 | E | 4 | (non évalué) |||||||
 | E | 8 | (non évalué) |||||||
 | E | 10 | (non évalué) |||||||
+| Cp | 1 | (non évalué) |||||||
+| Cp | 2 | (non évalué) |||||||
+| Cp | 3 | (non évalué) |||||||
+| Cp | 4 | (non évalué) |||||||
+| Cp | 6 | (non évalué) |||||||
+| Cp | 7 | (non évalué) |||||||
+| Cp | 9 | (non évalué) |||||||
+| Cp | 10 | (non évalué) |||||||
