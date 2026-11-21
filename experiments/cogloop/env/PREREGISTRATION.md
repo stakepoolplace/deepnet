@@ -74,4 +74,30 @@ petites instances seulement ; collision de hachage 64 bits de la mémoïsation n
 échéance dérivée de T* ; tâches ≤ 18 nécessaires (ladder borné par le coût de l'oracle) ; un domaine d'ordonnancement ne prouve rien sur d'autres domaines.
 
 ## 9. Amendements
-(à venir : bras LLM d/e avant évaluation)
+### Amendement 1 (2026-11-21) — bras (d) et (e) avec un LLM local réel ; pré-enregistré AVANT leur évaluation
+État au moment de l'amendement : calibration FAITE (cellule choisie : taille 18, marge 0,05, niveau 1 ; `results/calibration.csv`, `results/chosen.properties`) et
+contrôles (a)–(c) évalués (`results/controls_*.csv`). Les bras LLM n'ont été évalués sur AUCUN jeu de validation ni de test ; seuls 5 épisodes de
+développement par bras (graine de génération 9, jamais utilisée par les jeux) ont mesuré le débit et vérifié le harnais (`results/llm_timing_dev_*.csv`,
+`llm_logs/timing_dev_*`) : 10 épisodes, 0 succès (boucles d'actions rejetées) — observé, pas ajusté.
+
+Modèle principal : `qwen2.5:3b` via Ollama (3 B, Q4), nommé « qwen2.5:3b local (3 B, Q4) ». Aucune généralisation à d'autres LLM. Déterminisme : température 0,
+graine 42, `think=false`, `num_ctx` 16384, sortie contrainte par schéma JSON (verbe ∈ {START, ABORT, WAIT} ; tâche ∈ identifiants de l'ÉNONCÉ ; mode entier borné) ;
+la grammaire ne consulte jamais l'état ni la légalité : l'exécuteur reste le seul vérificateur. Réponse invalide (HTTP, JSON, champ manquant) = erreur de
+format comptée puis WAIT ; jamais corrigée. Journal intégral des prompts et réponses : `llm_logs/prompts_*.jsonl`.
+- (d) « LLM seul, objectif + contexte » : prompt = règles générales + énoncé en texte + les 12 dernières lignes d'événements (paraphrases d'entraînement) + temps courant ;
+  aucune mémoire ni état dérivé.
+- (e) « LLM avec mémoire et planification textuelles » : le modèle fabrique LUI-MÊME un plan textuel une seule fois (liste ordonnée tâche/mode, appel « PLAN » au début),
+  puis chaque décision reçoit la mémoire (journal de texte + extraction par motifs `TextMemory` : terminé, en cours, capacités, stocks, retards, objectif, échéance)
+  + le plan conservé tel quel + les lignes du tick. Aucun plan de référence ni solution dans aucun prompt (test `NonLeakTest`).
+Protocole de l'épisode inchangé : une action par appel ; plus de 20 rejets consécutifs = STUCK (échec) ; plafond de 250 appels par épisode (au-delà : WAIT sans appel,
+compté `cappedSteps`).
+Effectifs FIXÉS d'avance (débit mesuré ≈ 10–20 s/épisode sur 5+5 épisodes de développement) : VAL_ID 60, VAL_CAL 40 (taille calibrée), TEST 100 (50 TAILLE / 50 FORME, ordre du jeu), 1 graine
+(déterministe), soit 200 épisodes par bras ; au plus 250 appels × 400 épisodes = 100 000 appels ; durée estimée 1–3 h. Aucune sélection d'épisodes.
+Métriques : celles de la section 5 + appels, jetons de prompt/sortie, secondes, erreurs de format, motifs des rejets (hallucination d'actions = rejets
+PREREQ_MISSING/CAPACITY/STOCK/ALREADY_*), cohérence exécuteur/vérificateur, succès conditionnel aux interruptions/changements d'objectif (perte d'objectif).
+Hypothèses (non directionnelles a priori) : H7 les bras LLM n'atteignent pas GREEDY_LOCAL sur VAL_CAL/TEST ; H8 (e) ≥ (d) ; H9 le taux d'actions rejetées est non nul.
+Un résultat de 0 % sera rapporté comme tel (le plafond bas des bras LLM n'invalide pas le MVP 0 : la non-saturation exigée porte sur les contrôles (a)–(c)).
+Bras SECONDAIRE optionnel : `gemma4:e4b` (8 B, Q4, 9,6 Go) sur TEST seulement, n = 20 (10 TAILLE + 10 FORME), même protocole, UNIQUEMENT sous
+`/tmp/deepnet-heavy.lock` et jamais avec un autre JVM lourd, modèle libéré ensuite (`keep_alive` 0) ; exécuté seulement si le temps le permet, sinon « NON EXÉCUTÉ ».
+Bras optionnel « Transformer local (petit) » (`RN.transformer`, entraîné depuis zéro par imitation) : infrastructure implémentée (`LocalFormat`, `LocalTransformerClient`,
+`LocalTrainer`), NON ENTRAÎNÉ ni évalué à ce stade ; déclaré NON EXÉCUTÉ.

@@ -1,0 +1,11 @@
+arm;episode;success;status;steps;calls;seconds;promptTokens;evalTokens;parseErrors;rejected
+LLM_SEUL(qwen2.5_3b);validation-100;false;STUCK;55;54;21.3;84388;750;0;43
+LLM_SEUL(qwen2.5_3b);validation-101;false;FAILED;57;57;11.1;95701;600;0;29
+LLM_SEUL(qwen2.5_3b);validation-102;false;STUCK;36;35;12.6;54743;551;0;34
+LLM_SEUL(qwen2.5_3b);validation-103;false;STUCK;22;21;8.9;30076;322;0;21
+LLM_SEUL(qwen2.5_3b);validation-104;false;STUCK;40;39;15.5;58413;610;0;36
+LLM_MEMOIRE_PLAN(qwen2.5_3b);validation-100;false;STUCK;22;22;13.5;31576;936;0;21
+LLM_MEMOIRE_PLAN(qwen2.5_3b);validation-101;false;STUCK;22;22;13.7;33710;915;0;21
+LLM_MEMOIRE_PLAN(qwen2.5_3b);validation-102;false;STUCK;22;22;15.5;30993;978;0;21
+LLM_MEMOIRE_PLAN(qwen2.5_3b);validation-103;false;STUCK;23;23;8.9;32902;501;0;21
+LLM_MEMOIRE_PLAN(qwen2.5_3b);validation-104;false;STUCK;22;22;15.6;30733;936;0;21
