@@ -106,3 +106,9 @@ Un premier lancement d'entraînement (arrêté après 3 époques du bras FULL gr
 masqué par la mémoire des rejets, mais restait cible : masse sur une action masquée = perte ≈ 10^4, gradient écrasé par le clipping). Correction : la cible = actions du plan à l'instant courant EXÉCUTABLES maintenant
 (abandon toujours ; démarrage accepté par l'exécuteur — usage d'entraînement seulement), non masquées ; l'action de l'expert = la première de ces actions dans l'ORDRE DU PLAN ; WAIT si aucune. Aucun hyperparamètre,
 seuil ou critère n'est modifié ; l'entraînement est relancé de zéro. Vérifié sur 40 instances EXTRA : 0 cible sur action masquée (20/1251 avant).
+
+### Amendement 2 (2026-11-21) — robustesse du harnais, avant tout résultat TEST
+Entraînement des 15 modèles (graines 1–5) terminé ; l'évaluation a levé `limite de faits atteinte (4096)` (limite de ressources de CognitiveState) sur un épisode VAL_CAL où une politique boucle en rejets : le harnais s'arrêtait.
+Correction d'infrastructure : `CtrlAgent` attrape cette exception (intégrité prioritaire), consigne `resourceExhausted` et répond WAIT jusqu'à la fin (épisode = échec naturel par l'échéance). Aucun critère, seuil ni poids modifié ;
+les graines 1–5 sont réévaluées en entier. Transparence : les résultats VAL_ID et une partie de VAL_CAL des graines 1–5 avaient été imprimés avant ce plantage (VAL_ID : succès 0,47–0,80 selon bras/graine) ; ils ne guident aucune décision. L'extension graines 6–10
+(règle < 4 h tenue : 5 graines = 45 min d'entraînement) est lancée avec les classes d'avant l'amendement 2 (même poids/protocole : seul diffère le traitement de la limite de ressources à l'évaluation).

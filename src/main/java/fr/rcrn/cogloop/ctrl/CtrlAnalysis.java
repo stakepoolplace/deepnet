@@ -120,7 +120,7 @@ public final class CtrlAnalysis {
     public static void run(List<Arm> arms, int s0, int s1) throws Exception {
         Map<String, List<Instance>> sets = EvalMainSets.base();
         StringBuilder cf = new StringBuilder("jeu;reseau;type;n_exigeants;differe;acc_but;acc_but2;les_deux;n_controle;stable\n");
-        StringBuilder ret = new StringBuilder("jeu;agent;episodes_chgt_but;decisions_avant;decisions_apres;dejafait_avant;dejafait_apres;abandons_avant;abandons_apres;faits_perdus;chgts_but_vus;hyp_verifiees;hyp_refutees;gate_moyen;maj_contexte\n");
+        StringBuilder ret = new StringBuilder("jeu;agent;episodes_chgt_but;decisions_avant;decisions_apres;dejafait_avant;dejafait_apres;abandons_avant;abandons_apres;faits_perdus;chgts_but_vus;hyp_verifiees;hyp_refutees;gate_moyen;maj_contexte;limite_ressources\n");
         for (String set : List.of("VAL_CAL", "TEST")) {
             List<Instance> insts = sets.get(set);
             long t0 = System.currentTimeMillis();
@@ -162,8 +162,8 @@ public final class CtrlAnalysis {
         ret.append(retentionRow("TEST", "GREEDY_LOCAL", test, null, null)).append('\n');
         ret.append(retentionRow("TEST", "SEARCH_B300", test, null, null)).append('\n');
         for (int seed = s0; seed <= s1; seed++) for (Arm arm : arms) ret.append(retentionRow("TEST", arm + "_s" + seed, test, CtrlMain.loadNet(arm, seed), arm + "_s" + seed)).append('\n');
-        Files.writeString(CtrlMain.OUT.resolve("ctrl_cf.csv"), cf.toString());
-        Files.writeString(CtrlMain.OUT.resolve("ctrl_retention.csv"), ret.toString());
+        Files.writeString(CtrlMain.OUT.resolve("ctrl_cf" + CtrlMain.tag + ".csv"), cf.toString());
+        Files.writeString(CtrlMain.OUT.resolve("ctrl_retention" + CtrlMain.tag + ".csv"), ret.toString());
         cpuTiming(sets.get("TEST"), s0);
     }
     static double rate(int k, int n) { return n == 0 ? Double.NaN : (double) k / n; }
@@ -177,7 +177,7 @@ public final class CtrlAnalysis {
             EpisodeResult r = Episode.run(in.scenario, in.id, a, 1, Renderer.Paraphrases.TRAIN, 7001);
             int tc = Integer.MAX_VALUE;
             for (Event e : in.scenario.script) if (e.type == EventType.GOAL_CHANGE) tc = Math.min(tc, e.time);
-            double[] o = new double[12];
+            double[] o = new double[13];
             if (tc != Integer.MAX_VALUE) {
                 o[0] = 1;
                 for (EpisodeResult.LogEntry l : r.log()) {
@@ -194,10 +194,10 @@ public final class CtrlAnalysis {
             }
             return o;
         }));
-        double[] s = new double[12];
-        for (var f : fs) { double[] o = f.get(); for (int i = 0; i < 12; i++) s[i] += o[i]; }
+        double[] s = new double[13];
+        for (var f : fs) { double[] o = f.get(); for (int i = 0; i < 13; i++) s[i] += o[i]; }
         ex.shutdown();
-        return String.format(Locale.ROOT, "%s;%s;%.0f;%.0f;%.0f;%.0f;%.0f;%.0f;%.0f;%.0f;%.0f;%.0f;%.0f;%s;%.0f", set, name == null ? nm : name, s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7], s[8], s[9], s[10], "NA", s[11]);
+        return String.format(Locale.ROOT, "%s;%s;%.0f;%.0f;%.0f;%.0f;%.0f;%.0f;%.0f;%.0f;%.0f;%.0f;%.0f;%s;%.0f;%.0f", set, name == null ? nm : name, s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7], s[8], s[9], s[10], "NA", s[11], s[12]);
     }
 
     /** Temps CPU par episode (un seul fil) : reseau contre recherche ; 40 premieres instances du test. */
@@ -221,7 +221,7 @@ public final class CtrlAnalysis {
             }
             sb.append(String.format(Locale.ROOT, "%s;%d;%.2f;%.1f;%d%n", e.getKey(), l.size(), cpu / l.size(), ev / l.size(), ok));
         }
-        Files.writeString(CtrlMain.OUT.resolve("ctrl_cpu.csv"), sb.toString());
+        Files.writeString(CtrlMain.OUT.resolve("ctrl_cpu" + CtrlMain.tag + ".csv"), sb.toString());
         System.out.println(sb);
     }
 }

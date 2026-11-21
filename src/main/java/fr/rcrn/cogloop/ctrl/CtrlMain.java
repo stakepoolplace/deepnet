@@ -19,6 +19,7 @@ import java.util.function.Supplier;
  * A lancer sous : flock -w 43200 /tmp/deepnet-heavy.lock java -Xmx6g -XX:ActiveProcessorCount=3 ...
  */
 public final class CtrlMain {
+    static String tag = "";
     static final Path OUT = Paths.get("experiments/cogloop/ctrl/results"), MODELS = Paths.get("experiments/cogloop/ctrl/models");
 
     static List<Arm> arms(String s) { return s.equals("ALL") ? List.of(Arm.values()) : Arrays.stream(s.split(",")).map(Arm::valueOf).toList(); }
@@ -26,6 +27,7 @@ public final class CtrlMain {
     public static void main(String[] a) throws Exception {
         Files.createDirectories(OUT); Files.createDirectories(MODELS);
         String cmd = a[0]; List<Arm> arms = arms(a[1]); int s0 = Integer.parseInt(a[2]), s1 = Integer.parseInt(a[3]);
+        tag = "_s" + s0 + "-" + s1;
         switch (cmd) {
             case "train" -> train(arms, s0, s1);
             case "eval" -> eval(arms, s0, s1);
@@ -105,8 +107,8 @@ public final class CtrlMain {
                 System.out.printf("%s %-14s succes=%.3f [%.3f,%.3f] passes=%.0f rejets=%.2f contraintes=%.2f interr=%.3f but=%.3f%n", set, nm, g.rate(), g.lo(), g.hi(), g.meanEvals(), g.meanRejected(), g.constraintRate(), g.rateInterr(), g.rateGoal());
             }
         }
-        Files.writeString(OUT.resolve("ctrl_eval.csv"), csv.toString());
-        Files.writeString(OUT.resolve("ctrl_runs.csv"), raw.toString());
+        Files.writeString(OUT.resolve("ctrl_eval" + tag + ".csv"), csv.toString());
+        Files.writeString(OUT.resolve("ctrl_runs" + tag + ".csv"), raw.toString());
     }
 
     static void write(StringBuilder csv, StringBuilder raw, String set, String label, int seed, List<Evaluation.Run> runs, int seeds, double cpu) {

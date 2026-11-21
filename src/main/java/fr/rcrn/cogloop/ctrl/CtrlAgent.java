@@ -36,6 +36,7 @@ public final class CtrlAgent implements Agent {
     private Thought pending;
     private int passes, updates, verified, refuted, ctxSteps;
     private double gateSum; private long gateCount;
+    private boolean exhausted = false;
     private int lastIdx = -1, lastFactCount = 0, factsLost = 0;
     /** Hook optionnel (collecte DAgger) : appele avec le pas construit AVANT le choix ; peut imposer l'action. */
     public interface Chooser { int choose(Step step, double[] logits); }
@@ -48,13 +49,16 @@ public final class CtrlAgent implements Agent {
     @Override public String name() { return name; }
     @Override public void begin(Statement st, long seed) {
         sb = new StepBuilder(st, net.arm.useGoal);
-        rec = null; pending = null; passes = updates = verified = refuted = ctxSteps = 0; lastFactCount = 0; factsLost = 0; gateSum = 0; gateCount = 0;
+        rec = null; pending = null; exhausted = false; passes = updates = verified = refuted = ctxSteps = 0; lastFactCount = 0; factsLost = 0; gateSum = 0; gateCount = 0;
         CognitiveContext root = new CognitiveContext("ctx:root", new Mat(1, 1), List.of(), List.of(), "root", EpistemicStatus.GOAL, 1.0, 0);
         ledger = new ContextStack(root, net.slots + 1, 1_000_000);
     }
 
     @Override public Action act(Observation obs) {
-        Step st = sb.build(obs);
+        if (exhausted) return Action.WAIT;
+        Step st;
+        try { st = sb.build(obs); }
+        catch (IllegalStateException ex) { exhausted = true; return Action.WAIT; }   // limite de ressources de CognitiveState : l'integrite prime, l'episode se poursuit sans decision
         int fc = sb.bridge().state().factCount();
         if (fc < lastFactCount) factsLost++;
         lastFactCount = fc;
@@ -115,7 +119,7 @@ public final class CtrlAgent implements Agent {
     @Override public Map<String, Object> diagnostics() {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("passes", passes); m.put("contextUpdates", updates); m.put("hypothesesVerified", verified); m.put("hypothesesRefuted", refuted);
-        m.put("factsLost", factsLost); m.put("goalChanges", sb.bridge().goalChanges());
+        m.put("resourceExhausted", exhausted ? 1 : 0); m.put("factsLost", factsLost); m.put("goalChanges", sb.bridge().goalChanges());
         m.put("meanGate", gateCount == 0 ? Double.NaN : gateSum / gateCount); m.put("ledgerDepth", ledger.depth()); m.put("ledgerTransitions", ledger.transitions().size());
         return m;
     }
