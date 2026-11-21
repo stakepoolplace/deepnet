@@ -160,6 +160,13 @@ public final class RelReport {
         for (List<Row> l : rows.values()) for (Row r : l) { vv.add(r.val()); hh.add(r.hScore()); }
         double rho = SeedSelection.spearman(vv.stream().mapToDouble(x -> x).toArray(), hh.stream().mapToDouble(x -> x).toArray());
         md.append(String.format(Locale.ROOT, "- **H-R6** (Spearman validation structurelle ↔ score H ≥ 0,7, toutes graines de tous les bras) : **%s** [rho = %.2f, n = %d]\n", rho >= 0.7 ? "SOUTENUE" : "NON SOUTENUE", rho, vv.size()));
+        // ------------------------------------------------------------------ intégration (INTEGRATION_PREREGISTRATION.md)
+        for (String f : List.of("F1", "F2")) if (k2.containsKey(f)) md.append(String.format(Locale.ROOT, "- **H-%s** (taux SS2 ≥ 0,9) : **%s** [%s %d/%d]\n", f, rate.apply(f) >= 0.9 ? "SOUTENUE" : "NON SOUTENUE", f, k2.get(f), nn.get(f)));
+        {
+            String best = null; double br = -1;
+            for (String k : List.of("D", "Cp", "F1", "F2")) if (k2.containsKey(k)) { double v = rate.apply(k); if (v > br + 1e-12) { br = v; best = k; } }
+            if (best != null) md.append(String.format(Locale.ROOT, "- **H-F3** (recette recommandée = taux SS2 le plus élevé, à égalité le moins coûteux ; ordre de coût D < F2 < Cp < F1) : **%s** [taux %.2f]%s\n", best, br, br < 0.9 ? " ; aucun bras n'atteint 0,9 : la recommandation reste D (0,80) avec la défaillance NO_COMPUTE connue" : ""));
+        }
         // ------------------------------------------------------------------ calcul
         md.append("\n## Coût d'entraînement\n\n| bras | sessions | époques | secondes moyennes (fils parallèles, horloge murale) |\n|---|---|---|---|\n");
         for (Map.Entry<String, RelBenchmark.Arm> e : RelBenchmark.ARMS.entrySet()) {

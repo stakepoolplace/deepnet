@@ -222,10 +222,37 @@ public class RelationalReliabilityTest {
         assertTrue(RelReport.fisher(3, 10, 2, 10) > 0.5);
         Set<String> labels = new HashSet<>();
         for (var e : RelBenchmark.ARMS.entrySet()) assertTrue(labels.add(e.getValue().label()));
-        assertEquals(7, RelBenchmark.ARMS.size());
+        assertEquals(9, RelBenchmark.ARMS.size());
         assertEquals(3, RelBenchmark.ARMS.get("B3").mult());
         assertTrue(RelBenchmark.ARMS.get("D").structural() && RelBenchmark.ARMS.get("E").structural() && !RelBenchmark.ARMS.get("C").structural());
         assertEquals(RelationalTraining.Mode.CONSISTENCY, RelBenchmark.ARMS.get("E").mode());
         assertEquals(RelationalTraining.Mode.SUPERVISED_AUGMENTATION, RelBenchmark.ARMS.get("Cp").mode());
+    }
+
+    @Test
+    public void trainingRecipesAreDeterministicAndConsistentWithTheBenchmarkArms() {
+        CestData data = new CestData(3, 500, CestData.Regime.PHYSICAL_ONLY);
+        assertEquals(data.train.size(), fr.rcrn.evaluation.CestTraining.sessionsFor(fr.rcrn.evaluation.CestTraining.Recipe.BASELINE, data, 3).size());
+        for (fr.rcrn.evaluation.CestTraining.Recipe r : fr.rcrn.evaluation.CestTraining.Recipe.values()) {
+            List<CestSession> a = fr.rcrn.evaluation.CestTraining.sessionsFor(r, data, 3), b = fr.rcrn.evaluation.CestTraining.sessionsFor(r, data, 3);
+            assertEquals(a.size(), b.size());
+            for (int i = 0; i < a.size(); i++) assertEquals(CestData.signature(a.get(i)), CestData.signature(b.get(i)));
+            assertEquals(fr.rcrn.evaluation.CestTraining.usesStructuralCorpus(r) ? 1500 : data.train.size(), a.size());
+        }
+        assertEquals(RelationalTraining.Mode.NONE, fr.rcrn.evaluation.CestTraining.partnerMode(fr.rcrn.evaluation.CestTraining.Recipe.STRUCTURAL_CORPUS));
+        assertEquals(RelationalTraining.Mode.SUPERVISED_AUGMENTATION, fr.rcrn.evaluation.CestTraining.partnerMode(fr.rcrn.evaluation.CestTraining.Recipe.STRUCTURAL_AUGMENTED));
+        // les arms D et F1/F2 partagent le corpus ; F2 active la liaison rôle/entité, les autres non
+        assertTrue(RelBenchmark.ARMS.get("F2").roles() && !RelBenchmark.ARMS.get("F1").roles() && !RelBenchmark.ARMS.get("D").roles());
+        assertEquals(CestData.signature(RelBenchmark.sessions(RelBenchmark.ARMS.get("D"), data, 3).get(1200)), CestData.signature(RelBenchmark.sessions(RelBenchmark.ARMS.get("F2"), data, 3).get(1200)));
+        // trainRecipe fonctionne et est déterministe (petit modèle)
+        List<double[]> first = null;
+        for (int run = 0; run < 2; run++) {
+            CestModel m = model(31);
+            CestData small = new CestData(7, 20, CestData.Regime.PHYSICAL_ONLY);
+            fr.rcrn.neural.ModelTrainer.History h = fr.rcrn.evaluation.CestTraining.trainRecipe(m, small, fr.rcrn.evaluation.CestTraining.Recipe.SUPERVISED_AUGMENTATION, 1, null);
+            assertTrue(h.allFinite);
+            List<double[]> snap = m.ps.snapshot();
+            if (first == null) first = snap; else for (int i = 0; i < snap.size(); i++) assertArrayEquals(first.get(i), snap.get(i), 0.0);
+        }
     }
 }
