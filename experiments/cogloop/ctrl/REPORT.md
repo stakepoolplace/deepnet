@@ -65,3 +65,40 @@ temps CPU du réseau non optimisé (autodiff générique) ; équivalence de budg
 ## Reproduction
 Voir `PREREGISTRATION.md` §9 ; graines 6–10 : `... CtrlMain train ALL 6 10` puis `eval`/`analyze ALL 6 10` (depuis la racine du worktree : les chemins sont relatifs). Résumé : `python3 experiments/cogloop/ctrl/tools/summarize.py`.
 Tests : `mvn -o test -Dtest='fr.rcrn.cogloop.**.*Test'` → 87 verts (pont 8, réseau 6 dont gradients par différences finies sur tous les paramètres des 3 bras, séparation 9, entraînement 3 déterministe, + MVP 0/1).
+
+
+---
+
+# MVP 2b (une itération, 2026-11-22) — mise à jour
+
+Protocole : `PREREGISTRATION_2b.md` (commité avant tout entraînement 2b ; seuils A1–A6, B1, C1 inchangés). Diagnostic validation : `results/diag_2_s1-3.csv`, pilote : `results/diag_2b_s1-3.csv`. Résultats 2b : `results/summary_2b.md`, `results/ctrl_*_2b_s1-10.csv`, modèles `models_2b/`.
+Main fusionné avant (aucun conflit). 10 graines × 3 bras (FULL, NO_GOAL, NO_GATE), budget identique ; pilote FULL 3 graines (validation seulement) : VAL_CAL 0,517 ≥ 0,50 requis → GO ; les 3 modèles du pilote sont réutilisés (même `Config.v2b()`). Test évalué UNE fois.
+
+## Verdict 2b
+**Le contrôleur 2b NE bat NI le glouton (65 %) NI la recherche à budget comparable (B100 : 69 %, B300 : 80 %).** FULL 2b : **31,8 %** au TEST (écart-type 0,105 sur 10 graines, min–max 0,09–0,49) contre 21,6 % pour le MVP 2 : progrès réel mais très insuffisant (−33 points sous le glouton).
+Second échec : résultat négatif documenté ; pas de troisième itération.
+
+| TEST (100 épisodes) | MVP 2 | MVP 2b | contrôles |
+|---|---|---|---|
+| FULL | 0,216 ± 0,059 | **0,318 ± 0,105** [0,09–0,49] | glouton 0,650 ; B100 0,690 ; B300 0,800 ; B1000 0,890 |
+| NO_GOAL | 0,091 ± 0,041 | 0,140 ± 0,066 | |
+| NO_GATE | 0,221 ± 0,073 | 0,291 ± 0,058 | |
+| VAL_CAL FULL (14–19) | 0,390 ± 0,084 | 0,517 ± 0,098 | glouton 0,70 ; B300 0,825 |
+| VAL_ID FULL (4–7) | 0,698 ± 0,062 | 0,695 ± 0,044 | glouton 0,833 ; B300 0,883 |
+
+Critères (TEST, 10 graines) : **A1 TIENT** (0,318 ≥ 0,30 ; NON TENU au MVP 2) ; A2 NON (0,70 requis, glouton 0,65) ; A3 NON (0,74 requis ; budget : 113 passages > 1,25 × 84) ; A4 NON (0,85 requis ; budget comparable à B300 : 113 ≤ 274) ;
+A5 NON (succès sans rejet / succès = 0,09) ; A6 NON (0,301 contre 0,581) ; A7 NON (FORME 0,236 contre TAILLE 0,400 − 0,15 : le transfert aux formes inédites se dégrade, tenu à 0,17/0,27 seulement par plancher au MVP 2) ;
+B1 NON (l'action change dans 49,5 % des paires exigeantes ≥ 0,70 ? non ; les deux bonnes actions 35 % ≥ 50 % ? non ; écart FULL − NO_GOAL = +0,32 ≥ 0,25 oui) ; B2 tient (0,853) ; B3 tient (0 fait perdu ; ALREADY_DONE 0,0003/décision avant et après) ;
+**C1 TIENT** (NO_GOAL 0,140 ≤ 0,318 − 0,15 = 0,168 ; NON TENU au MVP 2) ; C2 NON (+0,027 < +0,03, FULL > NO_GATE sur 4/10 graines : le gate ne gagne pas sa place, comme prédit) ; D tient (tests verts).
+
+## Ce que 2b a changé, et ce que les mesures disent
+- Pilote validation (FULL, 3 graines, MVP 2 → 2b) : acc. par pas VAL_CAL 0,68 → 0,80 ; pointeur correct si bonne opération 0,86 → 0,91 ; démarrages prématurés 25 → 17 % ; abandons/épisode VAL_CAL 59 → 9 ; rejets/épisode 17 → 4 : le piétinement a presque disparu sur la validation (M2 + M1), et le succès VAL_CAL monte de 0,35 à 0,52.
+- Mais : (i) VAL_ID et VAL_MID ne bougent pas (0,70 et 0,51), toujours sous le glouton (0,83 sur VAL_ID) : l'écart au glouton existe DANS la distribution d'entraînement, donc l'échelle n'est pas la cause principale de l'insuffisance ; (ii) au TEST, 24 abandons/épisode persistent pour FULL (24 300 abandons / 1 000 épisodes) :
+  le piétinement réapparaît sur les structures inédites (LATTICE/SKIP) et les tailles 18–21 que l'entraînement (13–20, familles connues seulement) ne couvre pas ; (iii) le coût CPU baisse (86 ms/épisode, 68 passages sur 40 épisodes TEST, contre 430–720 ms avant : épisodes plus courts), toujours ≈ 100× la recherche (0,4–0,6 ms).
+- Variance entre graines large (0,09–0,49 au TEST pour FULL) : l'optimisation est instable ; deux graines de 2b sont sous le MVP 2.
+
+## Causes éliminées / restantes
+- **Éliminées (partiellement)** : le piétinement start/abandon et les rejets comme cause DOMINANTE de l'échec en validation (réduits d'un facteur 6 et 4 sans résorber l'écart au glouton sur VAL_ID) ; l'écart de taille d'entraînement comme cause unique (VAL_ID, sans écart de taille, reste à 0,70) ; la capacité de propagation K=8 comme seule cause (K=12 + données plus grandes : +10 points au TEST, pas plus).
+- **Restantes** : (1) précision d'imitation par pas insuffisante (0,88 sur VAL_ID) qui se compose sur 20–60 décisions : un glouton fait 0 erreur de légalité ; ici une action sur ~10 est hors de l'ensemble du solveur ; (2) généralisation aux structures inédites (A7 se dégrade) et aux tailles 18–21 ; (3) instabilité entre graines ; (4) capacité/optimisation (d=32, ≈ 33 k paramètres, 17 époques) non testée : 2b n'a pas fait varier d ni la durée d'entraînement.
+  Les trois modifications ayant été faites ensemble, l'apport de chacune n'est pas isolé (déclaré dans le pré-enregistrement).
+- Conclusion de projet : le contrôleur appris, même amélioré, reste très en dessous d'un glouton à zéro apprentissage sur ce domaine ; la voie « imitation d'un solveur par un réseau d'action discret » est insuffisante telle quelle. Faire des MVP 3–7 dessus reste non informatif ; une piste non testée serait de ne plus imiter l'action mais de faire apprendre au réseau une VALEUR/une hypothèse (la tête `hypo` atteint 86 % d'exactitude) utilisée comme proposition vérifiée par l'exécuteur, ou de coupler au glouton/à la recherche (apprentissage d'un guidage de la recherche plutôt que remplacement).

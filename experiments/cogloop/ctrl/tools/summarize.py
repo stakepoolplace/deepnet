@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Agrege results/ctrl_*_s*.csv en results/summary.md et evalue les criteres pre-enregistres (PREREGISTRATION.md section 7)."""
 import csv, glob, statistics as st, sys, re, os
+V = sys.argv[1] if len(sys.argv) > 1 else ''
+M = '_2b' if V == '2b' else ''
 R = os.path.join(os.path.dirname(__file__), '..', 'results')
 def rows(pat):
     out = []
@@ -8,7 +10,7 @@ def rows(pat):
         with open(f) as h:
             out += list(csv.DictReader(h, delimiter=';'))
     return out
-ev = rows('ctrl_eval_s*.csv')
+ev = rows('ctrl_eval'+M+'_s*.csv')
 def f(x):
     try: return float(x)
     except: return float('nan')
@@ -73,7 +75,7 @@ P(f'- C1 (S_NO_GOAL {S["NO_GOAL"]:.3f} <= S_FULL - 0,15) : {"TIENT" if S["NO_GOA
 fw = sum(1 for s in seeds if T['FULL'].get(s, 0) > T['NO_GATE'].get(s, 1))
 P(f'- C2 (S_FULL - S_NO_GATE = {S["FULL"] - S["NO_GATE"]:+.3f} >= +0,03 et FULL > NO_GATE sur {fw}/{n} graines) : {"TIENT" if S["FULL"] - S["NO_GATE"] >= 0.03 and fw >= need() else "NON TENUE"}')
 # contrefactuels
-cf = rows('ctrl_cf_s*.csv')
+cf = rows('ctrl_cf'+M+'_s*.csv')
 P('\n## B1/B2 contrefactuels (TEST, type ALL ; moyenne sur graines)')
 for a in arms:
     r = [x for x in cf if x['jeu'] == 'TEST' and x['type'] == 'ALL' and x['reseau'].startswith(a + '_s')]
@@ -86,7 +88,7 @@ for kind in ('DROP', 'ADD'):
         if r:
             m = lambda k: st.mean(f(x[k]) for x in r)
             P(f'  - {kind} {a}: n_ex={f(r[0]["n_exigeants"]):.0f} differe={m("differe"):.3f} les_deux={m("les_deux"):.3f} stable={m("stable"):.3f}')
-rt = rows('ctrl_retention_s*.csv')
+rt = rows('ctrl_retention'+M+'_s*.csv')
 P('\n## B3 retention / hypotheses / gate (TEST)')
 for a in ['GREEDY_LOCAL', 'SEARCH_B300'] + arms:
     r = [x for x in rt if x['agent'] == a or x['agent'].startswith(a + '_s')]
@@ -95,8 +97,8 @@ for a in ['GREEDY_LOCAL', 'SEARCH_B300'] + arms:
     avant = tot('dejafait_avant') / max(1, tot('decisions_avant')); apres = tot('dejafait_apres') / max(1, tot('decisions_apres'))
     hv, hr = tot('hyp_verifiees'), tot('hyp_refutees')
     P(f'- {a}: ALREADY_DONE/decision avant={avant:.4f} apres={apres:.4f} ; abandons avant={tot("abandons_avant"):.0f} apres={tot("abandons_apres"):.0f} ; faits_perdus={tot("faits_perdus"):.0f} ; hyp VERIFIED={hv:.0f} REFUTED={hr:.0f} exactitude={(hv/(hv+hr) if hv+hr else float("nan")):.3f} ; maj_contexte={tot("maj_contexte"):.0f} ; limite_ressources={tot("limite_ressources") if "limite_ressources" in r[0] else "NA"}')
-cp = rows('ctrl_cpu_s*.csv')
+cp = rows('ctrl_cpu'+M+'_s*.csv')
 P('\n## CPU (40 episodes TEST, 1 fil)')
 for x in cp: P(f'- {x["agent"]}: {f(x["cpu_ms_par_episode"]):.2f} ms/episode ; evals/passes {f(x["evals_ou_passes_par_episode"]):.0f} ; succes {x["succes"]}/40')
-open(os.path.join(R, 'summary.md'), 'w').write('\n'.join(out) + '\n')
+open(os.path.join(R, 'summary'+M+'.md'), 'w').write('\n'.join(out) + '\n')
 print('\n'.join(out))
