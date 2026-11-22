@@ -1,0 +1,12 @@
+===== FULL 2b : episodes=460 succes=0.674 (nNeeded<=6) ; infaisable des le depart=10 ; non prouves=0
+  echecs=150  statuts={'FAILED': 150}
+  episodes avec perte de faisabilite ATTRIBUEE a une action : 62 (0.135) ; dont echecs : 62
+     cause premiere infaisabilite ATTENTE_INDUE: 37 (0.597)
+     cause premiere infaisabilite AUTRE: 12 (0.194)
+     cause premiere infaisabilite MAUVAISE_PRIORITE: 8 (0.129)
+     cause premiere infaisabilite MODE_LENT: 3 (0.048)
+     cause premiere infaisabilite ABORT_DESTRUCTEUR: 2 (0.032)
+     POST_EVENEMENT (<=5 decisions apres un evenement exogene) : 41/62
+  premiere DEGRADATION (toute) : 216 episodes ; causes : ATTENTE_INDUE=90, AUTRE=77, MAUVAISE_PRIORITE=37, MODE_LENT=5, STOCK_GASPILLE=4, ABORT_DESTRUCTEUR=3
+  repartition des ECHECS : {'infaisable sans action fautive (exogene/non detecte)': 88, 'perte attribuee a une action': 62}
+  rejets/episode=1.22 ; episodes avec >=1 rejet avant la perte=19/62

@@ -1,0 +1,34 @@
+===== EXPERT : etats 819 faisables prouves 766 infaisables 53 non prouves 0
+-- actions toutes
+  START: legales non etiquetees=1034  EQ=0.946  EQ+TOL=0.971  DESTR=0.029
+  ABORT: legales non etiquetees=889  EQ=0.429  EQ+TOL=0.710  DESTR=0.290
+  WAIT: legales non etiquetees=386  EQ=0.469  EQ+TOL=0.982  DESTR=0.018
+-- actions substantielles
+  START: legales non etiquetees=154  EQ=0.747  EQ+TOL=0.890  DESTR=0.110
+  ABORT: legales non etiquetees=512  EQ=0.129  EQ+TOL=0.594  DESTR=0.406
+  WAIT: legales non etiquetees=386  EQ=0.469  EQ+TOL=0.982  DESTR=0.018
+m2 (tel qu'ecrit) : etats contamines 713/766 = 0.931
+m2* (substantielles) : etats contamines 462/766 = 0.603
+   dont avec >=1 action substantielle EQ (valeur optimale egale) non etiquetee : 0.251
+m3 : plans tronques (budget 20000) : 0 / 819  etats sans plan (found=false, sautes en entrainement) : 53 / 819
+    ecart solveur origine vs corrige (vOrig!=vSolver) : 1 / 819
+    etiquettes sur actions non optimales (labeled & cls in TOL/DESTR) : 1 actions etiquetees au total 961
+===== POL2B : etats 8487 faisables prouves 6748 infaisables 1739 non prouves 0
+-- actions toutes
+  START: legales non etiquetees=7987  EQ=0.922  EQ+TOL=0.953  DESTR=0.047
+  ABORT: legales non etiquetees=6423  EQ=0.473  EQ+TOL=0.699  DESTR=0.301
+  WAIT: legales non etiquetees=2676  EQ=0.199  EQ+TOL=0.890  DESTR=0.110
+-- actions substantielles
+  START: legales non etiquetees=1445  EQ=0.695  EQ+TOL=0.839  DESTR=0.161
+  ABORT: legales non etiquetees=3487  EQ=0.168  EQ+TOL=0.568  DESTR=0.432
+  WAIT: legales non etiquetees=2676  EQ=0.199  EQ+TOL=0.890  DESTR=0.110
+m2 (tel qu'ecrit) : etats contamines 6191/6748 = 0.917
+m2* (substantielles) : etats contamines 3920/6748 = 0.581
+   dont avec >=1 action substantielle EQ (valeur optimale egale) non etiquetee : 0.260
+m3 : plans tronques (budget 20000) : 0 / 8487  etats sans plan (found=false, sautes en entrainement) : 1796 / 8487
+    ecart solveur origine vs corrige (vOrig!=vSolver) : 152 / 8487
+    etiquettes sur actions non optimales (labeled & cls in TOL/DESTR) : 86 actions etiquetees au total 7498
+m4 : masse de la perte de non-vraisemblance par classe (tous) : {'ILLEGAL': 0.57, 'EQ': 0.34, 'TOL': 0.068, 'DESTR': 0.022}  EQ+TOL = 0.408
+m4* : idem actions substantielles seulement (norme = masse totale, reversibles exclues du numerateur) : {'ILLEGAL': 0.567, 'EQ': 0.264, 'TOL': 0.067, 'DESTR': 0.021}  EQ+TOL = 0.331
+m5 : top-1 legal EQ = 0.949 ; EQ dans le top-3 legal = 0.997 (etats faisables, n=6748)
+    classe de l'action CHOISIE par la politique (etats faisables) : {'EQ': 0.909, 'ILLEGAL': 0.045, 'TOL': 0.034, 'DESTR': 0.012}

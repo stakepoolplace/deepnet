@@ -1,0 +1,20 @@
+===== 2b_FULL_VAL_ID_s1-10
+  k= 0 succes libre=0.695 (k=0 meme echantillon 0.695, delta=+0.000) rejets/ep=1.1 n=600
+  k= 4 succes libre=0.657 (k=0 meme echantillon 0.695, delta=-0.038) rejets/ep=1.3 n=600
+  k= 8 succes libre=0.658 (k=0 meme echantillon 0.695, delta=-0.037) rejets/ep=2.2 n=600
+  k=16 succes libre=0.640 (k=0 meme echantillon 0.695, delta=-0.055) rejets/ep=5.7 n=600
+  k=32 succes libre=0.587 (k=0 meme echantillon 0.695, delta=-0.108) rejets/ep=11.0 n=600
+  k= 4 pas=13651 dlogit_moy=0.505 masse_utile(START+ABORT) k0=0.453 k=0.448 ratio=0.988 pWait k0=0.547 k=0.541 pDist=0.011 argmax_inchange=0.953 tanhSat k0=0.388 k=0.335 lnSat k0=0.021 k=0.022 derive_cos=0.0140
+  k= 8 pas=13651 dlogit_moy=0.757 masse_utile(START+ABORT) k0=0.453 k=0.454 ratio=1.003 pWait k0=0.547 k=0.525 pDist=0.021 argmax_inchange=0.929 tanhSat k0=0.388 k=0.308 lnSat k0=0.021 k=0.022 derive_cos=0.0283
+  k=16 pas=13651 dlogit_moy=1.024 masse_utile(START+ABORT) k0=0.453 k=0.465 ratio=1.027 pWait k0=0.547 k=0.492 pDist=0.042 argmax_inchange=0.897 tanhSat k0=0.388 k=0.279 lnSat k0=0.021 k=0.023 derive_cos=0.0439
+  k=32 pas=13651 dlogit_moy=1.237 masse_utile(START+ABORT) k0=0.453 k=0.475 ratio=1.047 pWait k0=0.547 k=0.453 pDist=0.072 argmax_inchange=0.869 tanhSat k0=0.388 k=0.256 lnSat k0=0.021 k=0.023 derive_cos=0.0566
+===== 2b_NO_GATE_VAL_ID_s1-5
+  k= 0 succes libre=0.720 (k=0 meme echantillon 0.720, delta=+0.000) rejets/ep=1.6 n=300
+  k= 4 succes libre=0.693 (k=0 meme echantillon 0.720, delta=-0.027) rejets/ep=2.9 n=300
+  k= 8 succes libre=0.683 (k=0 meme echantillon 0.720, delta=-0.037) rejets/ep=4.4 n=300
+  k=16 succes libre=0.677 (k=0 meme echantillon 0.720, delta=-0.043) rejets/ep=10.8 n=300
+  k=32 succes libre=0.627 (k=0 meme echantillon 0.720, delta=-0.093) rejets/ep=26.8 n=300
+  k= 4 pas=7325 dlogit_moy=0.734 masse_utile(START+ABORT) k0=0.495 k=0.483 ratio=0.977 pWait k0=0.505 k=0.495 pDist=0.022 argmax_inchange=0.944 tanhSat k0=0.400 k=0.348 lnSat k0=0.018 k=0.019 derive_cos=0.0225
+  k= 8 pas=7325 dlogit_moy=1.071 masse_utile(START+ABORT) k0=0.495 k=0.479 ratio=0.969 pWait k0=0.505 k=0.471 pDist=0.049 argmax_inchange=0.907 tanhSat k0=0.400 k=0.321 lnSat k0=0.018 k=0.020 derive_cos=0.0470
+  k=16 pas=7325 dlogit_moy=1.412 masse_utile(START+ABORT) k0=0.495 k=0.483 ratio=0.977 pWait k0=0.505 k=0.431 pDist=0.085 argmax_inchange=0.863 tanhSat k0=0.400 k=0.294 lnSat k0=0.018 k=0.021 derive_cos=0.0735
+  k=32 pas=7325 dlogit_moy=1.672 masse_utile(START+ABORT) k0=0.495 k=0.484 ratio=0.978 pWait k0=0.505 k=0.388 pDist=0.129 argmax_inchange=0.825 tanhSat k0=0.400 k=0.271 lnSat k0=0.018 k=0.022 derive_cos=0.0939
