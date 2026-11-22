@@ -1,0 +1,18 @@
+== VAL_CAL
+GREEDY           modeles= 1 succes moyen=0.700 sd=0.000 min=0.700 max=0.700 evals/ep=0.0 max=0
+B84ORIG          modeles= 1 succes moyen=0.675 sd=0.000 min=0.675 max=0.675 evals/ep=69.8 max=97
+B100             modeles= 1 succes moyen=0.600 sd=0.000 min=0.600 max=0.600 evals/ep=77.6 max=107
+DEFAULT          modeles= 1 succes moyen=0.675 sd=0.000 min=0.675 max=0.675 evals/ep=68.7 max=82
+GREEDY_PRIORITY  modeles= 1 succes moyen=0.700 sd=0.000 min=0.700 max=0.700 evals/ep=69.0 max=82
+POLICY           modeles=10 succes moyen=0.517 sd=0.098 min=0.300 max=0.625 evals/ep=85.4 max=3390
+NOIDLE           modeles=10 succes moyen=0.693 sd=0.066 min=0.550 max=0.775 evals/ep=89.1 max=3390 overrides/ep=1.4
+NOIDLE-POLICY par modele (episodes): [9, 5, 12, 12, 1, 6, 5, 8, 5, 7] modeles ou NOIDLE>POLICY: 10 / 10
+== VAL_ID
+GREEDY           modeles= 1 succes moyen=0.833 sd=0.000 min=0.833 max=0.833 evals/ep=0.0 max=0
+B84ORIG          modeles= 1 succes moyen=0.817 sd=0.000 min=0.817 max=0.817 evals/ep=54.4 max=84
+B100             modeles= 1 succes moyen=0.850 sd=0.000 min=0.850 max=0.850 evals/ep=59.2 max=90
+DEFAULT          modeles= 1 succes moyen=0.817 sd=0.000 min=0.817 max=0.817 evals/ep=54.0 max=82
+GREEDY_PRIORITY  modeles= 1 succes moyen=0.800 sd=0.000 min=0.800 max=0.800 evals/ep=54.6 max=82
+POLICY           modeles=10 succes moyen=0.695 sd=0.043 min=0.650 max=0.767 evals/ep=22.8 max=615
+NOIDLE           modeles=10 succes moyen=0.812 sd=0.021 min=0.767 max=0.833 evals/ep=22.4 max=615 overrides/ep=0.4
+NOIDLE-POLICY par modele (episodes): [6, 7, 10, 9, 9, 3, 7, 8, 7, 4] modeles ou NOIDLE>POLICY: 10 / 10
