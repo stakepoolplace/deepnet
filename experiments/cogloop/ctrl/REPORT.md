@@ -95,7 +95,7 @@ B1 NON (l'action change dans 49,5 % des paires exigeantes ≥ 0,70 ? non ; les d
 - Pilote validation (FULL, 3 graines, MVP 2 → 2b) : acc. par pas VAL_CAL 0,68 → 0,80 ; pointeur correct si bonne opération 0,86 → 0,91 ; démarrages prématurés 25 → 17 % ; abandons/épisode VAL_CAL 59 → 9 ; rejets/épisode 17 → 4 : le piétinement a presque disparu sur la validation (M2 + M1), et le succès VAL_CAL monte de 0,35 à 0,52.
 - Mais : (i) VAL_ID et VAL_MID ne bougent pas (0,70 et 0,51), toujours sous le glouton (0,83 sur VAL_ID) : l'écart au glouton existe DANS la distribution d'entraînement, donc l'échelle n'est pas la cause principale de l'insuffisance ; (ii) au TEST, 24 abandons/épisode persistent pour FULL (24 300 abandons / 1 000 épisodes) :
   le piétinement réapparaît sur les structures inédites (LATTICE/SKIP) et les tailles 18–21 que l'entraînement (13–20, familles connues seulement) ne couvre pas ; (iii) le coût CPU baisse (86 ms/épisode, 68 passages sur 40 épisodes TEST, contre 430–720 ms avant : épisodes plus courts), toujours ≈ 100× la recherche (0,4–0,6 ms).
-- Variance entre graines large (0,09–0,49 au TEST pour FULL) : l'optimisation est instable ; deux graines de 2b sont sous le MVP 2.
+- Variance entre graines large (0,09–0,49 au TEST pour FULL) : l'optimisation est instable.
 
 ## Causes éliminées / restantes
 - **Éliminées (partiellement)** : le piétinement start/abandon et les rejets comme cause DOMINANTE de l'échec en validation (réduits d'un facteur 6 et 4 sans résorber l'écart au glouton sur VAL_ID) ; l'écart de taille d'entraînement comme cause unique (VAL_ID, sans écart de taille, reste à 0,70) ; la capacité de propagation K=8 comme seule cause (K=12 + données plus grandes : +10 points au TEST, pas plus).
