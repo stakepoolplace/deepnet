@@ -1,3 +1,15 @@
+[v2 VAL_ID] candidats=161805 prevalence=0.150 AUC=0.981 precision@0.5=0.824 rappel@0.5=0.824 Brier=0.037 ECE=0.016
+      decisions=14384 top1_hypo_pret(tous etats)=0.648 top1_hypo_pret(etats avec >=1 pret, n=10551)=0.883
+      START choisis=5766 taux acceptation du START choisi=0.842 ; START choisi = top1 hypo : 0.719
+      AUC intra-etat moyenne=0.979 (etats avec les 2 classes : 5728)
+[v2 VAL_CAL] candidats=1876700 prevalence=0.140 AUC=0.970 precision@0.5=0.797 rappel@0.5=0.782 Brier=0.044 ECE=0.018
+      decisions=54342 top1_hypo_pret(tous etats)=0.786 top1_hypo_pret(etats avec >=1 pret, n=51775)=0.825
+      START choisis=26297 taux acceptation du START choisi=0.846 ; START choisi = top1 hypo : 0.395
+      AUC intra-etat moyenne=0.980 (etats avec les 2 classes : 12043)
+[v2 ALL] candidats=2038505 prevalence=0.141 AUC=0.971 precision@0.5=0.799 rappel@0.5=0.785 Brier=0.043 ECE=0.018
+      decisions=68726 top1_hypo_pret(tous etats)=0.757 top1_hypo_pret(etats avec >=1 pret, n=62326)=0.835
+      START choisis=32063 taux acceptation du START choisi=0.845 ; START choisi = top1 hypo : 0.453
+      AUC intra-etat moyenne=0.980 (etats avec les 2 classes : 17771)
 [v2b VAL_ID] candidats=152681 prevalence=0.151 AUC=0.985 precision@0.5=0.841 rappel@0.5=0.786 Brier=0.037 ECE=0.019
       decisions=13651 top1_hypo_pret(tous etats)=0.633 top1_hypo_pret(etats avec >=1 pret, n=10098)=0.856
       START choisis=5262 taux acceptation du START choisi=0.872 ; START choisi = top1 hypo : 0.696

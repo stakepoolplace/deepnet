@@ -9,4 +9,19 @@
      POST_EVENEMENT (<=5 decisions apres un evenement exogene) : 41/62
   premiere DEGRADATION (toute) : 216 episodes ; causes : ATTENTE_INDUE=90, AUTRE=77, MAUVAISE_PRIORITE=37, MODE_LENT=5, STOCK_GASPILLE=4, ABORT_DESTRUCTEUR=3
   repartition des ECHECS : {'infaisable sans action fautive (exogene/non detecte)': 88, 'perte attribuee a une action': 62}
+  echecs sans action fautive directe : 88 ; dont precedes d'une DEGRADATION attribuee a une action (marge consommee) : 44 ; sans aucune degradation attribuee : 44
   rejets/episode=1.22 ; episodes avec >=1 rejet avant la perte=19/62
+===== FULL 2 : episodes=460 succes=0.663 (nNeeded<=6) ; infaisable des le depart=10 ; non prouves=0
+  echecs=155  statuts={'FAILED': 155}
+  episodes avec perte de faisabilite ATTRIBUEE a une action : 65 (0.141) ; dont echecs : 65
+     cause premiere infaisabilite ATTENTE_INDUE: 35 (0.538)
+     cause premiere infaisabilite AUTRE: 13 (0.200)
+     cause premiere infaisabilite MAUVAISE_PRIORITE: 7 (0.108)
+     cause premiere infaisabilite ABORT_DESTRUCTEUR: 6 (0.092)
+     cause premiere infaisabilite MODE_LENT: 3 (0.046)
+     cause premiere infaisabilite STOCK_GASPILLE: 1 (0.015)
+     POST_EVENEMENT (<=5 decisions apres un evenement exogene) : 36/65
+  premiere DEGRADATION (toute) : 216 episodes ; causes : ATTENTE_INDUE=86, AUTRE=76, MAUVAISE_PRIORITE=33, MODE_LENT=11, ABORT_DESTRUCTEUR=5, STOCK_GASPILLE=5
+  repartition des ECHECS : {'infaisable sans action fautive (exogene/non detecte)': 90, 'perte attribuee a une action': 65}
+  echecs sans action fautive directe : 90 ; dont precedes d'une DEGRADATION attribuee a une action (marge consommee) : 42 ; sans aucune degradation attribuee : 48
+  rejets/episode=1.68 ; episodes avec >=1 rejet avant la perte=22/65

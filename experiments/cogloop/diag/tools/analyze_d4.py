@@ -29,5 +29,8 @@ for ver in ('2b','2'):
         elif e['status']=='STUCK': fi['STUCK sans perte']+=1
         else: fi['AUCUNE_PERTE_ATTRIBUEE (echec par echeance/autre)']+=1
     pr('  repartition des ECHECS :',dict(fi))
+    exo=[e for e in fail if e['first_infeas_idx']=='-1']
+    pre=[e for e in exo if e['first_degrade_idx']!='-1' and e['exo_infeasible_idx']!='-1' and int(e['first_degrade_idx'])<int(e['exo_infeasible_idx'])]
+    pr(f'  echecs sans action fautive directe : {len(exo)} ; dont precedes d\'une DEGRADATION attribuee a une action (marge consommee) : {len(pre)} ; sans aucune degradation attribuee : {len(exo)-len(pre)}')
     pr(f'  rejets/episode={sum(int(e["rejected"]) for e in E)/n:.2f} ; episodes avec >=1 rejet avant la perte={sum(int(e["rejects_before_infeas"])>0 for e in inf)}/{len(inf)}')
 open(P+'d4_summary.txt','w').write('\n'.join(out)+'\n')

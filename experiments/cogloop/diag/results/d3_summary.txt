@@ -1,3 +1,9 @@
+===== 2b_FULL_VAL_CAL_s1-5
+  k= 0 succes libre=0.610 (k=0 meme echantillon 0.610, delta=+0.000) rejets/ep=2.7 n=100
+  k=16 succes libre=0.450 (k=0 meme echantillon 0.610, delta=-0.160) rejets/ep=5.6 n=100
+  k=32 succes libre=0.370 (k=0 meme echantillon 0.610, delta=-0.240) rejets/ep=59.1 n=100
+  k=16 pas=8302 dlogit_moy=0.604 masse_utile(START+ABORT) k0=0.594 k=0.555 ratio=0.934 pWait k0=0.406 k=0.393 pDist=0.052 argmax_inchange=0.921 tanhSat k0=0.430 k=0.342 lnSat k0=0.017 k=0.021 derive_cos=0.0222
+  k=32 pas=8302 dlogit_moy=0.808 masse_utile(START+ABORT) k0=0.594 k=0.551 ratio=0.927 pWait k0=0.406 k=0.365 pDist=0.084 argmax_inchange=0.884 tanhSat k0=0.430 k=0.302 lnSat k0=0.017 k=0.022 derive_cos=0.0369
 ===== 2b_FULL_VAL_ID_s1-10
   k= 0 succes libre=0.695 (k=0 meme echantillon 0.695, delta=+0.000) rejets/ep=1.1 n=600
   k= 4 succes libre=0.657 (k=0 meme echantillon 0.695, delta=-0.038) rejets/ep=1.3 n=600
