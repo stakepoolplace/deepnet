@@ -1,0 +1,21 @@
+E0.0 perte=1.1791 (66 s)
+E0.1 perte=0.5861 (135 s)
+E0.2 perte=0.4800 (203 s)
+E0.3 perte=0.4156 (274 s)
+E0.4 perte=0.3899 (344 s)
+E0.5 perte=0.3786 (414 s)
+E0.6 perte=0.3589 (485 s)
+E0.7 perte=0.3475 (555 s)
+DAgger 1 : +100 episodes
+R1.8 perte=0.3661 (650 s)
+R1.9 perte=0.3438 (739 s)
+R1.10 perte=0.3385 (828 s)
+DAgger 2 : +100 episodes
+R2.11 perte=0.3881 (929 s)
+R2.12 perte=0.3698 (1025 s)
+R2.13 perte=0.3644 (1122 s)
+DAgger 3 : +100 episodes
+R3.14 perte=0.3565 (1233 s)
+R3.15 perte=0.3519 (1341 s)
+R3.16 perte=0.3468 (1449 s)
+TERMINE en 1449 s

@@ -5,3 +5,11 @@ FULL_2b_ref;2;VAL_ID;60;0.7000;1.17;0.22;6.4
 FULL_2b_ref;2;VAL_CAL;40;0.6250;5.48;19.55;36.6
 FULL_2b_ref;3;VAL_ID;60;0.6667;0.82;1.18;7.3
 FULL_2b_ref;3;VAL_CAL;40;0.4000;2.58;0.18;16.7
+donnees expertes (nomem, valMode=false) : 650 episodes, 22185 pas (2 s)
+modele;graine;jeu;n;succes;rejets_ep;abandons_ep;starts_ep
+nomem;1;VAL_ID;60;0.7000;1.12;2.52;8.7
+nomem;1;VAL_CAL;40;0.4500;2.00;8.20;25.1
+nomem;2;VAL_ID;60;0.7667;1.35;3.13;9.4
+nomem;2;VAL_CAL;40;0.6000;4.33;16.30;33.7
+nomem;3;VAL_ID;60;0.8000;1.12;2.77;9.0
+nomem;3;VAL_CAL;40;0.5250;3.70;16.25;33.1
