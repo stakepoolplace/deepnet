@@ -1,0 +1,39 @@
+etats totaux 5709 faisables 4377 prouves 5288
+PROUVES: etats faisables=4006
+  top-1: reseau=0.957 defaut=0.954 glouton=0.982 aleatoire=0.812  (reseau-aleatoire=+0.145)
+  top-2: reseau=0.998 defaut=0.983 glouton=1.000 aleatoire=0.970  (reseau-aleatoire=+0.029)
+  top-3: reseau=1.000 defaut=0.996 glouton=1.000 aleatoire=0.993  (reseau-aleatoire=+0.007)
+  top-5: reseau=1.000 defaut=1.000 glouton=1.000 aleatoire=1.000  (reseau-aleatoire=+0.000)
+TOUS (meilleur trouve): etats faisables=4377
+  top-1: reseau=0.938 defaut=0.938 glouton=0.963 aleatoire=0.796  (reseau-aleatoire=+0.141)
+  top-2: reseau=0.987 defaut=0.973 glouton=0.987 aleatoire=0.958  (reseau-aleatoire=+0.029)
+  top-3: reseau=0.992 defaut=0.988 glouton=0.992 aleatoire=0.986  (reseau-aleatoire=+0.006)
+  top-5: reseau=0.997 defaut=0.995 glouton=0.995 aleatoire=0.996  (reseau-aleatoire=+0.001)
+PROUVES nLegal>=3 (non trivial): etats faisables=3940
+  top-1: reseau=0.956 defaut=0.953 glouton=0.981 aleatoire=0.812  (reseau-aleatoire=+0.144)
+  top-2: reseau=0.998 defaut=0.983 glouton=0.999 aleatoire=0.969  (reseau-aleatoire=+0.029)
+  top-3: reseau=1.000 defaut=0.996 glouton=0.999 aleatoire=0.993  (reseau-aleatoire=+0.007)
+  top-5: reseau=1.000 defaut=1.000 glouton=1.000 aleatoire=1.000  (reseau-aleatoire=+0.000)
+TOUS nLegal>=3: etats faisables=4311
+  top-1: reseau=0.937 defaut=0.937 glouton=0.963 aleatoire=0.797  (reseau-aleatoire=+0.140)
+  top-2: reseau=0.987 defaut=0.973 glouton=0.987 aleatoire=0.957  (reseau-aleatoire=+0.030)
+  top-3: reseau=0.992 defaut=0.988 glouton=0.992 aleatoire=0.986  (reseau-aleatoire=+0.006)
+  top-5: reseau=0.997 defaut=0.995 glouton=0.994 aleatoire=0.996  (reseau-aleatoire=+0.001)
+PROUVES t in [0,5]: etats faisables=825
+  top-1: reseau=0.941 defaut=0.918 glouton=0.985 aleatoire=0.771  (reseau-aleatoire=+0.169)
+  top-2: reseau=0.998 defaut=0.971 glouton=1.000 aleatoire=0.953  (reseau-aleatoire=+0.045)
+  top-3: reseau=1.000 defaut=1.000 glouton=1.000 aleatoire=0.992  (reseau-aleatoire=+0.008)
+  top-5: reseau=1.000 defaut=1.000 glouton=1.000 aleatoire=1.000  (reseau-aleatoire=+0.000)
+PROUVES t in [6,15]: etats faisables=1302
+  top-1: reseau=0.957 defaut=0.952 glouton=0.981 aleatoire=0.809  (reseau-aleatoire=+0.148)
+  top-2: reseau=0.998 defaut=0.986 glouton=0.999 aleatoire=0.971  (reseau-aleatoire=+0.026)
+  top-3: reseau=1.000 defaut=0.990 glouton=0.999 aleatoire=0.994  (reseau-aleatoire=+0.006)
+  top-5: reseau=1.000 defaut=0.999 glouton=0.999 aleatoire=1.000  (reseau-aleatoire=+0.000)
+PROUVES t in [16,999]: etats faisables=1879
+  top-1: reseau=0.964 defaut=0.971 glouton=0.980 aleatoire=0.831  (reseau-aleatoire=+0.133)
+  top-2: reseau=0.999 defaut=0.986 glouton=0.999 aleatoire=0.976  (reseau-aleatoire=+0.023)
+  top-3: reseau=0.999 defaut=0.998 glouton=0.999 aleatoire=0.993  (reseau-aleatoire=+0.006)
+  top-5: reseau=1.000 defaut=1.000 glouton=1.000 aleatoire=1.000  (reseau-aleatoire=+0.000)
+net argmax EQ: 0.9376285126799178
+meilleur EQ = WAIT parmi etats avec START necessaire legal: 377 / 1869
+REGLE D'ARRET (base: prouves ) top3 reseau=1.000, alea=0.993, ecart=0.007 -> ARRET
