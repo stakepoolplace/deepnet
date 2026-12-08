@@ -1,0 +1,7 @@
+REPDIST cond=R0 seed=2 perTask=200 frac=0,50 steps=1500 params=109701 correction=true
+STAGE 0 task=IDENT updates=1500 newExamples=48000 firstMasteredAtExamples=10240 acc=[1,000,0,511,0,496,0,503,0,000] secs=128 stored=0 doubles=0 replayed=0 cells=0
+STAGE 1 task=REL_ID updates=1500 newExamples=48000 firstMasteredAtExamples=25600 acc=[0,136,0,999,0,150,0,115,0,103] secs=130 stored=0 doubles=0 replayed=0 cells=0
+STAGE 2 task=NONID_D1 updates=1500 newExamples=48000 firstMasteredAtExamples=15360 acc=[0,145,0,275,0,999,0,918,0,106] secs=129 stored=0 doubles=0 replayed=0 cells=0
+STAGE 3 task=NONID_E1 updates=1500 newExamples=48000 firstMasteredAtExamples=10240 acc=[0,114,0,205,0,938,1,000,0,106] secs=128 stored=0 doubles=0 replayed=0 cells=0
+STAGE 4 task=IDENT_REV updates=1500 newExamples=48000 firstMasteredAtExamples=15360 acc=[0,103,0,463,0,561,0,545,1,000] secs=136 stored=0 doubles=0 replayed=0 cells=0
+TOTAL secs=651 stockage_doubles=0 relectures=0

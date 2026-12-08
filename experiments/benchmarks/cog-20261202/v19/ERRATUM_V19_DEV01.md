@@ -1,0 +1,5 @@
+# Erratum V19 — DEV-01 : défaut d'implémentation de l'extension de domaine (découvert en DEV-01′, diagnostic)
+
+**Verdicts de DEV-01 inchangés** (préenregistrement, code `dev_run.py` et résultats `results-dev01.jsonl` gelés ; hachages dans `freeze-v19-dev01.txt`).
+Défaut : dans `develop`, le succès d'une instance de compétence n'étendait son domaine que si le **premier** événement déclencheur (`trig[0]`) était du type de l'événement de la compétence. Or une compétence d'allumage produit d'abord un événement `grip` (sa saisie interne) puis `lit` : l'événement `grip` précédait et masquait le succès, donc les domaines appris en W1 n'étaient pas étendus aux formes de W2 par les succès ; le même masquage affectait le dédoublonnage de compilation. Conséquence probable (à confirmer par DEV-01′, non démontrée par DEV-01) : une partie du « transfert négatif » mesuré provient de cette implémentation, non d'une propriété générale de la réutilisation. Les causes post-hoc listées dans `REPORT_V19_DEV01.md` restent des hypothèses.
+Correctif appliqué **uniquement** dans `dev01p/dev_run.py` (nouveau répertoire).

@@ -1,0 +1,5 @@
+Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: arraycopy: last source index 256 out of bounds for double[192]
+	at java.base/java.lang.System.arraycopy(Native Method)
+	at fr.rcrn.neural.ad.Mat.copyOfRow(Mat.java:45)
+	at fr.rcrn.icl.HcmtRun.substitution(HcmtRun.java:86)
+	at fr.rcrn.icl.HcmtRun.main(HcmtRun.java:124)

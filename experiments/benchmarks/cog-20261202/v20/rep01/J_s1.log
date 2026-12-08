@@ -1,0 +1,6 @@
+REP cond=J seed=1 perTask=0 frac=0.00 distinct=0 steps=1500 params=118917
+STAGE 0 task=IDENT updates=1500 newExamples=0 firstMasteredAtExamples=10240 acc=[1.000,0.506,0.508,0.495] secs=330 tampon: tâches=0 expériences=0 distinctes=0 cellules=0 relectures=0
+STAGE 1 task=REL_ID updates=1500 newExamples=0 firstMasteredAtExamples=-1 acc=[1.000,0.935,0.168,0.145] secs=358 tampon: tâches=0 expériences=0 distinctes=0 cellules=0 relectures=0
+STAGE 2 task=NONID_D1 updates=1500 newExamples=0 firstMasteredAtExamples=-1 acc=[1.000,0.965,0.956,0.876] secs=341 tampon: tâches=0 expériences=0 distinctes=0 cellules=0 relectures=0
+STAGE 3 task=NONID_E1 updates=1500 newExamples=0 firstMasteredAtExamples=15360 acc=[1.000,0.985,0.984,0.995] secs=343 tampon: tâches=0 expériences=0 distinctes=0 cellules=0 relectures=0
+TOTAL secs=1372 stockage_doubles=0 relectures=0

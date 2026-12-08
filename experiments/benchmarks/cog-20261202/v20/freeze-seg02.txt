@@ -1,0 +1,4 @@
+0a189714f2cdff88e8e5bc382844b29384d993d9076ba18ef025bb2a52cdaca7  PREREGISTRATION_V21_SEG02.md
+601d12b787bcd9fe9cf35358fae6981e9e907216b08d79647bbae6cbd959c8eb  run_seg02.sh
+24c6fc4d50f998a5883b02de3e55eecbb289da7cf970dae737fe2379c381c22f  jobs_seg02.txt
+54c216bdd82e89ede7a55c32d3d91e82ba94a4f062b197ca4ff6d05974d96be5  /home/eric/git/deepnet/src/main/java/fr/rcrn/icl/Seg03.java

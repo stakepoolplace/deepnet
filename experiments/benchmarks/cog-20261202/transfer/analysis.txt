@@ -1,0 +1,5 @@
+paires 48 | actions niveau 1 : avec registre 477.2 ; sans 477.2 ; ratio 1.00 ; différence IC95 [0.0 ; 0.0]
+H4 : REFUTEE (seuil ratio <= 0,80)
+niveaux : avec 3.0625 sans 3.0625
+schémas fiables en fin d'entraînement (moyenne): 11.215277777777779
+prédictions sur l'env de test avec registre : 1284 / 1970

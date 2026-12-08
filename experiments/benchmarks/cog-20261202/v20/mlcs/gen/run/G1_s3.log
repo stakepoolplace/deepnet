@@ -1,0 +1,34 @@
+MLCS1GEN cond=G1 seed=3 upd=6000 W_OBS=0.5 W_AUX_total=0.5 params=208440
+ACC upd=250 np3=0.425 np4=0.380 np5=0.370 jetons=144504 cibles_aux=36126 secs=95
+ACC upd=500 np3=1.000 np4=1.000 np5=0.985 jetons=288680 cibles_aux=72170 secs=191
+ACC upd=750 np3=1.000 np4=1.000 np5=1.000 jetons=433004 cibles_aux=108251 secs=290
+ACC upd=1000 np3=1.000 np4=1.000 np5=1.000 jetons=577728 cibles_aux=144432 secs=386
+ACC upd=1250 np3=1.000 np4=1.000 np5=1.000 jetons=721632 cibles_aux=180408 secs=481
+ACC upd=1500 np3=1.000 np4=1.000 np5=1.000 jetons=866364 cibles_aux=216591 secs=574
+ACC upd=1750 np3=1.000 np4=1.000 np5=1.000 jetons=1010348 cibles_aux=252587 secs=666
+ACC upd=2000 np3=1.000 np4=1.000 np5=1.000 jetons=1153448 cibles_aux=288362 secs=757
+ACC upd=2250 np3=1.000 np4=1.000 np5=1.000 jetons=1297200 cibles_aux=324300 secs=850
+ACC upd=2500 np3=1.000 np4=1.000 np5=1.000 jetons=1441004 cibles_aux=360251 secs=941
+ACC upd=2750 np3=1.000 np4=1.000 np5=1.000 jetons=1584868 cibles_aux=396217 secs=1032
+ACC upd=3000 np3=0.990 np4=0.955 np5=0.885 jetons=1728960 cibles_aux=432240 secs=1118
+ACC upd=3250 np3=1.000 np4=1.000 np5=1.000 jetons=1873636 cibles_aux=468409 secs=1199
+ACC upd=3500 np3=1.000 np4=1.000 np5=1.000 jetons=2016824 cibles_aux=504206 secs=1280
+ACC upd=3750 np3=1.000 np4=1.000 np5=1.000 jetons=2160780 cibles_aux=540195 secs=1378
+ACC upd=4000 np3=1.000 np4=1.000 np5=1.000 jetons=2305248 cibles_aux=576312 secs=1484
+ACC upd=4250 np3=1.000 np4=1.000 np5=1.000 jetons=2449448 cibles_aux=612362 secs=1584
+ACC upd=4500 np3=0.995 np4=1.000 np5=1.000 jetons=2593232 cibles_aux=648308 secs=1670
+ACC upd=4750 np3=1.000 np4=1.000 np5=1.000 jetons=2736944 cibles_aux=684236 secs=1749
+ACC upd=5000 np3=1.000 np4=1.000 np5=1.000 jetons=2881036 cibles_aux=720259 secs=1828
+ACC upd=5250 np3=1.000 np4=1.000 np5=1.000 jetons=3025308 cibles_aux=756327 secs=1907
+ACC upd=5500 np3=1.000 np4=0.995 np5=1.000 jetons=3168908 cibles_aux=792227 secs=1987
+ACC upd=5750 np3=1.000 np4=1.000 np5=1.000 jetons=3313328 cibles_aux=828332 secs=2072
+ACC upd=6000 np3=1.000 np4=1.000 np5=1.000 jetons=3457708 cibles_aux=864427 secs=2154
+ACC_FINAL np1=1.000 np2=1.000 np3=1.000 np4=1.000 np5=1.000 np6=0.230 np7=0.373
+MAITRISE premiere=500 stable(2 evaluations consecutives)=500
+COUTS mises_a_jour=6000 jetons=3457708 cibles_aux=864427 params=208440 secs_entrainement=2161
+INTERVENTIONS cle_changee_suit=1.000 liaison_interrogee_changee_suit=1.000 autre_liaison_changee_inchange=1.000 permutation_inchange=1.000
+PATCHING position_cle entree_couche0=1.000 entree_couche1=0.000 entree_couche2=0.000 entree_couche3=0.000 entree_couche4=0.000
+PATCHING position_ANS entree_couche0=0.000 entree_couche1=1.000 entree_couche2=1.000 entree_couche3=1.000 entree_couche4=1.000
+SONDE_CLE@ANS entree_couche0=0.140 entree_couche1=1.000 entree_couche2=1.000 entree_couche3=1.000 entree_couche4=1.000
+SONDE_VALEUR@ANS entree_couche0=0.193 entree_couche1=0.453 entree_couche2=1.000 entree_couche3=1.000 entree_couche4=1.000
+TOTAL_SECS 2205

@@ -1,0 +1,3 @@
+f911f21cff0b3274e8e2f96f4c0b1b2cd61dbd3a87167740e53002f520b64f9a  PREREGISTRATION_V21_ACQNET_REP.md
+c298d08f815937f729365db04912d5dbc3e60d5a9a02e7365f54749c5c2df1ec  acqnet/rep_jobs.txt
+87c88401b9b4478d36a36d791b4d38e6ff899e2e49c987f15026f699fea84b9e  /home/eric/git/deepnet/src/main/java/fr/rcrn/icl/AcqNet.java

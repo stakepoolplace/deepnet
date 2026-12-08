@@ -1,0 +1,10 @@
+c823bbde7fc9f17c3717dd6e4a3e33b5976f487a98d540ca05401cc6ec664957  experiments/benchmarks/cog-20261202/v20/PREREGISTRATION_V20_ICL01AP.md
+118b9642ef88bd5e3d24439d2ac11b678c6a4d7b06204bde920605adb79f869c  experiments/benchmarks/cog-20261202/v20/ap_analyze.py
+e606636a1d6d432176ad0a3ff0b547e61189fdcbad25bda5aea0081fe865a90a  experiments/benchmarks/cog-20261202/v20/refs-ap-confirm.txt
+3ff1c929fe794e0dc9b62af03b3163678c5fa80e3c9a6f0318158f28aebdef8e  experiments/benchmarks/cog-20261202/v20/AUDIT_DAD_V20.md
+b1417358708678c5eeefbda84f543e1ac9ec5efc89e063ef9a69eeebc1c4cf27  src/main/java/fr/rcrn/icl/AntiCopy.java
+7980912f45bb5131c8ba44c59a791c91bcbcc82bc98c67cac859d9aecbfe7523  src/main/java/fr/rcrn/icl/IclData.java
+37c98a89cc0ea42a04ad28e9f611f5474f74d9560ef4260c79d6050dc77e36d2  src/main/java/fr/rcrn/icl/IclReference.java
+e2efd27d57b08e91a77dd6c42a4d96d781c1561e094fb7041a7f31140550a217  src/main/java/fr/rcrn/icl/IclTool.java
+bc5561b3927cf68301f0eac287363ce47ec9f63dd33dbb9103ddb96681f571c9  src/main/java/fr/rcrn/icl/MacroWorld.java
+b0831080829f53e35e4033fe2a6663f35aaa048cae70407dde7baee178ceb319  src/main/java/fr/rcrn/icl/Tok.java

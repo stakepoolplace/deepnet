@@ -1,0 +1,17 @@
+PARAMS 269692 arch=INDEP seed=1 updates=1500 examples=48000 sup=final wi=1.00 cur=none org=D4 ktr=4 enc=learned tf=false clos=false
+FINAL secs=18
+ACC_K K1=1.000(vu) K2=1.000(vu) K3=1.000(vu) K4=1.000(vu) K5=0.140(inedit) K6=0.190(inedit) K8=0.150(inedit)
+BAG_REF K3=0.735 K4=0.509 K6=0.235
+COMP_RETENUES K3=0.780 K4=0.780
+STEP_ACC K4 etat1=1.000 etat2=1.000 etat3=1.000
+STEP_ACC K6 etat1=1.000 etat2=1.000 etat3=1.000 etat4=1.000 etat5=0.133
+PERMUTATION_ADJACENTE K=3 n=200 suit_nouvelle_reponse=0.945 inertie=0.005
+PERMUTATION_ADJACENTE K=4 n=200 suit_nouvelle_reponse=0.945 inertie=0.010
+PERMUTATION_ADJACENTE K=6 n=200 suit_nouvelle_reponse=0.205 inertie=0.145
+EQUIV_MOTIF K=3 meme_prediction=0.970 exactitude=0.970
+EQUIV_COMPOSITION K=3 n=200 meme_prediction=0.925 exactitude=0.925
+EQUIV_MOTIF K=6 meme_prediction=0.600 exactitude=0.125
+EQUIV_COMPOSITION K=6 n=200 meme_prediction=0.590 exactitude=0.125
+Z_COSINUS produit_egal=0.590 produit_different=0.112
+INTERVENTION_Z transplant_meme_produit(n=71)=0.169 ; transplant_produit_different(n=329) suit_donneur=0.182 suit_origine=0.170 ; neutralisation_z_nul_exactitude=0.183
+PROBE_IDENTITE_FONCTIONNELLE=1.000

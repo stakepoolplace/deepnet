@@ -1,0 +1,4 @@
+dev_D_w0_s1 -Dhcmt.closure=true,-Dhcmt.repdiag=true,-Dhcmt.cost=true H3+local+nocpt PROVIDED 0 1 4000 500 COMP
+dev_DF_w0_s1 -Dhcmt.closure=true,-Dhcmt.repdiag=true,-Dhcmt.cost=true H3+local+nocpt+fold PROVIDED 0 1 4000 500 COMP
+dev_SE_w0_s1 -Dhcmt.closure=true,-Dhcmt.repdiag=true,-Dhcmt.cost=true H3+local+nocpt+tSE PROVIDED 0 1 4000 500 COMP
+dev_SES_w0_s1 -Dhcmt.closure=true,-Dhcmt.repdiag=true,-Dhcmt.cost=true H3+local+nocpt+tSE+stab PROVIDED 0 1 4000 500 COMP

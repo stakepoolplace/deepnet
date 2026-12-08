@@ -1,0 +1,56 @@
+# REP-LOC — analyse préenregistrée
+
+| Bras | fini | TRAIN | VAL | TEST_COMBOS | TEST_STRUCT | évaluable | maîtrise | sans TREE |
+|---|---|---|---|---|---|---|---|---|
+| L0 | 6/6 | 0.985 | 0.978 | 0.945 | 0.900 | 6/6 | 2500,—,2500,2000,3000,3500 | 0.270 |
+| L1 | 6/6 | 0.378 | 0.386 | 0.253 | 0.234 | 0/6 | —,—,—,—,—,— | 0.033 |
+| L1p | 6/6 | 0.992 | 0.990 | 0.953 | 0.895 | 6/6 | 3000,—,3500,3500,3000,3000 | 0.257 |
+| L2 | 6/6 | 0.939 | 0.942 | 0.845 | 0.777 | 5/6 | 2500,—,2500,—,3000,4000 | 0.246 |
+| L3 | 6/6 | 0.357 | 0.360 | 0.283 | 0.200 | 0/6 | —,—,—,—,—,— | 0.016 |
+
+## Mesures de représentation (moyennes)
+
+| Bras | cos_meme_mot | cos_synonymes | cos_autres | sonde_fid | sonde_pente | sonde_decalage | contamination_voisin | changement_propre | cos_TREE_synonyme | sonde_unites_sur_TREE | sonde_TREE_sur_TREE |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| L0 | 1.000 | 0.958 | 0.086 | 1.000 | 1.000 | 1.000 | 0.000 | 0.907 | 0.990 | 0.872 | 1.000 |
+| L1 | 0.860 | 0.869 | 0.735 | 0.791 | 0.562 | 0.682 | 0.090 | 0.224 | 0.992 | 0.130 | 0.149 |
+| L1p | 0.972 | 0.726 | 0.073 | 0.999 | 0.998 | 0.999 | 0.026 | 0.924 | 0.953 | 0.903 | 0.996 |
+| L2 | 0.995 | 0.963 | 0.136 | 1.000 | 1.000 | 1.000 | 0.004 | 0.847 | 0.989 | 0.903 | 0.993 |
+| L3 | 0.592 | 0.617 | 0.469 | 0.251 | 0.523 | 0.346 | 0.364 | 0.533 | 0.978 | 0.101 | 0.117 |
+
+## Par exécution (VAL / TEST_STRUCT)
+
+L0 w1s1:1.000/1.000 w2s1:0.900/0.600 w3s1:0.990/0.925 w1s2:1.000/0.995 w2s2:1.000/0.990 w3s2:0.980/0.890
+L1 w1s1:0.380/0.200 w2s1:0.340/0.305 w3s1:0.345/0.150 w1s2:0.415/0.130 w2s2:0.405/0.325 w3s2:0.430/0.295
+L1p w1s1:1.000/0.950 w2s1:0.955/0.630 w3s1:0.990/0.925 w1s2:0.995/0.945 w2s2:1.000/0.955 w3s2:1.000/0.965
+L2 w1s1:1.000/0.965 w2s1:0.965/0.745 w3s1:0.975/0.945 w1s2:0.745/0.235 w2s2:1.000/0.955 w3s2:0.965/0.815
+L3 w1s1:0.350/0.165 w2s1:0.320/0.165 w3s1:0.370/0.165 w1s2:0.370/0.180 w2s2:0.295/0.195 w3s2:0.455/0.330
+
+Évaluabilité : L0 évaluable 6/6 → campagne évaluable
+
+## Contrastes
+
+| Contraste | mesure | moyenne | IC 95 % | même signe | verdict |
+|---|---|---|---|---|---|
+| R1 = L1 − L0 | VAL/COMP | -0.593 | [-0.619 ; -0.567] | 6/6 | soutenu (−) |
+| R1 = L1 − L0 | TEST_STRUCT/COMP | -0.666 | [-0.798 ; -0.502] | 6/6 | soutenu (−) |
+| R1 = L1 − L0 | **critère** | | | | **soutenu (−)** |
+| R1′ = L1′ − L0 | VAL/COMP | 0.012 | [-0.002 ; 0.031] | 2/6 | pas de différence détectée |
+| R1′ = L1′ − L0 | TEST_STRUCT/COMP | -0.005 | [-0.039 ; 0.034] | 3/6 | pas de différence détectée |
+| R1′ = L1′ − L0 | **critère** | | | | **pas de différence détectée** |
+| R2 = L2 − L0 | VAL/COMP | -0.037 | [-0.130 ; 0.027] | 3/6 | non soutenu |
+| R2 = L2 − L0 | TEST_STRUCT/COMP | -0.123 | [-0.395 ; 0.052] | 4/6 | non soutenu |
+| R2 = L2 − L0 | **critère** | | | | **non soutenu** |
+| R3 = L3 − L1 | VAL/COMP | -0.026 | [-0.063 ; 0.008] | 4/6 | pas de différence détectée |
+| R3 = L3 − L1 | TEST_STRUCT/COMP | -0.034 | [-0.095 ; 0.024] | 3/6 | non soutenu |
+| R3 = L3 − L1 | **critère** | | | | **non soutenu (VAL et TEST_STRUCT divergent)** |
+| R4 = L3 − L0 | VAL/COMP | -0.618 | [-0.661 ; -0.573] | 6/6 | soutenu (−) |
+| R4 = L3 − L0 | TEST_STRUCT/COMP | -0.700 | [-0.809 ; -0.570] | 6/6 | soutenu (−) |
+| R4 = L3 − L0 | **critère** | | | | **soutenu (−)** |
+
+## Exploratoire : Spearman avec TEST_STRUCT (30 exécutions)
+
+- cos_meme_mot : ρ = 0.752
+- contamination_voisin : ρ = -0.758
+- sonde_unites_sur_TREE : ρ = 0.920
+- cos_TREE_synonyme : ρ = -0.233

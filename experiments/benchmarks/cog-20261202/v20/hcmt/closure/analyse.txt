@@ -1,0 +1,59 @@
+# CLOSURE/STAB — analyse préenregistrée (§4 + addendum A)
+
+| Bras | fini | TRAIN | VAL | TEST_STRUCT | évaluable | série critère | unité réelle | composé | composé G/D | prof. 2 | modèle constant | réponse inchangée (aléatoire) | PPV | décodabilité | composé E | composé T | actifs | s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| D | 6/6 | 0.995 | 0.998 | 0.935 | 6/6 | E (niveau) | 0.990 | 0.977 | 0.966/0.987 | 0.945 | 0.196 | 0.165 | 0.930 | 0.889 | 0.977 | 0.977 | 167240 | 572 |
+| DF | 6/6 | 0.998 | 0.998 | 0.964 | 6/6 | E (niveau) | 0.994 | 0.991 | 0.984/0.998 | 0.977 | 0.196 | 0.164 | 0.965 | 0.954 | 0.991 | 0.992 | 167240 | 548 |
+| SE | 6/6 | 0.775 | 0.797 | 0.515 | 2/6 | entrée TREE | 0.696 | 0.587 | 0.599/0.576 | 0.545 | 0.196 | 0.228 | 0.685 | 0.629 | 0.151 | 0.587 | 171432 | 563 |
+| SES | 6/6 | 0.921 | 0.935 | 0.758 | 5/6 | entrée TREE | 0.885 | 0.832 | 0.827/0.836 | 0.781 | 0.196 | 0.186 | 0.862 | 0.825 | 0.158 | 0.832 | 171432 | 528 |
+| DS | 6/6 | 0.994 | 0.989 | 0.924 | 6/6 | E (niveau) | 0.987 | 0.970 | 0.965/0.974 | 0.946 | 0.196 | 0.166 | 0.929 | 0.917 | 0.970 | 0.971 | 150776 | 578 |
+
+## Fermeture par exécution (critère §4 : TRAIN ≥ 0,90, composé ≥ 0,80, ≥ unité réelle − 0,10, ≥ constant + 0,30)
+
+| Bras | w1s1 | w2s1 | w3s1 | w1s2 | w2s2 | w3s2 | fermeture | gauche/droite ≥ 0,70 | prof. 2 (secondaire) | décodable non interchangeable | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| D | 1.000✓ | 0.942✓ | 0.981✓ | 0.996✓ | 1.000✓ | 0.942✓ | 6/6 | oui | 5/6 | 0/6 | **satisfaite** |
+| DF | 0.996✓ | 0.986✓ | 0.990✓ | 0.996✓ | 0.990✓ | 0.987✓ | 6/6 | oui | 6/6 | 0/6 | **satisfaite** |
+| SE | 0.550 | 0.340 | 0.513 | 0.978✓ | 0.777 | 0.361 | 1/6 | non | 1/6 | 0/6 | **non satisfaite** |
+| SES | 0.989✓ | 0.460 | 0.948✓ | 0.881✓ | 0.725 | 0.987✓ | 4/6 | oui | 3/6 | 0/6 | **non satisfaite** |
+| DS | 1.000✓ | 0.928✓ | 0.990✓ | 0.993✓ | 0.997✓ | 0.910✓ | 6/6 | oui | 6/6 | 0/6 | **satisfaite** |
+
+## Contrastes appariés (n = 6)
+
+| Contraste | mesure | moyenne | IC 95 % | paires > 0 | verdict |
+|---|---|---|---|---|---|
+| DF − D (contrainte de fermeture) | compose | 0.014 | [-0.003 ; 0.031] | 3/6 | plafond (D ≥ 0,90 dans ≥ 5/6) : contraste non informatif |
+| DF − D (coût) | VAL/COMP | 0.000 | [-0.005 ; 0.005] | 1/6 | pas de coût déclaré |
+| DF − D (coût) | TEST_STRUCT/COMP | 0.029 | [-0.027 ; 0.083] | 4/6 | pas de coût déclaré |
+| SE − D | VAL/COMP | -0.201 | [-0.305 ; -0.097] | 0/6 | non évaluable (un bras évaluable < 4/6) |
+| SE − D | TEST_STRUCT/COMP | -0.420 | [-0.555 ; -0.253] | 0/6 | non évaluable (un bras évaluable < 4/6) |
+| SES − SE | VAL/COMP | 0.138 | [0.023 ; 0.264] | 5/6 | non évaluable (un bras évaluable < 4/6) |
+| SES − SE | TEST_STRUCT/COMP | 0.243 | [-0.038 ; 0.516] | 3/6 | non évaluable (un bras évaluable < 4/6) |
+| SE − D (série T, rapporté) | Tcompose | -0.390 | [-0.546 ; -0.217] | 0/6 | (rapporté, sans critère) |
+| SES − D (série T, rapporté) | Tcompose | -0.145 | [-0.299 ; -0.014] | 1/6 | (rapporté, sans critère) |
+| DS − D (série E, rapporté) | compose | -0.007 | [-0.018 ; 0.002] | 1/6 | (rapporté, sans critère) |
+| DS − D (rapporté) | VAL/COMP | -0.008 | [-0.013 ; -0.004] | 0/6 | (rapporté, sans critère) |
+| DS − D (rapporté) | TEST_STRUCT/COMP | -0.011 | [-0.042 ; 0.016] | 3/6 | (rapporté, sans critère) |
+
+## Représentations (rapportées sans critère)
+
+| Bras | cos même mot | cos synonymes | cos autres | contamination | sonde pente | sonde unités→TREE | subst. synonyme (2 justes) | subst. autre fonction discr. (2 justes) |
+|---|---|---|---|---|---|---|---|---|
+| D | 1.000 | 0.965 | 0.073 | 0.000 | 1.000 | 0.904 | 0.992 | 0.992 |
+| DF | 1.000 | 0.958 | 0.083 | 0.000 | 1.000 | 0.950 | 0.996 | 0.988 |
+| SE | 0.965 | 0.956 | 0.069 | 0.022 | 0.625 | 0.642 | 0.715 | 0.585 |
+| SES | 0.972 | 0.969 | 0.100 | 0.020 | 0.716 | 0.828 | 0.898 | 0.848 |
+| DS | 1.000 | 0.916 | 0.072 | 0.000 | 1.000 | 0.929 | 0.982 | 0.972 |
+
+## Confirmation de la corrélation REP-LOC (Spearman, permutation 10 000, 30 exécutions)
+
+- sonde_unites_sur_TREE ↔ TEST_STRUCT : ρ = 0.797, p = 0.0001, n = 30, écart-type TEST_STRUCT = 0.230 → **confirmée**
+- composé (série du critère) ↔ TEST_STRUCT : ρ = 0.882, p = 0.0001, n = 30, écart-type TEST_STRUCT = 0.230 → **confirmée** (rapporté)
+
+## Contrôles techniques
+
+- D : oracle cohérent (min) = 200.0, auto-transplantation écart max = 0.0
+- DF : oracle cohérent (min) = 200.0, auto-transplantation écart max = 0.0
+- SE : oracle cohérent (min) = 200.0, auto-transplantation écart max = 0.0
+- SES : oracle cohérent (min) = 200.0, auto-transplantation écart max = 0.0
+- DS : oracle cohérent (min) = 200.0, auto-transplantation écart max = 0.0

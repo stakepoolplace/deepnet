@@ -1,0 +1,70 @@
+LIFE no=0 level=0 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=13
+LIFE no=1 level=0 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=2 level=0 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=14
+LIFE no=3 level=0 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=4 level=0 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=12
+LIFE no=5 level=0 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=6 level=0 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=13
+LIFE no=7 level=0 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=8 level=0 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=14
+LIFE no=9 level=0 reason=R plans=0 penaltyPlans=0 clicks=0
+CFOUND tick=8 A=5|c16b313afbd92629|3|3|0 B=8|3f33e3e5962816c7|6|6|0 candidates=4
+LIFE no=10 level=0 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=15
+LIFE no=11 level=0 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=12 level=0 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=16
+LIFE no=13 level=0 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=14 level=0 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=17
+LIFE no=15 level=0 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=16 level=0 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=12
+LIFE no=17 level=0 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=18 level=0 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=15
+LIFE no=19 level=0 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=20 level=0 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=16
+LIFE no=21 level=0 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=22 level=0 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=14
+LIFE no=23 level=0 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=24 level=0 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=15
+LIFE no=25 level=0 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=26 level=0 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=14
+LIFE no=27 level=0 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=28 level=0 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=15
+LIFE no=29 level=0 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=30 level=0 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=15
+LIFE no=31 level=0 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=32 level=0 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=16
+LIFE no=33 level=0 reason=R plans=0 penaltyPlans=0 clicks=0
+CDROP (col=5 shape=c16b313afbd92629 w=3 h=3 in=0) enables (col=8 shape=3f33e3e5962816c7 w=6 h=6 in=0) [ok 6 fail 8 spec 10]
+LIFE no=34 level=0 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=15
+LIFE no=35 level=0 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=36 level=0 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=16
+LIFE no=37 level=0 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=38 level=0 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=16
+LIFE no=39 level=0 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=40 level=0 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=16
+LIFE no=41 level=0 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=42 level=0 reason=UP plans=0 penaltyPlans=0 clicks=12
+LIFE no=43 level=1 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=14
+LIFE no=44 level=1 reason=R plans=0 penaltyPlans=0 clicks=0
+CFOUND tick=3 A=5|35331cbeeb29c0b4|3|3|0 B=8|dbe6d20762802387|6|6|0 candidates=2
+LIFE no=45 level=1 reason=UP plans=0 penaltyPlans=0 clicks=11
+LIFE no=46 level=2 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=13
+LIFE no=47 level=2 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=48 level=2 reason=UP plans=0 penaltyPlans=0 clicks=14
+LIFE no=49 level=3 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=15
+LIFE no=50 level=3 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=51 level=3 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=18
+LIFE no=52 level=3 reason=R plans=0 penaltyPlans=0 clicks=0
+CFOUND tick=3 A=4|c61c1471a4e91e10|3|3|0 B=6|6d389fcebfc23e27|6|6|0 candidates=2
+LIFE no=53 level=3 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=19
+LIFE no=54 level=3 reason=R plans=0 penaltyPlans=0 clicks=0
+CPRED level=3 loc=13,30,18,35 orig=learned tick=2 pred=true actual=true ok=true target=6|6d389fcebfc23e27|6|6|0 schema=(col=4 shape=c61c1471a4e91e10 w=3 h=3 in=0) enables (col=6 shape=6d389fcebfc23e27 w=6 h=6 in=0) [ok 4 fail 0 spec 10] enablersDone=4|c61c1471a4e91e10|3|3|0; inertNow=0 logSize=263 nSchemas=2
+PLAN level=3 life=55 tick=0 prov=learned concept=[(col=4 shape=c61c1471a4e91e10 w=3 h=3 in=0) enables (col=6 shape=6d389fcebfc23e27 w=6 h=6 in=0) [ok 4 fail 0 spec 10]] conf=4/0 ctx=history hand=- vars=A=4|c61c1471a4e91e10|3|3|0 B=6|6d389fcebfc23e27|6|6|0 expected=opens observed=opened penalty=false priorTries=0 priorFails=0 confAfter=5/0 alive=true cells=42>11
+LIFE no=55 level=3 reason=UP plans=1 penaltyPlans=0 clicks=16
+LIFE no=56 level=4 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=15
+LIFE no=57 level=4 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=58 level=4 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=16
+LIFE no=59 level=4 reason=R plans=0 penaltyPlans=0 clicks=0
+CFOUND tick=10 A=8|280a62cf6c756ebf|3|3|0 B=9|cb2c8a948b467b27|6|6|0 candidates=6
+LIFE no=60 level=4 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=16
+LIFE no=61 level=4 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=62 level=4 reason=UP plans=0 penaltyPlans=0 clicks=10

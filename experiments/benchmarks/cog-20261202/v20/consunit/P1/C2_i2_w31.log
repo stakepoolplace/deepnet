@@ -1,0 +1,10 @@
+CONSUNIT cond=C2 init=2 lex=31 motifs_changes=[1, 5, 7] unites_avant=28 touchees=7 correctes_avant=28 secs_construction=83 tampon=809 rejouables_apres_verification=407
+RONDE 1 detectees=5 abandonnees=5 representation_modifiee=0 subdivisees=0 requetes_validation=160
+RONDE 2 detectees=1 abandonnees=1 representation_modifiee=0 subdivisees=0 requetes_validation=160
+RONDE 3 detectees=0 abandonnees=0 representation_modifiee=0 subdivisees=0 requetes_validation=160
+UNITES_TOUCHEES n=7 corrigees(actives_correctes)=1 abandonnees=6 actives_fausses=0 | dont_regroupements(consequences_indirectes) n=4 corriges=1 abandonnes=3
+UNITES_NON_TOUCHEES_CORRECTES_AVANT n=21 conservees_correctes=21 abandonnees=0 | taux_conservation=1.000 taux_correction=0.143
+DETECTION vrais_positifs=6 faux_positifs=0 manques=4 rappel=0.600 precision=1.000
+PERFORMANCE K3_avant_adaptation=0.455 K3_apres=0.940 K3_avec_motif_change=0.945 K3_sans_motif_change=0.995 T3_BUDGET8=0.870 vrais_mots_actifs=11 candidats_actifs=22
+COUTS requetes_detection=1608 requetes_verification_rejeu=809 requetes_experiences_reorganisation=6134 maj_adaptation=900
+TOTAL_SECS 132

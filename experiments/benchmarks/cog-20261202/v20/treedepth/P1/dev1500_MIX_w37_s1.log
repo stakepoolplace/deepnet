@@ -1,0 +1,12 @@
+TREEDEPTH partie=developpement regime=MIX items=R6 lex=37 graine=1 maj=1500 items_distincts=12000 expositions_par_item=4 expositions=48000 histogramme_profondeurs=[2016, 2023, 2637, 3375, 1695, 254, 0, 0]
+AGREGATS vu(K<=6,d<=5)=1.000 profond_inedit(d>=7)=0.966 long_peu_profond(K12-16,d4-5)=0.853 K8d7=0.995
+GRILLE K4 d2=1.000 d3=1.000
+GRILLE K6 d3=1.000 d4=1.000 d5=1.000
+GRILLE K8 d3=0.987 d4=0.973 d5=0.977 d7=0.993
+GRILLE K12 d4=0.943 d5=0.927 d6=0.930 d7=0.950 d9=0.960 d11=0.973
+GRILLE K16 d4=0.750 d5=0.810 d6=0.817 d7=0.803 d9=0.863 d11=0.897 d15=0.917
+FORMES K6bal=1.000 K6rand=0.997 K6left=1.000 K6right=0.993 K8bal=0.980 K8rand=0.973 K8left=0.987 K8right=0.983 K12bal=0.920 K12rand=0.937 K12left=0.967 K12right=0.940
+CHARGE_x_PROFONDEUR (K12/16; lignes b=1|2|3-4|>=5 ; colonnes d<=5|6-8|>=9 ; exactitude(n)) b1:NA(0)|NA(0)|0.935(154) b2:NA(0)|0.818(44)|0.938(273) b3-4:0.925(213)|0.892(714)|0.928(277) b>=5:0.859(403)|0.864(815)|0.907(107)
+MEME_SEQUENCE K8 d3=0.990 d4=0.990 d5=0.980 d7=0.985 coherence_toutes_profondeurs=0.950
+MEME_SEQUENCE K12 d4=0.875 d5=0.930 d6=0.945 d7=0.935 d9=0.985 d11=0.980 coherence_toutes_profondeurs=0.700
+TOTAL_SECS 22

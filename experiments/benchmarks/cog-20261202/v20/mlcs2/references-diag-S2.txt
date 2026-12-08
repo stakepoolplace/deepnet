@@ -1,0 +1,12 @@
+REFERENCES monde=0
+REF S1 hasard=0.167 majorite=0.171 copie_couleur_mot=1.000 copie_derniere_paire=0.384 copie_derniere_demo=0.000 solveur=1.000
+REF S2 hasard=0.167 majorite=0.178 copie_couleur_mot=0.161 copie_derniere_paire=0.162 copie_derniere_demo=0.191 solveur=1.000
+REF S9 hasard=0.167 majorite=0.179 copie_couleur_mot=0.165 copie_derniere_paire=0.163 copie_derniere_demo=0.179 solveur=1.000
+REF S10 hasard=0.167 majorite=0.181 copie_couleur_mot=0.161 copie_derniere_paire=0.174 copie_derniere_demo=0.178 solveur=1.000
+REF S11 hasard=0.167 majorite=0.174 copie_couleur_mot=0.177 copie_derniere_paire=0.167 copie_derniere_demo=0.197 solveur=1.000
+REF S3 hasard=0.167 majorite=0.179 copie_couleur_mot=0.156 copie_derniere_paire=0.158 copie_derniere_demo=0.181 solveur=1.000
+MEMO_COMBINAISON S2 table(fonction, entree)→reponse : exactitude=0.178 couverture=1.000 (hasard 0,167)
+MEMO_COMBINAISON D9 table(fonction, entree)→reponse : exactitude=0.157 couverture=1.000 (hasard 0,167)
+MEMO_COMBINAISON D10 table(fonction, entree)→reponse : exactitude=0.189 couverture=1.000 (hasard 0,167)
+MEMO_COMBINAISON D11 table(fonction, entree)→reponse : exactitude=0.170 couverture=1.000 (hasard 0,167)
+SOLVEUR sous-taches D9/D10/D11 et S2, F1–F3 : 3600/3600

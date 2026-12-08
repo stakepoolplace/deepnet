@@ -1,0 +1,16 @@
+PARAMS 251237 cond=H5 seed=1 total=64000 wL0=1.00 wAns=1.00 wL1=1.00 wRec=0.30 wCons=0.00 tgt=EMA td=true levels=1 sched=joint kcur=false lex=17
+EV ex=10656 secs=180 L0=1.557 ANS=1.855 L1=1.991 REC=0.492 CONS=0.000 J=3.09 IID=0.185
+EV ex=21312 secs=317 L0=1.003 ANS=1.782 L1=0.995 REC=0.246 CONS=0.000 J=1.44 IID=0.215
+EV ex=31968 secs=451 L0=0.891 ANS=1.743 L1=0.768 REC=0.155 CONS=0.000 J=1.30 IID=0.230
+EV ex=42624 secs=561 L0=0.848 ANS=1.673 L1=0.552 REC=0.125 CONS=0.000 J=1.18 IID=0.290
+EV ex=53280 secs=656 L0=0.827 ANS=1.592 L1=0.680 REC=0.114 CONS=0.000 J=1.22 IID=0.380
+EV ex=63936 secs=741 L0=0.818 ANS=1.486 L1=0.582 REC=0.091 CONS=0.000 J=1.19 IID=0.400
+FINAL cond=H5 params=251237 secs=742
+ACC IID=0.423 COMP=0.178 LONG=0.158 LOOK=0.410
+L0_ACC_LETTRE_SUIVANTE=0.675 dont_premiere_lettre_de_motif=0.332
+VARIANTES_EQUIVALENTES meme_prediction=0.823 exactitude=0.380
+SUBSTITUTION_MOTIF strict=300 suit_nouvelle_reponse=0.313 inertie=0.127
+PERMUTATION_ADJACENTE strict=300 suit_nouvelle_reponse=0.327 inertie=0.153
+FRONTIERES precision=0.890 rappel=0.284 segments_moy=1.12 segments_alignes_sur_motif=0.000
+PREDICTION_CONCEPT top1_dans_sequence=0.838 hasard=0.441
+TRANSPLANT_CONCEPT meme_motif_inchange=0.000 (n=0) autre_motif strict=0 suit_donneur=0.000 inertie=0.000 ; NEUTRALISATION_vecteur_nul prediction_modifiee=0.000 (n=0)

@@ -1,0 +1,12 @@
+PARAMS 118917 mode=flat spec=F7 seed=2 exemples=150000
+EV F7 flat seed=2 ex=15000 secs=255 F7=0.490 F7_mask=0.030 
+EV F7 flat seed=2 ex=30000 secs=511 F7=0.440 F7_mask=0.130 
+EV F7 flat seed=2 ex=45000 secs=727 F7=0.530 F7_mask=0.000 
+EV F7 flat seed=2 ex=60000 secs=880 F7=0.470 F7_mask=0.000 
+EV F7 flat seed=2 ex=75000 secs=1004 F7=0.530 F7_mask=0.000 
+EV F7 flat seed=2 ex=90000 secs=1128 F7=0.530 F7_mask=0.000 
+EV F7 flat seed=2 ex=105000 secs=1251 F7=0.530 F7_mask=0.000 
+EV F7 flat seed=2 ex=120000 secs=1375 F7=0.470 F7_mask=0.000 
+EV F7 flat seed=2 ex=135000 secs=1492 F7=0.500 F7_mask=0.200 
+EV F7 flat seed=2 ex=150000 secs=1610 F7=0.510 F7_mask=0.023 xF0=0.540 xF1=0.490 xF2=0.553 xF3=0.450 xF4=0.520 xF5=0.503 xF6=0.473 xF7=0.563 F1_combo=0.530 F1_newv=0.537 F1_distr0=0.513 F1_distr2=0.530 F1_distr5=0.490 F1_gap2=0.410 F1_gap5=0.437 F7_combo=0.467 F7_newv=0.503 F7_distr0=0.517 F7_distr2=0.500 F7_distr5=0.540 F7_gap2=0.463 F7_gap5=0.483 blindF0=0.751 blindF1=0.750 blindF2=0.739 blindF3=0.755 blindF4=0.835 blindF5=0.829 blindF6=0.832 blindF7=0.833 
+TRAIN_DONE spec=F7 mode=flat seed=2 ex=150000 secs=1627

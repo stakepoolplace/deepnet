@@ -1,0 +1,22 @@
+SEG05DIAG cond=S3 init=3 lex=5 upd=3000 N=60 n_diag=200
+SELECTION ronde=1 gardes=32 (vrais_mots 3) abandonnes=28 (vrais_mots 0) decisions_changees_par_T2=8 AUC_utilite_vrais_mots=0.982 requetes_validation=400
+SELECTION ronde=2 gardes=25 (vrais_mots 3) abandonnes=7 (vrais_mots 0) decisions_changees_par_T2=7 AUC_utilite_vrais_mots=0.816 requetes_validation=400
+REPRODUCTION ACC_T1 LONG("K8", K uniforme 6-11)=0.165 LONG("K6")=0.170 K3=0.295
+BIBLIOTHEQUE_ACTIVE mots=3 regroupements=5 chevauchants=17
+PROFONDEUR K=1 propre[aleatoire/gauche/equilibre]=0.990/0.945/1.000 oracle_frontieres[a/g/e]=1.000/1.000/1.000 (n=32) classes[exact/regroupe/chevauchant]=32/0/168 exactitude_par_classe(aleatoire)=1.000/NA/0.988 unites/mot=2.590 jetons_unites[lettre/mot/regroupement/chevauchant]=0.763/0.062/0.000/0.176
+  PLI_GAUCHE_ORACLE K=1 decodage_intermediaire_par_profondeur=1.000
+PROFONDEUR K=2 propre[aleatoire/gauche/equilibre]=0.610/0.690/0.740 oracle_frontieres[a/g/e]=1.000/1.000/1.000 (n=2) classes[exact/regroupe/chevauchant]=2/7/191 exactitude_par_classe(aleatoire)=1.000/1.000/0.592 unites/mot=2.350 jetons_unites[lettre/mot/regroupement/chevauchant]=0.707/0.057/0.007/0.228
+  PLI_GAUCHE_ORACLE K=2 decodage_intermediaire_par_profondeur=1.000,1.000 derniere_etape|precedent_correct=1.000 oracle_intermediaire[d=K-1]=1.000 oracle_intermediaire[d=K/2]=1.000
+PROFONDEUR K=3 propre[aleatoire/gauche/equilibre]=0.360/0.445/0.410 oracle_frontieres[a/g/e]=NA (n=0) classes[exact/regroupe/chevauchant]=0/3/197 exactitude_par_classe(aleatoire)=NA/1.000/0.350 unites/mot=2.310 jetons_unites[lettre/mot/regroupement/chevauchant]=0.701/0.058/0.009/0.232
+PROFONDEUR K=4 propre[aleatoire/gauche/equilibre]=0.180/0.305/0.230 oracle_frontieres[a/g/e]=NA (n=0) classes[exact/regroupe/chevauchant]=0/1/199 exactitude_par_classe(aleatoire)=NA/0.000/0.181 unites/mot=2.203 jetons_unites[lettre/mot/regroupement/chevauchant]=0.680/0.058/0.007/0.254
+PROFONDEUR K=5 propre[aleatoire/gauche/equilibre]=0.190/0.185/0.210 oracle_frontieres[a/g/e]=NA (n=0) classes[exact/regroupe/chevauchant]=0/0/200 exactitude_par_classe(aleatoire)=NA/NA/0.190 unites/mot=2.193 jetons_unites[lettre/mot/regroupement/chevauchant]=0.669/0.072/0.011/0.248
+PROFONDEUR K=6 propre[aleatoire/gauche/equilibre]=0.190/0.205/0.160 oracle_frontieres[a/g/e]=NA (n=0) classes[exact/regroupe/chevauchant]=0/0/200 exactitude_par_classe(aleatoire)=NA/NA/0.190 unites/mot=2.200 jetons_unites[lettre/mot/regroupement/chevauchant]=0.689/0.071/0.010/0.229
+PROFONDEUR K=7 propre[aleatoire/gauche/equilibre]=0.120/0.140/0.155 oracle_frontieres[a/g/e]=NA (n=0) classes[exact/regroupe/chevauchant]=0/0/200 exactitude_par_classe(aleatoire)=NA/NA/0.120 unites/mot=2.197 jetons_unites[lettre/mot/regroupement/chevauchant]=0.681/0.064/0.010/0.245
+PROFONDEUR K=8 propre[aleatoire/gauche/equilibre]=0.190/0.155/0.185 oracle_frontieres[a/g/e]=NA (n=0) classes[exact/regroupe/chevauchant]=0/0/200 exactitude_par_classe(aleatoire)=NA/NA/0.190 unites/mot=2.218 jetons_unites[lettre/mot/regroupement/chevauchant]=0.674/0.059/0.014/0.254
+PROFONDEUR K=9 propre[aleatoire/gauche/equilibre]=0.160/0.170/0.160 oracle_frontieres[a/g/e]=NA (n=0) classes[exact/regroupe/chevauchant]=0/0/200 exactitude_par_classe(aleatoire)=NA/NA/0.160 unites/mot=2.179 jetons_unites[lettre/mot/regroupement/chevauchant]=0.680/0.060/0.015/0.245
+PROFONDEUR K=10 propre[aleatoire/gauche/equilibre]=0.185/0.195/0.205 oracle_frontieres[a/g/e]=NA (n=0) classes[exact/regroupe/chevauchant]=0/0/200 exactitude_par_classe(aleatoire)=NA/NA/0.185 unites/mot=2.195 jetons_unites[lettre/mot/regroupement/chevauchant]=0.667/0.065/0.013/0.255
+ORACLE_FRONTIERES_PARENTHESAGE_ALEATOIRE exactitude_par_profondeur_d_arbre (entrainement K<=4 -> profondeur <= 4) p1=1.000(n32) p2=1.000(n2)
+REPRESENTATION_UNITES_SEULES (6 etats, ponderee par l'usage K=8) lettre=1.000(unites 9, parfaites 9) mot=1.000(unites 3, parfaites 3) regroupement=1.000(unites 5, parfaites 5) chevauchant=0.997(unites 17, parfaites 16)
+SELECTION_ORACLE sans_chevauchant (17 retires) K3=0.245 K8=0.185
+SELECTION_ORACLE sans_regroupement (5 retires) K3=0.340 K8=0.195
+TOTAL_SECS 109

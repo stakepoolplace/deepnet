@@ -1,0 +1,53 @@
+environnements : EXCH/UNLOCK2 succ=0 : 12 | succ≠0 : 0 | SEQ : 5
+succ par env : {'01-7': None, '02-6': 0, '02-7': None, '03-6': 0, '03-7': 0, '04-7': 0, '05-6': 0, '05-7': 0, '06-6': 0, '06-7': None, '08-6': 0, '08-7': None, '11-6': 0, '12-6': 0, '12-7': None, '14-6': 0, '15-6': 0}
+
+Q moyen (précision équilibrée sur la tranche) par famille :
+  L0    N=900   EXCH 0.54 (n=6) UNLOCK2 0.61 (n=6) SEQ 0.95 (n=4)
+  L0i   N=900   EXCH 0.54 (n=6) UNLOCK2 0.65 (n=6) SEQ 0.95 (n=4)
+  L1r   N=900   EXCH 0.67 (n=6) UNLOCK2 0.75 (n=6) SEQ 0.95 (n=4)
+  L1    N=900   EXCH 0.74 (n=6) UNLOCK2 0.76 (n=6) SEQ 0.95 (n=4)
+  L1C   N=900   EXCH 0.77 (n=6) UNLOCK2 0.76 (n=6) SEQ 0.95 (n=4)
+  L1W   N=900   EXCH 0.76 (n=6) UNLOCK2 0.76 (n=6) SEQ 0.95 (n=4)
+  L1Cx  N=900   EXCH 0.77 (n=6) UNLOCK2 0.73 (n=6) SEQ 0.95 (n=4)
+  L0    N=100   EXCH 0.51 (n=6) UNLOCK2 0.54 (n=6) SEQ 0.93 (n=4)
+  L0i   N=100   EXCH 0.51 (n=6) UNLOCK2 0.54 (n=6) SEQ 0.93 (n=4)
+  L1r   N=100   EXCH 0.56 (n=6) UNLOCK2 0.58 (n=6) SEQ 0.92 (n=4)
+  L1    N=100   EXCH 0.58 (n=6) UNLOCK2 0.60 (n=6) SEQ 0.92 (n=4)
+  L1C   N=100   EXCH 0.68 (n=6) UNLOCK2 0.64 (n=6) SEQ 0.91 (n=4)
+  L1W   N=100   EXCH 0.58 (n=6) UNLOCK2 0.60 (n=6) SEQ 0.92 (n=4)
+  L1Cx  N=100   EXCH 0.56 (n=6) UNLOCK2 0.60 (n=6) SEQ 0.92 (n=4)
+  O0    N=2700  EXCH 0.52 (n=6) UNLOCK2 0.65 (n=6) SEQ 0.82 (n=4)
+  O1    N=2700  EXCH 0.70 (n=6) UNLOCK2 0.73 (n=6) SEQ 0.87 (n=4)
+
+E1 : Q(O1)≥0,90 : 0.25 (n=12) [seuil 0,70] ; Q(O0)<0,70 : 0.83 (n=12) [seuil 0,70] ; SEQ Q(O1)<0,90 : 0.50 (n=4) [seuil 0,80] -> REFUTEE
+E2 : Q(L1,900)≥0,85 : 0.33 (n=12) [seuil 0,50] ; L1−L0 = 0.178 [0.066 ; 0.294] [seuil 0,20, IC>0] -> REFUTEE
+E3 : L1 − L0i = 0.117 [0.025 ; 0.221]
+E3 : L1 − L1r = 0.033 [-0.067 ; 0.141]
+E3 -> REFUTEE
+E4 : L1C−L1 = 0.052 [-0.000 ; 0.114] ; L1C−L1W = 0.049 [-0.004 ; 0.110] ; L1Cx−L1 = -0.007 [-0.017 ; 0.000] -> REFUTEE
+E5 : Q(O1) − Q(L1,900) = -0.039 [-0.095 ; 0.009] -> pas de déficit D2 déclaré
+E6 : succ≠0 (n=0) Brier(L1) − Brier(L0) = nan [nan ; nan] [seuil ≤ +0,02] -> REFUTEE
+reproductibilité (L1, N=100) : écart > 0,15 dans 44 % des environnements (critère d'échec si > 30 %)
+
+environnements sans tranche définie (positifs ou négatifs absents) : ['06-7']
+
+complexité et calcul (L1, N=900) : bits moyens 218 ; littéraux 4.1 ; évaluations 137010
+
+règles O1 :
+   03-6 succ 0 Q=1.00 ["[('eq', 'x', 'x'), ('lt', 'n'), ('tX', 'x', 34.0)]", "[('eq', 'shp', 'shp'), ('cY', 'x', 4)]"]
+   04-7 succ 0 Q=1.00 ["[('cX', 'w', 3), ('lt', 'y')]", "[('eq', 'shpn', 'shpn'), ('cY', 'x', 4)]"]
+   05-6 succ 0 Q=0.96 ["[('eq', 'ori', 'w'), ('cX', 'n', 20)]", "[('cX', 'shp', 10137638), ('tX', 'y', 51.5)]"]
+   11-6 succ 0 Q=0.57 ["[('eq', 'h', 'w'), ('cY', 'y', 46)]", "[('eq', 'sz', 'x'), ('cY', 'col', 15)]"]
+   02-6 succ 0 Q=0.69 ["[('eq', 'w', 'w'), ('lt', 'y'), ('eq', 'sz', 'sz')]", "[('eq', 'h', 'y'), ('neq', 'ori')]"]
+   06-6 succ 0 Q=0.50 ["[('eq', 'h', 'y'), ('tX', 'x', 15.0), ('cY', 'col', 10)]", "[('eq', 'h', 'col'), ('lt', 'ori')]"]
+   08-6 succ 0 Q=0.50 ["[('eq', 'sz', 'x'), ('tX', 'y', 42.0), ('tX', 'x', 21.5)]", "[('eq', 'y', 'y'), ('neq', 'n')]"]
+   12-6 succ 0 Q=0.50 ["[('cY', 'col', 10), ('eq', 'w', 'w'), ('tX', 'y', 48.0)]", "[('cX', 'w', 6)]"]
+   14-6 succ 0 Q=0.68 ["[('cX', 'shpr', 236267), ('tX', 'y', 51.0)]", "[('cX', 'x', 38)]"]
+   06-7 succ None Q=nan ["[('cY', 'x', 44)]"]
+   08-7 succ None Q=0.70 ["[('cX', 'col', 1)]", "[('eq', 'w', 'col'), ('cX', 'shpn', 5772693), ('neq', 'col')]"]
+   01-7 succ None Q=0.80 ["[('eq', 'col', 'w')]", "[('cY', 'col', 9), ('cX', 'col', 15)]"]
+   02-7 succ None Q=1.00 ["[('cX', 'col', 8)]", "[('cX', 'col', 10), ('lt', 'w')]"]
+   05-7 succ 0 Q=0.50 ["[('cX', 'shpr', 5772693), ('lt', 'y')]", "[('cX', 'shpr', 325534), ('lt', 'y')]"]
+   03-7 succ 0 Q=0.88 ["[('cX', 'w', 6), ('tX', 'x', 15.0)]", "[('cX', 'x', 45), ('cY', 'x', 3), ('neq', 'ori')]"]
+   15-6 succ 0 Q=0.78 ["[('lt', 'y'), ('eq', 'sz', 'sz')]", "[('cY', 'shp', 14207332), ('regEq', ('t', 'x', 6.0, -1), None, 'x')]"]
+   12-7 succ None Q=0.99 ["[('eq', 'col', 'x')]", "[('cX', 'col', 15), ('cY', 'col', 0)]"]

@@ -1,0 +1,16 @@
+OK   profondeur exacte pour tout (K ≤ 16, d réalisable) (1740 arbres)
+OK   feuilles dans l'ordre 0…K−1
+OK   équilibré : profondeur minimale ; peignes : K−1
+OK   charge bilatérale : peigne = 1, équilibré K16 = 8, K12 équilibré = 6
+OK   S8 : profondeur ≤ 3 ; C6 : peigne (d = K−1)
+OK   R6 : profondeur ≤ 5 (max 5)
+OK   MIX : chaque item exactement 4 fois (3200)
+OK   SEQd : chaque item exactement 4 fois (3200)
+OK   SEQd : trié par profondeur
+OK   CUMd : chaque item exactement 4 fois (3200)
+OK   CUMd : cumulatif (niveau max introduit en dernier, niveau min encore présent après)
+OK   SEQk : chaque item exactement 4 fois (3200)
+OK   CUMk : chaque item exactement 4 fois (3200)
+OK   CUMk : cumulatif (niveau max introduit en dernier, niveau min encore présent après)
+OK   apprentissage : la perte baisse (2.151 → 1.170)
+TOTAL ok=15 echecs=0

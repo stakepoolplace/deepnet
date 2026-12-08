@@ -1,0 +1,15 @@
+D_w1_s1 H3+local+nocpt PROVIDED 1 1 4000 500 COMP
+SE_w1_s1 H3+local+nocpt+tSE PROVIDED 1 1 4000 500 COMP
+DS_w1_s1 H3+local+nocpt+selfc PROVIDED 1 1 4000 500 COMP
+DF_w1_s2 H3+local+nocpt+fold PROVIDED 1 2 4000 500 COMP
+SES_w1_s2 H3+local+nocpt+tSE+stab PROVIDED 1 2 4000 500 COMP
+D_w2_s1 H3+local+nocpt PROVIDED 2 1 4000 500 COMP
+SE_w2_s1 H3+local+nocpt+tSE PROVIDED 2 1 4000 500 COMP
+DS_w2_s1 H3+local+nocpt+selfc PROVIDED 2 1 4000 500 COMP
+DF_w2_s2 H3+local+nocpt+fold PROVIDED 2 2 4000 500 COMP
+SES_w2_s2 H3+local+nocpt+tSE+stab PROVIDED 2 2 4000 500 COMP
+D_w3_s1 H3+local+nocpt PROVIDED 3 1 4000 500 COMP
+SE_w3_s1 H3+local+nocpt+tSE PROVIDED 3 1 4000 500 COMP
+DS_w3_s1 H3+local+nocpt+selfc PROVIDED 3 1 4000 500 COMP
+DF_w3_s2 H3+local+nocpt+fold PROVIDED 3 2 4000 500 COMP
+SES_w3_s2 H3+local+nocpt+tSE+stab PROVIDED 3 2 4000 500 COMP

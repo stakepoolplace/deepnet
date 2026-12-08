@@ -1,0 +1,4 @@
+b1b458c6c3cbff275a57723cacba006e2ed381cde104f80a7429bfc0c320388e  PREREGISTRATION_V21_SEGNEURAL.md
+6a9b692fdff7f013f8e01eb9c89b63f0f888782633ee3614b8cc145e509cbfff  ../../../../src/main/java/fr/rcrn/icl/Seg07.java
+9422eafe609f1763630851277663763de347c691c9b97fd9c940a6635f32f42f  ../../../../src/main/java/fr/rcrn/icl/Seg07Test.java
+2026-12-06T20:55:01+01:00

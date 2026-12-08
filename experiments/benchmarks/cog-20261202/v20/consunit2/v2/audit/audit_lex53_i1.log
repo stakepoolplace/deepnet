@@ -1,0 +1,1881 @@
+AUDIT lex=53 init=1 | mA=11 N1=[7, 9] N2=[6, 8, 2, 0] | mB=5 B1=[3, 6] B2=[1, 1, 2] | idiome0 0·6 F=e5 | idiome1 2·3 F=e2 | contexte mD0=4 e=[1, 3, 0] | contexte mD1=10 e=[4, 2, 1] | non_affectes=[9, 8, 7, 1] classes=[0, 0, 0, 0, 0, 0, 0, 2, 1, 1, 0, 0] | types=[true, true, true, true]
+CONSTRUCTION unites_actives=29 secs=83
+REPRODUCTION detection_identique=true revision_identique=true (abandons=9 fusions=2 subdivisions=2 domaines=2 representations_modifiees=0)
+RONDE K3_B300 k=1 revision abandons=9 fusions=2 subdivisions=2 domaines=2 representations_modifiees=0 | exactitude_aucun avant=1.000 apres_revision(sans adaptation)=0.640
+UNITE K3_B300 k=1 id=71 s=[7,6,3,3,1,1,2] cat=INVALIDE valide=false occ=0 coherence_sym=0.000 exact_modele=0.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=2 signalee=true(lacune) taux_erreur_detection=0.000 utilite=-0.000 decision=ABANDON
+UNITE K3_B300 k=1 id=73 s=[0,8,1,1,5,8] cat=INVALIDE valide=false occ=7 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=8 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K3_B300 k=1 id=10 s=[7,4] cat=STABLE valide=true occ=40 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=31 signalee=false taux_erreur_detection=0.000 utilite=0.077 decision=GARDE
+UNITE K3_B300 k=1 id=11 s=[0,8] cat=STABLE valide=true occ=68 coherence_sym=0.941 exact_modele=0.941 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 4] usage_aucun=45 signalee=false taux_erreur_detection=0.000 utilite=-0.197 decision=GARDE
+UNITE K3_B300 k=1 id=12 s=[6,5] cat=CONTEXTUELLE valide=true occ=46 coherence_sym=0.717 exact_modele=0.717 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[12, 0, 0, 1] usage_aucun=29 signalee=true taux_erreur_detection=0.316 utilite=0.211 decision=GARDE+SUBDIV+DOMAINE
+UNITE K3_B300 k=1 id=13 s=[8,1,2] cat=CONTEXTUELLE valide=true occ=47 coherence_sym=0.574 exact_modele=0.574 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[19, 0, 0, 1] usage_aucun=36 signalee=true taux_erreur_detection=0.333 utilite=0.118 decision=GARDE+SUBDIV+DOMAINE
+UNITE K3_B300 k=1 id=14 s=[4,4,7,4] cat=STABLE valide=true occ=39 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=23 signalee=false taux_erreur_detection=0.000 utilite=0.097 decision=GARDE
+UNITE K3_B300 k=1 id=16 s=[7,9,6,8,2] cat=INVALIDE valide=false occ=29 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=true(lacune) taux_erreur_detection=0.000 utilite=-0.029 decision=ABANDON
+UNITE K3_B300 k=1 id=80 s=[7,9,6,8,2,0,0] cat=INVALIDE valide=false occ=3 coherence_sym=1.000 exact_modele=0.000 erreurs_repr=3 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=true taux_erreur_detection=1.000 utilite=0.000 decision=ABANDON
+UNITE K3_B300 k=1 id=17 s=[3,6,1,1,2] cat=INVALIDE valide=false occ=29 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.222 decision=GARDE
+UNITE K3_B300 k=1 id=18 s=[6,1,5,8] cat=COMPOSANT_IDIOME valide=true occ=89 coherence_sym=0.719 exact_modele=0.719 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 25, 0, 0] usage_aucun=59 signalee=true taux_erreur_detection=0.306 utilite=-0.543 decision=ABANDON
+UNITE K3_B300 k=1 id=82 s=[8,1,2,8,0,4,2] cat=INVALIDE valide=false occ=2 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=4 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K3_B300 k=1 id=19 s=[3,3,1,1,2] cat=CONTEXTUELLE valide=true occ=60 coherence_sym=0.817 exact_modele=0.817 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[11, 0, 0, 0] usage_aucun=45 signalee=true(lacune) taux_erreur_detection=0.115 utilite=-0.071 decision=ABANDON
+UNITE K3_B300 k=1 id=83 s=[0,8,3,6,1,1,2] cat=INVALIDE valide=false occ=1 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.000 decision=ABANDON
+UNITE K3_B300 k=1 id=20 s=[1,6] cat=STABLE valide=true occ=47 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=38 signalee=false taux_erreur_detection=0.000 utilite=0.136 decision=GARDE
+UNITE K3_B300 k=1 id=84 s=[3,6,1,1,2,1,6] cat=INVALIDE valide=false occ=1 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.000 decision=ABANDON
+UNITE K3_B300 k=1 id=21 s=[8,0,4,2] cat=STABLE valide=true occ=53 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=47 signalee=false taux_erreur_detection=0.000 utilite=-0.051 decision=GARDE
+UNITE K3_B300 k=1 id=85 s=[1,6,6,5] cat=INVALIDE valide=false occ=0 coherence_sym=0.000 exact_modele=0.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=1 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K3_B300 k=1 id=22 s=[7,6] cat=COMPOSANT_IDIOME valide=true occ=67 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=42 signalee=false taux_erreur_detection=0.000 utilite=-0.274 decision=GARDE
+UNITE K3_B300 k=1 id=86 s=[4,4,7,4,8,0,4,2] cat=INVALIDE valide=false occ=2 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=1 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K3_B300 k=1 id=23 s=[0,0] cat=COMPOSANT_IDIOME valide=true occ=69 coherence_sym=0.478 exact_modele=0.478 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 31, 0, 5] usage_aucun=25 signalee=true taux_erreur_detection=0.519 utilite=-0.250 decision=ABANDON
+UNITE K3_B300 k=1 id=24 s=[4,2,5,5,7] cat=STABLE valide=true occ=39 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=32 signalee=false taux_erreur_detection=0.000 utilite=0.076 decision=GARDE
+UNITE K3_B300 k=1 id=26 s=[1,1,5,8] cat=COMPOSANT_IDIOME valide=true occ=61 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=33 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.054 decision=GARDE
+UNITE K3_B300 k=1 id=27 s=[0,8,7,9,6,8,2] cat=INVALIDE valide=false occ=2 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=false taux_erreur_detection=0.000 utilite=0.008 decision=GARDE
+UNITE K3_B300 k=1 id=31 s=[7,6,7,9,6,8,2] cat=INVALIDE valide=false occ=1 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K3_B300 k=1 id=33 s=[3,3,1,1,2,1,6] cat=INVALIDE valide=false occ=5 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=8 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K3_B300 k=1 id=44 s=[3,3,1,1,2,7,6] cat=INVALIDE valide=false occ=14 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=8 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K3_B300 k=1 id=45 s=[1,1,5,8,0,8] cat=INVALIDE valide=false occ=7 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=4 signalee=true(lacune) taux_erreur_detection=0.000 utilite=-0.005 decision=ABANDON
+UNITE K3_B300 k=1 id=63 s=[8,0,4,2,0,0] cat=INVALIDE valide=false occ=4 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=3 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+BILAN_UNITES K3_B300 k=1 valides=13 valides_abandonnees=3 (dont utilisees_sur_flux_sans_evenement=3) invalides=16 invalides_conservees=10
+ATTRIBUTION K3_B300 k=1 signalees=13 (via_lacune=8) cause_dominante: REPRESENTATION_SEULE=1 CONTEXTE=3 IDIOME=2 INVALIDE=0 FRONTIERE=0 AUCUNE_ERREUR_OBSERVEE=7 | structurellement_fausses=22 manquees=10
+SCORE crit=detection ronde=1 score=0.000 label=0
+SCORE crit=detection ronde=1 score=0.000 label=1
+SCORE crit=detection ronde=1 score=0.316 label=1
+SCORE crit=detection ronde=1 score=0.333 label=1
+SCORE crit=detection ronde=1 score=0.000 label=0
+SCORE crit=detection ronde=1 score=0.000 label=1
+SCORE crit=detection ronde=1 score=1.000 label=1
+SCORE crit=detection ronde=1 score=0.000 label=1
+SCORE crit=detection ronde=1 score=0.306 label=1
+SCORE crit=detection ronde=1 score=0.000 label=1
+SCORE crit=detection ronde=1 score=0.115 label=1
+SCORE crit=detection ronde=1 score=0.000 label=0
+SCORE crit=detection ronde=1 score=0.000 label=1
+SCORE crit=detection ronde=1 score=0.000 label=0
+SCORE crit=detection ronde=1 score=0.000 label=0
+SCORE crit=detection ronde=1 score=0.519 label=1
+SCORE crit=detection ronde=1 score=0.000 label=0
+SCORE crit=detection ronde=1 score=0.000 label=0
+SCORE crit=detection ronde=1 score=0.000 label=1
+SCORE crit=detection ronde=1 score=0.000 label=1
+SCORE crit=detection ronde=1 score=0.000 label=1
+SCORE crit=detection ronde=1 score=0.000 label=1
+SCORE crit=detection ronde=1 score=0.000 label=1
+AUC crit=detection ronde=1 auc=0.688 n_pos=16 n_neg=7
+SCORE crit=utilite_abandon ronde=1 score=0.000 label=1
+SCORE crit=utilite_abandon ronde=1 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=1 score=-0.077 label=0
+SCORE crit=utilite_abandon ronde=1 score=0.197 label=0
+SCORE crit=utilite_abandon ronde=1 score=-0.211 label=0
+SCORE crit=utilite_abandon ronde=1 score=-0.118 label=0
+SCORE crit=utilite_abandon ronde=1 score=-0.097 label=0
+SCORE crit=utilite_abandon ronde=1 score=0.029 label=1
+SCORE crit=utilite_abandon ronde=1 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=1 score=-0.222 label=1
+SCORE crit=utilite_abandon ronde=1 score=0.543 label=0
+SCORE crit=utilite_abandon ronde=1 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=1 score=0.071 label=0
+SCORE crit=utilite_abandon ronde=1 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=1 score=-0.136 label=0
+SCORE crit=utilite_abandon ronde=1 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=1 score=0.051 label=0
+SCORE crit=utilite_abandon ronde=1 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=1 score=0.274 label=0
+SCORE crit=utilite_abandon ronde=1 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=1 score=0.250 label=0
+SCORE crit=utilite_abandon ronde=1 score=-0.076 label=0
+SCORE crit=utilite_abandon ronde=1 score=-0.054 label=0
+SCORE crit=utilite_abandon ronde=1 score=-0.008 label=1
+SCORE crit=utilite_abandon ronde=1 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=1 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=1 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=1 score=0.005 label=1
+SCORE crit=utilite_abandon ronde=1 score=-0.000 label=1
+AUC crit=utilite_abandon ronde=1 auc=0.505 n_pos=16 n_neg=13
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.103 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.300 label=0
+SCORE crit=subdivision ronde=1 score=0.476 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=1
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+AUC crit=subdivision ronde=1 auc=0.417 n_pos=1 n_neg=18
+SCORE crit=fusion ronde=1 score=81.000 label=0
+SCORE crit=fusion ronde=1 score=79.000 label=0
+SCORE crit=fusion ronde=1 score=66.000 label=0
+SCORE crit=fusion ronde=1 score=66.000 label=0
+SCORE crit=fusion ronde=1 score=66.000 label=0
+SCORE crit=fusion ronde=1 score=54.000 label=0
+SCORE crit=fusion ronde=1 score=51.000 label=0
+SCORE crit=fusion ronde=1 score=51.000 label=0
+SCORE crit=fusion ronde=1 score=51.000 label=0
+SCORE crit=fusion ronde=1 score=50.000 label=0
+SCORE crit=fusion ronde=1 score=46.000 label=0
+SCORE crit=fusion ronde=1 score=27.000 label=0
+SCORE crit=fusion ronde=1 score=25.000 label=0
+SCORE crit=fusion ronde=1 score=25.000 label=0
+SCORE crit=fusion ronde=1 score=22.000 label=0
+SCORE crit=fusion ronde=1 score=19.000 label=0
+SCORE crit=fusion ronde=1 score=18.000 label=0
+SCORE crit=fusion ronde=1 score=10.000 label=0
+SCORE crit=fusion ronde=1 score=10.000 label=0
+SCORE crit=fusion ronde=1 score=9.000 label=1
+SCORE crit=fusion ronde=1 score=7.000 label=0
+SCORE crit=fusion ronde=1 score=7.000 label=0
+SCORE crit=fusion ronde=1 score=7.000 label=0
+SCORE crit=fusion ronde=1 score=7.000 label=1
+SCORE crit=fusion ronde=1 score=6.000 label=0
+SCORE crit=fusion ronde=1 score=5.000 label=0
+SCORE crit=fusion ronde=1 score=5.000 label=0
+SCORE crit=fusion ronde=1 score=5.000 label=0
+SCORE crit=fusion ronde=1 score=5.000 label=0
+SCORE crit=fusion ronde=1 score=5.000 label=0
+SCORE crit=fusion ronde=1 score=4.000 label=0
+SCORE crit=fusion ronde=1 score=4.000 label=0
+SCORE crit=fusion ronde=1 score=4.000 label=0
+SCORE crit=fusion ronde=1 score=4.000 label=0
+SCORE crit=fusion ronde=1 score=4.000 label=0
+SCORE crit=fusion ronde=1 score=4.000 label=0
+SCORE crit=fusion ronde=1 score=4.000 label=0
+SCORE crit=fusion ronde=1 score=4.000 label=0
+SCORE crit=fusion ronde=1 score=4.000 label=0
+SCORE crit=fusion ronde=1 score=4.000 label=1
+SCORE crit=fusion ronde=1 score=4.000 label=0
+SCORE crit=fusion ronde=1 score=4.000 label=0
+SCORE crit=fusion ronde=1 score=4.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=1
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=1
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=1
+SCORE crit=fusion ronde=1 score=1.000 label=1
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+AUC crit=fusion ronde=1 auc=0.637 n_pos=7 n_neg=182
+FUSION_NECESSAIRE K3_B300 k=1 type=PAIRE_CTX paire=[4,4,7,4]+[6,5] parmi_candidates=true compte=1 rang=154/189 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=1 type=PAIRE_CTX paire=[4,4,7,4]+[8,1,2] parmi_candidates=true compte=1 rang=155/189 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=1 type=PAIRE_CTX paire=[8,0,4,2]+[3,3,1,1,2] parmi_candidates=false compte=0 rang=-1/189 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=1 type=PAIRE_CTX paire=[0,8]+[6,5] parmi_candidates=true compte=7 rang=24/189 seuil_compte_5=true restriction_ok=true a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=1 type=PAIRE_CTX paire=[7,4]+[6,5] parmi_candidates=false compte=0 rang=-1/189 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=1 type=PAIRE_CTX paire=[7,4]+[8,1,2] parmi_candidates=true compte=3 rang=45/189 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=1 type=PAIRE_CTX paire=[0,8]+[8,1,2] parmi_candidates=true compte=9 rang=20/189 seuil_compte_5=true restriction_ok=true a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=1 type=IDIOME paire=[1,1,5,8]+[6,1,5,8] parmi_candidates=false compte=0 rang=-1/189 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=1 type=PAIRE_CTX paire=[8,0,4,2]+[8,1,2] parmi_candidates=true compte=3 rang=55/189 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=1 type=PAIRE_CTX paire=[8,0,4,2]+[6,5] parmi_candidates=true compte=4 rang=40/189 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=1 type=IDIOME paire=[7,6]+[0,0] parmi_candidates=false compte=0 rang=-1/189 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=1 type=PAIRE_CTX paire=[4,4,7,4]+[3,3,1,1,2] parmi_candidates=false compte=0 rang=-1/189 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=1 type=PAIRE_CTX paire=[7,4]+[3,3,1,1,2] parmi_candidates=false compte=0 rang=-1/189 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=1 type=PAIRE_CTX paire=[0,8]+[3,3,1,1,2] parmi_candidates=false compte=0 rang=-1/189 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=false fusionnee=false
+SUBDIVISION_NECESSAIRE K3_B300 k=1 parent=[7,9,6,8,2] (a) signale=true utilite=-0.029 abandonne_avant_subdivision=true actif_a_l_etape_subdivision=false incoherence=NA subdivise=false moities_correctes_actives(N1=[7,9])=false parent_encore_actif=false
+SUBDIVISION_NECESSAIRE K3_B300 k=1 parent=[3,6,1,1,2] (b) signale=true utilite=0.222 abandonne_avant_subdivision=false actif_a_l_etape_subdivision=true incoherence=0/12 subdivise=false moities_correctes_actives(B1=[3,6],B2=[1,1,2])=false parent_encore_actif=true
+RONDE K3_B300 k=2 revision abandons=3 fusions=8 subdivisions=1 domaines=0 representations_modifiees=1 | exactitude_aucun avant=0.530 apres_revision(sans adaptation)=0.590
+UNITE K3_B300 k=2 id=33 s=[3,3,1,1,2,1,6] cat=INVALIDE valide=false occ=7 coherence_sym=0.857 exact_modele=0.857 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 1, 0] usage_aucun=7 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.000 decision=ABANDON
+UNITE K3_B300 k=2 id=73 s=[0,8,1,1,5,8] cat=INVALIDE valide=false occ=5 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=6 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.002 decision=GARDE
+UNITE K3_B300 k=2 id=10 s=[7,4] cat=STABLE valide=true occ=46 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=31 signalee=false taux_erreur_detection=0.000 utilite=0.120 decision=GARDE
+UNITE K3_B300 k=2 id=11 s=[0,8] cat=STABLE valide=true occ=88 coherence_sym=0.886 exact_modele=0.886 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 10] usage_aucun=61 signalee=false taux_erreur_detection=0.068 utilite=0.311 decision=GARDE
+UNITE K3_B300 k=2 id=12 s=[6,5] cat=CONTEXTUELLE valide=true occ=19 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=12 signalee=false taux_erreur_detection=0.000 utilite=0.195 decision=GARDE
+UNITE K3_B300 k=2 id=44 s=[3,3,1,1,2,7,6] cat=INVALIDE valide=false occ=0 coherence_sym=0.000 exact_modele=0.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=3 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.014 decision=GARDE
+UNITE K3_B300 k=2 id=13 s=[8,1,2] cat=CONTEXTUELLE valide=true occ=22 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=19 signalee=false taux_erreur_detection=0.000 utilite=0.038 decision=GARDE
+UNITE K3_B300 k=2 id=14 s=[4,4,7,4] cat=STABLE valide=true occ=51 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=30 signalee=false taux_erreur_detection=0.000 utilite=0.069 decision=GARDE
+UNITE K3_B300 k=2 id=17 s=[3,6,1,1,2] cat=INVALIDE valide=false occ=42 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=false taux_erreur_detection=0.000 utilite=0.091 decision=GARDE
+UNITE K3_B300 k=2 id=82 s=[8,1,2,8,0,4,2] cat=INVALIDE valide=false occ=1 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=2 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K3_B300 k=2 id=20 s=[1,6] cat=STABLE valide=true occ=49 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=35 signalee=false taux_erreur_detection=0.000 utilite=0.049 decision=GARDE
+UNITE K3_B300 k=2 id=21 s=[8,0,4,2] cat=STABLE valide=true occ=48 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=38 signalee=false taux_erreur_detection=0.000 utilite=0.052 decision=GARDE
+UNITE K3_B300 k=2 id=85 s=[1,6,6,5] cat=INVALIDE valide=false occ=2 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=1 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.000 decision=ABANDON
+UNITE K3_B300 k=2 id=22 s=[7,6] cat=COMPOSANT_IDIOME valide=true occ=76 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=50 signalee=false taux_erreur_detection=0.000 utilite=0.183 decision=GARDE
+UNITE K3_B300 k=2 id=86 s=[4,4,7,4,8,0,4,2] cat=INVALIDE valide=false occ=0 coherence_sym=0.000 exact_modele=0.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=1 signalee=false taux_erreur_detection=0.000 utilite=-0.003 decision=GARDE
+UNITE K3_B300 k=2 id=87 s=[1,1,5,8,6] cat=INVALIDE valide=false occ=26 coherence_sym=1.000 exact_modele=0.000 erreurs_repr=26 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=6 signalee=true taux_erreur_detection=1.000 utilite=0.001 decision=GARDE+REPR
+UNITE K3_B300 k=2 id=24 s=[4,2,5,5,7] cat=STABLE valide=true occ=33 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=26 signalee=false taux_erreur_detection=0.000 utilite=0.041 decision=GARDE
+UNITE K3_B300 k=2 id=88 s=[1,1,5,8,3] cat=INVALIDE valide=false occ=4 coherence_sym=1.000 exact_modele=0.500 erreurs_repr=2 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=4 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K3_B300 k=2 id=89 s=[1,2] cat=INVALIDE valide=false occ=105 coherence_sym=0.038 exact_modele=0.038 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 101, 0] usage_aucun=55 signalee=true taux_erreur_detection=0.932 utilite=0.007 decision=GARDE+SUBDIV
+UNITE K3_B300 k=2 id=26 s=[1,1,5,8] cat=COMPOSANT_IDIOME valide=true occ=42 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=34 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.120 decision=GARDE
+UNITE K3_B300 k=2 id=90 s=[8,1] cat=INVALIDE valide=false occ=42 coherence_sym=0.714 exact_modele=0.714 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 12, 0] usage_aucun=18 signalee=false taux_erreur_detection=0.167 utilite=0.013 decision=GARDE
+UNITE K3_B300 k=2 id=27 s=[0,8,7,9,6,8,2] cat=INVALIDE valide=false occ=3 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=false taux_erreur_detection=0.000 utilite=0.007 decision=GARDE
+UNITE K3_B300 k=2 id=31 s=[7,6,7,9,6,8,2] cat=INVALIDE valide=false occ=2 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K3_B300 k=2 id=63 s=[8,0,4,2,0,0] cat=INVALIDE valide=false occ=2 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=5 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.000 decision=ABANDON
+BILAN_UNITES K3_B300 k=2 valides=10 valides_abandonnees=0 (dont utilisees_sur_flux_sans_evenement=0) invalides=14 invalides_conservees=11
+ATTRIBUTION K3_B300 k=2 signalees=8 (via_lacune=6) cause_dominante: REPRESENTATION_SEULE=1 CONTEXTE=0 IDIOME=0 INVALIDE=2 FRONTIERE=0 AUCUNE_ERREUR_OBSERVEE=5 | structurellement_fausses=15 manquees=8
+SCORE crit=detection ronde=2 score=0.000 label=1
+SCORE crit=detection ronde=2 score=0.000 label=0
+SCORE crit=detection ronde=2 score=0.068 label=1
+SCORE crit=detection ronde=2 score=0.000 label=0
+SCORE crit=detection ronde=2 score=0.000 label=1
+SCORE crit=detection ronde=2 score=0.000 label=0
+SCORE crit=detection ronde=2 score=0.000 label=0
+SCORE crit=detection ronde=2 score=0.000 label=1
+SCORE crit=detection ronde=2 score=0.000 label=1
+SCORE crit=detection ronde=2 score=0.000 label=0
+SCORE crit=detection ronde=2 score=0.000 label=0
+SCORE crit=detection ronde=2 score=0.000 label=0
+SCORE crit=detection ronde=2 score=1.000 label=1
+SCORE crit=detection ronde=2 score=0.000 label=0
+SCORE crit=detection ronde=2 score=0.932 label=1
+SCORE crit=detection ronde=2 score=0.000 label=0
+SCORE crit=detection ronde=2 score=0.167 label=1
+SCORE crit=detection ronde=2 score=0.000 label=1
+SCORE crit=detection ronde=2 score=0.000 label=1
+AUC crit=detection ronde=2 auc=0.700 n_pos=10 n_neg=9
+SCORE crit=utilite_abandon ronde=2 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.002 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.120 label=0
+SCORE crit=utilite_abandon ronde=2 score=-0.311 label=0
+SCORE crit=utilite_abandon ronde=2 score=-0.195 label=0
+SCORE crit=utilite_abandon ronde=2 score=-0.014 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.038 label=0
+SCORE crit=utilite_abandon ronde=2 score=-0.069 label=0
+SCORE crit=utilite_abandon ronde=2 score=-0.091 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.049 label=0
+SCORE crit=utilite_abandon ronde=2 score=-0.052 label=0
+SCORE crit=utilite_abandon ronde=2 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.183 label=0
+SCORE crit=utilite_abandon ronde=2 score=0.003 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.001 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.041 label=0
+SCORE crit=utilite_abandon ronde=2 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.007 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.120 label=0
+SCORE crit=utilite_abandon ronde=2 score=-0.013 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.007 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.000 label=1
+AUC crit=utilite_abandon ronde=2 auc=0.964 n_pos=14 n_neg=10
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=1.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.074 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=1
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=1.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.660 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+AUC crit=subdivision ronde=2 auc=0.405 n_pos=1 n_neg=21
+SCORE crit=fusion ronde=2 score=72.000 label=0
+SCORE crit=fusion ronde=2 score=69.000 label=0
+SCORE crit=fusion ronde=2 score=67.000 label=0
+SCORE crit=fusion ronde=2 score=57.000 label=0
+SCORE crit=fusion ronde=2 score=55.000 label=0
+SCORE crit=fusion ronde=2 score=53.000 label=0
+SCORE crit=fusion ronde=2 score=50.000 label=0
+SCORE crit=fusion ronde=2 score=43.000 label=0
+SCORE crit=fusion ronde=2 score=43.000 label=0
+SCORE crit=fusion ronde=2 score=42.000 label=0
+SCORE crit=fusion ronde=2 score=33.000 label=0
+SCORE crit=fusion ronde=2 score=29.000 label=0
+SCORE crit=fusion ronde=2 score=26.000 label=0
+SCORE crit=fusion ronde=2 score=22.000 label=0
+SCORE crit=fusion ronde=2 score=18.000 label=0
+SCORE crit=fusion ronde=2 score=17.000 label=0
+SCORE crit=fusion ronde=2 score=16.000 label=0
+SCORE crit=fusion ronde=2 score=15.000 label=0
+SCORE crit=fusion ronde=2 score=13.000 label=0
+SCORE crit=fusion ronde=2 score=8.000 label=0
+SCORE crit=fusion ronde=2 score=8.000 label=0
+SCORE crit=fusion ronde=2 score=7.000 label=0
+SCORE crit=fusion ronde=2 score=7.000 label=0
+SCORE crit=fusion ronde=2 score=7.000 label=0
+SCORE crit=fusion ronde=2 score=6.000 label=0
+SCORE crit=fusion ronde=2 score=6.000 label=0
+SCORE crit=fusion ronde=2 score=6.000 label=0
+SCORE crit=fusion ronde=2 score=6.000 label=0
+SCORE crit=fusion ronde=2 score=5.000 label=0
+SCORE crit=fusion ronde=2 score=5.000 label=0
+SCORE crit=fusion ronde=2 score=5.000 label=0
+SCORE crit=fusion ronde=2 score=5.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+AUC crit=fusion ronde=2 auc=NaN n_pos=0 n_neg=194
+FUSION_NECESSAIRE K3_B300 k=2 type=PAIRE_CTX paire=[4,4,7,4]+[6,5] parmi_candidates=false compte=0 rang=-1/194 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=2 type=PAIRE_CTX paire=[4,4,7,4]+[8,1,2] parmi_candidates=false compte=0 rang=-1/194 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=2 type=PAIRE_CTX paire=[8,0,4,2]+[3,3,1,1,2] parmi_candidates=false compte=0 rang=-1/194 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=2 type=PAIRE_CTX paire=[0,8]+[6,5] parmi_candidates=false compte=0 rang=-1/194 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=2 type=PAIRE_CTX paire=[7,4]+[6,5] parmi_candidates=false compte=0 rang=-1/194 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=2 type=PAIRE_CTX paire=[7,4]+[8,1,2] parmi_candidates=false compte=0 rang=-1/194 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=2 type=PAIRE_CTX paire=[0,8]+[8,1,2] parmi_candidates=false compte=0 rang=-1/194 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=2 type=IDIOME paire=[1,1,5,8]+[6,1,5,8] parmi_candidates=false compte=0 rang=-1/194 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=2 type=PAIRE_CTX paire=[8,0,4,2]+[8,1,2] parmi_candidates=false compte=0 rang=-1/194 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=2 type=PAIRE_CTX paire=[8,0,4,2]+[6,5] parmi_candidates=false compte=0 rang=-1/194 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=2 type=IDIOME paire=[7,6]+[0,0] parmi_candidates=false compte=0 rang=-1/194 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=2 type=PAIRE_CTX paire=[4,4,7,4]+[3,3,1,1,2] parmi_candidates=false compte=0 rang=-1/194 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=2 type=PAIRE_CTX paire=[7,4]+[3,3,1,1,2] parmi_candidates=false compte=0 rang=-1/194 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=2 type=PAIRE_CTX paire=[0,8]+[3,3,1,1,2] parmi_candidates=false compte=0 rang=-1/194 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=false fusionnee=false
+SUBDIVISION_NECESSAIRE K3_B300 k=2 parent=[3,6,1,1,2] (b) signale=false utilite=0.091 abandonne_avant_subdivision=false actif_a_l_etape_subdivision=true incoherence=0/16 subdivise=false moities_correctes_actives(B1=[3,6],B2=[1,1,2])=false parent_encore_actif=true
+RONDE K3_B300 k=3 revision abandons=3 fusions=5 subdivisions=0 domaines=0 representations_modifiees=2 | exactitude_aucun avant=0.520 apres_revision(sans adaptation)=0.530
+UNITE K3_B300 k=3 id=73 s=[0,8,1,1,5,8] cat=INVALIDE valide=false occ=9 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=2 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.000 decision=ABANDON
+UNITE K3_B300 k=3 id=10 s=[7,4] cat=STABLE valide=true occ=41 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=27 signalee=false taux_erreur_detection=0.000 utilite=0.084 decision=GARDE
+UNITE K3_B300 k=3 id=11 s=[0,8] cat=STABLE valide=true occ=79 coherence_sym=0.949 exact_modele=0.949 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 4] usage_aucun=56 signalee=false taux_erreur_detection=0.069 utilite=0.105 decision=GARDE
+UNITE K3_B300 k=3 id=12 s=[6,5] cat=CONTEXTUELLE valide=true occ=14 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=10 signalee=false taux_erreur_detection=0.000 utilite=0.160 decision=GARDE
+UNITE K3_B300 k=3 id=13 s=[8,1,2] cat=CONTEXTUELLE valide=true occ=13 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=16 signalee=false taux_erreur_detection=0.000 utilite=0.075 decision=GARDE
+UNITE K3_B300 k=3 id=14 s=[4,4,7,4] cat=STABLE valide=true occ=38 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=30 signalee=false taux_erreur_detection=0.000 utilite=0.044 decision=GARDE
+UNITE K3_B300 k=3 id=17 s=[3,6,1,1,2] cat=INVALIDE valide=false occ=37 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.054 decision=GARDE
+UNITE K3_B300 k=3 id=82 s=[8,1,2,8,0,4,2] cat=INVALIDE valide=false occ=1 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=3 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K3_B300 k=3 id=20 s=[1,6] cat=STABLE valide=true occ=50 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=44 signalee=false taux_erreur_detection=0.000 utilite=0.051 decision=GARDE
+UNITE K3_B300 k=3 id=21 s=[8,0,4,2] cat=STABLE valide=true occ=44 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=48 signalee=false taux_erreur_detection=0.000 utilite=0.049 decision=GARDE
+UNITE K3_B300 k=3 id=22 s=[7,6] cat=COMPOSANT_IDIOME valide=true occ=88 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=51 signalee=false taux_erreur_detection=0.000 utilite=0.394 decision=GARDE
+UNITE K3_B300 k=3 id=86 s=[4,4,7,4,8,0,4,2] cat=INVALIDE valide=false occ=2 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=2 signalee=false taux_erreur_detection=0.000 utilite=-0.008 decision=GARDE
+UNITE K3_B300 k=3 id=87 s=[1,1,5,8,6] cat=INVALIDE valide=false occ=4 coherence_sym=1.000 exact_modele=0.500 erreurs_repr=2 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=6 signalee=true taux_erreur_detection=1.000 utilite=0.000 decision=ABANDON
+UNITE K3_B300 k=3 id=24 s=[4,2,5,5,7] cat=STABLE valide=true occ=27 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=26 signalee=false taux_erreur_detection=0.000 utilite=0.018 decision=GARDE
+UNITE K3_B300 k=3 id=88 s=[1,1,5,8,3] cat=INVALIDE valide=false occ=3 coherence_sym=1.000 exact_modele=0.000 erreurs_repr=3 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=6 signalee=false taux_erreur_detection=0.000 utilite=0.001 decision=GARDE
+UNITE K3_B300 k=3 id=89 s=[1,2] cat=INVALIDE valide=false occ=4 coherence_sym=0.000 exact_modele=0.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 4, 0] usage_aucun=1 signalee=true taux_erreur_detection=1.000 utilite=0.000 decision=ABANDON
+UNITE K3_B300 k=3 id=26 s=[1,1,5,8] cat=COMPOSANT_IDIOME valide=true occ=48 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=34 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.033 decision=GARDE
+UNITE K3_B300 k=3 id=90 s=[8,1] cat=INVALIDE valide=false occ=9 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=5 signalee=false taux_erreur_detection=0.000 utilite=-0.002 decision=GARDE
+UNITE K3_B300 k=3 id=27 s=[0,8,7,9,6,8,2] cat=INVALIDE valide=false occ=0 coherence_sym=0.000 exact_modele=0.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K3_B300 k=3 id=91 s=[1,1,2] cat=NOUVELLE valide=true occ=92 coherence_sym=0.337 exact_modele=0.337 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 61] usage_aucun=45 signalee=true taux_erreur_detection=0.714 utilite=0.019 decision=GARDE
+UNITE K3_B300 k=3 id=92 s=[1,1,5,8,6,1] cat=INVALIDE valide=false occ=25 coherence_sym=1.000 exact_modele=0.160 erreurs_repr=21 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=true taux_erreur_detection=0.889 utilite=0.021 decision=GARDE+REPR
+UNITE K3_B300 k=3 id=93 s=[1,2,3] cat=INVALIDE valide=false occ=0 coherence_sym=0.000 exact_modele=0.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K3_B300 k=3 id=94 s=[8,0,4,2,8,1] cat=INVALIDE valide=false occ=5 coherence_sym=1.000 exact_modele=0.000 erreurs_repr=5 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=false taux_erreur_detection=1.000 utilite=-0.015 decision=GARDE
+UNITE K3_B300 k=3 id=31 s=[7,6,7,9,6,8,2] cat=INVALIDE valide=false occ=2 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K3_B300 k=3 id=95 s=[1,2,1,6] cat=INVALIDE valide=false occ=0 coherence_sym=0.000 exact_modele=0.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K3_B300 k=3 id=96 s=[1,2,6] cat=INVALIDE valide=false occ=1 coherence_sym=0.000 exact_modele=0.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 1, 0] usage_aucun=0 signalee=false taux_erreur_detection=1.000 utilite=0.000 decision=GARDE
+UNITE K3_B300 k=3 id=97 s=[0,8,8,1] cat=INVALIDE valide=false occ=10 coherence_sym=1.000 exact_modele=0.000 erreurs_repr=10 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=true taux_erreur_detection=1.000 utilite=0.010 decision=GARDE+REPR
+UNITE K3_B300 k=3 id=98 s=[5,8,1] cat=INVALIDE valide=false occ=7 coherence_sym=0.000 exact_modele=0.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 7, 0] usage_aucun=2 signalee=true taux_erreur_detection=1.000 utilite=0.004 decision=GARDE
+UNITE K3_B300 k=3 id=44 s=[3,3,1,1,2,7,6] cat=INVALIDE valide=false occ=6 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=12 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.003 decision=GARDE
+BILAN_UNITES K3_B300 k=3 valides=11 valides_abandonnees=0 (dont utilisees_sur_flux_sans_evenement=0) invalides=18 invalides_conservees=15
+ATTRIBUTION K3_B300 k=3 signalees=10 (via_lacune=4) cause_dominante: REPRESENTATION_SEULE=3 CONTEXTE=0 IDIOME=0 INVALIDE=2 FRONTIERE=1 AUCUNE_ERREUR_OBSERVEE=4 | structurellement_fausses=20 manquees=11
+SCORE crit=detection ronde=3 score=0.000 label=1
+SCORE crit=detection ronde=3 score=0.000 label=0
+SCORE crit=detection ronde=3 score=0.069 label=1
+SCORE crit=detection ronde=3 score=0.000 label=0
+SCORE crit=detection ronde=3 score=0.000 label=0
+SCORE crit=detection ronde=3 score=0.000 label=0
+SCORE crit=detection ronde=3 score=0.000 label=1
+SCORE crit=detection ronde=3 score=0.000 label=0
+SCORE crit=detection ronde=3 score=0.000 label=0
+SCORE crit=detection ronde=3 score=0.000 label=0
+SCORE crit=detection ronde=3 score=0.000 label=1
+SCORE crit=detection ronde=3 score=1.000 label=1
+SCORE crit=detection ronde=3 score=0.000 label=0
+SCORE crit=detection ronde=3 score=0.000 label=1
+SCORE crit=detection ronde=3 score=1.000 label=1
+SCORE crit=detection ronde=3 score=0.000 label=0
+SCORE crit=detection ronde=3 score=0.000 label=1
+SCORE crit=detection ronde=3 score=0.000 label=1
+SCORE crit=detection ronde=3 score=0.714 label=1
+SCORE crit=detection ronde=3 score=0.889 label=1
+SCORE crit=detection ronde=3 score=1.000 label=1
+SCORE crit=detection ronde=3 score=1.000 label=1
+SCORE crit=detection ronde=3 score=1.000 label=1
+SCORE crit=detection ronde=3 score=1.000 label=1
+SCORE crit=detection ronde=3 score=0.000 label=1
+AUC crit=detection ronde=3 auc=0.781 n_pos=16 n_neg=9
+SCORE crit=utilite_abandon ronde=3 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.084 label=0
+SCORE crit=utilite_abandon ronde=3 score=-0.105 label=0
+SCORE crit=utilite_abandon ronde=3 score=-0.160 label=0
+SCORE crit=utilite_abandon ronde=3 score=-0.075 label=0
+SCORE crit=utilite_abandon ronde=3 score=-0.044 label=0
+SCORE crit=utilite_abandon ronde=3 score=-0.054 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.051 label=0
+SCORE crit=utilite_abandon ronde=3 score=-0.049 label=0
+SCORE crit=utilite_abandon ronde=3 score=-0.394 label=0
+SCORE crit=utilite_abandon ronde=3 score=0.008 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.018 label=0
+SCORE crit=utilite_abandon ronde=3 score=-0.001 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.033 label=0
+SCORE crit=utilite_abandon ronde=3 score=0.002 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.019 label=0
+SCORE crit=utilite_abandon ronde=3 score=-0.021 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=3 score=0.015 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.010 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.004 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.003 label=1
+AUC crit=utilite_abandon ronde=3 auc=0.960 n_pos=18 n_neg=11
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=1.000 label=0
+SCORE crit=subdivision ronde=3 score=1.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.143 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=1
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.143 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=1.000 label=0
+AUC crit=subdivision ronde=3 auc=0.391 n_pos=1 n_neg=23
+SCORE crit=fusion ronde=3 score=59.000 label=0
+SCORE crit=fusion ronde=3 score=51.000 label=0
+SCORE crit=fusion ronde=3 score=51.000 label=0
+SCORE crit=fusion ronde=3 score=51.000 label=0
+SCORE crit=fusion ronde=3 score=48.000 label=0
+SCORE crit=fusion ronde=3 score=47.000 label=0
+SCORE crit=fusion ronde=3 score=42.000 label=0
+SCORE crit=fusion ronde=3 score=41.000 label=0
+SCORE crit=fusion ronde=3 score=40.000 label=0
+SCORE crit=fusion ronde=3 score=39.000 label=0
+SCORE crit=fusion ronde=3 score=21.000 label=0
+SCORE crit=fusion ronde=3 score=21.000 label=0
+SCORE crit=fusion ronde=3 score=20.000 label=0
+SCORE crit=fusion ronde=3 score=19.000 label=0
+SCORE crit=fusion ronde=3 score=18.000 label=0
+SCORE crit=fusion ronde=3 score=14.000 label=0
+SCORE crit=fusion ronde=3 score=14.000 label=0
+SCORE crit=fusion ronde=3 score=11.000 label=0
+SCORE crit=fusion ronde=3 score=9.000 label=0
+SCORE crit=fusion ronde=3 score=9.000 label=0
+SCORE crit=fusion ronde=3 score=8.000 label=0
+SCORE crit=fusion ronde=3 score=7.000 label=0
+SCORE crit=fusion ronde=3 score=7.000 label=0
+SCORE crit=fusion ronde=3 score=7.000 label=0
+SCORE crit=fusion ronde=3 score=7.000 label=0
+SCORE crit=fusion ronde=3 score=7.000 label=0
+SCORE crit=fusion ronde=3 score=6.000 label=0
+SCORE crit=fusion ronde=3 score=6.000 label=0
+SCORE crit=fusion ronde=3 score=5.000 label=0
+SCORE crit=fusion ronde=3 score=5.000 label=0
+SCORE crit=fusion ronde=3 score=5.000 label=0
+SCORE crit=fusion ronde=3 score=5.000 label=0
+SCORE crit=fusion ronde=3 score=5.000 label=0
+SCORE crit=fusion ronde=3 score=5.000 label=0
+SCORE crit=fusion ronde=3 score=5.000 label=0
+SCORE crit=fusion ronde=3 score=5.000 label=0
+SCORE crit=fusion ronde=3 score=4.000 label=0
+SCORE crit=fusion ronde=3 score=4.000 label=0
+SCORE crit=fusion ronde=3 score=4.000 label=0
+SCORE crit=fusion ronde=3 score=4.000 label=0
+SCORE crit=fusion ronde=3 score=4.000 label=0
+SCORE crit=fusion ronde=3 score=4.000 label=0
+SCORE crit=fusion ronde=3 score=4.000 label=0
+SCORE crit=fusion ronde=3 score=4.000 label=0
+SCORE crit=fusion ronde=3 score=4.000 label=0
+SCORE crit=fusion ronde=3 score=4.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+AUC crit=fusion ronde=3 auc=NaN n_pos=0 n_neg=207
+FUSION_NECESSAIRE K3_B300 k=3 type=PAIRE_CTX paire=[4,4,7,4]+[6,5] parmi_candidates=false compte=0 rang=-1/207 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=3 type=PAIRE_CTX paire=[4,4,7,4]+[8,1,2] parmi_candidates=false compte=0 rang=-1/207 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=3 type=PAIRE_CTX paire=[8,0,4,2]+[3,3,1,1,2] parmi_candidates=false compte=0 rang=-1/207 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=3 type=PAIRE_CTX paire=[0,8]+[6,5] parmi_candidates=false compte=0 rang=-1/207 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=3 type=PAIRE_CTX paire=[7,4]+[6,5] parmi_candidates=false compte=0 rang=-1/207 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=3 type=PAIRE_CTX paire=[7,4]+[8,1,2] parmi_candidates=false compte=0 rang=-1/207 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=3 type=PAIRE_CTX paire=[0,8]+[8,1,2] parmi_candidates=false compte=0 rang=-1/207 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=3 type=IDIOME paire=[1,1,5,8]+[6,1,5,8] parmi_candidates=false compte=0 rang=-1/207 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=3 type=PAIRE_CTX paire=[8,0,4,2]+[8,1,2] parmi_candidates=false compte=0 rang=-1/207 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=3 type=PAIRE_CTX paire=[8,0,4,2]+[6,5] parmi_candidates=false compte=0 rang=-1/207 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=3 type=IDIOME paire=[7,6]+[0,0] parmi_candidates=false compte=0 rang=-1/207 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=3 type=PAIRE_CTX paire=[4,4,7,4]+[3,3,1,1,2] parmi_candidates=false compte=0 rang=-1/207 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=3 type=PAIRE_CTX paire=[7,4]+[3,3,1,1,2] parmi_candidates=false compte=0 rang=-1/207 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K3_B300 k=3 type=PAIRE_CTX paire=[0,8]+[3,3,1,1,2] parmi_candidates=false compte=0 rang=-1/207 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=false fusionnee=false
+SUBDIVISION_NECESSAIRE K3_B300 k=3 parent=[3,6,1,1,2] (b) signale=true utilite=0.054 abandonne_avant_subdivision=false actif_a_l_etape_subdivision=true incoherence=0/18 subdivise=false moities_correctes_actives(B1=[3,6],B2=[1,1,2])=false parent_encore_actif=true
+REVISIONS_REJOUEES K3_B300 | R1 abandons=9 fusions=2 subdivisions=2 domaines=2 representations_modifiees=0 | R2 abandons=3 fusions=8 subdivisions=1 domaines=0 representations_modifiees=1 | R3 abandons=3 fusions=5 subdivisions=0 domaines=0 representations_modifiees=2
+RONDE K2_B300 k=1 revision abandons=9 fusions=2 subdivisions=2 domaines=2 representations_modifiees=0 | exactitude_aucun avant=1.000 apres_revision(sans adaptation)=0.640
+UNITE K2_B300 k=1 id=71 s=[7,6,3,3,1,1,2] cat=INVALIDE valide=false occ=0 coherence_sym=0.000 exact_modele=0.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=2 signalee=true(lacune) taux_erreur_detection=0.000 utilite=-0.000 decision=ABANDON
+UNITE K2_B300 k=1 id=73 s=[0,8,1,1,5,8] cat=INVALIDE valide=false occ=7 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=8 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K2_B300 k=1 id=10 s=[7,4] cat=STABLE valide=true occ=40 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=31 signalee=false taux_erreur_detection=0.000 utilite=0.077 decision=GARDE
+UNITE K2_B300 k=1 id=11 s=[0,8] cat=STABLE valide=true occ=68 coherence_sym=0.941 exact_modele=0.941 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 4] usage_aucun=45 signalee=false taux_erreur_detection=0.000 utilite=-0.197 decision=GARDE
+UNITE K2_B300 k=1 id=12 s=[6,5] cat=CONTEXTUELLE valide=true occ=46 coherence_sym=0.717 exact_modele=0.717 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[12, 0, 0, 1] usage_aucun=29 signalee=true taux_erreur_detection=0.316 utilite=0.211 decision=GARDE+SUBDIV+DOMAINE
+UNITE K2_B300 k=1 id=13 s=[8,1,2] cat=CONTEXTUELLE valide=true occ=47 coherence_sym=0.574 exact_modele=0.574 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[19, 0, 0, 1] usage_aucun=36 signalee=true taux_erreur_detection=0.333 utilite=0.118 decision=GARDE+SUBDIV+DOMAINE
+UNITE K2_B300 k=1 id=14 s=[4,4,7,4] cat=STABLE valide=true occ=39 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=23 signalee=false taux_erreur_detection=0.000 utilite=0.097 decision=GARDE
+UNITE K2_B300 k=1 id=16 s=[7,9,6,8,2] cat=INVALIDE valide=false occ=29 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=true(lacune) taux_erreur_detection=0.000 utilite=-0.029 decision=ABANDON
+UNITE K2_B300 k=1 id=80 s=[7,9,6,8,2,0,0] cat=INVALIDE valide=false occ=3 coherence_sym=1.000 exact_modele=0.000 erreurs_repr=3 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=true taux_erreur_detection=1.000 utilite=0.000 decision=ABANDON
+UNITE K2_B300 k=1 id=17 s=[3,6,1,1,2] cat=INVALIDE valide=false occ=29 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.222 decision=GARDE
+UNITE K2_B300 k=1 id=18 s=[6,1,5,8] cat=COMPOSANT_IDIOME valide=true occ=89 coherence_sym=0.719 exact_modele=0.719 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 25, 0, 0] usage_aucun=59 signalee=true taux_erreur_detection=0.306 utilite=-0.543 decision=ABANDON
+UNITE K2_B300 k=1 id=82 s=[8,1,2,8,0,4,2] cat=INVALIDE valide=false occ=2 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=4 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K2_B300 k=1 id=19 s=[3,3,1,1,2] cat=CONTEXTUELLE valide=true occ=60 coherence_sym=0.817 exact_modele=0.817 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[11, 0, 0, 0] usage_aucun=45 signalee=true(lacune) taux_erreur_detection=0.115 utilite=-0.071 decision=ABANDON
+UNITE K2_B300 k=1 id=83 s=[0,8,3,6,1,1,2] cat=INVALIDE valide=false occ=1 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.000 decision=ABANDON
+UNITE K2_B300 k=1 id=20 s=[1,6] cat=STABLE valide=true occ=47 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=38 signalee=false taux_erreur_detection=0.000 utilite=0.136 decision=GARDE
+UNITE K2_B300 k=1 id=84 s=[3,6,1,1,2,1,6] cat=INVALIDE valide=false occ=1 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.000 decision=ABANDON
+UNITE K2_B300 k=1 id=21 s=[8,0,4,2] cat=STABLE valide=true occ=53 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=47 signalee=false taux_erreur_detection=0.000 utilite=-0.051 decision=GARDE
+UNITE K2_B300 k=1 id=85 s=[1,6,6,5] cat=INVALIDE valide=false occ=0 coherence_sym=0.000 exact_modele=0.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=1 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K2_B300 k=1 id=22 s=[7,6] cat=COMPOSANT_IDIOME valide=true occ=67 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=42 signalee=false taux_erreur_detection=0.000 utilite=-0.274 decision=GARDE
+UNITE K2_B300 k=1 id=86 s=[4,4,7,4,8,0,4,2] cat=INVALIDE valide=false occ=2 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=1 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K2_B300 k=1 id=23 s=[0,0] cat=COMPOSANT_IDIOME valide=true occ=69 coherence_sym=0.478 exact_modele=0.478 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 31, 0, 5] usage_aucun=25 signalee=true taux_erreur_detection=0.519 utilite=-0.250 decision=ABANDON
+UNITE K2_B300 k=1 id=24 s=[4,2,5,5,7] cat=STABLE valide=true occ=39 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=32 signalee=false taux_erreur_detection=0.000 utilite=0.076 decision=GARDE
+UNITE K2_B300 k=1 id=26 s=[1,1,5,8] cat=COMPOSANT_IDIOME valide=true occ=61 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=33 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.054 decision=GARDE
+UNITE K2_B300 k=1 id=27 s=[0,8,7,9,6,8,2] cat=INVALIDE valide=false occ=2 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=false taux_erreur_detection=0.000 utilite=0.008 decision=GARDE
+UNITE K2_B300 k=1 id=31 s=[7,6,7,9,6,8,2] cat=INVALIDE valide=false occ=1 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K2_B300 k=1 id=33 s=[3,3,1,1,2,1,6] cat=INVALIDE valide=false occ=5 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=8 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K2_B300 k=1 id=44 s=[3,3,1,1,2,7,6] cat=INVALIDE valide=false occ=14 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=8 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K2_B300 k=1 id=45 s=[1,1,5,8,0,8] cat=INVALIDE valide=false occ=7 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=4 signalee=true(lacune) taux_erreur_detection=0.000 utilite=-0.005 decision=ABANDON
+UNITE K2_B300 k=1 id=63 s=[8,0,4,2,0,0] cat=INVALIDE valide=false occ=4 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=3 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+BILAN_UNITES K2_B300 k=1 valides=13 valides_abandonnees=3 (dont utilisees_sur_flux_sans_evenement=3) invalides=16 invalides_conservees=10
+ATTRIBUTION K2_B300 k=1 signalees=13 (via_lacune=8) cause_dominante: REPRESENTATION_SEULE=1 CONTEXTE=3 IDIOME=2 INVALIDE=0 FRONTIERE=0 AUCUNE_ERREUR_OBSERVEE=7 | structurellement_fausses=22 manquees=10
+SCORE crit=detection ronde=1 score=0.000 label=0
+SCORE crit=detection ronde=1 score=0.000 label=1
+SCORE crit=detection ronde=1 score=0.316 label=1
+SCORE crit=detection ronde=1 score=0.333 label=1
+SCORE crit=detection ronde=1 score=0.000 label=0
+SCORE crit=detection ronde=1 score=0.000 label=1
+SCORE crit=detection ronde=1 score=1.000 label=1
+SCORE crit=detection ronde=1 score=0.000 label=1
+SCORE crit=detection ronde=1 score=0.306 label=1
+SCORE crit=detection ronde=1 score=0.000 label=1
+SCORE crit=detection ronde=1 score=0.115 label=1
+SCORE crit=detection ronde=1 score=0.000 label=0
+SCORE crit=detection ronde=1 score=0.000 label=1
+SCORE crit=detection ronde=1 score=0.000 label=0
+SCORE crit=detection ronde=1 score=0.000 label=0
+SCORE crit=detection ronde=1 score=0.519 label=1
+SCORE crit=detection ronde=1 score=0.000 label=0
+SCORE crit=detection ronde=1 score=0.000 label=0
+SCORE crit=detection ronde=1 score=0.000 label=1
+SCORE crit=detection ronde=1 score=0.000 label=1
+SCORE crit=detection ronde=1 score=0.000 label=1
+SCORE crit=detection ronde=1 score=0.000 label=1
+SCORE crit=detection ronde=1 score=0.000 label=1
+AUC crit=detection ronde=1 auc=0.688 n_pos=16 n_neg=7
+SCORE crit=utilite_abandon ronde=1 score=0.000 label=1
+SCORE crit=utilite_abandon ronde=1 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=1 score=-0.077 label=0
+SCORE crit=utilite_abandon ronde=1 score=0.197 label=0
+SCORE crit=utilite_abandon ronde=1 score=-0.211 label=0
+SCORE crit=utilite_abandon ronde=1 score=-0.118 label=0
+SCORE crit=utilite_abandon ronde=1 score=-0.097 label=0
+SCORE crit=utilite_abandon ronde=1 score=0.029 label=1
+SCORE crit=utilite_abandon ronde=1 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=1 score=-0.222 label=1
+SCORE crit=utilite_abandon ronde=1 score=0.543 label=0
+SCORE crit=utilite_abandon ronde=1 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=1 score=0.071 label=0
+SCORE crit=utilite_abandon ronde=1 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=1 score=-0.136 label=0
+SCORE crit=utilite_abandon ronde=1 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=1 score=0.051 label=0
+SCORE crit=utilite_abandon ronde=1 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=1 score=0.274 label=0
+SCORE crit=utilite_abandon ronde=1 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=1 score=0.250 label=0
+SCORE crit=utilite_abandon ronde=1 score=-0.076 label=0
+SCORE crit=utilite_abandon ronde=1 score=-0.054 label=0
+SCORE crit=utilite_abandon ronde=1 score=-0.008 label=1
+SCORE crit=utilite_abandon ronde=1 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=1 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=1 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=1 score=0.005 label=1
+SCORE crit=utilite_abandon ronde=1 score=-0.000 label=1
+AUC crit=utilite_abandon ronde=1 auc=0.505 n_pos=16 n_neg=13
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.103 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.300 label=0
+SCORE crit=subdivision ronde=1 score=0.476 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=1
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+SCORE crit=subdivision ronde=1 score=0.000 label=0
+AUC crit=subdivision ronde=1 auc=0.417 n_pos=1 n_neg=18
+SCORE crit=fusion ronde=1 score=81.000 label=0
+SCORE crit=fusion ronde=1 score=79.000 label=0
+SCORE crit=fusion ronde=1 score=66.000 label=0
+SCORE crit=fusion ronde=1 score=66.000 label=0
+SCORE crit=fusion ronde=1 score=66.000 label=0
+SCORE crit=fusion ronde=1 score=54.000 label=0
+SCORE crit=fusion ronde=1 score=51.000 label=0
+SCORE crit=fusion ronde=1 score=51.000 label=0
+SCORE crit=fusion ronde=1 score=51.000 label=0
+SCORE crit=fusion ronde=1 score=50.000 label=0
+SCORE crit=fusion ronde=1 score=46.000 label=0
+SCORE crit=fusion ronde=1 score=27.000 label=0
+SCORE crit=fusion ronde=1 score=25.000 label=0
+SCORE crit=fusion ronde=1 score=25.000 label=0
+SCORE crit=fusion ronde=1 score=22.000 label=0
+SCORE crit=fusion ronde=1 score=19.000 label=0
+SCORE crit=fusion ronde=1 score=18.000 label=0
+SCORE crit=fusion ronde=1 score=10.000 label=0
+SCORE crit=fusion ronde=1 score=10.000 label=0
+SCORE crit=fusion ronde=1 score=9.000 label=1
+SCORE crit=fusion ronde=1 score=7.000 label=0
+SCORE crit=fusion ronde=1 score=7.000 label=0
+SCORE crit=fusion ronde=1 score=7.000 label=0
+SCORE crit=fusion ronde=1 score=7.000 label=1
+SCORE crit=fusion ronde=1 score=6.000 label=0
+SCORE crit=fusion ronde=1 score=5.000 label=0
+SCORE crit=fusion ronde=1 score=5.000 label=0
+SCORE crit=fusion ronde=1 score=5.000 label=0
+SCORE crit=fusion ronde=1 score=5.000 label=0
+SCORE crit=fusion ronde=1 score=5.000 label=0
+SCORE crit=fusion ronde=1 score=4.000 label=0
+SCORE crit=fusion ronde=1 score=4.000 label=0
+SCORE crit=fusion ronde=1 score=4.000 label=0
+SCORE crit=fusion ronde=1 score=4.000 label=0
+SCORE crit=fusion ronde=1 score=4.000 label=0
+SCORE crit=fusion ronde=1 score=4.000 label=0
+SCORE crit=fusion ronde=1 score=4.000 label=0
+SCORE crit=fusion ronde=1 score=4.000 label=0
+SCORE crit=fusion ronde=1 score=4.000 label=0
+SCORE crit=fusion ronde=1 score=4.000 label=1
+SCORE crit=fusion ronde=1 score=4.000 label=0
+SCORE crit=fusion ronde=1 score=4.000 label=0
+SCORE crit=fusion ronde=1 score=4.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=1
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=1
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=3.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=2.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=1
+SCORE crit=fusion ronde=1 score=1.000 label=1
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+SCORE crit=fusion ronde=1 score=1.000 label=0
+AUC crit=fusion ronde=1 auc=0.637 n_pos=7 n_neg=182
+FUSION_NECESSAIRE K2_B300 k=1 type=PAIRE_CTX paire=[4,4,7,4]+[6,5] parmi_candidates=true compte=1 rang=154/189 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=1 type=PAIRE_CTX paire=[4,4,7,4]+[8,1,2] parmi_candidates=true compte=1 rang=155/189 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=1 type=PAIRE_CTX paire=[8,0,4,2]+[3,3,1,1,2] parmi_candidates=false compte=0 rang=-1/189 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=1 type=PAIRE_CTX paire=[0,8]+[6,5] parmi_candidates=true compte=7 rang=24/189 seuil_compte_5=true restriction_ok=true a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=1 type=PAIRE_CTX paire=[7,4]+[6,5] parmi_candidates=false compte=0 rang=-1/189 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=1 type=PAIRE_CTX paire=[7,4]+[8,1,2] parmi_candidates=true compte=3 rang=45/189 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=1 type=PAIRE_CTX paire=[0,8]+[8,1,2] parmi_candidates=true compte=9 rang=20/189 seuil_compte_5=true restriction_ok=true a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=1 type=IDIOME paire=[1,1,5,8]+[6,1,5,8] parmi_candidates=false compte=0 rang=-1/189 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=1 type=PAIRE_CTX paire=[8,0,4,2]+[8,1,2] parmi_candidates=true compte=3 rang=55/189 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=1 type=PAIRE_CTX paire=[8,0,4,2]+[6,5] parmi_candidates=true compte=4 rang=40/189 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=1 type=IDIOME paire=[7,6]+[0,0] parmi_candidates=false compte=0 rang=-1/189 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=1 type=PAIRE_CTX paire=[4,4,7,4]+[3,3,1,1,2] parmi_candidates=false compte=0 rang=-1/189 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=1 type=PAIRE_CTX paire=[7,4]+[3,3,1,1,2] parmi_candidates=false compte=0 rang=-1/189 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=1 type=PAIRE_CTX paire=[0,8]+[3,3,1,1,2] parmi_candidates=false compte=0 rang=-1/189 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=false fusionnee=false
+SUBDIVISION_NECESSAIRE K2_B300 k=1 parent=[7,9,6,8,2] (a) signale=true utilite=-0.029 abandonne_avant_subdivision=true actif_a_l_etape_subdivision=false incoherence=NA subdivise=false moities_correctes_actives(N1=[7,9])=false parent_encore_actif=false
+SUBDIVISION_NECESSAIRE K2_B300 k=1 parent=[3,6,1,1,2] (b) signale=true utilite=0.222 abandonne_avant_subdivision=false actif_a_l_etape_subdivision=true incoherence=0/12 subdivise=false moities_correctes_actives(B1=[3,6],B2=[1,1,2])=false parent_encore_actif=true
+RONDE K2_B300 k=2 revision abandons=6 fusions=5 subdivisions=1 domaines=0 representations_modifiees=1 | exactitude_aucun avant=0.550 apres_revision(sans adaptation)=0.580
+UNITE K2_B300 k=2 id=33 s=[3,3,1,1,2,1,6] cat=INVALIDE valide=false occ=7 coherence_sym=0.857 exact_modele=0.857 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 1, 0] usage_aucun=7 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.000 decision=ABANDON
+UNITE K2_B300 k=2 id=73 s=[0,8,1,1,5,8] cat=INVALIDE valide=false occ=5 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=6 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K2_B300 k=2 id=10 s=[7,4] cat=STABLE valide=true occ=46 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=31 signalee=false taux_erreur_detection=0.000 utilite=0.165 decision=GARDE
+UNITE K2_B300 k=2 id=11 s=[0,8] cat=STABLE valide=true occ=88 coherence_sym=0.886 exact_modele=0.886 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 10] usage_aucun=61 signalee=false taux_erreur_detection=0.068 utilite=0.323 decision=GARDE
+UNITE K2_B300 k=2 id=12 s=[6,5] cat=CONTEXTUELLE valide=true occ=19 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=12 signalee=false taux_erreur_detection=0.000 utilite=0.406 decision=GARDE
+UNITE K2_B300 k=2 id=44 s=[3,3,1,1,2,7,6] cat=INVALIDE valide=false occ=0 coherence_sym=0.000 exact_modele=0.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=3 signalee=true(lacune) taux_erreur_detection=0.000 utilite=-0.021 decision=ABANDON
+UNITE K2_B300 k=2 id=13 s=[8,1,2] cat=CONTEXTUELLE valide=true occ=22 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=19 signalee=false taux_erreur_detection=0.000 utilite=0.052 decision=GARDE
+UNITE K2_B300 k=2 id=14 s=[4,4,7,4] cat=STABLE valide=true occ=51 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=30 signalee=false taux_erreur_detection=0.000 utilite=0.152 decision=GARDE
+UNITE K2_B300 k=2 id=17 s=[3,6,1,1,2] cat=INVALIDE valide=false occ=42 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=false taux_erreur_detection=0.000 utilite=0.255 decision=GARDE
+UNITE K2_B300 k=2 id=82 s=[8,1,2,8,0,4,2] cat=INVALIDE valide=false occ=1 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=2 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K2_B300 k=2 id=20 s=[1,6] cat=STABLE valide=true occ=49 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=35 signalee=false taux_erreur_detection=0.000 utilite=0.199 decision=GARDE
+UNITE K2_B300 k=2 id=21 s=[8,0,4,2] cat=STABLE valide=true occ=48 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=38 signalee=false taux_erreur_detection=0.000 utilite=0.131 decision=GARDE
+UNITE K2_B300 k=2 id=85 s=[1,6,6,5] cat=INVALIDE valide=false occ=2 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=1 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.000 decision=ABANDON
+UNITE K2_B300 k=2 id=22 s=[7,6] cat=COMPOSANT_IDIOME valide=true occ=76 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=50 signalee=false taux_erreur_detection=0.000 utilite=0.030 decision=GARDE
+UNITE K2_B300 k=2 id=86 s=[4,4,7,4,8,0,4,2] cat=INVALIDE valide=false occ=0 coherence_sym=0.000 exact_modele=0.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=1 signalee=false taux_erreur_detection=0.000 utilite=-0.005 decision=GARDE
+UNITE K2_B300 k=2 id=87 s=[1,1,5,8,6] cat=INVALIDE valide=false occ=26 coherence_sym=1.000 exact_modele=0.000 erreurs_repr=26 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=6 signalee=true taux_erreur_detection=1.000 utilite=-0.015 decision=ABANDON
+UNITE K2_B300 k=2 id=24 s=[4,2,5,5,7] cat=STABLE valide=true occ=33 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=26 signalee=false taux_erreur_detection=0.000 utilite=0.159 decision=GARDE
+UNITE K2_B300 k=2 id=88 s=[1,1,5,8,3] cat=INVALIDE valide=false occ=4 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=4 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K2_B300 k=2 id=89 s=[1,2] cat=INVALIDE valide=false occ=105 coherence_sym=0.038 exact_modele=0.210 erreurs_repr=3 causes[ctx,idiome,invalide,frontiere]=[0, 0, 101, 0] usage_aucun=55 signalee=true taux_erreur_detection=0.841 utilite=0.291 decision=GARDE+SUBDIV+REPR
+UNITE K2_B300 k=2 id=26 s=[1,1,5,8] cat=COMPOSANT_IDIOME valide=true occ=42 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=34 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.089 decision=GARDE
+UNITE K2_B300 k=2 id=90 s=[8,1] cat=INVALIDE valide=false occ=42 coherence_sym=0.714 exact_modele=0.524 erreurs_repr=8 causes[ctx,idiome,invalide,frontiere]=[0, 0, 12, 0] usage_aucun=18 signalee=true taux_erreur_detection=0.333 utilite=-0.015 decision=ABANDON
+UNITE K2_B300 k=2 id=27 s=[0,8,7,9,6,8,2] cat=INVALIDE valide=false occ=3 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=false taux_erreur_detection=0.000 utilite=0.049 decision=GARDE
+UNITE K2_B300 k=2 id=31 s=[7,6,7,9,6,8,2] cat=INVALIDE valide=false occ=2 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K2_B300 k=2 id=63 s=[8,0,4,2,0,0] cat=INVALIDE valide=false occ=2 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=5 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.000 decision=ABANDON
+BILAN_UNITES K2_B300 k=2 valides=10 valides_abandonnees=0 (dont utilisees_sur_flux_sans_evenement=0) invalides=14 invalides_conservees=8
+ATTRIBUTION K2_B300 k=2 signalees=9 (via_lacune=6) cause_dominante: REPRESENTATION_SEULE=1 CONTEXTE=0 IDIOME=0 INVALIDE=3 FRONTIERE=0 AUCUNE_ERREUR_OBSERVEE=5 | structurellement_fausses=15 manquees=7
+SCORE crit=detection ronde=2 score=0.000 label=1
+SCORE crit=detection ronde=2 score=0.000 label=0
+SCORE crit=detection ronde=2 score=0.068 label=1
+SCORE crit=detection ronde=2 score=0.000 label=0
+SCORE crit=detection ronde=2 score=0.000 label=1
+SCORE crit=detection ronde=2 score=0.000 label=0
+SCORE crit=detection ronde=2 score=0.000 label=0
+SCORE crit=detection ronde=2 score=0.000 label=1
+SCORE crit=detection ronde=2 score=0.000 label=1
+SCORE crit=detection ronde=2 score=0.000 label=0
+SCORE crit=detection ronde=2 score=0.000 label=0
+SCORE crit=detection ronde=2 score=0.000 label=0
+SCORE crit=detection ronde=2 score=1.000 label=1
+SCORE crit=detection ronde=2 score=0.000 label=0
+SCORE crit=detection ronde=2 score=0.841 label=1
+SCORE crit=detection ronde=2 score=0.000 label=0
+SCORE crit=detection ronde=2 score=0.333 label=1
+SCORE crit=detection ronde=2 score=0.000 label=1
+SCORE crit=detection ronde=2 score=0.000 label=1
+AUC crit=detection ronde=2 auc=0.700 n_pos=10 n_neg=9
+SCORE crit=utilite_abandon ronde=2 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.165 label=0
+SCORE crit=utilite_abandon ronde=2 score=-0.323 label=0
+SCORE crit=utilite_abandon ronde=2 score=-0.406 label=0
+SCORE crit=utilite_abandon ronde=2 score=0.021 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.052 label=0
+SCORE crit=utilite_abandon ronde=2 score=-0.152 label=0
+SCORE crit=utilite_abandon ronde=2 score=-0.255 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.199 label=0
+SCORE crit=utilite_abandon ronde=2 score=-0.131 label=0
+SCORE crit=utilite_abandon ronde=2 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.030 label=0
+SCORE crit=utilite_abandon ronde=2 score=0.005 label=1
+SCORE crit=utilite_abandon ronde=2 score=0.015 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.159 label=0
+SCORE crit=utilite_abandon ronde=2 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.291 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.089 label=0
+SCORE crit=utilite_abandon ronde=2 score=0.015 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.049 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=2 score=-0.000 label=1
+AUC crit=utilite_abandon ronde=2 auc=0.879 n_pos=14 n_neg=10
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.068 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=1
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=1.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+SCORE crit=subdivision ronde=2 score=0.667 label=0
+SCORE crit=subdivision ronde=2 score=1.000 label=0
+SCORE crit=subdivision ronde=2 score=1.000 label=0
+SCORE crit=subdivision ronde=2 score=0.000 label=0
+AUC crit=subdivision ronde=2 auc=0.361 n_pos=1 n_neg=18
+SCORE crit=fusion ronde=2 score=72.000 label=0
+SCORE crit=fusion ronde=2 score=69.000 label=0
+SCORE crit=fusion ronde=2 score=68.000 label=0
+SCORE crit=fusion ronde=2 score=68.000 label=0
+SCORE crit=fusion ronde=2 score=57.000 label=0
+SCORE crit=fusion ronde=2 score=57.000 label=0
+SCORE crit=fusion ronde=2 score=55.000 label=0
+SCORE crit=fusion ronde=2 score=50.000 label=0
+SCORE crit=fusion ronde=2 score=45.000 label=0
+SCORE crit=fusion ronde=2 score=44.000 label=0
+SCORE crit=fusion ronde=2 score=34.000 label=0
+SCORE crit=fusion ronde=2 score=33.000 label=0
+SCORE crit=fusion ronde=2 score=29.000 label=0
+SCORE crit=fusion ronde=2 score=22.000 label=0
+SCORE crit=fusion ronde=2 score=19.000 label=0
+SCORE crit=fusion ronde=2 score=19.000 label=0
+SCORE crit=fusion ronde=2 score=16.000 label=0
+SCORE crit=fusion ronde=2 score=16.000 label=0
+SCORE crit=fusion ronde=2 score=13.000 label=0
+SCORE crit=fusion ronde=2 score=8.000 label=0
+SCORE crit=fusion ronde=2 score=8.000 label=0
+SCORE crit=fusion ronde=2 score=7.000 label=0
+SCORE crit=fusion ronde=2 score=7.000 label=0
+SCORE crit=fusion ronde=2 score=7.000 label=0
+SCORE crit=fusion ronde=2 score=7.000 label=0
+SCORE crit=fusion ronde=2 score=6.000 label=0
+SCORE crit=fusion ronde=2 score=6.000 label=0
+SCORE crit=fusion ronde=2 score=6.000 label=0
+SCORE crit=fusion ronde=2 score=6.000 label=0
+SCORE crit=fusion ronde=2 score=5.000 label=0
+SCORE crit=fusion ronde=2 score=5.000 label=0
+SCORE crit=fusion ronde=2 score=5.000 label=0
+SCORE crit=fusion ronde=2 score=5.000 label=0
+SCORE crit=fusion ronde=2 score=5.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=4.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=3.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=2.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+SCORE crit=fusion ronde=2 score=1.000 label=0
+AUC crit=fusion ronde=2 auc=NaN n_pos=0 n_neg=183
+FUSION_NECESSAIRE K2_B300 k=2 type=PAIRE_CTX paire=[4,4,7,4]+[6,5] parmi_candidates=false compte=0 rang=-1/183 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=2 type=PAIRE_CTX paire=[4,4,7,4]+[8,1,2] parmi_candidates=false compte=0 rang=-1/183 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=2 type=PAIRE_CTX paire=[8,0,4,2]+[3,3,1,1,2] parmi_candidates=false compte=0 rang=-1/183 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=2 type=PAIRE_CTX paire=[0,8]+[6,5] parmi_candidates=false compte=0 rang=-1/183 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=2 type=PAIRE_CTX paire=[7,4]+[6,5] parmi_candidates=false compte=0 rang=-1/183 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=2 type=PAIRE_CTX paire=[7,4]+[8,1,2] parmi_candidates=false compte=0 rang=-1/183 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=2 type=PAIRE_CTX paire=[0,8]+[8,1,2] parmi_candidates=false compte=0 rang=-1/183 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=2 type=IDIOME paire=[1,1,5,8]+[6,1,5,8] parmi_candidates=false compte=0 rang=-1/183 seuil_compte_5=false restriction_ok=true a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=2 type=PAIRE_CTX paire=[8,0,4,2]+[8,1,2] parmi_candidates=false compte=0 rang=-1/183 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=2 type=PAIRE_CTX paire=[8,0,4,2]+[6,5] parmi_candidates=false compte=0 rang=-1/183 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=2 type=IDIOME paire=[7,6]+[0,0] parmi_candidates=false compte=0 rang=-1/183 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=2 type=PAIRE_CTX paire=[4,4,7,4]+[3,3,1,1,2] parmi_candidates=false compte=0 rang=-1/183 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=2 type=PAIRE_CTX paire=[7,4]+[3,3,1,1,2] parmi_candidates=false compte=0 rang=-1/183 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=2 type=PAIRE_CTX paire=[0,8]+[3,3,1,1,2] parmi_candidates=false compte=0 rang=-1/183 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=false fusionnee=false
+SUBDIVISION_NECESSAIRE K2_B300 k=2 parent=[3,6,1,1,2] (b) signale=false utilite=0.255 abandonne_avant_subdivision=false actif_a_l_etape_subdivision=true incoherence=0/16 subdivise=false moities_correctes_actives(B1=[3,6],B2=[1,1,2])=false parent_encore_actif=true
+RONDE K2_B300 k=3 revision abandons=1 fusions=5 subdivisions=1 domaines=0 representations_modifiees=1 | exactitude_aucun avant=0.490 apres_revision(sans adaptation)=0.510
+UNITE K2_B300 k=3 id=73 s=[0,8,1,1,5,8] cat=INVALIDE valide=false occ=9 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=2 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.000 decision=ABANDON
+UNITE K2_B300 k=3 id=10 s=[7,4] cat=STABLE valide=true occ=41 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=27 signalee=false taux_erreur_detection=0.000 utilite=0.091 decision=GARDE
+UNITE K2_B300 k=3 id=11 s=[0,8] cat=STABLE valide=true occ=89 coherence_sym=0.955 exact_modele=0.955 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 4] usage_aucun=56 signalee=false taux_erreur_detection=0.063 utilite=0.229 decision=GARDE
+UNITE K2_B300 k=3 id=12 s=[6,5] cat=CONTEXTUELLE valide=true occ=14 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=10 signalee=false taux_erreur_detection=0.000 utilite=0.292 decision=GARDE
+UNITE K2_B300 k=3 id=13 s=[8,1,2] cat=CONTEXTUELLE valide=true occ=13 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=18 signalee=false taux_erreur_detection=0.000 utilite=0.147 decision=GARDE
+UNITE K2_B300 k=3 id=14 s=[4,4,7,4] cat=STABLE valide=true occ=38 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=30 signalee=false taux_erreur_detection=0.000 utilite=0.070 decision=GARDE
+UNITE K2_B300 k=3 id=17 s=[3,6,1,1,2] cat=INVALIDE valide=false occ=37 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=true(lacune) taux_erreur_detection=0.000 utilite=0.086 decision=GARDE
+UNITE K2_B300 k=3 id=82 s=[8,1,2,8,0,4,2] cat=INVALIDE valide=false occ=2 coherence_sym=0.500 exact_modele=0.500 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 1, 0] usage_aucun=3 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K2_B300 k=3 id=20 s=[1,6] cat=STABLE valide=true occ=50 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=44 signalee=false taux_erreur_detection=0.000 utilite=-0.167 decision=GARDE
+UNITE K2_B300 k=3 id=21 s=[8,0,4,2] cat=STABLE valide=true occ=48 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=48 signalee=false taux_erreur_detection=0.000 utilite=-0.017 decision=GARDE
+UNITE K2_B300 k=3 id=22 s=[7,6] cat=COMPOSANT_IDIOME valide=true occ=94 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=63 signalee=false taux_erreur_detection=0.000 utilite=0.155 decision=GARDE
+UNITE K2_B300 k=3 id=86 s=[4,4,7,4,8,0,4,2] cat=INVALIDE valide=false occ=2 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=2 signalee=false taux_erreur_detection=0.000 utilite=0.006 decision=GARDE
+UNITE K2_B300 k=3 id=24 s=[4,2,5,5,7] cat=STABLE valide=true occ=27 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=26 signalee=false taux_erreur_detection=0.000 utilite=-0.039 decision=GARDE
+UNITE K2_B300 k=3 id=88 s=[1,1,5,8,3] cat=INVALIDE valide=false occ=3 coherence_sym=1.000 exact_modele=0.000 erreurs_repr=3 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=6 signalee=false taux_erreur_detection=1.000 utilite=0.017 decision=GARDE
+UNITE K2_B300 k=3 id=89 s=[1,2] cat=INVALIDE valide=false occ=23 coherence_sym=0.000 exact_modele=0.087 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 23, 0] usage_aucun=3 signalee=true taux_erreur_detection=0.875 utilite=0.123 decision=GARDE+SUBDIV+REPR
+UNITE K2_B300 k=3 id=26 s=[1,1,5,8] cat=COMPOSANT_IDIOME valide=true occ=82 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=39 signalee=false taux_erreur_detection=0.000 utilite=0.045 decision=GARDE
+UNITE K2_B300 k=3 id=27 s=[0,8,7,9,6,8,2] cat=INVALIDE valide=false occ=0 coherence_sym=0.000 exact_modele=0.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K2_B300 k=3 id=91 s=[1,1,2] cat=NOUVELLE valide=true occ=99 coherence_sym=0.323 exact_modele=0.323 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 67] usage_aucun=57 signalee=true taux_erreur_detection=0.692 utilite=0.270 decision=GARDE
+UNITE K2_B300 k=3 id=92 s=[1,2,3] cat=INVALIDE valide=false occ=0 coherence_sym=0.000 exact_modele=0.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K2_B300 k=3 id=93 s=[1,2,1,6] cat=INVALIDE valide=false occ=0 coherence_sym=0.000 exact_modele=0.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K2_B300 k=3 id=94 s=[1,2,6] cat=INVALIDE valide=false occ=3 coherence_sym=0.000 exact_modele=0.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 3, 0] usage_aucun=0 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K2_B300 k=3 id=31 s=[7,6,7,9,6,8,2] cat=INVALIDE valide=false occ=2 coherence_sym=1.000 exact_modele=1.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 0, 0] usage_aucun=0 signalee=false taux_erreur_detection=0.000 utilite=0.000 decision=GARDE
+UNITE K2_B300 k=3 id=95 s=[1,2,1] cat=INVALIDE valide=false occ=1 coherence_sym=0.000 exact_modele=0.000 erreurs_repr=0 causes[ctx,idiome,invalide,frontiere]=[0, 0, 1, 0] usage_aucun=2 signalee=false taux_erreur_detection=0.000 utilite=0.039 decision=GARDE
+BILAN_UNITES K2_B300 k=3 valides=11 valides_abandonnees=0 (dont utilisees_sur_flux_sans_evenement=0) invalides=12 invalides_conservees=11
+ATTRIBUTION K2_B300 k=3 signalees=4 (via_lacune=2) cause_dominante: REPRESENTATION_SEULE=0 CONTEXTE=0 IDIOME=0 INVALIDE=1 FRONTIERE=1 AUCUNE_ERREUR_OBSERVEE=2 | structurellement_fausses=14 manquees=10
+SCORE crit=detection ronde=3 score=0.000 label=1
+SCORE crit=detection ronde=3 score=0.000 label=0
+SCORE crit=detection ronde=3 score=0.063 label=1
+SCORE crit=detection ronde=3 score=0.000 label=0
+SCORE crit=detection ronde=3 score=0.000 label=0
+SCORE crit=detection ronde=3 score=0.000 label=0
+SCORE crit=detection ronde=3 score=0.000 label=1
+SCORE crit=detection ronde=3 score=0.000 label=0
+SCORE crit=detection ronde=3 score=0.000 label=0
+SCORE crit=detection ronde=3 score=0.000 label=0
+SCORE crit=detection ronde=3 score=0.000 label=1
+SCORE crit=detection ronde=3 score=0.000 label=0
+SCORE crit=detection ronde=3 score=1.000 label=1
+SCORE crit=detection ronde=3 score=0.875 label=1
+SCORE crit=detection ronde=3 score=0.000 label=0
+SCORE crit=detection ronde=3 score=0.000 label=1
+SCORE crit=detection ronde=3 score=0.692 label=1
+AUC crit=detection ronde=3 auc=0.750 n_pos=8 n_neg=9
+SCORE crit=utilite_abandon ronde=3 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.091 label=0
+SCORE crit=utilite_abandon ronde=3 score=-0.229 label=0
+SCORE crit=utilite_abandon ronde=3 score=-0.292 label=0
+SCORE crit=utilite_abandon ronde=3 score=-0.147 label=0
+SCORE crit=utilite_abandon ronde=3 score=-0.070 label=0
+SCORE crit=utilite_abandon ronde=3 score=-0.086 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=3 score=0.167 label=0
+SCORE crit=utilite_abandon ronde=3 score=0.017 label=0
+SCORE crit=utilite_abandon ronde=3 score=-0.155 label=0
+SCORE crit=utilite_abandon ronde=3 score=-0.006 label=1
+SCORE crit=utilite_abandon ronde=3 score=0.039 label=0
+SCORE crit=utilite_abandon ronde=3 score=-0.017 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.123 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.045 label=0
+SCORE crit=utilite_abandon ronde=3 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.270 label=0
+SCORE crit=utilite_abandon ronde=3 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.000 label=1
+SCORE crit=utilite_abandon ronde=3 score=-0.039 label=1
+AUC crit=utilite_abandon ronde=3 auc=0.689 n_pos=12 n_neg=11
+SCORE crit=subdivision ronde=3 score=1.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.128 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=1
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=1.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=0.000 label=0
+SCORE crit=subdivision ronde=3 score=1.000 label=0
+SCORE crit=subdivision ronde=3 score=1.000 label=0
+SCORE crit=subdivision ronde=3 score=1.000 label=0
+AUC crit=subdivision ronde=3 auc=0.357 n_pos=1 n_neg=21
+SCORE crit=fusion ronde=3 score=61.000 label=0
+SCORE crit=fusion ronde=3 score=61.000 label=0
+SCORE crit=fusion ronde=3 score=60.000 label=0
+SCORE crit=fusion ronde=3 score=57.000 label=0
+SCORE crit=fusion ronde=3 score=53.000 label=0
+SCORE crit=fusion ronde=3 score=51.000 label=0
+SCORE crit=fusion ronde=3 score=51.000 label=0
+SCORE crit=fusion ronde=3 score=47.000 label=0
+SCORE crit=fusion ronde=3 score=42.000 label=0
+SCORE crit=fusion ronde=3 score=41.000 label=0
+SCORE crit=fusion ronde=3 score=22.000 label=0
+SCORE crit=fusion ronde=3 score=21.000 label=0
+SCORE crit=fusion ronde=3 score=20.000 label=0
+SCORE crit=fusion ronde=3 score=19.000 label=0
+SCORE crit=fusion ronde=3 score=18.000 label=0
+SCORE crit=fusion ronde=3 score=15.000 label=0
+SCORE crit=fusion ronde=3 score=14.000 label=0
+SCORE crit=fusion ronde=3 score=14.000 label=0
+SCORE crit=fusion ronde=3 score=11.000 label=0
+SCORE crit=fusion ronde=3 score=9.000 label=0
+SCORE crit=fusion ronde=3 score=9.000 label=0
+SCORE crit=fusion ronde=3 score=8.000 label=0
+SCORE crit=fusion ronde=3 score=7.000 label=0
+SCORE crit=fusion ronde=3 score=7.000 label=0
+SCORE crit=fusion ronde=3 score=7.000 label=0
+SCORE crit=fusion ronde=3 score=6.000 label=0
+SCORE crit=fusion ronde=3 score=6.000 label=0
+SCORE crit=fusion ronde=3 score=6.000 label=0
+SCORE crit=fusion ronde=3 score=6.000 label=0
+SCORE crit=fusion ronde=3 score=6.000 label=0
+SCORE crit=fusion ronde=3 score=5.000 label=0
+SCORE crit=fusion ronde=3 score=5.000 label=0
+SCORE crit=fusion ronde=3 score=5.000 label=0
+SCORE crit=fusion ronde=3 score=5.000 label=0
+SCORE crit=fusion ronde=3 score=5.000 label=0
+SCORE crit=fusion ronde=3 score=5.000 label=0
+SCORE crit=fusion ronde=3 score=4.000 label=0
+SCORE crit=fusion ronde=3 score=4.000 label=0
+SCORE crit=fusion ronde=3 score=4.000 label=0
+SCORE crit=fusion ronde=3 score=4.000 label=0
+SCORE crit=fusion ronde=3 score=4.000 label=0
+SCORE crit=fusion ronde=3 score=4.000 label=0
+SCORE crit=fusion ronde=3 score=4.000 label=0
+SCORE crit=fusion ronde=3 score=4.000 label=0
+SCORE crit=fusion ronde=3 score=4.000 label=0
+SCORE crit=fusion ronde=3 score=4.000 label=0
+SCORE crit=fusion ronde=3 score=4.000 label=0
+SCORE crit=fusion ronde=3 score=4.000 label=0
+SCORE crit=fusion ronde=3 score=4.000 label=0
+SCORE crit=fusion ronde=3 score=4.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=3.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=2.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+SCORE crit=fusion ronde=3 score=1.000 label=0
+AUC crit=fusion ronde=3 auc=NaN n_pos=0 n_neg=202
+FUSION_NECESSAIRE K2_B300 k=3 type=PAIRE_CTX paire=[4,4,7,4]+[6,5] parmi_candidates=false compte=0 rang=-1/202 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=3 type=PAIRE_CTX paire=[4,4,7,4]+[8,1,2] parmi_candidates=false compte=0 rang=-1/202 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=3 type=PAIRE_CTX paire=[8,0,4,2]+[3,3,1,1,2] parmi_candidates=false compte=0 rang=-1/202 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=3 type=PAIRE_CTX paire=[0,8]+[6,5] parmi_candidates=false compte=0 rang=-1/202 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=3 type=PAIRE_CTX paire=[7,4]+[6,5] parmi_candidates=false compte=0 rang=-1/202 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=3 type=PAIRE_CTX paire=[7,4]+[8,1,2] parmi_candidates=false compte=0 rang=-1/202 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=3 type=PAIRE_CTX paire=[0,8]+[8,1,2] parmi_candidates=false compte=0 rang=-1/202 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=3 type=IDIOME paire=[1,1,5,8]+[6,1,5,8] parmi_candidates=false compte=0 rang=-1/202 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=3 type=PAIRE_CTX paire=[8,0,4,2]+[8,1,2] parmi_candidates=false compte=0 rang=-1/202 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=3 type=PAIRE_CTX paire=[8,0,4,2]+[6,5] parmi_candidates=false compte=0 rang=-1/202 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=true fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=3 type=IDIOME paire=[7,6]+[0,0] parmi_candidates=false compte=0 rang=-1/202 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=3 type=PAIRE_CTX paire=[4,4,7,4]+[3,3,1,1,2] parmi_candidates=false compte=0 rang=-1/202 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=3 type=PAIRE_CTX paire=[7,4]+[3,3,1,1,2] parmi_candidates=false compte=0 rang=-1/202 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=false fusionnee=false
+FUSION_NECESSAIRE K2_B300 k=3 type=PAIRE_CTX paire=[0,8]+[3,3,1,1,2] parmi_candidates=false compte=0 rang=-1/202 seuil_compte_5=false restriction_ok=false a_actif=true b_actif=false fusionnee=false
+SUBDIVISION_NECESSAIRE K2_B300 k=3 parent=[3,6,1,1,2] (b) signale=true utilite=0.086 abandonne_avant_subdivision=false actif_a_l_etape_subdivision=true incoherence=0/18 subdivise=false moities_correctes_actives(B1=[3,6],B2=[1,1,2])=false parent_encore_actif=true
+REVISIONS_REJOUEES K2_B300 | R1 abandons=9 fusions=2 subdivisions=2 domaines=2 representations_modifiees=0 | R2 abandons=6 fusions=5 subdivisions=1 domaines=0 representations_modifiees=1 | R3 abandons=1 fusions=5 subdivisions=1 domaines=0 representations_modifiees=1
+ORACLE_OP op=a_N1N2 applique=false unites_ajoutees=0 retirees=0 | perte_val avant_op=3.111 immediate=3.111 apres_100maj=0.588 | incoherence_symbolique avant=0.231 apres=0.231 | utilite_moyenne_ajoutees immediate=0.000 ajoutees_utilite<=0 immediate=0 apres_100maj=0 | exactitude_type immediate=0.230 apres_100maj=0.400
+ORACLE_OP op=a_N1N2 applique=true unites_ajoutees=2 retirees=1 | perte_val avant_op=3.111 immediate=2.627 apres_100maj=0.564 | incoherence_symbolique avant=0.231 apres=0.169 | utilite_moyenne_ajoutees immediate=0.353 ajoutees_utilite<=0 immediate=0 apres_100maj=0 | exactitude_type immediate=0.670 apres_100maj=0.770
+ORACLE_OP op=b_B1B2 applique=false unites_ajoutees=0 retirees=0 | perte_val avant_op=3.111 immediate=3.111 apres_100maj=0.642 | incoherence_symbolique avant=0.231 apres=0.231 | utilite_moyenne_ajoutees immediate=0.000 ajoutees_utilite<=0 immediate=0 apres_100maj=0 | exactitude_type immediate=0.500 apres_100maj=0.500
+ORACLE_OP op=b_B1B2 applique=true unites_ajoutees=2 retirees=1 | perte_val avant_op=3.111 immediate=4.197 apres_100maj=0.665 | incoherence_symbolique avant=0.231 apres=0.183 | utilite_moyenne_ajoutees immediate=-0.543 ajoutees_utilite<=0 immediate=2 apres_100maj=0 | exactitude_type immediate=0.080 apres_100maj=0.530
+ORACLE_OP op=c_F0 applique=false unites_ajoutees=0 retirees=0 | perte_val avant_op=3.111 immediate=3.111 apres_100maj=0.657 | incoherence_symbolique avant=0.231 apres=0.231 | utilite_moyenne_ajoutees immediate=0.000 ajoutees_utilite<=0 immediate=0 apres_100maj=0 | exactitude_type immediate=0.000 apres_100maj=0.610
+ORACLE_OP op=c_F0 applique=true unites_ajoutees=1 retirees=0 | perte_val avant_op=3.111 immediate=2.942 apres_100maj=0.669 | incoherence_symbolique avant=0.231 apres=0.216 | utilite_moyenne_ajoutees immediate=0.169 ajoutees_utilite<=0 immediate=0 apres_100maj=0 | exactitude_type immediate=0.010 apres_100maj=0.730
+ORACLE_OP op=c_F1 applique=false unites_ajoutees=0 retirees=0 | perte_val avant_op=3.111 immediate=3.111 apres_100maj=0.517 | incoherence_symbolique avant=0.231 apres=0.231 | utilite_moyenne_ajoutees immediate=0.000 ajoutees_utilite<=0 immediate=0 apres_100maj=0 | exactitude_type immediate=0.000 apres_100maj=0.620
+ORACLE_OP op=c_F1 applique=true unites_ajoutees=1 retirees=0 | perte_val avant_op=3.111 immediate=3.084 apres_100maj=0.520 | incoherence_symbolique avant=0.231 apres=0.219 | utilite_moyenne_ajoutees immediate=0.027 ajoutees_utilite<=0 immediate=0 apres_100maj=0 | exactitude_type immediate=0.000 apres_100maj=0.790
+ORACLE_OP op=d_paires applique=false unites_ajoutees=0 retirees=0 | perte_val avant_op=3.111 immediate=3.111 apres_100maj=0.568 | incoherence_symbolique avant=0.231 apres=0.231 | utilite_moyenne_ajoutees immediate=0.000 ajoutees_utilite<=0 immediate=0 apres_100maj=0 | exactitude_type immediate=0.010 apres_100maj=0.260
+ORACLE_OP op=d_paires applique=true unites_ajoutees=16 retirees=0 | perte_val avant_op=3.111 immediate=2.780 apres_100maj=0.553 | incoherence_symbolique avant=0.231 apres=0.195 | utilite_moyenne_ajoutees immediate=0.021 ajoutees_utilite<=0 immediate=11 apres_100maj=10 | exactitude_type immediate=0.130 apres_100maj=0.810
+TOTAL_SECS 158

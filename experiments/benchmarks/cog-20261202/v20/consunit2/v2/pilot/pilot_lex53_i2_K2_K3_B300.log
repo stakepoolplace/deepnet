@@ -1,0 +1,29 @@
+CONSUNIT2_V2 init=2 lex=53 construction=3000 N=60 | mA=3 N1=[6, 1] N2=[5, 8, 0] | mB=11 B1=[7, 9] B2=[6, 8, 2] | idiome0 2·10 F=e2 | idiome1 6·1 F=e5 | contexte mD0=0 e=[3, 1, 5] | contexte mD1=8 e=[0, 5, 1] | non_affectes=[9, 7, 4, 5] classes=[0, 0, 0, 0, 2, 0, 0, 1, 0, 1, 0, 0] | types=[true, true, true, true]
+CONSTRUCTION secs=88 unites_actives=27
+COND K2 init=2 lex=53 budget=300 maj_par_ronde=100
+EXACTITUDE_PAR_TYPE avant→après a_invalide=0.190→0.275 b_subdiviser=0.460→0.370 c_fusionner=0.000→0.180 d_contexte=0.085→0.300 aucun=1.000→0.810
+MAJ_POUR_0.90 a_invalide=>300 b_subdiviser=>300 c_fusionner=>300 d_contexte=>300 aucun=>300
+COURBE maj=100 a_invalide=0.355 b_subdiviser=0.355 c_fusionner=0.055 d_contexte=0.210 aucun=0.875
+COURBE maj=200 a_invalide=0.280 b_subdiviser=0.375 c_fusionner=0.115 d_contexte=0.280 aucun=0.830
+COURBE maj=300 a_invalide=0.275 b_subdiviser=0.370 c_fusionner=0.180 d_contexte=0.300 aucun=0.810
+UNITES_AFFECTEES n=22 correctes=14 abandonnees=6 fausses_actives=2 | NON_AFFECTEES_CORRECTES_AVANT n=5 conservees_correctes=4 abandonnees=0 taux_conservation=0.800
+COUT_REPRESENTATION unites_actives=27 (avant 27) derive_vecteurs_non_affectes=0.000 derive_operateur=0.000
+COUT_COMPOSITION applications_operateur_par_flux=3.003
+COUT_REORGANISATION abandons=6 fusions=3 subdivisions=5 domaines=5 representations_modifiees=2 requetes_detection=2046 requetes_experiences=2852
+REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=true b: B1=false B2=false c: F0=false F1=false d: paires_contexte=2/16 domaines_cD_revises=3
+DETECTION vp=11 fp=7 manques=17 rappel=0.393 precision=0.611 | | R1 abandons=1 fusions=3 subdivisions=4 domaines=4 representations_modifiees=1 | R2 abandons=4 fusions=0 subdivisions=1 domaines=1 representations_modifiees=1 | R3 abandons=1 fusions=0 subdivisions=0 domaines=0 representations_modifiees=0
+SECS 13
+COND K3 init=2 lex=53 budget=300 maj_par_ronde=100
+EXACTITUDE_PAR_TYPE avant→après a_invalide=0.190→0.595 b_subdiviser=0.460→0.665 c_fusionner=0.000→0.680 d_contexte=0.085→0.385 aucun=1.000→0.810
+MAJ_POUR_0.90 a_invalide=>300 b_subdiviser=>300 c_fusionner=>300 d_contexte=>300 aucun=>300
+COURBE maj=100 a_invalide=0.465 b_subdiviser=0.505 c_fusionner=0.685 d_contexte=0.350 aucun=0.785
+COURBE maj=200 a_invalide=0.515 b_subdiviser=0.650 c_fusionner=0.700 d_contexte=0.375 aucun=0.810
+COURBE maj=300 a_invalide=0.595 b_subdiviser=0.665 c_fusionner=0.680 d_contexte=0.385 aucun=0.810
+UNITES_AFFECTEES n=22 correctes=14 abandonnees=6 fausses_actives=2 | NON_AFFECTEES_CORRECTES_AVANT n=5 conservees_correctes=4 abandonnees=0 taux_conservation=0.800
+COUT_REPRESENTATION unites_actives=28 (avant 27) derive_vecteurs_non_affectes=0.092 derive_operateur=0.156
+COUT_COMPOSITION applications_operateur_par_flux=3.000
+COUT_REORGANISATION abandons=7 fusions=3 subdivisions=6 domaines=6 representations_modifiees=1 requetes_detection=2044 requetes_experiences=2834
+REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=true b: B1=false B2=false c: F0=false F1=false d: paires_contexte=2/16 domaines_cD_revises=3
+DETECTION vp=12 fp=7 manques=16 rappel=0.429 precision=0.632 | | R1 abandons=1 fusions=3 subdivisions=4 domaines=4 representations_modifiees=1 | R2 abandons=2 fusions=0 subdivisions=2 domaines=2 representations_modifiees=0 | R3 abandons=4 fusions=0 subdivisions=0 domaines=0 representations_modifiees=0
+SECS 13
+TOTAL_SECS 116

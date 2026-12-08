@@ -1,0 +1,58 @@
+MLCGEN2 pos=ABS obj=M0 format=F2 monde=2 graine=103 upd=12000 mode=confirmation params=212536
+ACC upd=250 np3=0.515 np4=0.475 np5=0.400
+ACC upd=500 np3=0.395 np4=0.410 np5=0.270
+ACC upd=750 np3=0.440 np4=0.440 np5=0.360
+ACC upd=1000 np3=0.500 np4=0.390 np5=0.360
+ACC upd=1250 np3=0.480 np4=0.415 np5=0.355
+ACC upd=1500 np3=0.395 np4=0.435 np5=0.340
+ACC upd=1750 np3=0.460 np4=0.420 np5=0.350
+ACC upd=2000 np3=0.470 np4=0.450 np5=0.370
+ACC upd=2250 np3=0.465 np4=0.470 np5=0.375
+ACC upd=2500 np3=0.475 np4=0.440 np5=0.375
+ACC upd=2750 np3=0.420 np4=0.450 np5=0.320
+ACC upd=3000 np3=0.490 np4=0.480 np5=0.360
+ACC upd=3250 np3=0.435 np4=0.465 np5=0.410
+ACC upd=3500 np3=0.405 np4=0.465 np5=0.365
+ACC upd=3750 np3=0.460 np4=0.415 np5=0.305
+ACC upd=4000 np3=0.475 np4=0.435 np5=0.360
+ACC upd=4250 np3=0.415 np4=0.425 np5=0.410
+ACC upd=4500 np3=0.475 np4=0.485 np5=0.350
+ACC upd=4750 np3=0.515 np4=0.495 np5=0.425
+ACC upd=5000 np3=0.410 np4=0.465 np5=0.400
+ACC upd=5250 np3=0.705 np4=0.580 np5=0.480
+ACC upd=5500 np3=0.975 np4=0.785 np5=0.650
+ACC upd=5750 np3=0.995 np4=0.800 np5=0.685
+ACC upd=6000 np3=1.000 np4=0.970 np5=0.865
+ACC upd=6250 np3=1.000 np4=1.000 np5=1.000
+ACC upd=6500 np3=1.000 np4=1.000 np5=0.995
+ACC upd=6750 np3=1.000 np4=1.000 np5=1.000
+ACC upd=7000 np3=1.000 np4=1.000 np5=1.000
+ACC upd=7250 np3=1.000 np4=1.000 np5=1.000
+ACC upd=7500 np3=1.000 np4=1.000 np5=1.000
+ACC upd=7750 np3=1.000 np4=1.000 np5=1.000
+ACC upd=8000 np3=1.000 np4=1.000 np5=1.000
+ACC upd=8250 np3=1.000 np4=1.000 np5=1.000
+ACC upd=8500 np3=0.995 np4=1.000 np5=0.980
+ACC upd=8750 np3=1.000 np4=1.000 np5=0.995
+ACC upd=9000 np3=1.000 np4=1.000 np5=1.000
+ACC upd=9250 np3=1.000 np4=1.000 np5=1.000
+ACC upd=9500 np3=1.000 np4=1.000 np5=1.000
+ACC upd=9750 np3=1.000 np4=1.000 np5=1.000
+ACC upd=10000 np3=1.000 np4=1.000 np5=1.000
+ACC upd=10250 np3=1.000 np4=1.000 np5=1.000
+ACC upd=10500 np3=1.000 np4=0.995 np5=0.995
+ACC upd=10750 np3=1.000 np4=1.000 np5=1.000
+ACC upd=11000 np3=1.000 np4=1.000 np5=1.000
+ACC upd=11250 np3=0.990 np4=1.000 np5=0.985
+ACC upd=11500 np3=1.000 np4=1.000 np5=1.000
+ACC upd=11750 np3=1.000 np4=1.000 np5=1.000
+ACC upd=12000 np3=1.000 np4=1.000 np5=1.000
+MAITRISE stable=6250 premiere=6250 secs=5825
+NP np1=1.000 np2=1.000 np3=1.000 np4=1.000 np5=1.000 np6=0.303 np7=0.543 np8=0.257
+POSITIONS_INEDITES (np4, longueur inchangee, decalage de depart) o0=1.000 o8=0.373 o16=0.410 o32=0.310 o64=0.337
+LONGUEUR_CONTEXTE (np3, intercalaires avant la requete) f0=1.000 f8=1.000 f12=0.413 f16=0.847 f24=0.810
+DISTANCE_CLE_VALEUR (np4, intercalaires entre les deux elements) g0=1.000 g1=0.257 g2=0.353 g4=0.330
+DISTRACTEURS (np4, intercalaires apres chaque paire) d0=1.000 d1=0.343 d2=0.380 d3=0.307
+NP_ET_DECALAGE (np6-8 a partir de la position 16) np6=0.290 np7=0.307 np8=0.247
+PERMUTATION np4_ordre_inchange=1.000 np4_echange_suit=1.000 np7_ordre_inchange=0.473 np7_echange_suit=0.574
+TOTAL_SECS 5890

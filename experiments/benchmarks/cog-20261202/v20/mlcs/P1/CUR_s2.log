@@ -1,0 +1,41 @@
+PARAMS 211106 reg=CUR seed=2 updates=2000 batch=32 maxStage=5 aux=0,00 cap=400
+STAGE_END S0 updates=50 total_updates=50 exact=1.000 MAITRISE
+EV upd=100 secs=22 stage_courant=1
+EV upd=200 secs=52 stage_courant=1
+EV upd=300 secs=83 stage_courant=1
+EV upd=400 secs=113 stage_courant=1
+STAGE_END S1 updates=400 total_updates=450 exact=0.390 PLAFOND_ATTEINT
+EV upd=500 secs=152 stage_courant=2
+EV upd=600 secs=201 stage_courant=2
+EV upd=700 secs=248 stage_courant=2
+EV upd=800 secs=297 stage_courant=2
+STAGE_END S2 updates=400 total_updates=850 exact=0.370 PLAFOND_ATTEINT
+EV upd=900 secs=350 stage_courant=3
+EV upd=1000 secs=409 stage_courant=3
+EV upd=1100 secs=469 stage_courant=3
+EV upd=1200 secs=528 stage_courant=3
+STAGE_END S3 updates=400 total_updates=1250 exact=0.260 PLAFOND_ATTEINT
+EV upd=1300 secs=593 stage_courant=5
+EV upd=1400 secs=663 stage_courant=5
+EV upd=1500 secs=737 stage_courant=5
+EV upd=1600 secs=810 stage_courant=5
+STAGE_END S5 updates=400 total_updates=1650 exact=0.040 PLAFOND_ATTEINT
+STAGE_END S5 updates=450 total_updates=1700 exact=0.060 PLAFOND_ATTEINT
+EV upd=1700 secs=884 stage_courant=5
+STAGE_END S5 updates=500 total_updates=1750 exact=0.070 PLAFOND_ATTEINT
+STAGE_END S5 updates=550 total_updates=1800 exact=0.050 PLAFOND_ATTEINT
+EV upd=1800 secs=958 stage_courant=5
+STAGE_END S5 updates=600 total_updates=1850 exact=0.050 PLAFOND_ATTEINT
+STAGE_END S5 updates=650 total_updates=1900 exact=0.070 PLAFOND_ATTEINT
+EV upd=1900 secs=1034 stage_courant=5
+STAGE_END S5 updates=700 total_updates=1950 exact=0.060 PLAFOND_ATTEINT
+STAGE_END S5 updates=750 total_updates=2000 exact=0.040 PLAFOND_ATTEINT
+EV upd=2000 secs=1110 stage_courant=5
+FINAL secs=1110
+ACC S0 jeton=1.000 complete=1.000
+ACC S1 jeton=0.435 complete=0.435
+ACC S2 jeton=0.340 complete=0.340
+ACC S3 jeton=0.220 complete=0.220
+ACC S4 jeton=0.175 complete=0.175
+ACC S5 jeton=0.258 complete=0.095
+ACC S5x_profondeur4_inedite jeton=0.200 complete=0.200

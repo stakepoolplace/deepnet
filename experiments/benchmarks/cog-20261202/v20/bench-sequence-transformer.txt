@@ -1,0 +1,7 @@
+paramètres : 123368 ; d=64 couches=3 têtes=4
+T	inférence ms/passe	pas d'entraînement ms (batch 1)	mémoire Mo (tas utilisé après)	perte finie	norme du gradient
+32	8.5	20.9	8	true	5.957
+64	7.9	25.3	13	true	4.517
+128	17.8	58.5	29	true	3.884
+192	35.5	117.3	52	true	2.931
+288	53.9	197.9	147	true	2.158

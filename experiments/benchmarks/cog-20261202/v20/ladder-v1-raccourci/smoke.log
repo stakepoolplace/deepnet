@@ -1,0 +1,4 @@
+EV J2 seed=1 step=67/675 cnt=[20, 106, 113, 106, 191] R0=0.073 R0held=0.033 R1std=0.623 R1combo=0.547 R1newv=0.530 R1far=0.610 R1neg=0.590 R1multi=0.513 R2pair=0.463 R2dec=0.000 R3S=0.075 R4D=0.100 R4N=0.150 R4M=0.075 
+EV J2 seed=1 step=134/675 cnt=[40, 193, 206, 240, 393] R0=0.127 R0held=0.127 R1std=0.503 R1combo=0.513 R1newv=0.423 R1far=0.507 R1neg=0.527 R1multi=0.527 R2pair=0.463 R2dec=0.175 R3S=0.075 R4D=0.175 R4N=0.150 R4M=0.150 
+J2 seed=1 pas 200/675 perte 2.2459 (78 s)
+EV J2 seed=1 step=201/675 cnt=[60, 294, 305, 364, 585] R0=0.093 R0held=0.087 R1std=0.637 R1combo=0.627 R1newv=0.573 R1far=0.660 R1neg=0.620 R1multi=0.533 R2pair=0.463 R2dec=0.150 R3S=0.125 R4D=0.050 R4N=0.100 R4M=0.175 

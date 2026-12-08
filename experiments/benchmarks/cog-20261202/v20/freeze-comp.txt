@@ -1,0 +1,5 @@
+9f2d683aca462112199c2cc29bd3fb954723a3b891d0e6f8d4fd65cebb412352  PREREGISTRATION_V20_COMP.md
+67e59a14874637de761735463f163fd63c8f571f66859e78ef77a624550867cc  selftest-relcomp.txt
+413fbfdae04ebbec818667ebb70ceded569f0ac20b6f99a1623372748b82ea7a  selftest-relcomp-run1-seuil-nuisance-fixe.txt
+f418cd634f0608416b291e47fb3abd44cbfd3372b10dd05f23489e60fa69cd34  run_comp.sh
+0a26146f71e55b44efc98f91ffb539f9468b1315c278fcaf20e932855d467abf  /home/eric/git/deepnet/src/main/java/fr/rcrn/icl/RelComp.java

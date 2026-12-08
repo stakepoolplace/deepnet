@@ -1,0 +1,7 @@
+PARAMS 118917 mode=flat cfg=F1 seed=2 exemples=100000
+EV F1 flat seed=2 ex=20000 secs=175 SEEN=0.540
+EV F1 flat seed=2 ex=40000 secs=349 SEEN=0.620
+EV F1 flat seed=2 ex=60000 secs=519 SEEN=0.590
+EV F1 flat seed=2 ex=80000 secs=693 SEEN=0.640
+EV F1 flat seed=2 ex=100000 secs=866 SEEN=0.593 SEEN_mask=0.040 NL=0.543 NL_mask=0.040 ND=0.498 ND_mask=0.020 LONG=0.518 LONG_mask=0.010 DISTR=0.555 DISTR_mask=0.045 PPNEW=0.595 PPNEW_mask=0.040 MPNEW=0.560 MPNEW_mask=0.020 AGREE=0.745 blind=0.750
+TRAIN_DONE cfg=F1 mode=flat seed=2 ex=100000 secs=884

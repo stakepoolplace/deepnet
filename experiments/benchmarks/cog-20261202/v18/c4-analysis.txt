@@ -1,0 +1,144 @@
+lignes : 1008 | primaire : 20 environnements ; régimes : 8
+
+== PRIMAIRE (succ constant) == Q moyen sur la tranche (y_loc), environnements évaluables
+  A0 0.546(n=20)  A 0.564(n=20)  B3 0.756(n=20)  A4 0.610(n=20)  A15 0.607(n=20)  Bm 0.500(n=20)  C 0.664(n=20)  Cx 0.686(n=20)  D 0.662(n=20)  E 0.682(n=20)  F 0.741(n=20)  O 0.931(n=20)
+  Q ≥ 0,85 : A0 1/20  A 2/20  B3 8/20  A4 2/20  A15 2/20  Bm 0/20  C 2/20  Cx 3/20  D 2/20  E 3/20  F 6/20  O 19/20
+ Hypothèses
+  H4-1 C − A (décomposition, budget égal)        n=20  +0.100 [+0.020 ; +0.168] seuil +0.10 -> seuil non atteint (IC>0)
+  H4-2 C − A4 (contre budget ×4)                 n=20  +0.054 [-0.030 ; +0.130] seuil +0.05 -> seuil non atteint (IC∋0)
+  H4-3 C − Bm (jointe contre marginale)          n=20  +0.164 [+0.119 ; +0.213] seuil +0.05 -> SEUIL ATTEINT (IC>0)
+  H4-4 D − C (pool corrigé, Q)                   n=20  -0.002 [-0.023 ; +0.024] seuil +0.05 -> seuil non atteint (IC∋0)
+  H4-5 E − C (rééquilibrage)                     n=20  +0.018 [-0.035 ; +0.071] seuil +0.05 -> seuil non atteint (IC∋0)
+  H4-6a F − B3                                   n=20  -0.015 [-0.109 ; +0.077] seuil +0.05 -> seuil non atteint (IC∋0)
+  H4-6b F − A                                    n=20  +0.176 [+0.099 ; +0.254] seuil +0.10 -> SEUIL ATTEINT (IC>0)
+  (info) Cx − C (budget multiplié)               n=20  +0.022 [-0.013 ; +0.058] seuil +0.00 -> seuil non atteint (IC∋0)
+  (info) Cx − A                                  n=20  +0.121 [+0.042 ; +0.199] seuil +0.00 -> SEUIL ATTEINT (IC>0)
+  (info) B3 − A (rééquilibrage C3)               n=20  +0.192 [+0.125 ; +0.262] seuil +0.00 -> SEUIL ATTEINT (IC>0)
+  (info) A4 − A                                  n=20  +0.046 [+0.021 ; +0.074] seuil +0.00 -> SEUIL ATTEINT (IC>0)
+  (info) A15 − A                                 n=20  +0.043 [+0.018 ; +0.071] seuil +0.00 -> SEUIL ATTEINT (IC>0)
+  (info) A − A0 (correctif d'étiquette et d'identité) n=20  +0.019 [+0.000 ; +0.056] seuil +0.00 -> seuil non atteint (IC∋0)
+  (info) O − A (écart privilégié)                n=20  +0.367 [+0.300 ; +0.423] seuil +0.00 -> SEUIL ATTEINT (IC>0)
+  (info) Bm − A                                  n=20  -0.064 [-0.128 ; -0.011] seuil +0.00 -> seuil non atteint (IC∋0)
+  H4-6c Q(F) ≥ 0,85 dans 30 % (seuil 50 %, n=20) -> seuil non atteint
+  ablation 2×2 : effet principal du pool +0.029 [+0.001 ; +0.062] ; du rééquilibrage +0.048 [+0.005 ; +0.087] ; interaction +0.060 [+0.004 ; +0.123] (n=20)
+  Écart comblé G = (Q − Q_A)/(Q_O − Q_A), défini si Q_O − Q_A ≥ 0,15 (par environnement) :
+    B3  G = +0.54 [+0.37 ; +0.73] (n=18)
+    A4  G = +0.13 [+0.06 ; +0.21] (n=18)
+    Bm  G = -0.12 [-0.32 ; -0.00] (n=18)
+    C   G = +0.32 [+0.15 ; +0.47] (n=18)
+    Cx  G = +0.40 [+0.25 ; +0.55] (n=18)
+    D   G = +0.35 [+0.24 ; +0.47] (n=18)
+    E   G = +0.33 [+0.18 ; +0.50] (n=18)
+    F   G = +0.56 [+0.37 ; +0.75] (n=18)  <- seuil G(F) ≥ 0,50 : ATTEINT
+  Autres événements (hors cibles conditionnelles) : Q_autres moyen / exactitude : A0 0.75/0.88  A 0.74/0.88  B3 0.78/0.81  A4 0.79/0.90  A15 0.78/0.90  Bm 0.50/0.75  C 0.82/0.85  Cx 0.82/0.89  D 0.83/0.83  E 0.77/0.78  F 0.79/0.80  O 0.36/0.50
+  Non-destruction : Q_autres(F) − Q_autres(A) = +0.050 [-0.023 ; +0.118] (seuil ≥ −0,05) -> SEUIL ATTEINT ; Q_autres(O) − Q_autres(A) = -0.389
+  Règles et ressources par condition : relationnelle ; attribut d'appariement seul ; leurre seul ; évaluations totales ; problèmes ; temps
+    A0  0.55 ; 0.25 ; 0.12 ;  121667 ; 1.0 ; 12 s ; budgets [(150000,)]
+    A   0.60 ; 0.30 ; 0.12 ;  124167 ; 1.0 ; 11 s ; budgets [(150000,)]
+    B3  0.78 ; 0.43 ; 0.10 ;  142500 ; 1.0 ; 13 s ; budgets [(150000,)]
+    A4  0.60 ; 0.28 ; 0.13 ;  353989 ; 1.0 ; 30 s ; budgets [(600000,)]
+    A15 0.62 ; 0.28 ; 0.13 ;  150383 ; 1.0 ; 13 s ; budgets [(225000,)]
+    Bm  0.82 ; 0.15 ; 0.13 ;  104333 ; 4.0 ; 10 s ; budgets [(30000, 30000)]
+    C   0.97 ; 0.23 ; 0.18 ;  130178 ; 4.4 ; 12 s ; budgets [(25000, 25000), (30000, 30000)]
+    Cx  1.00 ; 0.37 ; 0.15 ;  535000 ; 4.4 ; 43 s ; budgets [(150000, 150000)]
+    D   0.97 ; 0.30 ; 0.27 ;  625834 ; 4.4 ; 18 s ; budgets [(25000, 25000), (30000, 30000)]
+    E   0.97 ; 0.48 ; 0.02 ;  127218 ; 4.7 ; 12 s ; budgets [(25000, 25000), (30000, 30000)]
+    F   1.00 ; 0.58 ; 0.05 ;  647955 ; 4.7 ; 19 s ; budgets [(25000, 25000), (30000, 30000)]
+    O   0.87 ; 0.67 ; 0.05 ;  105000 ; 1.0 ; 9 s ; budgets [(150000,)]
+  Audit par étapes (règle correcte : représentable → dans le pool → évaluée → conservée → sélectionnée) :
+    A0  n= 60 représentable 1.00 | pool 0.62 | évaluée 0.62 | conservée 0.08 | sélectionnée 0.08
+    A   n= 60 représentable 1.00 | pool 0.60 | évaluée 0.60 | conservée 0.12 | sélectionnée 0.08
+    B3  n= 60 représentable 1.00 | pool 0.95 | évaluée 0.95 | conservée 0.52 | sélectionnée 0.28
+    A4  n= 60 représentable 1.00 | pool 1.00 | évaluée 1.00 | conservée 0.18 | sélectionnée 0.12
+    A15 n= 60 représentable 1.00 | pool 0.60 | évaluée 0.60 | conservée 0.12 | sélectionnée 0.10
+    C   n= 60 représentable 1.00 | pool 0.87 | évaluée 0.47 | conservée 0.27 | sélectionnée 0.12
+    Cx  n= 60 représentable 1.00 | pool 0.87 | évaluée 0.87 | conservée 0.35 | sélectionnée 0.15
+    D   n= 60 représentable 1.00 | pool 1.00 | évaluée 0.60 | conservée 0.35 | sélectionnée 0.13
+    E   n= 60 représentable 1.00 | pool 1.00 | évaluée 0.72 | conservée 0.38 | sélectionnée 0.20
+    F   n= 60 représentable 1.00 | pool 1.00 | évaluée 0.75 | conservée 0.45 | sélectionnée 0.18
+    O   n= 60 représentable 1.00 | pool 0.75 | évaluée 0.75 | conservée 0.12 | sélectionnée 0.02
+  Validité de la décomposition (classe modale des ouvertures) : complétude 0.74 ; précision 0.91 ; classes par environnement 4.4
+  généralisation entre niveaux A : Q(niv ≥ 2) − Q(niv 0-1) = +0.011 [-0.004 ; +0.031] (n=20)
+  généralisation entre niveaux C : Q(niv ≥ 2) − Q(niv 0-1) = +0.053 [+0.002 ; +0.107] (n=20)
+  généralisation entre niveaux F : Q(niv ≥ 2) − Q(niv 0-1) = +0.045 [+0.016 ; +0.078] (n=20)
+
+== SECONDAIRE (régimes) == Q moyen sur la tranche (y_loc), environnements évaluables
+  A0 0.503(n=8)  A 0.498(n=8)  B3 0.602(n=8)  A4 0.531(n=8)  A15 0.584(n=8)  Bm 0.500(n=8)  C 0.579(n=8)  Cx 0.596(n=8)  D 0.581(n=8)  E 0.605(n=8)  F 0.624(n=8)  O 0.715(n=8)
+  Q ≥ 0,85 : A0 0/8  A 0/8  B3 1/8  A4 0/8  A15 1/8  Bm 0/8  C 0/8  Cx 0/8  D 0/8  E 0/8  F 0/8  O 1/8
+ Hypothèses
+  H4-1 C − A (décomposition, budget égal)        n= 8  +0.080 [+0.017 ; +0.160] seuil +0.10 -> seuil non atteint (IC>0)
+  H4-2 C − A4 (contre budget ×4)                 n= 8  +0.048 [+0.013 ; +0.091] seuil +0.05 -> seuil non atteint (IC>0)
+  H4-3 C − Bm (jointe contre marginale)          n= 8  +0.079 [+0.010 ; +0.162] seuil +0.05 -> SEUIL ATTEINT (IC>0)
+  H4-4 D − C (pool corrigé, Q)                   n= 8  +0.003 [-0.024 ; +0.045] seuil +0.05 -> seuil non atteint (IC∋0)
+  H4-5 E − C (rééquilibrage)                     n= 8  +0.026 [-0.029 ; +0.098] seuil +0.05 -> seuil non atteint (IC∋0)
+  H4-6a F − B3                                   n= 8  +0.022 [-0.053 ; +0.104] seuil +0.05 -> seuil non atteint (IC∋0)
+  H4-6b F − A                                    n= 8  +0.126 [+0.053 ; +0.206] seuil +0.10 -> SEUIL ATTEINT (IC>0)
+  (info) Cx − C (budget multiplié)               n= 8  +0.018 [-0.013 ; +0.055] seuil +0.00 -> seuil non atteint (IC∋0)
+  (info) Cx − A                                  n= 8  +0.098 [+0.032 ; +0.174] seuil +0.00 -> SEUIL ATTEINT (IC>0)
+  (info) B3 − A (rééquilibrage C3)               n= 8  +0.104 [+0.016 ; +0.212] seuil +0.00 -> SEUIL ATTEINT (IC>0)
+  (info) A4 − A                                  n= 8  +0.032 [+0.003 ; +0.073] seuil +0.00 -> SEUIL ATTEINT (IC>0)
+  (info) A15 − A                                 n= 8  +0.086 [+0.007 ; +0.203] seuil +0.00 -> SEUIL ATTEINT (IC>0)
+  (info) A − A0 (correctif d'étiquette et d'identité) n= 8  -0.004 [-0.011 ; +0.000] seuil +0.00 -> seuil non atteint (IC∋0)
+  (info) O − A (écart privilégié)                n= 8  +0.217 [+0.120 ; +0.323] seuil +0.00 -> SEUIL ATTEINT (IC>0)
+  (info) Bm − A                                  n= 8  +0.002 [-0.009 ; +0.015] seuil +0.00 -> seuil non atteint (IC∋0)
+  H4-6c Q(F) ≥ 0,85 dans 0 % (seuil 50 %, n=8) -> seuil non atteint
+  ablation 2×2 : effet principal du pool +0.011 [-0.004 ; +0.030] ; du rééquilibrage +0.035 [-0.014 ; +0.088] ; interaction +0.017 [-0.035 ; +0.060] (n=8)
+  Écart comblé G = (Q − Q_A)/(Q_O − Q_A), défini si Q_O − Q_A ≥ 0,15 (par environnement) :
+    B3  G = +0.52 [+0.18 ; +0.87] (n=5)
+    A4  G = +0.14 [+0.01 ; +0.27] (n=5)
+    Bm  G = +0.01 [-0.04 ; +0.07] (n=5)
+    C   G = +0.36 [+0.08 ; +0.65] (n=5)
+    Cx  G = +0.47 [+0.18 ; +0.70] (n=5)
+    D   G = +0.35 [+0.09 ; +0.60] (n=5)
+    E   G = +0.48 [+0.32 ; +0.65] (n=5)
+    F   G = +0.61 [+0.51 ; +0.71] (n=5)  <- seuil G(F) ≥ 0,50 : ATTEINT
+  Autres événements (hors cibles conditionnelles) : Q_autres moyen / exactitude : A0 0.76/0.87  A 0.75/0.87  B3 0.72/0.68  A4 0.77/0.88  A15 0.80/0.90  Bm 0.50/0.76  C 0.80/0.89  Cx 0.77/0.87  D 0.80/0.89  E 0.72/0.73  F 0.66/0.66  O 0.48/0.67
+  Non-destruction : Q_autres(F) − Q_autres(A) = -0.088 [-0.222 ; +0.020] (seuil ≥ −0,05) -> non atteint ; Q_autres(O) − Q_autres(A) = -0.273
+  Règles et ressources par condition : relationnelle ; attribut d'appariement seul ; leurre seul ; évaluations totales ; problèmes ; temps
+    A0  0.46 ; 0.00 ; 0.08 ;  125000 ; 1.0 ; 10 s ; budgets [(150000,)]
+    A   0.46 ; 0.00 ; 0.08 ;  125000 ; 1.0 ; 9 s ; budgets [(150000,)]
+    B3  0.46 ; 0.12 ; 0.00 ;  147917 ; 1.0 ; 11 s ; budgets [(150000,)]
+    A4  0.58 ; 0.12 ; 0.08 ;  372535 ; 1.0 ; 26 s ; budgets [(600000,)]
+    A15 0.67 ; 0.21 ; 0.08 ;  160884 ; 1.0 ; 11 s ; budgets [(225000,)]
+    Bm  0.75 ; 0.12 ; 0.29 ;  116667 ; 4.5 ; 9 s ; budgets [(30000, 30000)]
+    C   1.00 ; 0.33 ; 0.17 ;  125413 ; 5.0 ; 9 s ; budgets [(25000, 25000), (30000, 30000)]
+    Cx  1.00 ; 0.25 ; 0.21 ;  602083 ; 5.0 ; 37 s ; budgets [(150000, 150000)]
+    D   1.00 ; 0.38 ; 0.25 ;  692159 ; 5.0 ; 15 s ; budgets [(25000, 25000), (30000, 30000)]
+    E   1.00 ; 0.38 ; 0.08 ;  121003 ; 5.4 ; 9 s ; budgets [(25000, 25000), (37500, 37500)]
+    F   1.00 ; 0.38 ; 0.17 ;  688286 ; 5.4 ; 15 s ; budgets [(25000, 25000), (37500, 37500)]
+    O   0.38 ; 0.08 ; 0.00 ;  120833 ; 1.0 ; 8 s ; budgets [(150000,)]
+  Audit par étapes (règle correcte : représentable → dans le pool → évaluée → conservée → sélectionnée) :
+    A0  n= 24 représentable 1.00 | pool 0.54 | évaluée 0.54 | conservée 0.00 | sélectionnée 0.00
+    A   n= 24 représentable 1.00 | pool 0.38 | évaluée 0.38 | conservée 0.00 | sélectionnée 0.00
+    B3  n= 24 représentable 1.00 | pool 1.00 | évaluée 1.00 | conservée 0.00 | sélectionnée 0.00
+    A4  n= 24 représentable 1.00 | pool 1.00 | évaluée 1.00 | conservée 0.00 | sélectionnée 0.00
+    A15 n= 24 représentable 1.00 | pool 0.58 | évaluée 0.58 | conservée 0.00 | sélectionnée 0.00
+    C   n= 24 représentable 1.00 | pool 0.88 | évaluée 0.50 | conservée 0.04 | sélectionnée 0.00
+    Cx  n= 24 représentable 1.00 | pool 0.88 | évaluée 0.88 | conservée 0.08 | sélectionnée 0.00
+    D   n= 24 représentable 1.00 | pool 0.75 | évaluée 0.50 | conservée 0.04 | sélectionnée 0.00
+    E   n= 24 représentable 1.00 | pool 0.92 | évaluée 0.54 | conservée 0.04 | sélectionnée 0.00
+    F   n= 24 représentable 1.00 | pool 0.79 | évaluée 0.71 | conservée 0.04 | sélectionnée 0.00
+    O   n= 24 représentable 1.00 | pool 0.75 | évaluée 0.75 | conservée 0.04 | sélectionnée 0.00
+  Validité de la décomposition (classe modale des ouvertures) : complétude 0.70 ; précision 0.86 ; classes par environnement 5.0
+  généralisation entre niveaux A : Q(niv ≥ 2) − Q(niv 0-1) = +0.001 [-0.005 ; +0.007] (n=8)
+  généralisation entre niveaux C : Q(niv ≥ 2) − Q(niv 0-1) = -0.030 [-0.088 ; +0.029] (n=8)
+  généralisation entre niveaux F : Q(niv ≥ 2) − Q(niv 0-1) = +0.010 [-0.057 ; +0.078] (n=8)
+
+== Régimes, sous-tranche succ ≠ 0 ==
+  A0  Q(succ≠0) 0.510 (n=7 ; ≥ 3 requis)
+  A   Q(succ≠0) 0.506 (n=7 ; ≥ 3 requis)
+  B3  Q(succ≠0) 0.524 (n=7 ; ≥ 3 requis)
+  A4  Q(succ≠0) 0.502 (n=7 ; ≥ 3 requis)
+  A15 Q(succ≠0) 0.510 (n=7 ; ≥ 3 requis)
+  Bm  Q(succ≠0) 0.500 (n=7 ; ≥ 3 requis)
+  C   Q(succ≠0) 0.535 (n=7 ; ≥ 3 requis)
+  Cx  Q(succ≠0) 0.556 (n=7 ; ≥ 3 requis)
+  D   Q(succ≠0) 0.534 (n=7 ; ≥ 3 requis)
+  E   Q(succ≠0) 0.562 (n=7 ; ≥ 3 requis)
+  F   Q(succ≠0) 0.607 (n=7 ; ≥ 3 requis)
+  O   Q(succ≠0) 0.625 (n=7 ; ≥ 3 requis)
+
+== Généralisation, mondes minimaux (12 graines) ==
+  transfer : A 0.930  C 0.958  Cx 0.958
+  decoy : A 0.956  C 1.000  Cx 1.000
+  critère : Q(C, transfert) ≥ Q(A, transfert) − 0,05 -> SEUIL ATTEINT

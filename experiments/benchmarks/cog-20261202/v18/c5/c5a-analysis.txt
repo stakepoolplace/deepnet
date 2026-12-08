@@ -1,0 +1,36 @@
+mondes : 24 | T : {'col': 8, 'shpr': 8, 'ori': 8}
+
+== P1 génération (famille vraie générée parmi les hypothèses compressives, R1w) : 0.958 [0.875 ; 1.000]
+== P2 conservation de la famille vraie (monde à chimère) :
+   R0   0.667 [0.458 ; 0.833] ; classes 7.8 ; variantes syntaxiques dans Δ 1593
+   R1   0.417 [0.208 ; 0.625] ; classes 2.8 ; variantes syntaxiques dans Δ 257
+   R1w  0.750 [0.583 ; 0.917] ; classes 11.0 ; variantes syntaxiques dans Δ 934
+   R1w − R0 : 0.083 [-0.167 ; 0.333]
+== P3 sélection dans les états où une expérience discriminante existe (échec de sélection ou de rétention compté 0) :
+   R0   Du top-1 discriminant 0.021 [0.005 ; 0.042] ; AUC (conditionnel à la rétention) 0.583 [0.535 ; 0.634] ; part active 0.542 [0.333 ; 0.750]
+   R1   Du top-1 discriminant 0.326 [0.167 ; 0.500] ; AUC (conditionnel à la rétention) 0.683 [0.600 ; 0.770] ; part active 0.458 [0.264 ; 0.653]
+   R1w  Du top-1 discriminant 0.028 [0.000 ; 0.062] ; AUC (conditionnel à la rétention) 0.661 [0.592 ; 0.730] ; part active 0.542 [0.333 ; 0.750]
+   R1w  Dw top-1 discriminant 0.347 [0.181 ; 0.514] ; AUC (conditionnel à la rétention) 0.696 [0.612 ; 0.782] ; part active 0.542 [0.333 ; 0.750]
+   R1w  He top-1 discriminant 0.347 [0.181 ; 0.514] ; AUC (conditionnel à la rétention) 0.696 [0.613 ; 0.782] ; part active 0.542 [0.333 ; 0.750]
+   R1   Dw top-1 discriminant 0.334 [0.181 ; 0.501] ; AUC (conditionnel à la rétention) 0.684 [0.604 ; 0.770] ; part active 0.472 [0.278 ; 0.667]
+   R1w/Dw − R0/Du (top-1) : 0.326 [0.167 ; 0.495]
+== Situations (états à main imposée, 4 par monde) A absente / B présente sans expérience / C présente et discriminante :
+   R0   monde à chimère {'A': 32, 'B': 16, 'C': 48} ; monde sans chimère {'A': 24, 'B': 72, 'C': 0}
+   R1   monde à chimère {'A': 56, 'B': 10, 'C': 30} ; monde sans chimère {'A': 72, 'B': 24, 'C': 0}
+   R1w  monde à chimère {'A': 24, 'B': 18, 'C': 54} ; monde sans chimère {'A': 36, 'B': 60, 'C': 0}
+== P4 fausses annonces d'expérience discriminante (monde sans aucune expérience discriminante ; Dw pour R1w, Du pour R0) :
+   R0   Du 0.667 [0.458 ; 0.833]
+   R1w  Du 0.615 [0.417 ; 0.792]
+   R1w  Dw 0.615 [0.417 ; 0.792]
+   R1   Dw 0.406 [0.229 ; 0.594]
+== Désaccord parasite (part des actions à désaccord > 0 qui ne dissocient pas), monde à chimère :
+   R0   Du 0.885 [0.838 ; 0.931]
+   R1w  Du 0.771 [0.717 ; 0.824]
+   R1w  Dw 0.771 [0.719 ; 0.823]
+== P5 fuite (modèles R1w identiques si l'étiquette `after` des sondes est perturbée) : 24 / 24
+== P6 persistance (famille vraie conservée à 150 événements) : R1w re-induit 0.792 [0.625 ; 0.958] ; R2 persistant 0.750 [0.583 ; 0.917] ; R2 − R1w -0.042 [-0.125 ; 0.000] ; phase 1 conservée : 0.542 [0.333 ; 0.750]
+== Par T (conservation R1w / top-1 R1w-Dw) : {'col': (np.float64(0.88), np.float64(0.21)), 'shpr': (np.float64(0.88), np.float64(0.46)), 'ori': (np.float64(0.5), np.float64(0.38))}
+== Calcul : évaluations R1w 77282 ; secondes 3.9 ; R0 77290 / 3.0
+
+== CRITÈRES (seuils : PREREGISTRATION_V18_C5A.md) : P1 génération moy ≥ 0,90 : True | P2 conservation ≥ 0,80 et diff ≥ 0,15 (IC>0) : False | P3 top-1 ≥ 0,60, AUC ≥ 0,70, diff ≥ 0,25 (IC>0) : False | P5 fuite 100 % : True
+PASSAGE C5b (P1∧P2∧P3∧P5) : False

@@ -1,0 +1,6 @@
+Exch (n=24) cout {A: 375.0, X000: 375.0, X111: 375.0, BAN: 375.0} resolution {A: 0.000, X000: 0.017, X111: 0.113, BAN: 0.021} X111-A 0.0 [0.0 ; 0.0] non-nuisance CONFIRMEE benefice REFUTEE
+Seq (n=21) cout {A: 112.6, X000: 359.2, X111: 116.6, BAN: 135.1} resolution {A: 1.000, X000: 0.314, X111: 0.990, BAN: 0.971} X111-A 4.1 [-22.4 ; 35.6] non-nuisance CONFIRMEE benefice REFUTEE
+Unlock2 (n=24) cout {A: 198.1, X000: 350.3, X111: 166.0, BAN: 164.1} resolution {A: 0.817, X000: 0.308, X111: 0.958, BAN: 0.917} X111-A -32.0 [-61.2 ; -8.3] non-nuisance CONFIRMEE benefice CONFIRMEE
+Switch+Arm (n=36) cout {A: 350.7, X000: 377.1, X111: 298.8, BAN: 337.1} resolution {A: 0.694, X000: 0.483, X111: 0.822, BAN: 0.756} X111-A -51.9 [-76.1 ; -28.6] non-nuisance CONFIRMEE benefice CONFIRMEE
+ALL (n=105) cout {A: 273.7, X000: 366.9, X111: 249.4, BAN: 265.8} resolution {A: 0.625, X000: 0.303, X111: 0.725, BAN: 0.668} X111-A -24.3 [-36.9 ; -12.3] non-nuisance CONFIRMEE benefice CONFIRMEE
+H10 : non-nuisance dans tous les groupes -> CONFIRMEE ; benefice dans 2/4 groupes (seuil 2) -> CONFIRMEE

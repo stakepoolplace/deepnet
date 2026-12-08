@@ -1,0 +1,6 @@
+sh run_seg02.sh Flam0.5 F 1 3000 lam=0.5
+sh run_seg02.sh Flam0.5 F 2 3000 lam=0.5
+sh run_seg02.sh Flam0.5 F 3 3000 lam=0.5
+sh run_seg02.sh Flam2.0 F 1 3000 lam=2.0
+sh run_seg02.sh Flam2.0 F 2 3000 lam=2.0
+sh run_seg02.sh Flam2.0 F 3 3000 lam=2.0

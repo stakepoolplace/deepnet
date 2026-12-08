@@ -1,0 +1,10 @@
+PARAMS 164165 task=REL_ID arch=cn2R4 seed=1 batch=8 lr=0.002000 idFirst=0.00 total=400000
+LADDER ex=2000 secs=31 loss_fenetre=0.9233 acc=0.518
+LADDER ex=5000 secs=83 loss_fenetre=0.7166 acc=0.522
+LADDER ex=10000 secs=171 loss_fenetre=0.6803 acc=0.607
+LADDER ex=20000 secs=335 loss_fenetre=0.5692 acc=0.725
+LADDER ex=50000 secs=818 loss_fenetre=0.3747 acc=0.862
+LADDER ex=100000 secs=1587 loss_fenetre=0.3115 acc=0.900
+LADDER ex=200000 secs=2860 loss_fenetre=0.2612 acc=0.917
+LADDER ex=400000 secs=4435 loss_fenetre=0.1836 acc=0.953
+TRAIN_DONE secs=4436

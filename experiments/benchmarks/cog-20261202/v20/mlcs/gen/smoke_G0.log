@@ -1,0 +1,12 @@
+MLCS1GEN cond=G0 seed=99 upd=20 W_OBS=0.5 W_AUX_total=0.0 params=208440
+ACC upd=10 np3=0.005 np4=0.125 np5=0.055 jetons=5596 cibles_aux=0 secs=6
+ACC upd=20 np3=0.240 np4=0.240 np5=0.220 jetons=11388 cibles_aux=0 secs=12
+ACC_FINAL np1=0.180 np2=0.203 np3=0.237 np4=0.240 np5=0.203 np6=0.187 np7=0.227
+MAITRISE premiere=-1 stable(2 evaluations consecutives)=-1
+COUTS mises_a_jour=20 jetons=11388 cibles_aux=0 params=208440 secs_entrainement=20
+INTERVENTIONS cle_changee_suit=0.160 liaison_interrogee_changee_suit=0.190 autre_liaison_changee_inchange=0.647 permutation_inchange=0.417
+PATCHING position_cle entree_couche0=0.230 entree_couche1=0.185 entree_couche2=0.190 entree_couche3=0.185 entree_couche4=0.180
+PATCHING position_ANS entree_couche0=0.180 entree_couche1=0.195 entree_couche2=0.215 entree_couche3=0.210 entree_couche4=0.230
+SONDE_CLE@ANS entree_couche0=0.140 entree_couche1=0.677 entree_couche2=0.590 entree_couche3=0.567 entree_couche4=0.543
+SONDE_VALEUR@ANS entree_couche0=0.193 entree_couche1=0.443 entree_couche2=0.450 entree_couche3=0.443 entree_couche4=0.420
+TOTAL_SECS 74

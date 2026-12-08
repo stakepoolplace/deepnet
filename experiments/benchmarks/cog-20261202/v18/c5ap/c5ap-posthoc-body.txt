@@ -1,0 +1,2 @@
+POST-HOC prédiction par corps (eq, 36 mondes) : génération 0.750 ; conservation 0.389
+   top-1 (états à expérience, rétention ratée comptée 0) 0.389 ; hasard 0.077 ; actif monde à chimère 0.611 ; fausses annonces (sans chimère) 0.458 ; engagement θ=0,15 : fausses annonces 0.083, rappel 0.361

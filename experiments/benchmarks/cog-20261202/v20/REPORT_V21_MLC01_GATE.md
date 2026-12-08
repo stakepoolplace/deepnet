@@ -1,0 +1,7 @@
+# REPORT V21 — MLC-01, porte d'apprenabilité — 2026-12-06
+Protocole : `PREREGISTRATION_V21_MLC01.md` (gel `freeze-mlc01.txt`) ; logs `mlc01/gate/` (12 000 épisodes), `mlc01/gate36/` (extension préenregistrée, 36 000). Régime L1, graine 1, transformeur 223 132 paramètres.
+| Épisodes | perte finale | ELEM n1 / n2 (seuil 0,80) | NEW n1 / n2 | DEEP | FAM | COPY (copie voisine 0,97) |
+|---|---|---|---|---|---|---|
+| 12 000 | 1,19 | 0,047 / 0,013 | 0,120 / 0,027 | 0,000 | 0,027 / 0,020 | 0,100 / 0,033 |
+| 36 000 | ≈ 1,07 | 0,080 / 0,067 | 0,073 / 0,033 | 0,000 | 0,007 / 0,007 | 0,120 / 0,053 |
+**Porte non franchie, extension comprise → arrêt préenregistré** : « instrument non apprenable à ce budget » ; rien n'est interprété, le pilote P1 (L0–L3, organisations D0–D3) n'est **pas lancé**. Ce n'est ni une réfutation du méta-apprentissage compositionnel ni un résultat sur les régimes développementaux : le modèle n'apprend même pas les fonctions à un seul mot (ELEM ≤ 0,08), y compris la copie (COPY 0,05–0,12, alors que la copie voisine donne 0,97) — signe d'une difficulté d'optimisation (réponse exacte d'une séquence entière, associations variables par épisode), non d'un défaut mesuré de l'instrument (solveur exact 1,000, identifiabilité vérifiée). Pistes à préenregistrer séparément : réduire la difficulté (réponses plus courtes, niveau 1 seul), curriculum, budget bien plus long ; pas de modification des seuils.

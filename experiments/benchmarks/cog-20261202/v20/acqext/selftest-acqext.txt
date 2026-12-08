@@ -1,0 +1,11 @@
+OK   entraînement initial : la ligne de c n'est jamais modifiée
+OK   tampon de rejeu : aucune occurrence de c (112 mots)
+OK   observations d'acquisition : exactement un c
+OK   A0 : groupes de paramètres mis à jour conformes (a,b figés=true, c modifié=true, opérateur figé=true, lecture figée=true)
+OK   A0r : groupes de paramètres mis à jour conformes (a,b figés=true, c modifié=true, opérateur figé=true, lecture figée=false)
+OK   A5 : groupes de paramètres mis à jour conformes (a,b figés=true, c modifié=true, opérateur figé=true, lecture figée=true)
+OK   A1 : groupes de paramètres mis à jour conformes (a,b figés=false, c modifié=true, opérateur figé=false, lecture figée=false)
+OK   A2 : groupes de paramètres mis à jour conformes (a,b figés=false, c modifié=true, opérateur figé=false, lecture figée=false)
+OK   l'évaluation exclut les mots d'acquisition (tirages rejetés : 186)
+OK   apprenabilité : anciennes transformations ≥ 0,95 après 1 500 maj. (1.000)
+TOTAL ok=10 echecs=0

@@ -1,0 +1,15 @@
+=== AUDIT 1 : suffisance informationnelle de l'interface (instrument indépendant, sans réseau) ===
+exactitude de Bayes selon z (moyenne sur les 6 relations) :
+  op=ID : z=∅ 0.502 | z=a (1 bit, R(x,y)) 1.000 | z=(a,b) (2 bits) 1.000
+  op=NEG : z=∅ 0.502 | z=a (1 bit, R(x,y)) 1.000 | z=(a,b) (2 bits) 1.000
+  op=SWP : z=∅ 0.502 | z=a (1 bit, R(x,y)) 0.760 | z=(a,b) (2 bits) 1.000
+=== AUDIT 2 : identifiabilité de la composition (partitions E1–E4 ; famille partagée de 64 hypothèses vs hypothèses par cellule) ===
+E1 : hypothèses de la famille (une vue par opération) compatibles avec l'entraînement = 1 ; exactitude COMP de la compatible = 1.000 ; hypothèses par cellule compatibles = 4^6 (aucune donnée ne contraint les 6 cellules tenues à part)
+E2 : hypothèses de la famille (une vue par opération) compatibles avec l'entraînement = 1 ; exactitude COMP de la compatible = 1.000 ; hypothèses par cellule compatibles = 4^6 (aucune donnée ne contraint les 6 cellules tenues à part)
+E3 : hypothèses de la famille (une vue par opération) compatibles avec l'entraînement = 1 ; exactitude COMP de la compatible = 1.000 ; hypothèses par cellule compatibles = 4^6 (aucune donnée ne contraint les 6 cellules tenues à part)
+E4 : hypothèses de la famille (une vue par opération) compatibles avec l'entraînement = 1 ; exactitude COMP de la compatible = 1.000 ; hypothèses par cellule compatibles = 4^6 (aucune donnée ne contraint les 6 cellules tenues à part)
+=== AUDIT 3 : références non neuronales sur E1–E4 (IID / COMP) : ORACLE | LR_SHARED | LR_CELL | NB_TOKENS | REL_VIEW | ORACLE_NO_OP ===
+E1 : 1.00/1.00 | 1.00/1.00 | 1.00/0.50 | 0.51/0.50 | 0.55/0.30 | 0.54/0.14 |
+E2 : 1.00/1.00 | 1.00/1.00 | 1.00/0.50 | 0.52/0.50 | 0.57/0.17 | 0.57/0.10 |
+E3 : 1.00/1.00 | 1.00/1.00 | 1.00/0.50 | 0.50/0.50 | 0.55/0.15 | 0.55/0.14 |
+E4 : 1.00/1.00 | 1.00/1.00 | 1.00/0.50 | 0.51/0.51 | 0.57/0.32 | 0.57/0.10 |

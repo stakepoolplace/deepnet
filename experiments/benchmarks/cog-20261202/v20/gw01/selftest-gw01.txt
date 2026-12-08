@@ -1,0 +1,69 @@
+Oracle (réponse = op(f[s],g[s]), toutes vues) : 1.000 (par construction ; vérifié par recalcul)
+Vue C seule (s, op) → majorité par clé : 0.173 (plancher 1/6 = 0.167)
+Vues A et C (f[s], op), sans g : 0.174
+Vues B et C (g[s], op), sans f : 0.174
+Valeurs f[s], g[s] sans op (A,B + s sans le code d'opération) : 0.676
+Vues A et B (tables) sans C : meilleure réponse constante par exemple = 0.346
+Cellules retenues [[0, 1], [1, 4]] présentes à l'entraînement : 0 (doit valoir 0)
+Résolubilité : tous les ingrédients (f[s], g[s], s, op) sont dans l'entrée ; la réponse est une fonction déterministe de l'entrée ; deux cycles sont structurellement nécessaires pour des systèmes séparés (A et B ne connaissent pas s).
+PASS aucune cellule retenue dans l'entraînement/IID
+PASS oracle = recalcul de la réponse (2000 exemples), jetons alignés
+PASS réponses équilibrées (écart max/min < 1,12)
+PASS mode cellules retenues ne produit que des cellules retenues
+PASS changer f[s] change toujours la réponse (400/400)
+PASS écriture : forme nSlots×d (capacité limitée)
+PASS top-k : exactement k propositions autorisées à écrire (k=2 sur 6)
+PASS top-k : une proposition exclue ne modifie pas l'état écrit (diff 0.00e+00)
+PASS routeur : une porte (0,1) par système, fonction de l'état du workspace
+PASS G0 : sortie 1×V, gradient fini non nul, params=416458, cycles=1
+PASS G0x : sortie 1×V, gradient fini non nul, params=416458, cycles=3
+PASS G1 : sortie 1×V, gradient fini non nul, params=407178, cycles=2
+PASS G1x3 : sortie 1×V, gradient fini non nul, params=407178, cycles=3
+PASS G2 : sortie 1×V, gradient fini non nul, params=458698, cycles=2
+PASS G3 : sortie 1×V, gradient fini non nul, params=442058, cycles=2
+PASS G3x3 : sortie 1×V, gradient fini non nul, params=442058, cycles=3
+PASS G4 : sortie 1×V, gradient fini non nul, params=442829, cycles=3
+PASS G1 : gradient non nul dans encodeurs A/B/C, propositions, lectures, écriture/routeur ([1e+03, 6e+03, 3e+03, 1e+03, 3e+03, 2e+02, 5e+02, 5e+03, 3e+03])
+PASS G2 : gradient non nul dans encodeurs A/B/C, propositions, lectures, écriture/routeur ([9e+02, 8e+02, 6e+02, 5e+02, 5e+02, 6e+02, 8e+01, 1e+03, 1e+03])
+PASS G3 : gradient non nul dans encodeurs A/B/C, propositions, lectures, écriture/routeur ([2e+03, 1e+03, 4e+03, 2e+03, 1e+03, 2e+03, 3e+02, 3e+03, 2e+03])
+PASS G4 : gradient non nul dans encodeurs A/B/C, propositions, lectures, écriture/routeur ([2e+03, 5e+03, 5e+03, 3e+03, 4e+03, 4e+03, 7e+02, 7e+03, 2e-04])
+PASS G1 : déterministe
+PASS G1 : l'ablation du système 0 modifie la sortie
+PASS G1 : l'ablation du système 1 modifie la sortie
+PASS G1 : l'ablation du système 2 modifie la sortie
+PASS G1 : 1 cycle au lieu de 2 modifie la sortie
+PASS G1 : donneur = soi-même ne change pas la sortie
+PASS G2 : déterministe
+PASS G2 : l'ablation du système 0 modifie la sortie
+PASS G2 : l'ablation du système 1 modifie la sortie
+PASS G2 : l'ablation du système 2 modifie la sortie
+PASS G2 : 1 cycle au lieu de 2 modifie la sortie
+PASS G2 : donneur = soi-même ne change pas la sortie
+PASS G2 : réinitialisation du workspace à chaque cycle modifie la sortie
+PASS G2 : lecture nulle du workspace modifie la sortie
+PASS G3 : déterministe
+PASS G3 : l'ablation du système 0 modifie la sortie
+PASS G3 : l'ablation du système 1 modifie la sortie
+PASS G3 : l'ablation du système 2 modifie la sortie
+PASS G3 : 1 cycle au lieu de 2 modifie la sortie
+PASS G3 : donneur = soi-même ne change pas la sortie
+PASS G3 : réinitialisation du workspace à chaque cycle modifie la sortie
+PASS G3 : lecture nulle du workspace modifie la sortie
+PASS G4 : déterministe
+PASS G4 : l'ablation du système 0 modifie la sortie
+PASS G4 : l'ablation du système 1 modifie la sortie
+PASS G4 : l'ablation du système 2 modifie la sortie
+PASS G4 : 1 cycle au lieu de 3 modifie la sortie
+PASS G4 : donneur = soi-même ne change pas la sortie
+PASS G4 : réinitialisation du workspace à chaque cycle modifie la sortie
+PASS G4 : lecture nulle du workspace modifie la sortie
+PASS G3 : avec 0 cycle (workspace jamais écrit) la sortie ne dépend plus de l'entrée (aucun contournement)
+PASS G0 : sur-apprentissage de 16 exemples fixes (16/16)
+PASS G0x : sur-apprentissage de 16 exemples fixes (16/16)
+PASS G1 : sur-apprentissage de 16 exemples fixes (16/16)
+PASS G1x3 : sur-apprentissage de 16 exemples fixes (16/16)
+PASS G2 : sur-apprentissage de 16 exemples fixes (16/16)
+PASS G3 : sur-apprentissage de 16 exemples fixes (16/16)
+PASS G3x3 : sur-apprentissage de 16 exemples fixes (16/16)
+PASS G4 : sur-apprentissage de 16 exemples fixes (16/16)
+SELFTEST_GW01_OK

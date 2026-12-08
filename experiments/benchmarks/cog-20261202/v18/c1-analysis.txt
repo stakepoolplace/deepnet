@@ -1,0 +1,41 @@
+erreurs : []
+environnements évaluables : 24 / 24 (arrêt si < 12)
+
+H-P (perception)
+  avec objets de main clippés        n=17  B−A = +0.224 [+0.121 ; +0.326]  -> CONFIRMEE
+  sans clipping (|Δ|≤0,03)           n= 7  B−A = +0.000 [+0.000 ; +0.000]  -> CONFIRMEE
+H-S (régime latent)
+  succ non constant                  n= 4  C−B = +0.000 [+0.000 ; +0.000]  -> REFUTEE
+  succ constant (|Δ|≤0,03)           n=20  C−B = +0.000 [+0.000 ; +0.000]  -> CONFIRMEE
+H-L (correspondance de valeurs)
+  régime succ≠0                      n= 4  D−C = +0.000 [+0.000 ; +0.000]  -> REFUTEE
+  succ=0 partout (|Δ|≤0,03)          n=20  D−C = +0.000 [+0.000 ; +0.000]  -> CONFIRMEE
+H-R : Q(D) ≥ 0,90 dans 96 % des environnements (seuil 70 %) -> CONFIRMEE
+
+Q moyens (tous évaluables) : {'A': 0.81, 'B': 0.968, 'C': 0.968, 'D': 0.968} | E = 1,00 (contrôle positif)
+
+par environnement : famille, étiquette, succ/niveau, clip, tranche(pos), Q A/B/C/D, TPR/TNR(D), couverture(D), événements triviaux
+ 01-0 Exch               P=shape R=size Q=colour [0, 0, 0, 0, 0] clip 0.00 tr 180( 33) | 1.00 1.00 1.00 1.00 | D tpr 1.00 tnr 1.00 cov 1.00 | triv 0.80 | attrs A:shpn B:shpn C:{'0': 'shpn'} D:{'0': 'shpn'}
+ 01-2 Unlock2            P=rot R=size Q=shape [0, 0, 0, 0, 0] clip 0.38 tr 290( 25) | 0.50 0.95 0.95 0.95 | D tpr 1.00 tnr 0.91 cov 1.00 | triv 0.68 | attrs A:shp B:shpn C:{'0': 'shpn'} D:{'0': 'shpn'}
+ 01-3 Exch               P=shape R=pos Q=colour [0, 0, 0, 0, 0] clip 0.00 tr 190( 23) | 1.00 1.00 1.00 1.00 | D tpr 1.00 tnr 1.00 cov 1.00 | triv 0.79 | attrs A:shp B:shp C:{'0': 'shp'} D:{'0': 'shp'}
+ 01-5 Unlock2            P=size R=pos Q=shape [0, 0, 0, 0, 0] clip 0.20 tr 317( 34) | 0.95 0.96 0.96 0.96 | D tpr 1.00 tnr 0.91 cov 1.00 | triv 0.65 | attrs A:sz B:shp C:{'0': 'shp'} D:{'0': 'shp'}
+ 02-0 Exch               P=shape R=pos Q=colour [0, 0, 0, 0, 0] clip 0.00 tr 192( 30) | 1.00 1.00 1.00 1.00 | D tpr 1.00 tnr 1.00 cov 1.00 | triv 0.79 | attrs A:shpr B:shpr C:{'0': 'shpr'} D:{'0': 'shpr'}
+ 02-2 Unlock2            P=size R=shape Q=colour [0, 0, 0, 0, 0] clip 0.18 tr 318( 30) | 0.95 0.95 0.95 0.95 | D tpr 1.00 tnr 0.90 cov 1.00 | triv 0.65 | attrs A:w B:w C:{'0': 'w'} D:{'0': 'w'}
+ 02-3 Exch               P=shape R=pos Q=size [0, 0, 0, 0, 0] clip 1.00 tr 183( 36) | 0.55 1.00 1.00 1.00 | D tpr 1.00 tnr 1.00 cov 1.00 | triv 0.80 | attrs A:sz B:shpr C:{'0': 'shpr'} D:{'0': 'shpr'}
+ 02-5 Unlock2            P=shape R=pos Q=size [0, 0, 0, 0, 0] clip 0.34 tr 301( 29) | 0.87 0.96 0.96 0.96 | D tpr 1.00 tnr 0.92 cov 1.00 | triv 0.67 | attrs A:w B:shp C:{'0': 'shp'} D:{'0': 'shp'}
+ 04-0 Unlock2            P=rot R=shape Q=colour [0, 0, 0, 0, 0] clip 0.34 tr 306( 25) | 0.86 0.86 0.86 0.86 | D tpr 1.00 tnr 0.72 cov 1.00 | triv 0.66 | attrs A:sz B:w C:{'0': 'w'} D:{'0': 'w'}
+ 04-2 Unlock2            P=rot R=size Q=colour [0, 0, 0, 0, 0] clip 0.37 tr 283( 23) | 0.50 0.95 0.95 0.95 | D tpr 1.00 tnr 0.91 cov 1.00 | triv 0.69 | attrs A:shp B:shpn C:{'0': 'shpn'} D:{'0': 'shpn'}
+ 04-3 Unlock2            P=size R=shape Q=rot [0, 0, 0, 0, 0] clip 0.18 tr 311( 22) | 0.96 0.96 0.96 0.96 | D tpr 1.00 tnr 0.92 cov 1.00 | triv 0.65 | attrs A:sz B:w C:{'0': 'w'} D:{'0': 'w'}
+ 04-5 Unlock2            P=size R=shape Q=colour [0, 0, 0, 0, 0] clip 0.16 tr 302( 24) | 0.97 0.97 0.97 0.97 | D tpr 1.00 tnr 0.94 cov 1.00 | triv 0.66 | attrs A:w B:w C:{'0': 'w'} D:{'0': 'w'}
+ 06-0 Exch               P=shape R=pos Q=size [0, 0, 1, 1, 1] clip 1.00 tr 197( 32) | 0.48 1.00 1.00 1.00 | D tpr 1.00 tnr 1.00 cov 1.00 | triv 0.78 | attrs A:sz B:shp C:{'0': 'shp'} D:{'0': 'shp'}
+ 06-2 Unlock2            P=shape R=size Q=rot [0, 0, 1, 1, 1] clip 0.00 tr 328( 26) | 0.96 0.96 0.96 0.96 | D tpr 1.00 tnr 0.91 cov 1.00 | triv 0.64 | attrs A:shpn B:shpn C:{'0': 'shpn'} D:{'0': 'shpn'}
+ 06-3 Exch               P=shape R=size Q=colour [0, 0, 1, 1, 1] clip 0.00 tr 190( 27) | 1.00 1.00 1.00 1.00 | D tpr 1.00 tnr 1.00 cov 1.00 | triv 0.79 | attrs A:shpn B:shpn C:{'0': 'shpn'} D:{'0': 'shpn'}
+ 06-5 Unlock2            P=size R=rot Q=colour [0, 0, 1, 1, 1] clip 0.15 tr 291( 24) | 0.95 0.95 0.95 0.95 | D tpr 1.00 tnr 0.90 cov 1.00 | triv 0.68 | attrs A:w B:w C:{'0': 'w'} D:{'0': 'w'}
+ 08-0 Exch               P=shape R=pos Q=size [0, 0, 0, 0, 0] clip 0.00 tr 201( 24) | 0.98 0.98 0.98 0.98 | D tpr 1.00 tnr 0.96 cov 1.00 | triv 0.78 | attrs A:shp B:shp C:{'0': 'shp'} D:{'0': 'shp'}
+ 08-2 Unlock2            P=shape R=size Q=colour [0, 0, 0, 0, 0] clip 0.32 tr 316( 24) | 0.74 0.95 0.95 0.95 | D tpr 1.00 tnr 0.90 cov 1.00 | triv 0.65 | attrs A:ori B:ori C:{'0': 'ori'} D:{'0': 'ori'}
+ 08-3 Exch               P=shape R=size Q=colour [0, 0, 0, 0, 0] clip 0.00 tr 204( 27) | 0.97 0.97 0.97 0.97 | D tpr 1.00 tnr 0.94 cov 1.00 | triv 0.77 | attrs A:shpn B:shpn C:{'0': 'shpn'} D:{'0': 'shpn'}
+ 08-5 Unlock2            P=rot R=size Q=colour [0, 0, 0, 0, 0] clip 0.34 tr 325( 22) | 0.50 0.95 0.95 0.95 | D tpr 1.00 tnr 0.89 cov 1.00 | triv 0.64 | attrs A:shp B:shpn C:{'0': 'shpn'} D:{'0': 'shpn'}
+ 12-0 Exch               P=shape R=pos Q=size [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] clip 1.00 tr 147( 21) | 0.54 1.00 1.00 1.00 | D tpr 1.00 tnr 1.00 cov 1.00 | triv 0.84 | attrs A:ori B:shp C:{'0': 'shp'} D:{'0': 'shp'}
+ 12-2 Unlock2            P=size R=pos Q=shape [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] clip 0.16 tr 223( 15) | 0.96 0.97 0.97 0.97 | D tpr 1.00 tnr 0.93 cov 1.00 | triv 0.75 | attrs A:sz B:shp C:{'0': 'shp'} D:{'0': 'shp'}
+ 12-3 Exch               P=shape R=pos Q=colour [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] clip 1.00 tr 131( 12) | 0.76 1.00 1.00 1.00 | D tpr 1.00 tnr 1.00 cov 1.00 | triv 0.85 | attrs A:w B:shp C:{'0': 'shp'} D:{'0': 'shp'}
+ 12-5 Unlock2            P=shape R=size Q=colour [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] clip 0.29 tr 214( 18) | 0.50 0.96 0.96 0.96 | D tpr 1.00 tnr 0.92 cov 1.00 | triv 0.76 | attrs A:shp B:shpn C:{'0': 'shpn'} D:{'0': 'shpn'}

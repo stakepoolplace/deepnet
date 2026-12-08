@@ -1,0 +1,24 @@
+CFOUND tick=21 A=3|c16b313afbd92629|3|3|0 B=14|cb63111ea5c6a46f|6|6|0 candidates=6
+CFOUND tick=30 A=3|c16b313afbd92629|3|3|0 B=14|ca2bcd94bfd85066|3|3|0 candidates=8
+CFOUND tick=30 A=14|cb63111ea5c6a46f|6|6|0 B=14|ca2bcd94bfd85066|3|3|0 candidates=8
+CFOUND tick=30 A=3|c7648e9acb46c81f|6|6|0 B=14|ca2bcd94bfd85066|3|3|0 candidates=8
+CFOUND tick=10 A=8|cb63111ea5c6a46f|6|6|0 B=4|c16b313afbd92629|3|3|0 candidates=4
+CFOUND tick=15 A=11|3f33e3e5962816c7|6|6|0 B=15|e40ce4bc77c37464|3|3|0 candidates=6
+CPRED tick=16 pred=true actual=true ok=true target=11|c16b313afbd92629|3|3|0 schema=(col=8 shape=* w=6 h=6 in=0) enables (col=* shape=c16b313afbd92629 w=3 h=3 in=0) [ok 3 fail 0 spec 8] enablersDone=15|efba9ea813519d9e|3|3|0;0|c449bfd55338a86f|6|6|0;8|cb63111ea5c6a46f|6|6|0;4|c16b313afbd92629|3|3|0;11|3f33e3e5962816c7|6|6|0;15|e40ce4bc77c37464|3|3|0; inertNow=2 logSize=15 nSchemas=5
+CFOUND tick=18 A=8|cb63111ea5c6a46f|6|6|0 B=4|cb63111ea5c6a46f|6|6|0 candidates=8
+CFOUND tick=18 A=4|c16b313afbd92629|3|3|0 B=4|cb63111ea5c6a46f|6|6|0 candidates=8
+CFOUND tick=18 A=11|3f33e3e5962816c7|6|6|0 B=4|cb63111ea5c6a46f|6|6|0 candidates=8
+CFOUND tick=18 A=15|e40ce4bc77c37464|3|3|0 B=4|cb63111ea5c6a46f|6|6|0 candidates=8
+CFOUND tick=18 A=11|c16b313afbd92629|3|3|0 B=4|cb63111ea5c6a46f|6|6|0 candidates=8
+CFOUND tick=20 A=14|f8035478f015b9c4|3|3|0 B=0|cb2c8a948b467b27|6|6|0 candidates=8
+CFOUND tick=10 A=8|6d389fcebfc23e27|6|6|0 B=12|e40ce4bc77c37464|3|3|0 candidates=4
+CFOUND tick=15 A=8|f8035478f015b9c4|3|3|0 B=12|c7648e9acb46c81f|6|6|0 candidates=6
+CFOUND tick=26 A=2|ca2bcd94bfd85066|3|3|0 B=8|dbe6d20762802387|6|6|0 candidates=8
+CFOUND tick=33 A=2|3f33e3e5962816c7|6|6|0 B=8|ca2bcd94bfd85066|3|3|0 candidates=11
+CFOUND tick=19 A=11|ca2bcd94bfd85066|3|3|0 B=0|cb63111ea5c6a46f|6|6|0 candidates=8
+CFOUND tick=27 A=8|f8035478f015b9c4|3|3|0 B=2|ca2bcd94bfd85066|3|3|0 candidates=12
+CFOUND tick=27 A=11|ca2bcd94bfd85066|3|3|0 B=2|ca2bcd94bfd85066|3|3|0 candidates=12
+CFOUND tick=27 A=0|cb63111ea5c6a46f|6|6|0 B=2|ca2bcd94bfd85066|3|3|0 candidates=12
+CFOUND tick=27 A=11|c449bfd55338a86f|6|6|0 B=2|ca2bcd94bfd85066|3|3|0 candidates=12
+CFOUND tick=27 A=11|e40ce4bc77c37464|3|3|0 B=2|ca2bcd94bfd85066|3|3|0 candidates=12
+CFOUND tick=27 A=11|cb2c8a948b467b27|6|6|0 B=2|ca2bcd94bfd85066|3|3|0 candidates=12

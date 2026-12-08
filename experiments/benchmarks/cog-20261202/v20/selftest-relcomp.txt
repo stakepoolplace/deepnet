@@ -1,0 +1,42 @@
+PASS oracle LT0 ID (3<5)=1
+PASS oracle LT0 NEG (3<5)=0
+PASS oracle LT0 SWP (5<3)=0
+PASS oracle SUC1 ID (7=6+1)=1
+PASS oracle SUC1 SWP (6=7+1)=0
+PASS oracle SUC1 NEG=0
+PASS oracle SUC1 NEG (4,4)=1
+PASS oracle LT1 ID (4<4)=0
+PASS oracle LT1 NEG (4,4)=1
+PASS générateur : oracle(inst) = étiquette (18 cellules × 20000)
+PASS équilibre P(OK) par cellule (écart max) : 0.0111
+PASS équilibre marginal par relation / par opération : 0.0035 / 0.0035
+PASS nuisances (propriétés hors relation) indépendantes de l'étiquette (|z| max sur 720 tests ; seuil de Bonferroni 4,0) : z=3.34
+PASS ID et NEG toujours opposées sur les mêmes (x, y)
+PASS SWP agit : ID≠SWP sur une fraction substantielle des instances : 0.757
+PASS encodage/décodage aller-retour (4 renommages)
+PASS aucun jeton OK/FAIL avant la requête
+PASS partition C1 : 6 cellules tenues à part (1 par relation, ID jamais), 12 d'entraînement (chaque relation 2 ops dont ID ; NEG et SWP sur 3 relations chacune)
+PASS partition C2 : 6 cellules tenues à part (1 par relation, ID jamais), 12 d'entraînement (chaque relation 2 ops dont ID ; NEG et SWP sur 3 relations chacune)
+PASS partition C3 : 6 cellules tenues à part (1 par relation, ID jamais), 12 d'entraînement (chaque relation 2 ops dont ID ; NEG et SWP sur 3 relations chacune)
+PASS partition C4 : 6 cellules tenues à part (1 par relation, ID jamais), 12 d'entraînement (chaque relation 2 ops dont ID ; NEG et SWP sur 3 relations chacune)
+PASS partition D1 : 6 cellules tenues à part (1 par relation, ID jamais), 12 d'entraînement (chaque relation 2 ops dont ID ; NEG et SWP sur 3 relations chacune)
+PASS partition D2 : 6 cellules tenues à part (1 par relation, ID jamais), 12 d'entraînement (chaque relation 2 ops dont ID ; NEG et SWP sur 3 relations chacune)
+PASS C1–C4 : chaque relation tenue à part sous NEG dans 2 partitions sur 4 (et sous SWP dans 2)
+PASS D1–D2 (développement) : équilibrées, distinctes de C1–C4
+PASS jeux C1 : train/IID sans cellule tenue à part ; COMP uniquement tenues à part ; IID disjoint de train ; contrefactuels valides ; train équilibré (0.502)
+PASS jeux C2 : train/IID sans cellule tenue à part ; COMP uniquement tenues à part ; IID disjoint de train ; contrefactuels valides ; train équilibré (0.501)
+PASS jeux C3 : train/IID sans cellule tenue à part ; COMP uniquement tenues à part ; IID disjoint de train ; contrefactuels valides ; train équilibré (0.501)
+PASS jeux C4 : train/IID sans cellule tenue à part ; COMP uniquement tenues à part ; IID disjoint de train ; contrefactuels valides ; train équilibré (0.501)
+PASS jeux D1 : train/IID sans cellule tenue à part ; COMP uniquement tenues à part ; IID disjoint de train ; contrefactuels valides ; train équilibré (0.504)
+PASS jeux D2 : train/IID sans cellule tenue à part ; COMP uniquement tenues à part ; IID disjoint de train ; contrefactuels valides ; train équilibré (0.499)
+références (IID / COMP) par partition : ORACLE | LR_SHARED (compositionnel, relation fournie) | LR_CELL (mémoriseur par cellule) | NB_TOKENS | REL_VIEW (vue par relation, ignore OP) | ORACLE_NO_OP | ORACLE_NO_REL
+C1 : 1.00/1.00 | 1.00/1.00 | 1.00/0.50 | 0.51/0.50 | 0.55/0.30 | 0.55/0.15 | 0.50/0.50 |
+C2 : 1.00/1.00 | 1.00/1.00 | 1.00/0.50 | 0.51/0.51 | 0.57/0.17 | 0.57/0.10 | 0.50/0.49 |
+C3 : 1.00/1.00 | 1.00/1.00 | 1.00/0.50 | 0.50/0.50 | 0.54/0.15 | 0.55/0.15 | 0.50/0.49 |
+C4 : 1.00/1.00 | 1.00/1.00 | 1.00/0.50 | 0.51/0.51 | 0.57/0.32 | 0.57/0.10 | 0.50/0.50 |
+D1 : 1.00/1.00 | 1.00/1.00 | 1.00/0.50 | 0.50/0.50 | 0.57/0.15 | 0.57/0.09 | 0.50/0.49 |
+D2 : 1.00/1.00 | 1.00/1.00 | 1.00/0.51 | 0.51/0.50 | 0.54/0.32 | 0.54/0.15 | 0.50/0.49 |
+PASS oracle = 1,00 sur COMP de toutes les partitions
+PASS LR_SHARED (opération partagée, relation fournie) généralise ≥ 0,99 : l'instrument est résoluble par composition : 1.000
+PASS aucune référence non compositionnelle n'excède 0,60 sur COMP (pas de fuite statistique exploitable) : max 0.510
+SELFTEST_OK (34 contrôles)

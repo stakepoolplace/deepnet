@@ -1,0 +1,3 @@
+PASS EWC avec λ = 0 : trajectoire identique à E0 (déplacements et exactitudes égaux)
+PASS sources de tâches : LT_ID (relations LT, ID), NONID_D1 (cellules d'entraînement de D1 hors ID, aucune cellule tenue à part)
+PASS toutes les conditions E1–E6 et J s'exécutent

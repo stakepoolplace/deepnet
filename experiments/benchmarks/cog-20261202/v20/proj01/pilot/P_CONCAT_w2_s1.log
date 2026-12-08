@@ -1,0 +1,18 @@
+PROJNET modele=CONCAT monde=2 graine=1 maj=3000 params=35308 lot=32 lr=1e-3
+EVAL maj=500 perte=0.495 VAL=1.000 TEST_PAIR=1.000 TEST_CTX=0.770 TEST_N6=1.000 cf_VAL=1.000 secs=35
+EVAL maj=1000 perte=0.002 VAL=1.000 TEST_PAIR=1.000 TEST_CTX=0.773 TEST_N6=1.000 cf_VAL=1.000 secs=72
+EVAL maj=1500 perte=0.001 VAL=1.000 TEST_PAIR=1.000 TEST_CTX=0.773 TEST_N6=1.000 cf_VAL=1.000 secs=105
+EVAL maj=2000 perte=0.001 VAL=1.000 TEST_PAIR=1.000 TEST_CTX=0.753 TEST_N6=1.000 cf_VAL=1.000 secs=139
+EVAL maj=2500 perte=0.000 VAL=1.000 TEST_PAIR=1.000 TEST_CTX=0.763 TEST_N6=1.000 cf_VAL=1.000 secs=176
+EVAL maj=3000 perte=0.000 VAL=1.000 TEST_PAIR=1.000 TEST_CTX=0.747 TEST_N6=1.000 cf_VAL=1.000 secs=208
+ACC_PAR_CONTEXTE VAL{0}=1.000 VAL{1}=1.000 VAL{2}=1.000 VAL{0,1}=1.000 VAL{0,2}=1.000 TEST_PAIR{0}=1.000 TEST_PAIR{1}=1.000 TEST_PAIR{2}=1.000 TEST_CTX{1,2}=0.717
+CONTREFACTUEL coherence_VAL=1.000 coherence_TEST_PAIR=1.000 transplant_suit_VAL=1.000 (hasard ~0,25)
+SELECTIVITE (ligne = contexte des vues ; colonnes = propriété mesurée P0 P1 P2)
+  vues{0}: P0=1.086 P1=-0.031 P2=-0.050 conj{0}=1.086
+  vues{1}: P0=-0.024 P1=1.109 P2=-0.061 conj{1}=1.109
+  vues{2}: P0=-0.019 P1=-0.080 P2=1.093 conj{2}=1.093
+  vues{0,1}: P0=0.501 P1=0.498 P2=-0.120 conj{0,1}=1.049
+  vues{0,2}: P0=0.510 P1=-0.120 P2=0.535 conj{0,2}=1.054
+  vues{1,2}: P0=-0.004 P1=0.082 P2=0.214 conj{1,2}=0.225
+SYNTHESE dSel_contexte=1.140 identite_inter_contextes=0.391 (hasard 0,037) vues_distinctes=1.000
+TOTAL_SECS 210

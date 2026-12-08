@@ -1,0 +1,20 @@
+PASS REV∘REV = identité
+PASS DUP, DROP corrects
+PASS contexte B : INC1 ajoute 2 (changement de règle)
+PASS recherche en largeur : programme de longueur 2 trouvé et validé
+PASS exemple d'étude unique : des programmes ajustés à l'étude échouent à la validation (fausses généralisations comptées : 2)
+PASS identité fonctionnelle : programmes équivalents (INC1,INC2,INC1 ≡ INC2,INC1,INC1) = une seule unité
+cycle LIB       résolu étape1 1.00 étape2 0.98 étape3 0.98 | évaluations moyennes 42 / 312 / 421 | réutilisation d'unités d'étape 2 dans les solutions d'étape 3 : 0.66 | fausses généralisations 22.0
+cycle NOLIB     résolu étape1 1.00 étape2 0.85 étape3 0.18 | évaluations moyennes 33 / 1477 / 2557 | réutilisation d'unités d'étape 2 dans les solutions d'étape 3 : 0.00 | fausses généralisations 15.8
+cycle BIGBUDGET résolu étape1 1.00 étape2 1.00 étape3 0.23 | évaluations moyennes 33 / 1564 / 47188 | réutilisation d'unités d'étape 2 dans les solutions d'étape 3 : 0.00 | fausses généralisations 356.6
+cycle MEM       résolu étape1 0.00 étape2 0.00 étape3 0.00 | évaluations moyennes 0 / 0 / 0 | réutilisation d'unités d'étape 2 dans les solutions d'étape 3 : 0.00 | fausses généralisations 0.0
+FAIL étape 3 (longueur 8 en primitives) : résolue avec acquisition cumulative (0.98) et non sans bibliothèque à budget égal (0.18)
+PASS contrôles : budget × 20 sans bibliothèque et mémoire d'exemples sans unités n'atteignent pas l'étape 3 (0.23, 0.00)
+FAIL réutilisation fonctionnelle : ≥ 80 % des solutions d'étape 3 utilisent des unités acquises à l'étape 2 (0.66)
+PASS contexte B modifie la sortie de l'unité acquise (échec détecté par comparaison conséquence prédite/observée)
+PASS assimilation : exemple cohérent réutilise l'unité sans en créer
+PASS accommodation : variante spécifique au contexte B créée sans écraser l'unité d'origine
+PASS l'unité d'origine reste valide dans le contexte A (aucune destruction d'acquisition valide)
+PASS transformation nouvelle : enregistrée à part, anciennes unités intactes
+PASS composition orientée vers un objectif : 30 trajectoire(s) correcte(s) de longueur 3, 699 compositions incorrectes détectées par l'effet final
+RESUME 13 PASS, 2 FAIL

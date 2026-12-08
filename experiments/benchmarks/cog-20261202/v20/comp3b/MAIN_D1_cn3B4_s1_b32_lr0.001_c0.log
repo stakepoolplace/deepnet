@@ -1,0 +1,10 @@
+PARAMS 176133 task=MAIN:D1 arch=cn3B4 seed=1 batch=32 lr=0.001000 idFirst=0.00 total=400000
+LADDER ex=2016 secs=29 loss_fenetre=1.4275 acc=0.492
+LADDER ex=5024 secs=70 loss_fenetre=0.7211 acc=0.492
+LADDER ex=10016 secs=132 loss_fenetre=0.7093 acc=0.495
+LADDER ex=20000 secs=270 loss_fenetre=0.6820 acc=0.598
+LADDER ex=50016 secs=674 loss_fenetre=0.3677 acc=0.952
+LADDER ex=100000 secs=1356 loss_fenetre=0.0546 acc=0.967
+LADDER ex=200000 secs=2490 loss_fenetre=0.0250 acc=0.998
+LADDER ex=400000 secs=4255 loss_fenetre=0.0154 acc=1.000
+TRAIN_DONE secs=4256

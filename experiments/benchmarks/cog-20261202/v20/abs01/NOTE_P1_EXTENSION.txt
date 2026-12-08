@@ -1,0 +1,2 @@
+2026-12-06 ~03:55 : règle préenregistrée appliquée (PREREGISTRATION_V21_ABS01.md) : aucune condition évaluable (IID ≥ 0,90) ; H0 (IID 0,437 / 0,400) et H6n (graine 2 : 0,415) dans [0,40 ; 0,90) → unique passage à 128 000 exemples. H6n graine 1 lancée après la fin de son exécution de 64k (si son IID est dans la plage). Aucune autre extension.
+04:07 H6n graine 1 : IID 0,532 dans [0,40;0,90) → extension 128k lancée (règle gelée).

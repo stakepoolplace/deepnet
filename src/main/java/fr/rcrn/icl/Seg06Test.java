@@ -1,0 +1,27 @@
+package fr.rcrn.icl;
+
+import java.util.*;
+
+/** Contrôles techniques de Seg06 : contenu identique entre régimes, ordre D1, adjacences D2/D3, triplets, opérations de réorganisation, restauration du monde. */
+public final class Seg06Test {
+    static int ok = 0, ko = 0;
+    static void check(String n, boolean c) { System.out.println((c ? "OK   " : "FAIL ") + n); if (c) ok++; else ko++; }
+    public static void main(String[] a) { Seg05 W = new Seg05(17); Seg06 x = new Seg06(W);
+        List<Seg06.Tri> ts = x.triplets(5, 300, 1, 6); boolean same = true, diffL = true; for (Seg06.Tri t : ts) { if (t.var.target != t.base.target) same = false; if (Arrays.equals(t.con.L, t.base.L) || Arrays.equals(t.var.L, t.base.L)) diffL = false; }
+        check("triplets : variante = même conséquence que la base", same); check("triplets : variante et contraste ont des lettres différentes de la base", diffL);
+        Map<String, Map<Seg05.Item, Integer>> cnt = new HashMap<>(); for (String D : new String[] { "D0", "D1", "D2", "D3" }) { Map<Seg05.Item, Integer> c = new IdentityHashMap<>(); for (Seg05.Item it : Seg06.sequence(ts, D, 4, new Random(1))) c.merge(it, 1, Integer::sum); cnt.put(D, c); }
+        boolean eq = true; for (String D : new String[] { "D1", "D2", "D3" }) { if (cnt.get(D).size() != cnt.get("D0").size()) eq = false; for (Map.Entry<Seg05.Item, Integer> en : cnt.get("D0").entrySet()) if (!en.getValue().equals(cnt.get(D).get(en.getKey()))) eq = false; } check("D0–D3 : mêmes éléments, mêmes expositions (" + cnt.get("D0").size() + " éléments × 4 époques)", eq);
+        Map<Seg05.Item, Integer> kOf = new IdentityHashMap<>(); for (Seg06.Tri t : ts) { kOf.put(t.base, t.K); kOf.put(t.var, t.K); kOf.put(t.con, t.K); } List<Seg05.Item> s1 = Seg06.sequence(ts, "D1", 4, new Random(1)); boolean mono = true; for (int i = 1; i < s1.size(); i++) if (kOf.get(s1.get(i)) < kOf.get(s1.get(i - 1))) mono = false; check("D1 : longueurs non décroissantes", mono);
+        for (String D : new String[] { "D2", "D3", "D0" }) { List<Seg05.Item> sq = Seg06.sequence(ts, D, 1, new Random(2)); Map<Seg05.Item, Seg05.Item> nxt = new IdentityHashMap<>(); for (int i = 0; i + 1 < sq.size(); i++) nxt.put(sq.get(i), sq.get(i + 1)); int adjV = 0, adjC = 0; for (Seg06.Tri t : ts) { if (nxt.get(t.base) == t.var) adjV++; if (nxt.get(t.base) == t.con) adjC++; }
+            if (D.equals("D2")) check("D2 : base suivie de sa variante (" + adjV + "/" + ts.size() + ")", adjV == ts.size()); else if (D.equals("D3")) check("D3 : base suivie de son contraste (" + adjC + "/" + ts.size() + ")", adjC == ts.size()); else check("D0 : adjacences rares (" + adjV + ", " + adjC + ")", adjV + adjC < ts.size() / 10); }
+        { Seg05.Model m = new Seg05.Model(W, "S2", 1); for (int[] t : W.trueWords) m.lib.add(t, "p"); Seg06.Opts o = new Seg06.Opts(); o.merge = true; o.valPerRound = 40; String log = x.reorgRound(m, 3, o, new HashSet<>()); int fus = 0; boolean concat = true; for (int u = 0; u < m.lib.seq.size(); u++) if (m.lib.origin.get(u).equals("fusion")) { fus++; } check("fusion : unités fusionnées ajoutées (" + fus + ")", fus > 0); }
+        { Seg05.Model m = new Seg05.Model(W, "S3", 1); int[] w0 = W.trueWords.get(0), w1 = W.trueWords.get(1); int[] cross = new int[] { w0[w0.length - 1], w1[0] }; for (int[] t : W.trueWords) m.lib.add(t, "p"); int cu = m.lib.add(cross, "test");
+            Map<Integer, Map<Integer, int[]>> bp = new HashMap<>(); long q0 = x.expQueries; x.consistency(m, new Random(4), 100, bp); check("expériences de cohérence comptées (" + (x.expQueries - q0) + " requêtes)", x.expQueries > q0);
+        }
+        { Seg05.Model m = new Seg05.Model(W, "S3", 1); for (int[] c : Seg06.proposals(W, "RAND", 1, 17, 60)) m.lib.add(c, "aleatoire"); int n0 = m.lib.seq.size(); Seg06.Opts o = new Seg06.Opts(); o.split = true; o.domain = true; o.valPerRound = 40; String log = x.reorgRound(m, 5, o, new HashSet<>());
+            int ns = Integer.parseInt(log.replaceAll(".*subdiviser=(\\d+).*", "$1")); boolean halves = true; for (int u = n0; u < m.lib.seq.size(); u++) if (!m.lib.origin.get(u).equals("subdivision")) halves = false;
+            check("subdivision : candidats aléatoires incohérents → subdivisions proposées (" + ns + " unités, " + (m.lib.seq.size() - n0) + " moitiés nouvelles, moitiés existantes réactivées) ; domaine : " + log.replaceAll(".*reviser_domaine=(\\d+).*", "$1"), ns > 0 && halves); }
+        { Seg05.Model m = new Seg05.Model(W, "S4", 1); for (int[] t : W.trueWords) m.lib.add(t, "p"); int u = m.lib.idx.get(Arrays.toString(W.trueWords.get(0))); double v0 = m.U.E.v[u * Seg05.D]; Seg06.Opts o = new Seg06.Opts(); o.modify = true; o.valPerRound = 40; String log = x.reorgRound(m, 7, o, new HashSet<>()); check("modifier la représentation : modèle non entraîné → réinitialisations (" + log.replaceAll(".*modifier_representation=(\\d+).*", "$1") + ")", !log.contains("modifier_representation=0")); }
+        { int[] e0 = W.w.lex.effect.clone(); Seg05.Model m = new Seg05.Model(W, "S4", 1); for (int[] t : W.trueWords) m.lib.add(t, "p"); Seg06.Opts o = new Seg06.Opts(); o.valPerRound = 20; java.io.PrintStream so = System.out; System.setOut(new java.io.PrintStream(new java.io.ByteArrayOutputStream())); try { x.worldChange(m, "single", 1, 17, o); } finally { System.setOut(so); } check("changement de monde : effets restaurés après la mesure", Arrays.equals(e0, W.w.lex.effect)); }
+        System.out.println("TOTAL ok=" + ok + " echecs=" + ko); }
+}

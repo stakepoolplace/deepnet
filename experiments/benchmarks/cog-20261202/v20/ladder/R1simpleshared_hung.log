@@ -1,0 +1,3 @@
+R1 seed=1 pas 200/6250 perte 0.9013 (10 s)
+R1 seed=1 pas 400/6250 perte 0.6566 (21 s)
+R1 seed=1 pas 600/6250 perte 0.5877 (31 s)

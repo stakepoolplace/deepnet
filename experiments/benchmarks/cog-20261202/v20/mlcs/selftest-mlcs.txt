@@ -1,0 +1,21 @@
+PASS S0 : solveur énumératif indépendant (relit les jetons) retrouve la réponse 400/400, aucun épisode ambigu
+PASS S0 : combinaisons retenues RT jamais présentes (0/400)
+PASS S1 : solveur énumératif indépendant (relit les jetons) retrouve la réponse 400/400, aucun épisode ambigu
+PASS S1 : combinaisons retenues RT jamais présentes (0/400)
+PASS S2 : solveur énumératif indépendant (relit les jetons) retrouve la réponse 400/400, aucun épisode ambigu
+PASS S2 : combinaisons retenues RT jamais présentes (0/400)
+PASS S3 : solveur énumératif indépendant (relit les jetons) retrouve la réponse 400/400, aucun épisode ambigu
+PASS S3 : combinaisons retenues RT jamais présentes (0/400)
+PASS S4 : solveur énumératif indépendant (relit les jetons) retrouve la réponse 400/400, aucun épisode ambigu
+PASS S4 : combinaisons retenues RT toutes présentes (400/400)
+PASS S5 : solveur énumératif indépendant (relit les jetons) retrouve la réponse 400/400, aucun épisode ambigu
+PASS S5 : combinaisons retenues RT jamais présentes (0/400)
+PASS répartition des réponses S1 ≈ uniforme ([500, 455, 501, 534, 484, 526])
+REF S0 chance=0.167 majorite=0.197 copie_derniere_paire=1.000 copie_couleur_du_mot=1.000 solveur_enumeratif=1.000
+REF S2 chance=0.167 majorite=0.195 copie_derniere_paire=0.170 copie_couleur_du_mot=0.152 solveur_enumeratif=1.000
+REF S3 chance=0.167 majorite=0.197 copie_derniere_paire=0.267 copie_couleur_du_mot=0.453 solveur_enumeratif=1.000
+PASS S0 : la copie de la couleur du mot résout la tâche (référence triviale attendue)
+PASS surapprentissage de 16 épisodes S2 (16/16)
+PASS causalité : la prédiction de la réponse ne dépend pas du jeton de réponse
+PASS S5 : réponse à deux jetons
+RESUME 17 PASS, 0 FAIL

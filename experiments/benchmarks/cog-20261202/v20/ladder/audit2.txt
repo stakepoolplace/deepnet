@@ -1,0 +1,12 @@
+PASS alignement politique (positions = jeton précédant la cible ; cibles = objets de l'action ; aux = valeurs y)
+PASS alignement monde (OK/FAIL puis effet ; positions dans la séquence)
+PASS cohérence entraînement/inférence (préfixe identique)
+PASS position de la bonne paire ≈ uniforme (15 paires) : min 371 max 448 attendu 400
+PASS mécanisme P équilibré : [1971, 1975, 2054]
+PASS valeurs de requête disjointes de celles du contexte (aucune copie de jeton possible) : recouvrements 0
+PASS gradient de la perte d'action atteint les jetons OK/FAIL du contexte (MARK) : ‖g(OK)‖=3.464e-01 ‖g(FAIL)‖=1.078e-01 ‖g total‖=1.109e+01
+PASS perte auxiliaire perceptive : contribution effective : ‖g aux‖=9.583e+00 (action 1.109e+01) ; cosinus(table jetons) -0.043 ; ‖g(OK)‖ par aux=2.236e-01
+-- surapprentissage (16 instances fixes S/D/N/M, perte d'action seule + aux, 700 pas × 16) --
+instances fixes : perte finale 0.0004 ; décisions correctes 16/16 (347 s)
+paires contrefactuelles (8 paires, même requête, P différent) : perte finale 0.0003 ; décisions correctes 16/16 ; paires jointes 8/8 (353 s)
+AUDIT_OK

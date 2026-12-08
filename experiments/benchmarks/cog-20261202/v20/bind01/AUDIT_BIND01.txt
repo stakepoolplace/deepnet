@@ -1,0 +1,23 @@
+AUDIT BIND-01 (analytique, sans apprentissage)
+Dimensions : entité DE=16, rôles NR=8 (orthonormaux, DR=8), état TPR 16×8=128, HRR 16.
+
+n | doublons d'entités (fixes frais) | |cos| max moyen entre entités | lecture analytique TPR entité→rôle | lecture analytique HRR entité→rôle | lecture analytique HRR rôle→entité
+2 | 0.0000 | 0.204 | 1.000 | 0.971 | 0.971
+3 | 0.0000 | 0.330 | 1.000 | 0.900 | 0.891
+4 | 0.0000 | 0.410 | 1.000 | 0.803 | 0.795
+5 | 0.0000 | 0.458 | 1.000 | 0.702 | 0.710
+6 | 0.0000 | 0.496 | 1.000 | 0.619 | 0.617
+7 | 0.0000 | 0.530 | 1.000 | 0.563 | 0.562
+8 | 0.0000 | 0.547 | 1.000 | 0.497 | 0.506
+
+Entités à rôles multiples (vocabulaire fini M ; n rôles remplis par tirage avec remise) : fraction d'épisodes où l'entité interrogée occupe ≥ 2 rôles (réponse inverse non unique)
+n | M=8 | M=16 | M=64
+2 | 0.124 | 0.061 | 0.016
+3 | 0.233 | 0.115 | 0.028
+4 | 0.334 | 0.179 | 0.048
+5 | 0.410 | 0.216 | 0.063
+6 | 0.487 | 0.268 | 0.083
+7 | 0.538 | 0.317 | 0.100
+8 | 0.605 | 0.358 | 0.115
+
+Lecture : (1) dans BIND-01 les entités sont fraîches à chaque épisode et chaque rôle est unique : la réponse inverse est unique (doublons ≈ 0). (2) Information conservée : la déliaison analytique par contraction de l'état TPR avec le vecteur de l'entité donne le rôle exact (1,000 pour tout n ≤ 8, rôles orthonormaux) : l'information est présente dans l'état de 128 dimensions. (3) Le plafond observé (0,43–0,76) ne vient donc pas d'une perte d'information ni d'une ambiguïté d'instrument ; l'explication la plus plausible (HYPOTHÈSE, non testée par entraînement) est la tête de lecture : un MLP sur la concaténation [état ; entité] doit calculer un produit bilinéaire (entité · état), non fourni ; l'attention n'a pas de chemin inverse. (4) HRR (d=16) perd l'information quand n augmente (colonne HRR). (5) Si une entité peut occuper plusieurs rôles (vocabulaire fini), l'inverse est un ensemble : tout instrument futur doit définir la réponse comme ensemble (ou interdire les doublons).

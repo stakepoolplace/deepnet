@@ -1,0 +1,8 @@
+PARAMS 79557 cond=COCO n=2 K=3 seed=1 total=120000
+EV ex=24000 secs=543 loss=1.8340 ACC_train_dist=0.273
+EV ex=48000 secs=1095 loss=1.7306 ACC_train_dist=0.350
+EV ex=72000 secs=1636 loss=1.7236 ACC_train_dist=0.397
+EV ex=96000 secs=2015 loss=1.7238 ACC_train_dist=0.307
+EV ex=120000 secs=2377 loss=1.7108 ACC_train_dist=0.373
+FINAL cond=COCO n=2 ACC=0.347 ACC_ETATS_LATENTS_D_UN_AUTRE_EXEMPLE=0.347 secs=2390
+COUT_INFERENCE_ms_par_exemple=5.63 mises_a_jour=3750

@@ -1,0 +1,3 @@
+F1–F3 (n=120) : expert 1.000 ; politique aléatoire 0.326 ; apprenant scripté, succès par tentative 1..6 : 0.433 0.392 0.417 0.458 0.533 0.617
+F4 (n=40) : expert 1.000 ; politique aléatoire 0.155 ; apprenant scripté, succès par tentative 1..6 : 0.000 0.600 0.750 0.825 0.825 0.850
+F12 (n=40) : expert 1.000 ; politique aléatoire 0.004 ; apprenant scripté, succès par tentative 1..6 : 0.000 0.025 0.025 0.025 0.075 0.075

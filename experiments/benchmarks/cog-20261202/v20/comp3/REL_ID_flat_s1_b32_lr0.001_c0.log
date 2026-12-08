@@ -1,0 +1,7 @@
+PARAMS 118917 task=REL_ID arch=flat seed=1 batch=32 lr=0.001000 idFirst=0.00 total=400000
+LADDER ex=2016 secs=30 loss_fenetre=1.7692 acc=0.480
+LADDER ex=5024 secs=63 loss_fenetre=0.7084 acc=0.540
+LADDER ex=10016 secs=137 loss_fenetre=0.5821 acc=0.780
+LADDER ex=20000 secs=266 loss_fenetre=0.2730 acc=0.932
+LADDER ex=50016 secs=682 loss_fenetre=0.0547 acc=0.997
+ARRET_SUR_SUCCES LADDER ex=50016 secs=682 loss_fenetre=0.0547 acc=0.997

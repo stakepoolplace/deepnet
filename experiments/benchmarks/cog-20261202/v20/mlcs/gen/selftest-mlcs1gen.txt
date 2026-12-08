@@ -1,0 +1,10 @@
+OK   états cachés aux positions ≤ i indépendants des jetons > i
+OK   la réponse n'est jamais présente après ANS (séquence terminée à ANS)
+OK   G2 : décalages 1…23
+OK   G3 : 2 décalages distincts, couverture uniforme 1…23 (min 308, max 388)
+OK   G2 : contribution auxiliaire = 0,5 × ln 28 quand les têtes sont nulles (1.6661)
+OK   G0 : gradient non nul vers le tronc
+OK   G1 : gradient non nul vers le tronc
+OK   G2 : gradient non nul vers le tronc
+OK   G3 : gradient non nul vers le tronc
+TOTAL ok=9 echecs=0

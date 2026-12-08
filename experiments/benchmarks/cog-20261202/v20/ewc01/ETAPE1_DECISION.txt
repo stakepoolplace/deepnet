@@ -1,0 +1,1 @@
+Étape 1 (E0) : P1 écartée (A non maîtrisée au sens du test : 0,965 < 0,97) ; P2 oubli mesurable (IDENT 1,00→0,20 après REL_ID ; REL_ID 0,979→0,181 après NONID) -> étape 2 sur P2 seulement. PERTURB (σ=0,1·RMS, 1–5 %) sans effet : non informatif.

@@ -1,0 +1,1 @@
+2026-12-06 04:05 : porte MLC-01 (12 000 ép.) NON franchie : ELEM 0,047 / 0,013 (< 0,80), perte 1,19 ; extension préenregistrée à 36 000 épisodes lancée (une seule).

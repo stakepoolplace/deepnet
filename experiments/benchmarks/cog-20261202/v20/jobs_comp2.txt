@@ -1,0 +1,52 @@
+sh run_comp2.sh main D1 flat5 1 450000 37500 0
+sh run_comp2.sh main D1 flat5 2 450000 37500 0
+sh run_comp2.sh main D1 cnL4 1 450000 37500 0
+sh run_comp2.sh main D1 cnL4 2 450000 37500 0
+sh run_comp2.sh main D1 cnR4 1 450000 37500 0
+sh run_comp2.sh main D1 cnR4 2 450000 37500 0
+sh run_comp2.sh main D1 cnI4 1 450000 37500 0
+sh run_comp2.sh main D1 cnI4 2 450000 37500 0
+sh run_comp2.sh main D1 cnL10 1 450000 37500 0
+sh run_comp2.sh main D1 cnL10 2 450000 37500 0
+sh run_comp2.sh main D1 flat 1 450000 37500 0
+sh run_comp2.sh main D1 flat 2 450000 37500 0
+sh run_comp2.sh main D1 flat 3 450000 37500 0
+sh run_comp2.sh main D2 flat5 1 450000 37500 0
+sh run_comp2.sh main D2 flat5 2 450000 37500 0
+sh run_comp2.sh main D2 cnL4 1 450000 37500 0
+sh run_comp2.sh main D2 cnL4 2 450000 37500 0
+sh run_comp2.sh main D2 cnR4 1 450000 37500 0
+sh run_comp2.sh main D2 cnR4 2 450000 37500 0
+sh run_comp2.sh main D2 cnI4 1 450000 37500 0
+sh run_comp2.sh main D2 cnI4 2 450000 37500 0
+sh run_comp2.sh main D2 cnL10 1 450000 37500 0
+sh run_comp2.sh main D2 cnL10 2 450000 37500 0
+sh run_comp2.sh main D2 flat 1 450000 37500 0
+sh run_comp2.sh main D2 flat 2 450000 37500 0
+sh run_comp2.sh main D2 flat 3 450000 37500 0
+sh run_comp2.sh main D1 flat 1 450000 4000 0
+sh run_comp2.sh main D1 flat 1 450000 12000 0
+sh run_comp2.sh main D1 flat 2 450000 4000 0
+sh run_comp2.sh main D1 flat 2 450000 12000 0
+sh run_comp2.sh main D1 flat 1 150000 4000 1
+sh run_comp2.sh main D1 flat 2 150000 4000 1
+sh run_comp2.sh main D1 flat 3 150000 4000 1
+sh run_comp2.sh main D2 flat 1 150000 4000 1
+sh run_comp2.sh main D2 flat 2 150000 4000 1
+sh run_comp2.sh main D2 flat 3 150000 4000 1
+sh run_comp2.sh diag IDENT flat 1 100000
+sh run_comp2.sh diag IDENT flat 2 100000
+sh run_comp2.sh diag CMP0 flat 1 100000
+sh run_comp2.sh diag CMP0 flat 2 100000
+sh run_comp2.sh diag LT_ID flat 1 100000
+sh run_comp2.sh diag LT_ID flat 2 100000
+sh run_comp2.sh diag SUC_ID flat 1 100000
+sh run_comp2.sh diag SUC_ID flat 2 100000
+sh run_comp2.sh diag REL_ID flat 1 100000
+sh run_comp2.sh diag REL_ID flat 2 100000
+sh run_comp2.sh diag OP_LT0 flat 1 100000
+sh run_comp2.sh diag OP_LT0 flat 2 100000
+sh run_comp2.sh diag OP_SUC0 flat 1 100000
+sh run_comp2.sh diag OP_SUC0 flat 2 100000
+sh run_comp2.sh diag APPLY flat 1 100000
+sh run_comp2.sh diag APPLY flat 2 100000

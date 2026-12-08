@@ -1,0 +1,12 @@
+SEG05 cond=S1 init=2 monde(lex)=3 upd=3000 N=60 candidats_initiaux=60 dont_vrais_mots=15 params_operateur=30950
+COUVERTURE_PROPOSITION (rappel des 15 mots d'entrainement) N15=0.933 N30=1.000 N60=1.000 N120=1.000 N240=1.000 | aleatoires N60=0.400
+SIGNAL_UTILITE (sans abandon) AUC_vrais_mots T1=0.999 T2=0.999 T1+T2=1.000
+BIBLIOTHEQUE candidats_actifs=60 vrais_mots_actifs=15/15
+COUTS secs_entrainement=69 exemples_T1=96000 experiences_T2=48000 requetes_env=48200 compositions=274111
+ACC_T1 K1=1.000 K2=1.000 K3=1.000 K4=0.985 K6=0.695 K8=0.755 inedites_K3=0.995
+T3_BUDGET8 reussite=0.745 hasard=0.258 candidats_evalues/episode=4.840 | sans_budget candidats_evalues/episode=4.840
+T3_SELECTION_BUT (transfert, non entraine) reussite=0.745 hasard=0.258 | MOTS_ISOLES (eval. privilegiee)=1.000
+DECOUPAGE F1_frontieres=0.909 unites/mots=0.888 compositions/flux(K3)=2.665
+SUBSTITUTION meme_effet_inchange=0.995 ressemblant_effet_different_correct=0.995
+NOUVELLES_REALISATIONS identifiabilite(effets coherents par variante retenue): variante_16=1 variante_17=1 variante_18=1 | unites_ajoutees=8 variantes_retenues_dans_bibliotheque=true flux_experience=20 experiences_T2=60 | K2 avant=0.060 apres=0.960 K3 apres=0.790
+TOTAL_SECS 72

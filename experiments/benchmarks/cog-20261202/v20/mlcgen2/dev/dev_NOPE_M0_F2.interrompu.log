@@ -1,0 +1,21 @@
+MLCGEN2 pos=NOPE obj=M0 format=F2 monde=0 graine=1 upd=12000 mode=developpement params=204344
+ACC upd=250 np3=0.480 np4=0.390 np5=0.405
+ACC upd=500 np3=0.430 np4=0.385 np5=0.410
+ACC upd=750 np3=0.395 np4=0.340 np5=0.395
+ACC upd=1000 np3=0.450 np4=0.460 np5=0.340
+ACC upd=1250 np3=0.445 np4=0.490 np5=0.365
+ACC upd=1500 np3=0.470 np4=0.450 np5=0.340
+ACC upd=1750 np3=0.455 np4=0.400 np5=0.300
+ACC upd=2000 np3=0.455 np4=0.500 np5=0.415
+ACC upd=2250 np3=0.425 np4=0.420 np5=0.365
+ACC upd=2500 np3=0.425 np4=0.400 np5=0.365
+ACC upd=2750 np3=0.480 np4=0.430 np5=0.370
+ACC upd=3000 np3=0.415 np4=0.415 np5=0.365
+ACC upd=3250 np3=0.405 np4=0.430 np5=0.385
+ACC upd=3500 np3=0.455 np4=0.460 np5=0.380
+ACC upd=3750 np3=0.470 np4=0.420 np5=0.420
+ACC upd=4000 np3=0.450 np4=0.445 np5=0.410
+ACC upd=4250 np3=0.395 np4=0.425 np5=0.325
+ACC upd=4500 np3=0.450 np4=0.405 np5=0.340
+ACC upd=4750 np3=0.485 np4=0.465 np5=0.380
+ACC upd=5000 np3=0.445 np4=0.475 np5=0.425

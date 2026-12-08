@@ -1,0 +1,10 @@
+/home/eric/tools/jdk-21.0.13+9/bin/java -cp $CP fr.rcrn.icl.MlcS2 REL M0 0 JOINT 0 1 24000 dev > mlcs2/dev/dev_REL_M0_JOINT.log 2>&1
+/home/eric/tools/jdk-21.0.13+9/bin/java -cp $CP fr.rcrn.icl.MlcS2 REL M3 0 JOINT 0 1 24000 dev > mlcs2/dev/dev_REL_M3_JOINT.log 2>&1
+/home/eric/tools/jdk-21.0.13+9/bin/java -cp $CP fr.rcrn.icl.MlcS2 ABS M0 0 JOINT 0 1 24000 dev > mlcs2/dev/dev_ABS_M0_JOINT.log 2>&1
+/home/eric/tools/jdk-21.0.13+9/bin/java -cp $CP fr.rcrn.icl.MlcS2 ABS M3 0 JOINT 0 1 24000 dev > mlcs2/dev/dev_ABS_M3_JOINT.log 2>&1
+/home/eric/tools/jdk-21.0.13+9/bin/java -cp $CP fr.rcrn.icl.MlcS2 NOPE M0 0 JOINT 0 1 24000 dev > mlcs2/dev/dev_NOPE_M0_JOINT.log 2>&1
+/home/eric/tools/jdk-21.0.13+9/bin/java -cp $CP fr.rcrn.icl.MlcS2 NOPE M3 0 JOINT 0 1 24000 dev > mlcs2/dev/dev_NOPE_M3_JOINT.log 2>&1
+/home/eric/tools/jdk-21.0.13+9/bin/java -cp $CP fr.rcrn.icl.MlcS2 REL M0 0 CUM 0 1 24000 dev > mlcs2/dev/dev_REL_M0_CUM.log 2>&1
+/home/eric/tools/jdk-21.0.13+9/bin/java -cp $CP fr.rcrn.icl.MlcS2 REL M3 0 CUM 0 1 24000 dev > mlcs2/dev/dev_REL_M3_CUM.log 2>&1
+/home/eric/tools/jdk-21.0.13+9/bin/java -cp $CP fr.rcrn.icl.MlcS2 REL M0 1 JOINT 0 1 24000 dev > mlcs2/dev/dev_REL_M0_JOINT_AUX.log 2>&1
+/home/eric/tools/jdk-21.0.13+9/bin/java -cp $CP fr.rcrn.icl.MlcS2 REL M3 1 JOINT 0 1 24000 dev > mlcs2/dev/dev_REL_M3_JOINT_AUX.log 2>&1

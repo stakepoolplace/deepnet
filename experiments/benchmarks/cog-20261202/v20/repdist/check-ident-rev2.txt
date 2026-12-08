@@ -1,0 +1,5 @@
+CHECK regle_revisee_symbolique=1.000 ; regle_ancienne_sur_cibles_revisees=0.000 ; cible_hors_candidats=0 ; entrees_distinctes=2999/3000
+CHECK collision_de_format_avec_REL_ID=0/500
+CHECK collision_de_format_avec_NONID_D1=0/500
+CHECK collision_de_format_avec_NONID_E1=0/500
+CHECK entrees_IDENT_ou_x[p]=y[p]_(non_informatives_pour_la_revision)=241/2000

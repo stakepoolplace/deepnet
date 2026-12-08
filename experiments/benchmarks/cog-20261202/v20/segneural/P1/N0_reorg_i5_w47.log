@@ -1,0 +1,23 @@
+SEGNEURAL src=N0 sched=reorg init=5 lex=47 upd=3000 N=60 candidats_initiaux=60 vrais_mots=4
+PROPOSITION_INITIALE n=60 rappel_vrais_mots=0.267 mots_exacts=4 regroupements=6 fragments=50 precision_valide=0.167 longueurs[2..8]=6,5,10,13,8,12,6 | cout operations=tirage secs_proposition=0.395
+RONDE 1 apres_maj=500 garder=17 abandonner=43 (vrais_mots 0, deja_valides 0) fusionner=8 subdiviser=4 (moities_nouvelles 4) reviser_domaine=2 modifier_representation=14 requetes_validation=160 candidats_actifs=29 vrais_mots_actifs=7
+RONDE 2 apres_maj=1000 garder=22 abandonner=7 (vrais_mots 0, deja_valides 7) fusionner=8 subdiviser=2 (moities_nouvelles 0) reviser_domaine=0 modifier_representation=4 requetes_validation=160 candidats_actifs=30 vrais_mots_actifs=11
+RONDE 3 apres_maj=1500 garder=18 abandonner=12 (vrais_mots 2, deja_valides 12) fusionner=8 subdiviser=1 (moities_nouvelles 0) reviser_domaine=0 modifier_representation=5 requetes_validation=160 candidats_actifs=26 vrais_mots_actifs=12
+RONDE 4 apres_maj=2000 garder=17 abandonner=9 (vrais_mots 1, deja_valides 9) fusionner=8 subdiviser=2 (moities_nouvelles 0) reviser_domaine=0 modifier_representation=5 requetes_validation=160 candidats_actifs=25 vrais_mots_actifs=11
+RONDE 5 apres_maj=2500 garder=19 abandonner=6 (vrais_mots 0, deja_valides 6) fusionner=8 subdiviser=2 (moities_nouvelles 1) reviser_domaine=0 modifier_representation=6 requetes_validation=160 candidats_actifs=29 vrais_mots_actifs=12
+COUTS secs_entrainement=159 requetes_env=48400 requetes_validation=800 requetes_experiences_reorganisation=5684 compositions=406101 | proposition operations=tirage secs_proposition=0.395
+BIBLIOTHEQUE_FINALE n=29 rappel_vrais_mots=0.800 mots_exacts=12 regroupements=4 fragments=13 precision_valide=0.552 longueurs[2..8]=11,7,5,3,0,1,2
+BIBLIOTHEQUE candidats_actifs=29 vrais_mots_actifs=12/15
+DECOUPAGE F1_frontieres=0.801 unites/mots=1.227
+T3_BUDGET8 reussite=0.950 hasard=0.327
+SUBSTITUTION meme_effet_inchange=0.980 ressemblant_effet_different_correct=0.930
+ACC_K_EXACT[aleatoire/gauche/equilibre] K1=1.000/1.000/1.000 K2=0.995/0.995/1.000 K3=0.950/0.975/0.970 K4=0.920/0.975/0.910 K6=0.725/0.900/0.820 K8=0.630/0.815/0.640 K10=0.505/0.760/0.530
+PROFONDEUR_ARBRE profondeur<=4=0.931 5-6=0.606 >=7=0.432 (n 548/371/81)
+REUTILISATION ACC_T1 K2=0.990 K3=0.980 inedites_K3=0.930
+NOUVELLES_REALISATIONS identifiabilite(effets coherents par variante retenue): variante_16=1 variante_17=1 variante_18=1 | unites_ajoutees=8 abandonnees_apres_validation=5 variantes_retenues_dans_bibliotheque=true flux_experience=20 experiences_T2=60 | K2 avant=0.260 apres=0.840 K3 apres=0.715
+CHANGEMENT_RONDE 1 garder=18 abandonner=14 (vrais_mots 3, deja_valides 14) fusionner=8 subdiviser=0 (moities_nouvelles 0) reviser_domaine=0 modifier_representation=8 requetes_validation=160 candidats_actifs=26 vrais_mots_actifs=12
+CHANGEMENT_RONDE 2 garder=19 abandonner=7 (vrais_mots 0, deja_valides 1) fusionner=8 subdiviser=0 (moities_nouvelles 0) reviser_domaine=0 modifier_representation=8 requetes_validation=160 candidats_actifs=27 vrais_mots_actifs=12
+CHANGEMENT_RONDE 3 garder=16 abandonner=11 (vrais_mots 0, deja_valides 1) fusionner=8 subdiviser=0 (moities_nouvelles 0) reviser_domaine=0 modifier_representation=7 requetes_validation=160 candidats_actifs=24 vrais_mots_actifs=12
+CHANGEMENT_MONDE motifs=[2, 7, 10] K3_avant_adaptation=0.500 K3_apres=0.940 | unites_non_touchees: conservees=14/29 fonctionnellement_correctes=14 | unites_touchees: conservees=2/3 correctes_si_conservees=2 | T3_BUDGET8=0.950 vrais_mots_actifs=12
+NOUVEAU_LEXIQUE (200 flux d'experience) N1 n=60 rappel_vrais_mots=1.000 mots_exacts=15 regroupements=14 fragments=31 precision_valide=0.483 longueurs[2..8]=20,11,10,9,6,3,1 | N0 n=60 rappel_vrais_mots=0.467 mots_exacts=7 regroupements=4 fragments=49 precision_valide=0.183 longueurs[2..8]=19,13,17,6,5,0,0 | N2_neuf n=60 rappel_vrais_mots=0.867 mots_exacts=13 regroupements=1 fragments=46 precision_valide=0.233 longueurs[2..8]=21,14,15,7,3,0,0 | N2_transfere(+300maj) n=51 rappel_vrais_mots=1.000 mots_exacts=15 regroupements=3 fragments=33 precision_valide=0.353 longueurs[2..8]=19,11,12,7,2,0,0
+TOTAL_SECS 256

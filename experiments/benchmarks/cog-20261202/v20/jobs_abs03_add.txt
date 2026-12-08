@@ -1,0 +1,68 @@
+sh run_abs03b.sh ORGD0_k4_u300 SHARED 1 300 ktr=4 org=D0
+sh run_abs03b.sh ORGD0_k4_u300 SHARED 2 300 ktr=4 org=D0
+sh run_abs03b.sh ORGD0_k4_u300 SHARED 3 300 ktr=4 org=D0
+sh run_abs03b.sh ORGD0_k4_u300 SHARED 4 300 ktr=4 org=D0
+sh run_abs03b.sh ORGD0_k4_u300 SHARED 5 300 ktr=4 org=D0
+sh run_abs03b.sh ORGD0_k4_u500 SHARED 1 500 ktr=4 org=D0
+sh run_abs03b.sh ORGD0_k4_u500 SHARED 2 500 ktr=4 org=D0
+sh run_abs03b.sh ORGD0_k4_u500 SHARED 3 500 ktr=4 org=D0
+sh run_abs03b.sh ORGD0_k4_u500 SHARED 4 500 ktr=4 org=D0
+sh run_abs03b.sh ORGD0_k4_u500 SHARED 5 500 ktr=4 org=D0
+sh run_abs03b.sh ORGD1_k4_u300 SHARED 1 300 ktr=4 org=D1
+sh run_abs03b.sh ORGD1_k4_u300 SHARED 2 300 ktr=4 org=D1
+sh run_abs03b.sh ORGD1_k4_u300 SHARED 3 300 ktr=4 org=D1
+sh run_abs03b.sh ORGD1_k4_u300 SHARED 4 300 ktr=4 org=D1
+sh run_abs03b.sh ORGD1_k4_u300 SHARED 5 300 ktr=4 org=D1
+sh run_abs03b.sh ORGD1_k4_u500 SHARED 1 500 ktr=4 org=D1
+sh run_abs03b.sh ORGD1_k4_u500 SHARED 2 500 ktr=4 org=D1
+sh run_abs03b.sh ORGD1_k4_u500 SHARED 3 500 ktr=4 org=D1
+sh run_abs03b.sh ORGD1_k4_u500 SHARED 4 500 ktr=4 org=D1
+sh run_abs03b.sh ORGD1_k4_u500 SHARED 5 500 ktr=4 org=D1
+sh run_abs03b.sh ORGD2_k4_u300 SHARED 1 300 ktr=4 org=D2
+sh run_abs03b.sh ORGD2_k4_u300 SHARED 2 300 ktr=4 org=D2
+sh run_abs03b.sh ORGD2_k4_u300 SHARED 3 300 ktr=4 org=D2
+sh run_abs03b.sh ORGD2_k4_u300 SHARED 4 300 ktr=4 org=D2
+sh run_abs03b.sh ORGD2_k4_u300 SHARED 5 300 ktr=4 org=D2
+sh run_abs03b.sh ORGD2_k4_u500 SHARED 1 500 ktr=4 org=D2
+sh run_abs03b.sh ORGD2_k4_u500 SHARED 2 500 ktr=4 org=D2
+sh run_abs03b.sh ORGD2_k4_u500 SHARED 3 500 ktr=4 org=D2
+sh run_abs03b.sh ORGD2_k4_u500 SHARED 4 500 ktr=4 org=D2
+sh run_abs03b.sh ORGD2_k4_u500 SHARED 5 500 ktr=4 org=D2
+sh run_abs03b.sh ORGD3_k4_u300 SHARED 1 300 ktr=4 org=D3
+sh run_abs03b.sh ORGD3_k4_u300 SHARED 2 300 ktr=4 org=D3
+sh run_abs03b.sh ORGD3_k4_u300 SHARED 3 300 ktr=4 org=D3
+sh run_abs03b.sh ORGD3_k4_u300 SHARED 4 300 ktr=4 org=D3
+sh run_abs03b.sh ORGD3_k4_u300 SHARED 5 300 ktr=4 org=D3
+sh run_abs03b.sh ORGD3_k4_u500 SHARED 1 500 ktr=4 org=D3
+sh run_abs03b.sh ORGD3_k4_u500 SHARED 2 500 ktr=4 org=D3
+sh run_abs03b.sh ORGD3_k4_u500 SHARED 3 500 ktr=4 org=D3
+sh run_abs03b.sh ORGD3_k4_u500 SHARED 4 500 ktr=4 org=D3
+sh run_abs03b.sh ORGD3_k4_u500 SHARED 5 500 ktr=4 org=D3
+sh run_abs03b.sh ORGD4_k4_u300 SHARED 1 300 ktr=4
+sh run_abs03b.sh ORGD4_k4_u300 SHARED 2 300 ktr=4
+sh run_abs03b.sh ORGD4_k4_u300 SHARED 3 300 ktr=4
+sh run_abs03b.sh ORGD4_k4_u300 SHARED 4 300 ktr=4
+sh run_abs03b.sh ORGD4_k4_u300 SHARED 5 300 ktr=4
+sh run_abs03b.sh ORGD4_k4_u500 SHARED 1 500 ktr=4
+sh run_abs03b.sh ORGD4_k4_u500 SHARED 2 500 ktr=4
+sh run_abs03b.sh ORGD4_k4_u500 SHARED 3 500 ktr=4
+sh run_abs03b.sh ORGD4_k4_u500 SHARED 4 500 ktr=4
+sh run_abs03b.sh ORGD4_k4_u500 SHARED 5 500 ktr=4
+sh run_abs03b.sh L2_k4_u400 SHARED 1 400 ktr=4 enc=letters
+sh run_abs03b.sh L4_k4_u400 SHARED 1 400 ktr=4 enc=letters cur=len
+sh run_abs03b.sh L3_k4_u400 SHARED 1 400 ktr=4 enc=letters sup=inter
+sh run_abs03b.sh L2_k4_u400 SHARED 2 400 ktr=4 enc=letters
+sh run_abs03b.sh L4_k4_u400 SHARED 2 400 ktr=4 enc=letters cur=len
+sh run_abs03b.sh L3_k4_u400 SHARED 2 400 ktr=4 enc=letters sup=inter
+sh run_abs03b.sh L2_k4_u400 SHARED 3 400 ktr=4 enc=letters
+sh run_abs03b.sh L4_k4_u400 SHARED 3 400 ktr=4 enc=letters cur=len
+sh run_abs03b.sh L3_k4_u400 SHARED 3 400 ktr=4 enc=letters sup=inter
+sh run_abs03b.sh L2_k4_u1500 SHARED 1 1500 ktr=4 enc=letters
+sh run_abs03b.sh L4_k4_u1500 SHARED 1 1500 ktr=4 enc=letters cur=len
+sh run_abs03b.sh L3_k4_u1500 SHARED 1 1500 ktr=4 enc=letters sup=inter
+sh run_abs03b.sh L2_k4_u1500 SHARED 2 1500 ktr=4 enc=letters
+sh run_abs03b.sh L4_k4_u1500 SHARED 2 1500 ktr=4 enc=letters cur=len
+sh run_abs03b.sh L3_k4_u1500 SHARED 2 1500 ktr=4 enc=letters sup=inter
+sh run_abs03b.sh L2_k4_u1500 SHARED 3 1500 ktr=4 enc=letters
+sh run_abs03b.sh L4_k4_u1500 SHARED 3 1500 ktr=4 enc=letters cur=len
+sh run_abs03b.sh L3_k4_u1500 SHARED 3 1500 ktr=4 enc=letters sup=inter

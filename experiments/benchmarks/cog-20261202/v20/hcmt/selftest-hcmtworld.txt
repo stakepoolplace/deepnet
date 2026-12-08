@@ -1,0 +1,136 @@
+HCMTWORLD selftest monde=0 vocab=28 unites=12 mots=16
+OK   réalisations distinctes et sans préfixe (segmentation unique, non marquée)
+OK   synonymes : 4 unités à deux réalisations (substituabilité)
+OK   identité fonctionnelle : 12 fonctions distinctes, 12 triplets d'attributs distincts
+OK   similarité dépendante du contexte : 30/66 paires d'unités changent de relation entre contextes 0 et 1
+OK   non-commutativité : 72/144 paires ordonnées dépendent de l'ordre
+OK   NEW_WORLD indépendant (mots communs 0/16, fid de même fonction 0/12, graine différente)
+OK   NEW_REALIZ : mêmes fonctions/attributs, réalisations toutes nouvelles (0 communes)
+OK   déterminisme (même graine → même épisode)
+OK   TRAIN : solveur exact 1.000 ; types {ASSOC=1011, ASSOC_COMP=793, COMP=1404, CTX=792}
+OK   TRAIN : segmentation/identités/type relus = générateur (4000/4000) ; états intermédiaires 5515/5515 ; cibles jeton 4000/4000 ; cibles conceptuelles 4000/4000
+OK   TRAIN : aucun bigramme retenu (0/2197) ni paire (contexte, sonde) retenue (0/792) ; longueur max 57 ; unités composées max 5
+OK   VAL : solveur exact 1.000 ; types {ASSOC=1037, ASSOC_COMP=733, COMP=1431, CTX=799}
+OK   VAL : segmentation/identités/type relus = générateur (4000/4000) ; états intermédiaires 5402/5402 ; cibles jeton 4000/4000 ; cibles conceptuelles 4000/4000
+OK   VAL : aucun bigramme retenu (0/2164) ni paire (contexte, sonde) retenue (0/799) ; longueur max 54 ; unités composées max 5
+OK   TEST_COMBOS : solveur exact 1.000 ; types {ASSOC_COMP=1167, COMP=1600, CTX=1233}
+OK   TEST_COMBOS : segmentation/identités/type relus = générateur (4000/4000) ; états intermédiaires 9323/9323 ; cibles jeton 4000/4000 ; cibles conceptuelles 4000/4000
+OK   TEST_COMBOS : chaque composition contient un bigramme retenu (2767/2767) ; chaque CTX une paire retenue (1233/1233)
+OK   TEST_STRUCT : solveur exact 1.000 ; types {ASSOC=1016, ASSOC_COMP=817, COMP=1442, CTX=725}
+OK   TEST_STRUCT : segmentation/identités/type relus = générateur (4000/4000) ; états intermédiaires 15538/15538 ; cibles jeton 4000/4000 ; cibles conceptuelles 4000/4000
+OK   TEST_STRUCT : aucun bigramme retenu (0/2259) ni paire (contexte, sonde) retenue (0/725) ; longueur max 146 ; unités composées max 9
+OK   TEST_STRUCT : compositions plus longues que l'entraînement (max 9 > 5)
+OK   NEW_REALIZ : solveur exact 1.000 ; types {ASSOC=1021, ASSOC_COMP=779, COMP=1438, CTX=762}
+OK   NEW_REALIZ : segmentation/identités/type relus = générateur (4000/4000) ; états intermédiaires 5607/5607 ; cibles jeton 4000/4000 ; cibles conceptuelles 4000/4000
+OK   NEW_REALIZ : aucun bigramme retenu (0/2217) ni paire (contexte, sonde) retenue (0/762) ; longueur max 49 ; unités composées max 5
+OK   NEW_WORLD : solveur exact 1.000 ; types {ASSOC=1049, ASSOC_COMP=789, COMP=1368, CTX=794}
+OK   NEW_WORLD : segmentation/identités/type relus = générateur (4000/4000) ; états intermédiaires 5380/5380 ; cibles jeton 4000/4000 ; cibles conceptuelles 4000/4000
+OK   NEW_WORLD : aucun bigramme retenu (0/2157) ni paire (contexte, sonde) retenue (0/794) ; longueur max 50 ; unités composées max 5
+OK   TEST_STRUCT COMP : toutes les compositions ≥ 7 unités (min 7), jamais vues (TRAIN ≤ 5)
+OK   paires contrefactuelles d'ORDRE : réponses différentes et vérifiées par le solveur (1500/1500)
+OK   paires contrefactuelles de CONTEXTE (même sonde, mêmes candidats, contexte changé → autre réponse) (1500/1500)
+OK   fuite : épisodes identiques à TRAIN — TEST_COMBOS 0/2000, TEST_STRUCT 0/2000 (VAL, même distribution : 348/2000, rapporté)
+TOTAL ok=31 echecs=0
+
+HCMTWORLD selftest monde=1 vocab=28 unites=12 mots=16
+OK   réalisations distinctes et sans préfixe (segmentation unique, non marquée)
+OK   synonymes : 4 unités à deux réalisations (substituabilité)
+OK   identité fonctionnelle : 12 fonctions distinctes, 12 triplets d'attributs distincts
+OK   similarité dépendante du contexte : 30/66 paires d'unités changent de relation entre contextes 0 et 1
+OK   non-commutativité : 72/144 paires ordonnées dépendent de l'ordre
+OK   NEW_WORLD indépendant (mots communs 0/16, fid de même fonction 2/12, graine différente)
+OK   NEW_REALIZ : mêmes fonctions/attributs, réalisations toutes nouvelles (0 communes)
+OK   déterminisme (même graine → même épisode)
+OK   TRAIN : solveur exact 1.000 ; types {ASSOC=976, ASSOC_COMP=815, COMP=1388, CTX=821}
+OK   TRAIN : segmentation/identités/type relus = générateur (4000/4000) ; états intermédiaires 5453/5453 ; cibles jeton 4000/4000 ; cibles conceptuelles 4000/4000
+OK   TRAIN : aucun bigramme retenu (0/2203) ni paire (contexte, sonde) retenue (0/821) ; longueur max 52 ; unités composées max 5
+OK   VAL : solveur exact 1.000 ; types {ASSOC=1000, ASSOC_COMP=786, COMP=1425, CTX=789}
+OK   VAL : segmentation/identités/type relus = générateur (4000/4000) ; états intermédiaires 5493/5493 ; cibles jeton 4000/4000 ; cibles conceptuelles 4000/4000
+OK   VAL : aucun bigramme retenu (0/2211) ni paire (contexte, sonde) retenue (0/789) ; longueur max 53 ; unités composées max 5
+OK   TEST_COMBOS : solveur exact 1.000 ; types {ASSOC_COMP=1229, COMP=1546, CTX=1225}
+OK   TEST_COMBOS : segmentation/identités/type relus = générateur (4000/4000) ; états intermédiaires 9151/9151 ; cibles jeton 4000/4000 ; cibles conceptuelles 4000/4000
+OK   TEST_COMBOS : chaque composition contient un bigramme retenu (2775/2775) ; chaque CTX une paire retenue (1225/1225)
+OK   TEST_STRUCT : solveur exact 1.000 ; types {ASSOC=1032, ASSOC_COMP=775, COMP=1442, CTX=751}
+OK   TEST_STRUCT : segmentation/identités/type relus = générateur (4000/4000) ; états intermédiaires 15266/15266 ; cibles jeton 4000/4000 ; cibles conceptuelles 4000/4000
+OK   TEST_STRUCT : aucun bigramme retenu (0/2217) ni paire (contexte, sonde) retenue (0/751) ; longueur max 136 ; unités composées max 9
+OK   TEST_STRUCT : compositions plus longues que l'entraînement (max 9 > 5)
+OK   NEW_REALIZ : solveur exact 1.000 ; types {ASSOC=998, ASSOC_COMP=788, COMP=1444, CTX=770}
+OK   NEW_REALIZ : segmentation/identités/type relus = générateur (4000/4000) ; états intermédiaires 5645/5645 ; cibles jeton 4000/4000 ; cibles conceptuelles 4000/4000
+OK   NEW_REALIZ : aucun bigramme retenu (0/2232) ni paire (contexte, sonde) retenue (0/770) ; longueur max 52 ; unités composées max 5
+OK   NEW_WORLD : solveur exact 1.000 ; types {ASSOC=1035, ASSOC_COMP=775, COMP=1407, CTX=783}
+OK   NEW_WORLD : segmentation/identités/type relus = générateur (4000/4000) ; états intermédiaires 5441/5441 ; cibles jeton 4000/4000 ; cibles conceptuelles 4000/4000
+OK   NEW_WORLD : aucun bigramme retenu (0/2182) ni paire (contexte, sonde) retenue (0/783) ; longueur max 59 ; unités composées max 5
+OK   TEST_STRUCT COMP : toutes les compositions ≥ 7 unités (min 7), jamais vues (TRAIN ≤ 5)
+OK   paires contrefactuelles d'ORDRE : réponses différentes et vérifiées par le solveur (1500/1500)
+OK   paires contrefactuelles de CONTEXTE (même sonde, mêmes candidats, contexte changé → autre réponse) (1500/1500)
+OK   fuite : épisodes identiques à TRAIN — TEST_COMBOS 0/2000, TEST_STRUCT 0/2000 (VAL, même distribution : 330/2000, rapporté)
+TOTAL ok=31 echecs=0
+
+HCMTWORLD selftest monde=2 vocab=28 unites=12 mots=16
+OK   réalisations distinctes et sans préfixe (segmentation unique, non marquée)
+OK   synonymes : 4 unités à deux réalisations (substituabilité)
+OK   identité fonctionnelle : 12 fonctions distinctes, 12 triplets d'attributs distincts
+OK   similarité dépendante du contexte : 30/66 paires d'unités changent de relation entre contextes 0 et 1
+OK   non-commutativité : 72/144 paires ordonnées dépendent de l'ordre
+OK   NEW_WORLD indépendant (mots communs 0/16, fid de même fonction 1/12, graine différente)
+OK   NEW_REALIZ : mêmes fonctions/attributs, réalisations toutes nouvelles (0 communes)
+OK   déterminisme (même graine → même épisode)
+OK   TRAIN : solveur exact 1.000 ; types {ASSOC=983, ASSOC_COMP=818, COMP=1420, CTX=779}
+OK   TRAIN : segmentation/identités/type relus = générateur (4000/4000) ; états intermédiaires 5501/5501 ; cibles jeton 4000/4000 ; cibles conceptuelles 4000/4000
+OK   TRAIN : aucun bigramme retenu (0/2238) ni paire (contexte, sonde) retenue (0/779) ; longueur max 54 ; unités composées max 5
+OK   VAL : solveur exact 1.000 ; types {ASSOC=1008, ASSOC_COMP=776, COMP=1383, CTX=833}
+OK   VAL : segmentation/identités/type relus = générateur (4000/4000) ; états intermédiaires 5424/5424 ; cibles jeton 4000/4000 ; cibles conceptuelles 4000/4000
+OK   VAL : aucun bigramme retenu (0/2159) ni paire (contexte, sonde) retenue (0/833) ; longueur max 54 ; unités composées max 5
+OK   TEST_COMBOS : solveur exact 1.000 ; types {ASSOC_COMP=1195, COMP=1641, CTX=1164}
+OK   TEST_COMBOS : segmentation/identités/type relus = générateur (4000/4000) ; états intermédiaires 9506/9506 ; cibles jeton 4000/4000 ; cibles conceptuelles 4000/4000
+OK   TEST_COMBOS : chaque composition contient un bigramme retenu (2836/2836) ; chaque CTX une paire retenue (1164/1164)
+OK   TEST_STRUCT : solveur exact 1.000 ; types {ASSOC=1026, ASSOC_COMP=771, COMP=1403, CTX=800}
+OK   TEST_STRUCT : segmentation/identités/type relus = générateur (4000/4000) ; états intermédiaires 14935/14935 ; cibles jeton 4000/4000 ; cibles conceptuelles 4000/4000
+OK   TEST_STRUCT : aucun bigramme retenu (0/2174) ni paire (contexte, sonde) retenue (0/800) ; longueur max 142 ; unités composées max 9
+OK   TEST_STRUCT : compositions plus longues que l'entraînement (max 9 > 5)
+OK   NEW_REALIZ : solveur exact 1.000 ; types {ASSOC=1006, ASSOC_COMP=767, COMP=1435, CTX=792}
+OK   NEW_REALIZ : segmentation/identités/type relus = générateur (4000/4000) ; états intermédiaires 5550/5550 ; cibles jeton 4000/4000 ; cibles conceptuelles 4000/4000
+OK   NEW_REALIZ : aucun bigramme retenu (0/2202) ni paire (contexte, sonde) retenue (0/792) ; longueur max 52 ; unités composées max 5
+OK   NEW_WORLD : solveur exact 1.000 ; types {ASSOC=998, ASSOC_COMP=806, COMP=1386, CTX=810}
+OK   NEW_WORLD : segmentation/identités/type relus = générateur (4000/4000) ; états intermédiaires 5520/5520 ; cibles jeton 4000/4000 ; cibles conceptuelles 4000/4000
+OK   NEW_WORLD : aucun bigramme retenu (0/2192) ni paire (contexte, sonde) retenue (0/810) ; longueur max 57 ; unités composées max 5
+OK   TEST_STRUCT COMP : toutes les compositions ≥ 7 unités (min 7), jamais vues (TRAIN ≤ 5)
+OK   paires contrefactuelles d'ORDRE : réponses différentes et vérifiées par le solveur (1500/1500)
+OK   paires contrefactuelles de CONTEXTE (même sonde, mêmes candidats, contexte changé → autre réponse) (1500/1500)
+OK   fuite : épisodes identiques à TRAIN — TEST_COMBOS 0/2000, TEST_STRUCT 0/2000 (VAL, même distribution : 350/2000, rapporté)
+TOTAL ok=31 echecs=0
+
+HCMTWORLD selftest monde=3 vocab=28 unites=12 mots=16
+OK   réalisations distinctes et sans préfixe (segmentation unique, non marquée)
+OK   synonymes : 4 unités à deux réalisations (substituabilité)
+OK   identité fonctionnelle : 12 fonctions distinctes, 12 triplets d'attributs distincts
+OK   similarité dépendante du contexte : 24/66 paires d'unités changent de relation entre contextes 0 et 1
+OK   non-commutativité : 72/144 paires ordonnées dépendent de l'ordre
+OK   NEW_WORLD indépendant (mots communs 0/16, fid de même fonction 0/12, graine différente)
+OK   NEW_REALIZ : mêmes fonctions/attributs, réalisations toutes nouvelles (0 communes)
+OK   déterminisme (même graine → même épisode)
+OK   TRAIN : solveur exact 1.000 ; types {ASSOC=991, ASSOC_COMP=828, COMP=1373, CTX=808}
+OK   TRAIN : segmentation/identités/type relus = générateur (4000/4000) ; états intermédiaires 5596/5596 ; cibles jeton 4000/4000 ; cibles conceptuelles 4000/4000
+OK   TRAIN : aucun bigramme retenu (0/2201) ni paire (contexte, sonde) retenue (0/808) ; longueur max 57 ; unités composées max 5
+OK   VAL : solveur exact 1.000 ; types {ASSOC=1014, ASSOC_COMP=821, COMP=1353, CTX=812}
+OK   VAL : segmentation/identités/type relus = générateur (4000/4000) ; états intermédiaires 5319/5319 ; cibles jeton 4000/4000 ; cibles conceptuelles 4000/4000
+OK   VAL : aucun bigramme retenu (0/2174) ni paire (contexte, sonde) retenue (0/812) ; longueur max 57 ; unités composées max 5
+OK   TEST_COMBOS : solveur exact 1.000 ; types {ASSOC_COMP=1191, COMP=1583, CTX=1226}
+OK   TEST_COMBOS : segmentation/identités/type relus = générateur (4000/4000) ; états intermédiaires 9283/9283 ; cibles jeton 4000/4000 ; cibles conceptuelles 4000/4000
+OK   TEST_COMBOS : chaque composition contient un bigramme retenu (2774/2774) ; chaque CTX une paire retenue (1226/1226)
+OK   TEST_STRUCT : solveur exact 1.000 ; types {ASSOC=977, ASSOC_COMP=793, COMP=1458, CTX=772}
+OK   TEST_STRUCT : segmentation/identités/type relus = générateur (4000/4000) ; états intermédiaires 15493/15493 ; cibles jeton 4000/4000 ; cibles conceptuelles 4000/4000
+OK   TEST_STRUCT : aucun bigramme retenu (0/2251) ni paire (contexte, sonde) retenue (0/772) ; longueur max 145 ; unités composées max 9
+OK   TEST_STRUCT : compositions plus longues que l'entraînement (max 9 > 5)
+OK   NEW_REALIZ : solveur exact 1.000 ; types {ASSOC=993, ASSOC_COMP=831, COMP=1365, CTX=811}
+OK   NEW_REALIZ : segmentation/identités/type relus = générateur (4000/4000) ; états intermédiaires 5480/5480 ; cibles jeton 4000/4000 ; cibles conceptuelles 4000/4000
+OK   NEW_REALIZ : aucun bigramme retenu (0/2196) ni paire (contexte, sonde) retenue (0/811) ; longueur max 54 ; unités composées max 5
+OK   NEW_WORLD : solveur exact 1.000 ; types {ASSOC=1025, ASSOC_COMP=815, COMP=1386, CTX=774}
+OK   NEW_WORLD : segmentation/identités/type relus = générateur (4000/4000) ; états intermédiaires 5581/5581 ; cibles jeton 4000/4000 ; cibles conceptuelles 4000/4000
+OK   NEW_WORLD : aucun bigramme retenu (0/2201) ni paire (contexte, sonde) retenue (0/774) ; longueur max 57 ; unités composées max 5
+OK   TEST_STRUCT COMP : toutes les compositions ≥ 7 unités (min 7), jamais vues (TRAIN ≤ 5)
+OK   paires contrefactuelles d'ORDRE : réponses différentes et vérifiées par le solveur (1500/1500)
+OK   paires contrefactuelles de CONTEXTE (même sonde, mêmes candidats, contexte changé → autre réponse) (1500/1500)
+OK   fuite : épisodes identiques à TRAIN — TEST_COMBOS 0/2000, TEST_STRUCT 0/2000 (VAL, même distribution : 351/2000, rapporté)
+TOTAL ok=31 echecs=0
+

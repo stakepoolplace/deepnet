@@ -1,0 +1,8 @@
+OPERATEUR upd=8000 exact=false formes_aleatoires=true secs=214
+ACC_L L1=1.000 L2=1.000 L3=1.000 L4=1.000 L6=1.000 L8=0.963 L12=0.807   (entraînement L ≤ 6)
+INJECTION_UNITE=1.000
+COND T macros_validees_niv1=5/6 niv2=3/3 | reutilisation(2 unites)=0.923 (4 unites)=0.760 niveau2=0.923 | ACQUISITION compositions=584 requetes=120 pas_gradient=0 reels_stockes=22 consultations=120 | USAGE compositions/item=9.167 consultations/item=1.995 | STOCKAGE reels=31
+COND R macros_validees_niv1=6/6 niv2=n/a | reutilisation(2 unites)=0.610 (4 unites)=0.377 niveau2=0.420 | ACQUISITION compositions=0 requetes=120 pas_gradient=0 reels_stockes=240 consultations=0 | USAGE compositions/item=0.000 consultations/item=1.668 | STOCKAGE reels=360
+COND M macros_validees_niv1=5/6 niv2=3/3 | reutilisation(2 unites)=0.923 (4 unites)=0.760 niveau2=0.923 | ACQUISITION compositions=264 requetes=120 pas_gradient=0 reels_stockes=384 consultations=120 | USAGE compositions/item=4.010 consultations/item=1.995 | STOCKAGE reels=576
+COND P macros_validees_niv1=6/6 niv2=2/3 | reutilisation(2 unites)=0.730 (4 unites)=0.390 niveau2=0.473 | ACQUISITION compositions=37448 requetes=120 pas_gradient=900 reels_stockes=384 consultations=120 | USAGE compositions/item=4.010 consultations/item=1.995 | STOCKAGE reels=576
+TOTAL_SECS 233

@@ -1,0 +1,18 @@
+PROJNET modele=EMB monde=1 graine=2 maj=3000 params=2048 lot=32 lr=1e-3
+EVAL maj=500 perte=1.343 VAL=0.577 TEST_PAIR=0.123 TEST_CTX=0.027 TEST_N6=0.477 cf_VAL=0.000 secs=1
+EVAL maj=1000 perte=0.999 VAL=0.570 TEST_PAIR=0.090 TEST_CTX=0.003 TEST_N6=0.480 cf_VAL=0.000 secs=2
+EVAL maj=1500 perte=0.962 VAL=0.607 TEST_PAIR=0.070 TEST_CTX=0.023 TEST_N6=0.463 cf_VAL=0.000 secs=2
+EVAL maj=2000 perte=0.944 VAL=0.600 TEST_PAIR=0.067 TEST_CTX=0.013 TEST_N6=0.477 cf_VAL=0.000 secs=3
+EVAL maj=2500 perte=0.942 VAL=0.590 TEST_PAIR=0.073 TEST_CTX=0.027 TEST_N6=0.480 cf_VAL=0.000 secs=3
+EVAL maj=3000 perte=0.933 VAL=0.567 TEST_PAIR=0.093 TEST_CTX=0.020 TEST_N6=0.460 cf_VAL=0.000 secs=4
+ACC_PAR_CONTEXTE VAL{0}=0.590 VAL{1}=0.310 VAL{2}=0.373 VAL{0,1}=0.773 VAL{0,2}=0.747 TEST_PAIR{0}=0.200 TEST_PAIR{1}=0.007 TEST_PAIR{2}=0.003 TEST_CTX{1,2}=0.030
+CONTREFACTUEL coherence_VAL=0.000 coherence_TEST_PAIR=0.000 transplant_suit_VAL=0.453 (hasard ~0,25)
+SELECTIVITE (ligne = contexte des vues ; colonnes = propriété mesurée P0 P1 P2)
+  vues{0}: P0=0.194 P1=0.133 P2=0.146 conj{0}=0.194
+  vues{1}: P0=0.194 P1=0.133 P2=0.146 conj{1}=0.133
+  vues{2}: P0=0.194 P1=0.133 P2=0.146 conj{2}=0.146
+  vues{0,1}: P0=0.194 P1=0.133 P2=0.146 conj{0,1}=0.223
+  vues{0,2}: P0=0.194 P1=0.133 P2=0.146 conj{0,2}=0.239
+  vues{1,2}: P0=0.194 P1=0.133 P2=0.146 conj{1,2}=0.063
+SYNTHESE dSel_contexte=0.000 identite_inter_contextes=1.000 (hasard 0,037) vues_distinctes=1.000
+TOTAL_SECS 4

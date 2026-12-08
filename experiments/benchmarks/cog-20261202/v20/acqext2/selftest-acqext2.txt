@@ -1,0 +1,21 @@
+OK   monde 11 : aucune expérience d'acquisition n'a de sous-mot à produit dans H
+OK   monde 11 : c ∉ H, H ⊂ nouvelles, 1 ≤ |H| ≤ 4 (4)
+OK   monde 11 : c identifiable dès l'étape 1 (1 candidat cohérent)
+OK   monde 11 : mots d'évaluation inédits (produit ∈ H) générables
+OK   monde 22 : aucune expérience d'acquisition n'a de sous-mot à produit dans H
+OK   monde 22 : c ∉ H, H ⊂ nouvelles, 1 ≤ |H| ≤ 4 (3)
+OK   monde 22 : c identifiable dès l'étape 1 (1 candidat cohérent)
+OK   monde 22 : mots d'évaluation inédits (produit ∈ H) générables
+OK   monde 33 : aucune expérience d'acquisition n'a de sous-mot à produit dans H
+OK   monde 33 : c ∉ H, H ⊂ nouvelles, 1 ≤ |H| ≤ 4 (3)
+OK   monde 33 : c identifiable dès l'étape 1 (1 candidat cohérent)
+OK   monde 33 : mots d'évaluation inédits (produit ∈ H) générables
+OK   curriculum et aléatoire : même ensemble d'expériences (183 / 183 / 183)
+OK   expositions moyennes par expérience égales (262.2950819672131 vs 262.2950819672131)
+OK   curriculum : début = étape 1
+OK   I_E : opérateur et lecture inchangés, a/b inchangés, c modifié
+OK   comptes : 16 nouvelles + 16 rejouées par mise à jour
+OK   paramètres mis à jour I_E = D
+OK   I_EC1 : couche 2 et lecture inchangées, couche 1 modifiée
+OK   sans rejeu : 0 ancienne rejouée
+TOTAL ok=20 echecs=0

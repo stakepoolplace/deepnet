@@ -1,0 +1,9 @@
+masque causal : logits des positions < 8 inchangés si les jetons ≥ 8 changent OK écart max 0.0 ; position 13 modifiée : true
+gradients analytiques = différences finies (24 composantes)              OK erreur relative max 3.724416687261136E-8
+lossFrom = moyenne de l'entropie croisée sur les positions [from, T−2] (aucune perte sur le prompt) OK écart 0.0
+information du prompt exploitée : gradient ≠ 0 sur le jeton du prompt et perte dépendante du prompt OK |g|=0.6562415126963256 ; Δperte=0.08529976915366033
+la perte décroît sur un problème contrôlé (cycle déterministe)           OK 3.090 → 0.001
+reproductibilité : même graine ⇒ mêmes paramètres et même perte          OK 
+sauvegarde puis rechargement : mêmes logits (écart 0)                    OK 
+inférence gelée : paramètres inchangés après 50 passes avant             OK 
+TESTS : 8 OK, 0 échec

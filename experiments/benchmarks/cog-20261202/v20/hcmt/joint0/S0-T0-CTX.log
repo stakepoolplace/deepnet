@@ -1,0 +1,21 @@
+HCMTRUN cond=T0 unites=PROVIDED monde=0 graine=1 maj=6000 types=CTX params=187790 pos=REL local=false niveaux=0
+COUT parametres_alloues=187790 parametres_actifs=187208 tenseurs_actifs=100/103 noeuds_par_episode=366 ms_avant_arriere=13.267 inactifs=ctx.E,cons0.W,cons0.b,
+EVAL maj=500 exemples=8000 VAL/CTX=0.833 | intra_mot=0.696 pred_concept=NaN ref_bigramme=NaN E_sd=NaN E_cos=NaN cible_sd=NaN cible_cos=NaN | pertes tok=1.579 ans=1.345 secs=89
+EVAL maj=1000 exemples=16000 VAL/CTX=0.980 | intra_mot=0.761 pred_concept=NaN ref_bigramme=NaN E_sd=NaN E_cos=NaN cible_sd=NaN cible_cos=NaN | pertes tok=0.908 ans=0.168 secs=170
+EVAL maj=1500 exemples=24000 VAL/CTX=1.000 | intra_mot=0.761 pred_concept=NaN ref_bigramme=NaN E_sd=NaN E_cos=NaN cible_sd=NaN cible_cos=NaN | pertes tok=0.802 ans=0.048 secs=259
+EVAL maj=2000 exemples=32000 VAL/CTX=0.993 | intra_mot=0.758 pred_concept=NaN ref_bigramme=NaN E_sd=NaN E_cos=NaN cible_sd=NaN cible_cos=NaN | pertes tok=0.764 ans=0.016 secs=347
+EVAL maj=2500 exemples=40000 VAL/CTX=1.000 | intra_mot=0.779 pred_concept=NaN ref_bigramme=NaN E_sd=NaN E_cos=NaN cible_sd=NaN cible_cos=NaN | pertes tok=0.752 ans=0.013 secs=430
+EVAL maj=3000 exemples=48000 VAL/CTX=0.993 | intra_mot=0.776 pred_concept=NaN ref_bigramme=NaN E_sd=NaN E_cos=NaN cible_sd=NaN cible_cos=NaN | pertes tok=0.743 ans=0.012 secs=514
+EVAL maj=3500 exemples=56000 VAL/CTX=0.993 | intra_mot=0.754 pred_concept=NaN ref_bigramme=NaN E_sd=NaN E_cos=NaN cible_sd=NaN cible_cos=NaN | pertes tok=0.738 ans=0.007 secs=595
+EVAL maj=4000 exemples=64000 VAL/CTX=1.000 | intra_mot=0.739 pred_concept=NaN ref_bigramme=NaN E_sd=NaN E_cos=NaN cible_sd=NaN cible_cos=NaN | pertes tok=0.736 ans=0.017 secs=676
+EVAL maj=4500 exemples=72000 VAL/CTX=1.000 | intra_mot=0.783 pred_concept=NaN ref_bigramme=NaN E_sd=NaN E_cos=NaN cible_sd=NaN cible_cos=NaN | pertes tok=0.735 ans=0.009 secs=757
+EVAL maj=5000 exemples=80000 VAL/CTX=1.000 | intra_mot=0.766 pred_concept=NaN ref_bigramme=NaN E_sd=NaN E_cos=NaN cible_sd=NaN cible_cos=NaN | pertes tok=0.729 ans=0.001 secs=838
+EVAL maj=5500 exemples=88000 VAL/CTX=1.000 | intra_mot=0.767 pred_concept=NaN ref_bigramme=NaN E_sd=NaN E_cos=NaN cible_sd=NaN cible_cos=NaN | pertes tok=0.733 ans=0.035 secs=920
+EVAL maj=6000 exemples=96000 VAL/CTX=1.000 | intra_mot=0.754 pred_concept=NaN ref_bigramme=NaN E_sd=NaN E_cos=NaN cible_sd=NaN cible_cos=NaN | pertes tok=0.726 ans=0.002 secs=1002
+FINAL_PAR_TYPE TRAIN/COMP=0.090 TRAIN/ASSOC=0.195 TRAIN/CTX=1.000 TRAIN/ASSOC_COMP=0.100 VAL/COMP=0.080 VAL/ASSOC=0.155 VAL/CTX=1.000 VAL/ASSOC_COMP=0.105 TEST_COMBOS/COMP=0.095 TEST_COMBOS/CTX=0.100 TEST_COMBOS/ASSOC_COMP=0.090 TEST_STRUCT/COMP=0.090 TEST_STRUCT/ASSOC=0.145 TEST_STRUCT/CTX=0.970 TEST_STRUCT/ASSOC_COMP=0.055 NEW_REALIZ/COMP=0.140 NEW_REALIZ/ASSOC=0.115 NEW_REALIZ/CTX=0.155 NEW_REALIZ/ASSOC_COMP=0.135 NEW_WORLD/COMP=0.130 NEW_WORLD/ASSOC=0.110 NEW_WORLD/CTX=0.080 NEW_WORLD/ASSOC_COMP=0.120
+SONDES identite_forme=NaN identite_fonctionnelle_synonyme_retenu=NaN
+INTERVENTIONS baisse_VAL sans_TREE=-0.003
+SUBSTITUTION(COMP) reponse_inchangee_synonyme=0.725 reponse_inchangee_autre_fonction=0.485 cos_E_synonymes=NaN cos_E_autres=NaN
+CTX_COHERENCE_CONTREFACTUELLE=0.993
+SAUVEGARDE /home/eric/git/deepnet/experiments/benchmarks/cog-20261202/v20/hcmt/joint0/S0-T0-CTX.bin
+TOTAL_SECS 1033

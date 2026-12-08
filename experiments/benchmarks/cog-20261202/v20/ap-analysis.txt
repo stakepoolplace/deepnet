@@ -1,0 +1,97 @@
+modèles : {'B': 5, 'C': 5, 'C2': 5, 'D': 5, 'DAD': 5}
+
+== modèle B
+  A   : absent 0.173 [0.100 ; 0.253]
+  C    : absent 0.124 [0.076 ; 0.180]
+  C  * : absent 0.124 [0.080 ; 0.173]
+  Cp  : absent 0.133 [0.073 ; 0.203]
+  E   : absent 0.123 [0.063 ; 0.203]
+  C  décisions différentes sur les paires contrefactuelles nan [nan ; nan] ; contexte du partenaire : succès dans le monde du partenaire nan [nan ; nan] / dans son propre monde nan [nan ; nan]
+  C* décisions différentes sur les paires contrefactuelles nan [nan ; nan] ; contexte du partenaire : succès dans le monde du partenaire nan [nan ; nan] / dans son propre monde nan [nan ; nan]
+  Cp invariance : même première action sous actions de contexte différentes nan [nan ; nan]
+
+== modèle C
+  A   : full 0.940 [0.883 ; 0.983] | absent 0.120 [0.060 ; 0.193]
+  C    : full 0.284 [0.200 ; 0.376] | absent 0.082 [0.042 ; 0.127] | noEvents 0.173 [0.109 ; 0.242] | noEnd 0.293 [0.207 ; 0.393] | actionsOnly 0.196 [0.127 ; 0.269] | swapEnd 0.280 [0.193 ; 0.373] | partner 0.236 [0.167 ; 0.313] | irrelevant 0.087 [0.044 ; 0.136]
+  C  * : full 0.313 [0.242 ; 0.387] | absent 0.098 [0.053 ; 0.151] | noEvents 0.213 [0.147 ; 0.291] | noEnd 0.307 [0.236 ; 0.384] | actionsOnly 0.202 [0.138 ; 0.273] | swapEnd 0.316 [0.244 ; 0.389] | partner 0.200 [0.111 ; 0.298] | irrelevant 0.116 [0.069 ; 0.167]
+  Cp  : full 0.283 [0.193 ; 0.380] | absent 0.113 [0.047 ; 0.200] | noEvents 0.213 [0.130 ; 0.300] | noEnd 0.287 [0.197 ; 0.383] | actionsOnly 0.207 [0.123 ; 0.297] | swapEnd 0.287 [0.197 ; 0.383] | partner 0.283 [0.193 ; 0.377] | irrelevant 0.083 [0.033 ; 0.147]
+  E   : full 0.033 [0.007 ; 0.067] | absent 0.097 [0.027 ; 0.193] | noEvents 0.093 [0.040 ; 0.150] | noEnd 0.033 [0.007 ; 0.067] | actionsOnly 0.093 [0.043 ; 0.150] | swapEnd 0.037 [0.010 ; 0.070] | partner 0.030 [0.000 ; 0.077] | irrelevant 0.103 [0.047 ; 0.173]
+  C  décisions différentes sur les paires contrefactuelles 0.547 [0.418 ; 0.671] ; contexte du partenaire : succès dans le monde du partenaire 0.284 [0.202 ; 0.373] / dans son propre monde 0.236 [0.164 ; 0.311]
+  C* décisions différentes sur les paires contrefactuelles 0.667 [0.533 ; 0.787] ; contexte du partenaire : succès dans le monde du partenaire 0.313 [0.240 ; 0.389] / dans son propre monde 0.200 [0.113 ; 0.298]
+  Cp invariance : même première action sous actions de contexte différentes 0.387 [0.253 ; 0.527]
+
+== modèle C2
+  A   : full 0.903 [0.800 ; 0.987] | absent 0.127 [0.063 ; 0.203]
+  C    : full 0.782 [0.684 ; 0.871] | absent 0.091 [0.049 ; 0.140] | noEvents 0.244 [0.167 ; 0.331] | noEnd 0.631 [0.524 ; 0.742] | actionsOnly 0.187 [0.129 ; 0.251] | swapEnd 0.487 [0.271 ; 0.680] | partner 0.027 [0.002 ; 0.062] | irrelevant 0.120 [0.067 ; 0.182]
+  C  * : full 0.493 [0.384 ; 0.602] | absent 0.073 [0.031 ; 0.129] | noEvents 0.167 [0.102 ; 0.238] | noEnd 0.382 [0.280 ; 0.491] | actionsOnly 0.138 [0.073 ; 0.216] | swapEnd 0.331 [0.222 ; 0.453] | partner 0.098 [0.051 ; 0.153] | irrelevant 0.100 [0.051 ; 0.158]
+  Cp  : full 0.680 [0.570 ; 0.783] | absent 0.120 [0.060 ; 0.190] | noEvents 0.187 [0.113 ; 0.270] | noEnd 0.520 [0.393 ; 0.650] | actionsOnly 0.127 [0.067 ; 0.200] | swapEnd 0.473 [0.293 ; 0.677] | partner 0.680 [0.567 ; 0.783] | irrelevant 0.123 [0.067 ; 0.190]
+  E   : full 0.020 [0.000 ; 0.050] | absent 0.063 [0.023 ; 0.113] | noEvents 0.053 [0.017 ; 0.100] | noEnd 0.020 [0.000 ; 0.050] | actionsOnly 0.053 [0.017 ; 0.100] | swapEnd 0.007 [0.000 ; 0.027] | partner 0.013 [0.000 ; 0.040] | irrelevant 0.097 [0.047 ; 0.160]
+  C  décisions différentes sur les paires contrefactuelles 0.978 [0.933 ; 1.000] ; contexte du partenaire : succès dans le monde du partenaire 0.782 [0.684 ; 0.873] / dans son propre monde 0.027 [0.002 ; 0.064]
+  C* décisions différentes sur les paires contrefactuelles 0.822 [0.751 ; 0.893] ; contexte du partenaire : succès dans le monde du partenaire 0.493 [0.382 ; 0.607] / dans son propre monde 0.098 [0.051 ; 0.153]
+  Cp invariance : même première action sous actions de contexte différentes 0.553 [0.407 ; 0.700]
+
+== modèle D
+  A   : full 0.337 [0.220 ; 0.457] | absent 0.133 [0.067 ; 0.213]
+  C    : full 0.236 [0.160 ; 0.318] | absent 0.091 [0.044 ; 0.144] | noEvents 0.158 [0.096 ; 0.231] | noEnd 0.236 [0.158 ; 0.318] | actionsOnly 0.156 [0.093 ; 0.229] | swapEnd 0.229 [0.151 ; 0.311] | partner 0.100 [0.053 ; 0.151] | irrelevant 0.080 [0.036 ; 0.133]
+  C  * : full 0.182 [0.109 ; 0.264] | absent 0.071 [0.027 ; 0.131] | noEvents 0.129 [0.073 ; 0.193] | noEnd 0.182 [0.109 ; 0.264] | actionsOnly 0.131 [0.076 ; 0.198] | swapEnd 0.171 [0.102 ; 0.251] | partner 0.089 [0.038 ; 0.151] | irrelevant 0.051 [0.018 ; 0.093]
+  Cp  : full 0.217 [0.130 ; 0.310] | absent 0.080 [0.030 ; 0.147] | noEvents 0.153 [0.090 ; 0.227] | noEnd 0.207 [0.123 ; 0.297] | actionsOnly 0.157 [0.093 ; 0.227] | swapEnd 0.210 [0.123 ; 0.303] | partner 0.217 [0.130 ; 0.310] | irrelevant 0.070 [0.023 ; 0.130]
+  E   : full 0.010 [0.000 ; 0.040] | absent 0.057 [0.020 ; 0.097] | noEvents 0.037 [0.007 ; 0.080] | noEnd 0.010 [0.000 ; 0.040] | actionsOnly 0.037 [0.007 ; 0.083] | swapEnd 0.013 [0.000 ; 0.040] | partner 0.007 [0.000 ; 0.027] | irrelevant 0.033 [0.000 ; 0.077]
+  C  décisions différentes sur les paires contrefactuelles 0.560 [0.453 ; 0.667] ; contexte du partenaire : succès dans le monde du partenaire 0.236 [0.160 ; 0.318] / dans son propre monde 0.100 [0.053 ; 0.153]
+  C* décisions différentes sur les paires contrefactuelles 0.511 [0.404 ; 0.613] ; contexte du partenaire : succès dans le monde du partenaire 0.182 [0.107 ; 0.267] / dans son propre monde 0.089 [0.038 ; 0.151]
+  Cp invariance : même première action sous actions de contexte différentes 0.420 [0.273 ; 0.573]
+
+== modèle DAD
+  A   : full 0.357 [0.237 ; 0.483] | absent 0.387 [0.267 ; 0.510]
+  C    : full 0.287 [0.207 ; 0.371] | absent 0.384 [0.287 ; 0.489] | noEvents 0.249 [0.176 ; 0.324] | noEnd 0.287 [0.204 ; 0.376] | actionsOnly 0.256 [0.182 ; 0.333] | swapEnd 0.291 [0.204 ; 0.387] | partner 0.207 [0.136 ; 0.287] | irrelevant 0.131 [0.078 ; 0.191]
+  C  * : full 0.400 [0.316 ; 0.487] | absent 0.187 [0.111 ; 0.269] | noEvents 0.104 [0.051 ; 0.167] | noEnd 0.396 [0.309 ; 0.482] | actionsOnly 0.087 [0.038 ; 0.144] | swapEnd 0.393 [0.313 ; 0.473] | partner 0.313 [0.224 ; 0.404] | irrelevant 0.149 [0.093 ; 0.213]
+  Cp  : full 0.327 [0.217 ; 0.443] | absent 0.280 [0.173 ; 0.393] | noEvents 0.173 [0.097 ; 0.257] | noEnd 0.320 [0.223 ; 0.427] | actionsOnly 0.190 [0.107 ; 0.280] | swapEnd 0.330 [0.233 ; 0.430] | partner 0.327 [0.217 ; 0.447] | irrelevant 0.150 [0.077 ; 0.230]
+  E   : full 0.107 [0.060 ; 0.160] | absent 0.257 [0.150 ; 0.370] | noEvents 0.083 [0.037 ; 0.143] | noEnd 0.107 [0.060 ; 0.160] | actionsOnly 0.083 [0.037 ; 0.140] | swapEnd 0.097 [0.047 ; 0.153] | partner 0.103 [0.053 ; 0.163] | irrelevant 0.107 [0.053 ; 0.170]
+  C  décisions différentes sur les paires contrefactuelles 0.631 [0.498 ; 0.756] ; contexte du partenaire : succès dans le monde du partenaire 0.287 [0.207 ; 0.373] / dans son propre monde 0.207 [0.136 ; 0.287]
+  C* décisions différentes sur les paires contrefactuelles 0.733 [0.636 ; 0.827] ; contexte du partenaire : succès dans le monde du partenaire 0.400 [0.316 ; 0.487] / dans son propre monde 0.313 [0.224 ; 0.404]
+  Cp invariance : même première action sous actions de contexte différentes 0.353 [0.253 ; 0.467]
+
+== Références (même jeu d'instances) : copie sans lecture des conséquences (max dernière/première) : {'A': 1.0, 'C': 0.5, 'C*': 0.5, 'Cp': 0.5, 'Cp*': 0.5, 'E': 0.0, 'E*': 0.0} | copie qui lit le marqueur de succès (autonome) = 1,0 en C ; EXPERT (oracle) = 1,0
+
+== Critères ICL-01a′ pour C
+   -> C (a) C : succès contexte complet ≥ copie sans conséquences + 0,25 (borne basse > cette copie)       NON 0.284 [0.200 ; 0.371]
+   -> C (b) C : complet − actions seules ≥ +0,30 (borne basse > 0)                                         NON 0.089 [0.013 ; 0.169]
+   -> C (c) contexte du partenaire : succès dans le monde du partenaire ≥ 0,60 et dans son propre monde ≤ 0,40 NON 0.284 [0.202 ; 0.373] / 0.236 [0.167 ; 0.313]
+   -> C (d) décisions différentes sur les paires contrefactuelles ≥ 0,70                                   NON 0.547 [0.413 ; 0.671]
+   -> C (e) invariance (mêmes conséquences, actions différentes) : même première action ≥ 0,70             NON 0.387 [0.253 ; 0.527]
+   -> C (g) mécanisme tenu à part (C*) : succès ≥ copie sans conséquences + 0,15 (borne basse > cette copie) NON 0.313 [0.244 ; 0.389]
+   C E (ambigu ; plafond exhaustif ≈ 0,27–0,4 selon l'échantillon ; réponse correcte ≠ preuve de compréhension) : 0.033 [0.007 ; 0.067]
+   C A (copie suffisante) : 0.940 [0.883 ; 0.983]
+   C : COMPRÉHENSION FONCTIONNELLE ÉLÉMENTAIRE étayée ((a),(b),(c),(d),(e),(g) tous satisfaits) : False
+
+== Critères ICL-01a′ pour C2
+   -> C2 (a) C : succès contexte complet ≥ copie sans conséquences + 0,25 (borne basse > cette copie)      OK 0.782 [0.687 ; 0.871]
+   -> C2 (b) C : complet − actions seules ≥ +0,30 (borne basse > 0)                                        OK 0.595 [0.498 ; 0.691]
+   -> C2 (c) contexte du partenaire : succès dans le monde du partenaire ≥ 0,60 et dans son propre monde ≤ 0,40 OK 0.782 [0.682 ; 0.871] / 0.027 [0.002 ; 0.062]
+   -> C2 (d) décisions différentes sur les paires contrefactuelles ≥ 0,70                                  OK 0.978 [0.933 ; 1.000]
+   -> C2 (e) invariance (mêmes conséquences, actions différentes) : même première action ≥ 0,70            NON 0.553 [0.407 ; 0.700]
+   -> C2 (g) mécanisme tenu à part (C*) : succès ≥ copie sans conséquences + 0,15 (borne basse > cette copie) NON 0.493 [0.382 ; 0.607]
+   C2 E (ambigu ; plafond exhaustif ≈ 0,27–0,4 selon l'échantillon ; réponse correcte ≠ preuve de compréhension) : 0.020 [0.000 ; 0.050]
+   C2 A (copie suffisante) : 0.903 [0.800 ; 0.987]
+   C2 : COMPRÉHENSION FONCTIONNELLE ÉLÉMENTAIRE étayée ((a),(b),(c),(d),(e),(g) tous satisfaits) : False
+
+== Critères ICL-01a′ pour D
+   -> D (a) C : succès contexte complet ≥ copie sans conséquences + 0,25 (borne basse > cette copie)       NON 0.236 [0.158 ; 0.320]
+   -> D (b) C : complet − actions seules ≥ +0,30 (borne basse > 0)                                         NON 0.080 [0.018 ; 0.147]
+   -> D (c) contexte du partenaire : succès dans le monde du partenaire ≥ 0,60 et dans son propre monde ≤ 0,40 NON 0.236 [0.158 ; 0.320] / 0.100 [0.053 ; 0.153]
+   -> D (d) décisions différentes sur les paires contrefactuelles ≥ 0,70                                   NON 0.560 [0.453 ; 0.671]
+   -> D (e) invariance (mêmes conséquences, actions différentes) : même première action ≥ 0,70             NON 0.420 [0.273 ; 0.573]
+   -> D (g) mécanisme tenu à part (C*) : succès ≥ copie sans conséquences + 0,15 (borne basse > cette copie) NON 0.182 [0.109 ; 0.264]
+   D E (ambigu ; plafond exhaustif ≈ 0,27–0,4 selon l'échantillon ; réponse correcte ≠ preuve de compréhension) : 0.010 [0.000 ; 0.040]
+   D A (copie suffisante) : 0.337 [0.217 ; 0.453]
+   D : COMPRÉHENSION FONCTIONNELLE ÉLÉMENTAIRE étayée ((a),(b),(c),(d),(e),(g) tous satisfaits) : False
+
+== Critères ICL-01a′ pour DAD
+   -> DAD (a) C : succès contexte complet ≥ copie sans conséquences + 0,25 (borne basse > cette copie)     NON 0.287 [0.204 ; 0.371]
+   -> DAD (b) C : complet − actions seules ≥ +0,30 (borne basse > 0)                                       NON 0.031 [-0.047 ; 0.109]
+   -> DAD (c) contexte du partenaire : succès dans le monde du partenaire ≥ 0,60 et dans son propre monde ≤ 0,40 NON 0.287 [0.204 ; 0.373] / 0.207 [0.136 ; 0.284]
+   -> DAD (d) décisions différentes sur les paires contrefactuelles ≥ 0,70                                 NON 0.631 [0.502 ; 0.756]
+   -> DAD (e) invariance (mêmes conséquences, actions différentes) : même première action ≥ 0,70           NON 0.353 [0.253 ; 0.467]
+   -> DAD (g) mécanisme tenu à part (C*) : succès ≥ copie sans conséquences + 0,15 (borne basse > cette copie) NON 0.400 [0.311 ; 0.487]
+   DAD E (ambigu ; plafond exhaustif ≈ 0,27–0,4 selon l'échantillon ; réponse correcte ≠ preuve de compréhension) : 0.107 [0.060 ; 0.160]
+   DAD A (copie suffisante) : 0.357 [0.237 ; 0.483]
+   DAD : COMPRÉHENSION FONCTIONNELLE ÉLÉMENTAIRE étayée ((a),(b),(c),(d),(e),(g) tous satisfaits) : False

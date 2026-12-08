@@ -1,0 +1,10 @@
+MLCGEN pos=OFF regime=BASE graine=102 upd=1500 params=210488
+MAITRISE_np3-5 (maj.)=-1 secs=1040
+NP (longueur 1+4np+3) np1=1.000 np2=0.943 np3=0.867 np4=0.780 np5=0.817 np6=0.747 np7=0.727 np8=0.640
+DISTRACTEURS (np4, SEP apres chaque paire) d0=0.817 d1=0.820 d2=0.820 d3=0.757
+DISTANCE_REQUETE (np4, SEP avant QRY) f0=0.790 f4=0.837 f8=0.813 f16=0.733
+DECALAGE_POSITION (np4, longueur 20 inchangee) o0=0.810 o4=0.863 o8=0.820 o16=0.767 o32=0.827
+LONGUEUR_SEULE (np3 + remplissage, positions finales 24-40) L16=0.867 L24=0.783 L28=0.837 L32=0.727 L40=0.740
+NP_A_POSITIONS_VUES (np6-8 decalees vers le debut impossible ; np6-8 avec decalage 0) np6_L28=0.733 np7_L32=0.707 np8_L36=0.680
+STABILITE (np3-5 apres bruit relatif) sigma0.01=0.803 sigma0.03=0.793
+TOTAL_SECS 1125

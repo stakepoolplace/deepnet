@@ -1,0 +1,34 @@
+paires 80
+cout censure par niveau : {'A': 127.1, 'X00': 282.4, 'X01': 120.5, 'X10': 11.1, 'X11': 11.1, 'Xw1': 375.0}
+taux de resolution (niveaux resolus / niveaux) : {'A': 0.995, 'X00': 0.632, 'X01': 0.889, 'X10': 1.0, 'X11': 1.0, 'Xw1': 0.0} | parties non terminees : {'A': 2, 'X00': 49, 'X01': 14, 'X10': 0, 'X11': 0, 'Xw1': 80}
+actions par niveau resolu (v13) : {'A': 127.6, 'X00': 234.5, 'X01': 74.2, 'X10': 11.1, 'X11': 11.1, 'Xw1': None}
+H-P : CONFIRMEE (effet principal de P 190.4 [169.9 ; 211.9], relatif 0.94 ; seuil 0,25)
+H-C : CONFIRMEE (effet principal de C 80.9 [64.4 ; 97.7], relatif 0.55 ; seuil 0,25)
+H-I : CONFIRMEE (interaction I = 161.9 [128.8 ; 195.5] ; I>0 : P compte plus sous contexte pauvre)
+H-principal : P (|mP|-|mC| = 109.4 [86.0 ; 135.8])
+H-X00 : CONFIRMEE (c00 282.4 contre 1,5 x A = 190.6 ; difference 91.8 [61.8 ; 123.9])
+H-X11 : CONFIRMEE (c11 11.1 ; 0,2 x A = 25.4)
+H-S : CONFIRMEE
+
+IC95 des differences a A (cout) : {'X00': (155.3, 128.2, 184.2), 'X01': (-6.5, -32.0, 20.3), 'X10': (-116.0, -133.2, -99.7), 'X11': (-116.0, -133.2, -99.7), 'Xw1': (247.9, 225.4, 269.2)}
+
+plans (somme ; par partie) :
+  X00: plans 35896 suivis 14703 executes 12051 ouverts 1690 (reussite 0.140) penalises 9161 interrompus 2652 repetes 11913 apres echec 10379 | vies perdues 8078 (avec plan penalise 3741) clics dans vies perdues 102339 / actions 122616 | confMonte 9693 confBaisse 315 schemaAbandonne 9
+  X01: plans 14185 suivis 6183 executes 4871 ouverts 2193 (reussite 0.450) penalises 2226 interrompus 1312 repetes 4079 apres echec 2511 | vies perdues 3348 (avec plan penalise 704) clics dans vies perdues 41637 / actions 53626 | confMonte 3078 confBaisse 715 schemaAbandonne 1
+  X10: plans 1545 suivis 1545 executes 1545 ouverts 1545 (reussite 1.000) penalises 0 interrompus 0 repetes 75 apres echec 0 | vies perdues 25 (avec plan penalise 0) clics dans vies perdues 425 / actions 4959 | confMonte 0 confBaisse 0 schemaAbandonne 0
+  X11: plans 1545 suivis 1545 executes 1545 ouverts 1545 (reussite 1.000) penalises 0 interrompus 0 repetes 75 apres echec 0 | vies perdues 25 (avec plan penalise 0) clics dans vies perdues 425 / actions 4959 | confMonte 0 confBaisse 0 schemaAbandonne 0
+  Xw1: plans 73920 suivis 73840 executes 61600 ouverts 0 (reussite 0.000) penalises 61600 interrompus 12240 repetes 61200 apres echec 61200 | vies perdues 12240 (avec plan penalise 12240) clics dans vies perdues 134640 / actions 160000 | confMonte 0 confBaisse 0 schemaAbandonne 0
+
+suiveur d'etat (exactitude en partie) : {'X00': 0.9994, 'X01': 1.0, 'X10': 1.0, 'X11': 1.0, 'Xw1': 1.0}
+calcul (cpu s / partie) : {'A': 0, 'X00': 5.9, 'X01': 3.4, 'X10': 1.3, 'X11': 1.3, 'Xw1': 5.0}
+
+cout censure par tache :
+  01 {'A': 66.5, 'X00': 217.8, 'X01': 50.4, 'X10': 9.3, 'X11': 9.3, 'Xw1': 400.0}
+  02 {'A': 178.0, 'X00': 346.9, 'X01': 246.2, 'X10': 11.9, 'X11': 11.9, 'Xw1': 400.0}
+  04 {'A': 80.3, 'X00': 262.5, 'X01': 88.4, 'X10': 8.7, 'X11': 8.7, 'Xw1': 400.0}
+  06 {'A': 110.6, 'X00': 250.3, 'X01': 67.9, 'X10': 12.0, 'X11': 12.0, 'Xw1': 400.0}
+  08 {'A': 143.2, 'X00': 361.6, 'X01': 159.1, 'X10': 14.4, 'X11': 14.4, 'Xw1': 400.0}
+  12 {'A': 109.6, 'X00': 193.0, 'X01': 108.4, 'X10': 10.4, 'X11': 10.4, 'Xw1': 200.0}
+  14 {'A': 164.1, 'X00': 313.6, 'X01': 121.9, 'X10': 11.1, 'X11': 11.1, 'Xw1': 400.0}
+
+cout censure par graine : {1: {'A': 131.2, 'X00': 297.6, 'X01': 121.4, 'X10': 11.2, 'X11': 11.2, 'Xw1': 375.0}, 2: {'A': 137.0, 'X00': 275.9, 'X01': 121.9, 'X10': 11.1, 'X11': 11.1, 'Xw1': 375.0}, 3: {'A': 120.8, 'X00': 293.4, 'X01': 147.2, 'X10': 10.9, 'X11': 10.9, 'Xw1': 375.0}, 4: {'A': 130.9, 'X00': 299.4, 'X01': 83.9, 'X10': 11.2, 'X11': 11.2, 'Xw1': 375.0}, 5: {'A': 115.3, 'X00': 245.9, 'X01': 128.1, 'X10': 11.0, 'X11': 11.0, 'Xw1': 375.0}}

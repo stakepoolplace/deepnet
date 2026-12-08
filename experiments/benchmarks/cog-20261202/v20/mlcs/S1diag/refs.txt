@@ -1,0 +1,8 @@
+MLCS1DIAG mode=refs arch=TF pos=learned bind=false qry=false layers=4 np=2-5 upd=0 seed=1
+REF np=1 couleur_presente_hasard=1.000 derniere=1.000 premiere=1.000 solveur_exact=1.000
+REF np=2 couleur_presente_hasard=0.579 derniere=0.590 premiere=0.579 solveur_exact=1.000
+REF np=3 couleur_presente_hasard=0.432 derniere=0.433 premiere=0.443 solveur_exact=1.000
+REF np=4 couleur_presente_hasard=0.377 derniere=0.375 premiere=0.370 solveur_exact=1.000
+REF np=5 couleur_presente_hasard=0.334 derniere=0.335 premiere=0.330 solveur_exact=1.000
+REF np=6 couleur_presente_hasard=0.305 derniere=0.309 premiere=0.316 solveur_exact=1.000
+MASQUE_CAUSAL ecart_max_ANS=0.0

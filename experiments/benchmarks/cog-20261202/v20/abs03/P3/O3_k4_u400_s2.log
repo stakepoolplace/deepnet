@@ -1,0 +1,16 @@
+PARAMS 27980 arch=SHARED seed=2 updates=400 examples=12800 sup=final wi=1.00 cur=none org=D4 ktr=4 enc=exact tf=false clos=true
+FINAL secs=5
+ACC_K K1=1.000(vu) K2=1.000(vu) K3=0.930(vu) K4=0.725(vu) K5=0.480(inedit) K6=0.295(inedit) K8=0.215(inedit)
+BAG_REF K3=0.735 K4=0.509 K6=0.235
+COMP_RETENUES K3=0.860 K4=0.675
+STEP_ACC K4 etat1=1.000 etat2=1.000 etat3=0.933
+STEP_ACC K6 etat1=1.000 etat2=1.000 etat3=0.980 etat4=0.767 etat5=0.547
+PERMUTATION_ADJACENTE K=3 n=200 suit_nouvelle_reponse=0.840 inertie=0.045
+PERMUTATION_ADJACENTE K=4 n=200 suit_nouvelle_reponse=0.610 inertie=0.115
+PERMUTATION_ADJACENTE K=6 n=200 suit_nouvelle_reponse=0.325 inertie=0.140
+EQUIV_MOTIF K=3 meme_prediction=1.000 exactitude=0.950
+EQUIV_COMPOSITION K=3 n=200 meme_prediction=0.830 exactitude=0.870
+EQUIV_MOTIF K=6 meme_prediction=1.000 exactitude=0.330
+EQUIV_COMPOSITION K=6 n=200 meme_prediction=0.510 exactitude=0.310
+Z_COSINUS produit_egal=0.541 produit_different=0.222
+PROBE_IDENTITE_FONCTIONNELLE=NaN

@@ -1,0 +1,19 @@
+params FLAT = 94412
+params SHARED = 27980
+params INDEP = 250892
+params TREE = 27980
+PASS fermeture dimensionnelle : Compose(Compose(a,b),c) est défini ; sortie dans l'espace des entrées
+PASS INDEP possède davantage de paramètres que SHARED (250892 > 27980)
+PASS FLAT : sortie inchangée si les états/réponse privilégiés sont modifiés
+PASS SHARED : sortie inchangée si les états/réponse privilégiés sont modifiés
+PASS TREE : sortie inchangée si les états/réponse privilégiés sont modifiés
+PASS FLAT : surapprentissage de 16 exemples (1.0)
+PASS SHARED : surapprentissage de 16 exemples (1.0)
+PASS INDEP : surapprentissage de 16 exemples (1.0)
+PASS TREE : surapprentissage de 16 exemples (1.0)
+PASS oracle (états exacts) : pas de composition élémentaire appris (1.0)
+PASS paires contrefactuelles : 60 paires strictes (même multiensemble de motifs, réponse différente)
+PASS substitution équivalente : réponse symbolique inchangée (0 violations)
+PASS K=6 et K=8 générés et vérifiés par la référence symbolique
+PASS TREE K=6 : 4 nœuds intermédiaires (hors racine), logits finaux 6 classes (4)
+RESUME 14 PASS, 0 FAIL

@@ -1,0 +1,25 @@
+Réf. génération fonctionnelle ≥ 0,90                           0.444                              -> NON
+Réf. conservation (meilleure condition réelle) ≥ 0,80          0.444 (B)                          -> NON
+Réf. top-1 (états à expérience) ≥ 0,60 (meilleure condition)   0.394 (C)                          -> NON
+Réf. AUC ≥ 0,70 (meilleure condition)                          0.7052 (B)                         -> OK
+Fuite (36/36 registres identiques)                             36/36                              -> OK
+R1 invariance à la duplication (fam, famcx)                    max changement 0.000, décalage 1.7e-17 -> OK
+R1 sensibilité du test (poids plats)                           changement 0.046, décalage 0.116   -> OK
+R2 ordre/renommage ≥ 0,95                                      1.000 / 1.000                      -> OK
+R3 faux positifs eq : C ≤ 0.70×B et IC diff < 0                C 0.292 B 0.583 ratio 0.50 diff -0.292 [-0.444 ; -0.153] -> OK
+R3 faux positifs and : C ≤ 0.80×B et IC diff < 0               C 0.375 B 0.625 ratio 0.60 diff -0.250 [-0.417 ; -0.083] -> OK
+R4 préservation eq : C−B moy ≥ −0,05, bas ≥ −0,10              0.014 [-0.023 ; 0.051]             -> OK
+R4 préservation and : C−B moy ≥ −0,05, bas ≥ −0,10             0.014 [0.000 ; 0.042]              -> OK
+R5 gain sur le hasard eq : ≥ +0,20, IC > 0                     0.317 [0.187 ; 0.451]              -> OK
+R5 gain sur le hasard and : ≥ +0,20, IC > 0                    0.215 [0.076 ; 0.368]              -> OK
+R6 normalisation eq : C−B ≥ +0,10, IC > 0                      0.014 [-0.023 ; 0.056]             -> NON
+R7 contre-exemples eq : D−C ≥ +0,05, IC > 0                    -0.171 [-0.278 ; -0.079]           -> NON
+R6 normalisation and : C−B ≥ +0,10, IC > 0                     0.014 [0.000 ; 0.042]              -> NON
+R7 contre-exemples and : D−C ≥ +0,05, IC > 0                   -0.139 [-0.250 ; -0.042]           -> NON
+R8 abstention E[C] eq : fausses annonces ≤ 0,20                0.056 [0.000 ; 0.139]              -> OK
+R8 rappel ≥ 0,40                                               0.435 [0.296 ; 0.574]              -> OK
+R8 top-1 conditionnel à l'engagement ≥ 0,60                    0.925 [0.813 ; 1.000]              -> OK
+R9 insuffisance : détectée ≥ 50 % (ctx) et ≤ 20 % (eq)         ctx 0.167 ; eq 0.167               -> NON
+
+PASSAGE C5b (références ∧ R1 ∧ R2 ∧ R3 ∧ R4 ∧ R5 ∧ R8 ∧ fuite) : False
+conditions non satisfaites : ['Réf. génération fonctionnelle ≥ 0,90', 'Réf. conservation (meilleure condition r', 'Réf. top-1 (états à expérience) ≥ 0,60 (']

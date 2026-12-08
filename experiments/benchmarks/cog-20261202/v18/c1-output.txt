@@ -1,0 +1,5 @@
+ok 24
+
+real	2m18.804s
+user	13m3.505s
+sys	0m0.863s

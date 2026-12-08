@@ -1,0 +1,18 @@
+OK   segmentateur causal (look=0) : p_k, k<=j, inchangé si lettres > j modifiées
+OK   contrôle positif : look=1 voit la lettre suivante
+OK   cond B : sorties identiques si les étiquettes de frontières sont corrompues
+OK   cond C : sorties identiques si les étiquettes de frontières sont corrompues
+OK   cond N : sorties identiques si les étiquettes de frontières sont corrompues
+OK   cond D : sorties identiques si les étiquettes de frontières sont corrompues
+OK   cond E : sorties identiques si les étiquettes de frontières sont corrompues
+OK   cond E2 : sorties identiques si les étiquettes de frontières sont corrompues
+OK   cond F : sorties identiques si les étiquettes de frontières sont corrompues
+OK   contrôle positif : A utilise les frontières fournies
+OK   D : surprise en j indépendante des lettres > j
+OK   B : largeur 3 + fin forcée
+OK   N : un seul segment
+OK   E phase 1 : paramètres de l'opérateur inchangés
+OK   E phase 1 : segmentateur mis à jour
+OK   F : gradient non nul vers le segmentateur
+OK   A : surapprentissage de 16 exemples (16/16)
+TOTAL ok=17 echecs=0

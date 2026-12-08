@@ -1,0 +1,1 @@
+F3EVAL fact/fac_F3_s2.w F3=0.738 F3_mask=0.308 F3_quad=0.240 F3_polE_N_at_eqmask=0.612 F3_combo=0.670 F3_newv=0.646 F3_eqonly=0.664 F3_neqonly=0.798 F1=0.680 F4=0.662 blindF3=0.755

@@ -1,0 +1,25 @@
+parties : {'A': 80, 'D': 80, 'Do': 80, 'X': 80, 'Xo': 80}
+cout censure par niveau : {'A': 127.1, 'D': 122.9, 'Do': 88.9, 'X': 274.0, 'Xo': 11.1}
+actions par niveau resolu (v13) : {'A': 127.6, 'D': 120.7, 'Do': 92.4, 'X': 208.0, 'Xo': 11.1}
+niveaux resolus (fraction) : {'A': 0.995, 'D': 0.995, 'Do': 0.989, 'X': 0.647, 'Xo': 1.0}  parties non terminees : {'A': 2, 'D': 2, 'Do': 2, 'X': 47, 'Xo': 0}
+H-a: CONFIRMEE (D-oracle <= 0,85 x A : 88.9 contre A 127.1 ; seuil 108.0 ; IC95 Do-A [-53.0 ; -23.9], n=80)
+H-b: CONFIRMEE (X-oracle <= 0,75 x A : 11.1 contre A 127.1 ; seuil 95.3 ; IC95 Xo-A [-133.2 ; -99.7], n=80)
+H-c: REFUTEE (X <= 0,90 x A : 274.0 contre A 127.1 ; seuil 114.4 ; IC95 X-A [117.6 ; 178.1], n=80)
+H-e : REFUTEE (niveaux X 3.55 ; A 5.60)
+H-d : CONFIRMEE (exactitude en partie 25681/25697 = 0.9994 ; couverture ancree 1.0000 ; plans X-oracle 1545)
+
+chaine concept -> decision (somme par condition ; moyenne par partie entre parentheses)
+  Do {'activated': (15517, 194.0), 'pos': (4251, 53.1), 'neg': (6406, 80.1), 'plans': (0, 0.0), 'planExec': (0, 0.0), 'planOk': (0, 0.0), 'planBroken': (0, 0.0), 'planLevelsSolved': (0, 0.0), 'planWasted': (0, 0.0), 'groundMiss': (0, 0.0), 'abstainOther': (2122, 26.5)}
+  Xo {'activated': (3090, 38.6), 'pos': (1545, 19.3), 'neg': (675, 8.4), 'plans': (1545, 19.3), 'planExec': (1545, 19.3), 'planOk': (1545, 19.3), 'planBroken': (0, 0.0), 'planLevelsSolved': (450, 5.6), 'planWasted': (0, 0.0), 'groundMiss': (0, 0.0), 'abstainOther': (0, 0.0)}
+  D conceptPlans 0 conceptGuided 6526 predictions 3144 ok 2347
+  X conceptPlans 34937 conceptGuided 2753 predictions 35515 ok 34147
+cout de calcul (cpu s/partie, secondes/partie) : {'A': (0, 6.6), 'D': (4.9, 6.7), 'Do': (3.7, 4.9), 'X': (6.1, 9.3), 'Xo': (1.4, 1)}
+
+cout censure par tache :
+  01 {'A': 66.5, 'D': 64.3, 'Do': 37.3, 'X': 216.4, 'Xo': 9.3}
+  02 {'A': 178.0, 'D': 157.2, 'Do': 146.6, 'X': 326.7, 'Xo': 11.9}
+  04 {'A': 80.3, 'D': 75.5, 'Do': 47.0, 'X': 289.0, 'Xo': 8.7}
+  06 {'A': 110.6, 'D': 103.1, 'Do': 87.3, 'X': 228.0, 'Xo': 12.0}
+  08 {'A': 143.2, 'D': 137.4, 'Do': 106.6, 'X': 361.6, 'Xo': 14.4}
+  12 {'A': 109.6, 'D': 100.2, 'Do': 96.4, 'X': 197.8, 'Xo': 10.4}
+  14 {'A': 164.1, 'D': 172.8, 'Do': 95.0, 'X': 286.4, 'Xo': 11.1}

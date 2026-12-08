@@ -1,0 +1,16 @@
+01-0 P=shape R=pos Q=size | y positifs 142/400, gate 91 | bits : engine 243.7 [('lt', 'y'), ('eq', 'w', 'w')] | R(main∧eq shp) [381.3, 392.9] | nul 384.0
+02-3 P=shape R=size Q=colour | y positifs 146/400, gate 88 | bits : engine 201.0 [('cX', 'w', 6), ('lt', 'y')] | R(main∧eq shpr) [399.6] | nul 387.3
+12-0 P=shape R=size Q=colour | y positifs 100/400, gate 83 | bits : engine 87.2 [('cX', 'w', 6), ('lt', 'y')] | R(main∧eq shpn) [334.5] | nul 333.2
+08-0 P=shape R=size Q=colour | y positifs 164/400, gate 78 | bits : engine 255.6 [('cX', 'w', 3), ('lt', 'y')] | R(main∧eq shpr) [393.0] | nul 399.2
+
+-- résidu après les étages : gain MDL de R par rapport au modèle nul, et règles des étages 2-3 --
+01-0 R= shp [(1, "[('lt', 'y'), ('eq', 'w', 'w')]", 'gain R sur le résidu [2.7, -8.9]', 'couvre 219 événements dont 91 de la tranche'), (2, "[('zR', 'col', 5)]", 'gain R sur le résidu [-15.0, -15.0]', 'couvre 36 événements dont 0 de la tranche')]
+02-3 R= shpr [(1, "[('cX', 'w', 6), ('lt', 'y')]", 'gain R sur le résidu [-12.3]', 'couvre 146 événements dont 0 de la tranche'), (2, "[('eq', 'w', 'x'), ('eq', 'shpr', 'shpr')]", 'gain R sur le résidu [35.8]', 'couvre 25 événements dont 18 de la tranche'), (3, "[('eq', 'sz', 'w'), ('zR', 'shpn', 3851372)]", 'gain R sur le résidu [-15.5]', 'couvre 2 événements dont 2 de la tranche')]
+12-0 R= shpn [(1, "[('cX', 'w', 6), ('lt', 'y')]", 'gain R sur le résidu [-1.3]', 'couvre 105 événements dont 0 de la tranche'), (2, "[('regEq', ('t', 'y', 26.0, 1), ('c', 'ori', 0), 'w'), ('cY', 'y', 5)]", 'gain R sur le résidu [-15.2]', 'couvre 3 événements dont 0 de la tranche')]
+08-0 R= shpr [(1, "[('cX', 'w', 3), ('lt', 'y')]", 'gain R sur le résidu [6.3]', 'couvre 156 événements dont 0 de la tranche'), (2, "[('eq', 'shpr', 'shpr'), ('cY', 'x', 4)]", 'gain R sur le résidu [86.6]', 'couvre 29 événements dont 28 de la tranche'), (3, "[('eq', 'y', 'x')]", 'gain R sur le résidu [-15.0]', 'couvre 44 événements dont 39 de la tranche')]
+', 6), ('lt', 'y')]", 'gain R sur le résidu [-1.3]', 'couvre 105 événements dont 0 de la tranche'), (2, "[('regEq', ('t', 'y', 26.0, 1), ('c', 'ori', 0), 'w'), ('cY', 'y', 5)]", 'gain R sur le résidu [-15.2]', 'couvre 3 événements dont 0 de la tranche')]
+08-0 R= shpr [(1, "[('cX', 'w', 3), ('lt', 'y')]", 'gain R sur le résidu [6.3]', 'couvre 156 événements dont 0 de la tranche'), (2, "[('eq', 'shpr', 'shpr'), ('cY', 'x', 4)]", 'gain R sur le résidu [86.6]', 'couvre 29 événements dont 28 de la tranche'), (3, "[('eq', 'y', 'x')]", 'gain R sur le résidu [-15.0]', 'couvre 44 événements dont 39 de la tranche')]
+04-2 R= w [(1, "[('cY', 'x', 2), ('neq', 'col')]", 'gain R sur le résidu [-3.7, -0.3]', 'couvre 242 événements dont 132 de la tranche')]
+06-3 R= col [(1, "[('cX', 'w', 6), ('tX', 'y', 38.5)]", 'gain R sur le résidu [-6.1]', 'couvre 132 événements dont 0 de la tranche'), (2, "[('cX', 'w', 3)]", 'gain R sur le résidu [16.0]', 'couvre 94 événements dont 84 de la tranche')]
+08-5 R= w [(1, "[('cY', 'x', 7), ('neq', 'col')]", 'gain R sur le résidu [9.2, -1.0]', 'couvre 230 événements dont 113 de la tranche')]
+12-5 R= shpr [(1, "[('cY', 'x', 12), ('neq', 'col')]", 'gain R sur le résidu [-3.8, 7.0]', 'couvre 185 événements dont 100 de la tranche')]

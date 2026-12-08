@@ -1,0 +1,27 @@
+PROJNET modele=CPROJ_PRIV monde=1 graine=1 maj=3000 params=14336 lot=32 lr=1e-3
+EVAL maj=500 perte=0.344 VAL=1.000 TEST_PAIR=1.000 TEST_CTX=1.000 TEST_N6=1.000 cf_VAL=1.000 secs=12
+EVAL maj=1000 perte=0.003 VAL=1.000 TEST_PAIR=1.000 TEST_CTX=1.000 TEST_N6=1.000 cf_VAL=1.000 secs=24
+EVAL maj=1500 perte=0.001 VAL=1.000 TEST_PAIR=1.000 TEST_CTX=1.000 TEST_N6=1.000 cf_VAL=1.000 secs=36
+EVAL maj=2000 perte=0.001 VAL=1.000 TEST_PAIR=1.000 TEST_CTX=1.000 TEST_N6=1.000 cf_VAL=1.000 secs=49
+EVAL maj=2500 perte=0.001 VAL=1.000 TEST_PAIR=1.000 TEST_CTX=1.000 TEST_N6=1.000 cf_VAL=1.000 secs=62
+EVAL maj=3000 perte=0.001 VAL=1.000 TEST_PAIR=1.000 TEST_CTX=1.000 TEST_N6=1.000 cf_VAL=1.000 secs=76
+ACC_PAR_CONTEXTE VAL{0}=1.000 VAL{1}=1.000 VAL{2}=1.000 VAL{0,1}=1.000 VAL{0,2}=1.000 TEST_PAIR{0}=1.000 TEST_PAIR{1}=1.000 TEST_PAIR{2}=1.000 TEST_CTX{1,2}=1.000
+CONTREFACTUEL coherence_VAL=1.000 coherence_TEST_PAIR=1.000 transplant_suit_VAL=1.000 (hasard ~0,25)
+SELECTIVITE (ligne = contexte des vues ; colonnes = propriété mesurée P0 P1 P2)
+  vues{0}: P0=1.027 P1=-0.084 P2=-0.085 conj{0}=1.027
+  vues{1}: P0=-0.070 P1=0.999 P2=-0.095 conj{1}=0.999
+  vues{2}: P0=-0.075 P1=-0.097 P2=0.995 conj{2}=0.995
+  vues{0,1}: P0=0.522 P1=0.525 P2=-0.117 conj{0,1}=1.006
+  vues{0,2}: P0=0.497 P1=-0.118 P2=0.500 conj{0,2}=1.009
+  vues{1,2}: P0=-0.064 P1=0.420 P2=0.489 conj{1,2}=0.714
+SYNTHESE dSel_contexte=1.091 identite_inter_contextes=0.448 (hasard 0,037) vues_distinctes=1.000
+ALPHA par contexte : {0}=[1.00 0.00 0.00] {1}=[0.00 1.00 0.00] {2}=[0.00 0.00 1.00] {0,1}=[0.50 0.50 0.00] {0,2}=[0.50 0.00 0.50] {1,2}=[0.00 0.50 0.50]
+ALPHA_FORCE (α = indicatrice de la projection m ; sélectivité P0 P1 P2 des vues)
+  m0: P0=1.027 P1=-0.084 P2=-0.085
+  m1: P0=-0.070 P1=0.999 P2=-0.095
+  m2: P0=-0.075 P1=-0.097 P2=0.995
+NEUTRALISATION (projection m retirée → exactitude VAL par contexte simple {0},{1},{2})
+  sans m0: 0.273 1.000 1.000
+  sans m1: 1.000 0.267 1.000
+  sans m2: 1.000 1.000 0.220
+TOTAL_SECS 78

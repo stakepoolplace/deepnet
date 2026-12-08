@@ -1,0 +1,7 @@
+N-H5_w1 -Dhcmt.p6diag=true,-Dhcmt.cost=true H5+local SURPRISAL 1 1 6000 500 ASSOC
+P-H3_w1 -Dhcmt.p6diag=true,-Dhcmt.cost=true H3+local PROVIDED 1 1 6000 500 ASSOC
+P-H5_w2 -Dhcmt.p6diag=true,-Dhcmt.cost=true H5+local PROVIDED 2 1 6000 500 ASSOC
+S-H5_w2 -Dhcmt.p6diag=true,-Dhcmt.cost=true H5+local ENTROPY 2 1 6000 500 ASSOC
+N-H3_w2 -Dhcmt.p6diag=true,-Dhcmt.cost=true H3+local SURPRISAL 2 1 6000 500 ASSOC
+N-H5_w3 -Dhcmt.p6diag=true,-Dhcmt.cost=true H5+local SURPRISAL 3 1 6000 500 ASSOC
+P-H3_w3 -Dhcmt.p6diag=true,-Dhcmt.cost=true H3+local PROVIDED 3 1 6000 500 ASSOC

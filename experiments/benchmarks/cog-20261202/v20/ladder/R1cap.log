@@ -1,0 +1,42 @@
+R1 seed=1 pas 200/6250 perte 0.8896 (61 s)
+R1 seed=1 pas 400/6250 perte 0.7101 (113 s)
+R1 seed=1 pas 600/6250 perte 0.6765 (166 s)
+EV R1 seed=1 step=625/6250 cnt=[0, 5000, 0, 0, 0] R0=0.000 R0held=0.000 R1std=0.670 R1combo=0.280 R1newv=0.510 R1far=0.697 R1neg=0.703 R1multi=0.680 R2pair=0.467 R2dec=0.100 R3S=0.125 R4D=0.050 R4N=0.150 R4M=0.050 
+R1 seed=1 pas 800/6250 perte 0.6581 (429 s)
+R1 seed=1 pas 1000/6250 perte 0.6690 (487 s)
+R1 seed=1 pas 1200/6250 perte 0.6659 (540 s)
+EV R1 seed=1 step=1250/6250 cnt=[0, 10000, 0, 0, 0] R0=0.000 R0held=0.000 R1std=0.673 R1combo=0.280 R1newv=0.510 R1far=0.680 R1neg=0.703 R1multi=0.673 R2pair=0.483 R2dec=0.150 R3S=0.150 R4D=0.100 R4N=0.100 R4M=0.075 
+R1 seed=1 pas 1400/6250 perte 0.6653 (781 s)
+R1 seed=1 pas 1600/6250 perte 0.6637 (821 s)
+R1 seed=1 pas 1800/6250 perte 0.6594 (870 s)
+EV R1 seed=1 step=1875/6250 cnt=[0, 15000, 0, 0, 0] R0=0.000 R0held=0.000 R1std=0.670 R1combo=0.280 R1newv=0.510 R1far=0.697 R1neg=0.703 R1multi=0.680 R2pair=0.530 R2dec=0.150 R3S=0.100 R4D=0.100 R4N=0.100 R4M=0.075 
+R1 seed=1 pas 2000/6250 perte 0.6554 (1083 s)
+R1 seed=1 pas 2200/6250 perte 0.6796 (1117 s)
+R1 seed=1 pas 2400/6250 perte 0.6582 (1151 s)
+EV R1 seed=1 step=2500/6250 cnt=[0, 20000, 0, 0, 0] R0=0.000 R0held=0.000 R1std=0.663 R1combo=0.277 R1newv=0.510 R1far=0.697 R1neg=0.697 R1multi=0.677 R2pair=0.537 R2dec=0.025 R3S=0.125 R4D=0.050 R4N=0.200 R4M=0.050 
+R1 seed=1 pas 2600/6250 perte 0.6496 (1303 s)
+R1 seed=1 pas 2800/6250 perte 0.6545 (1336 s)
+R1 seed=1 pas 3000/6250 perte 0.6419 (1370 s)
+EV R1 seed=1 step=3125/6250 cnt=[0, 25000, 0, 0, 0] R0=0.000 R0held=0.000 R1std=0.670 R1combo=0.280 R1newv=0.510 R1far=0.670 R1neg=0.700 R1multi=0.683 R2pair=0.470 R2dec=0.150 R3S=0.125 R4D=0.025 R4N=0.175 R4M=0.075 
+R1 seed=1 pas 3200/6250 perte 0.6561 (1521 s)
+R1 seed=1 pas 3400/6250 perte 0.6467 (1552 s)
+R1 seed=1 pas 3600/6250 perte 0.6526 (1583 s)
+EV R1 seed=1 step=3750/6250 cnt=[0, 30000, 0, 0, 0] R0=0.000 R0held=0.000 R1std=0.690 R1combo=0.290 R1newv=0.517 R1far=0.613 R1neg=0.683 R1multi=0.673 R2pair=0.547 R2dec=0.175 R3S=0.150 R4D=0.075 R4N=0.175 R4M=0.100 
+R1 seed=1 pas 3800/6250 perte 0.6473 (1726 s)
+R1 seed=1 pas 4000/6250 perte 0.6314 (1758 s)
+R1 seed=1 pas 4200/6250 perte 0.6362 (1788 s)
+EV R1 seed=1 step=4375/6250 cnt=[0, 35000, 0, 0, 0] R0=0.000 R0held=0.000 R1std=0.693 R1combo=0.353 R1newv=0.547 R1far=0.547 R1neg=0.700 R1multi=0.673 R2pair=0.503 R2dec=0.150 R3S=0.150 R4D=0.050 R4N=0.125 R4M=0.150 
+R1 seed=1 pas 4400/6250 perte 0.6199 (1931 s)
+R1 seed=1 pas 4600/6250 perte 0.6121 (1962 s)
+R1 seed=1 pas 4800/6250 perte 0.6313 (1993 s)
+R1 seed=1 pas 5000/6250 perte 0.6128 (2024 s)
+EV R1 seed=1 step=5000/6250 cnt=[0, 40000, 0, 0, 0] R0=0.000 R0held=0.000 R1std=0.683 R1combo=0.307 R1newv=0.527 R1far=0.583 R1neg=0.700 R1multi=0.680 R2pair=0.480 R2dec=0.250 R3S=0.050 R4D=0.025 R4N=0.075 R4M=0.100 
+R1 seed=1 pas 5200/6250 perte 0.5955 (2165 s)
+R1 seed=1 pas 5400/6250 perte 0.6147 (2196 s)
+R1 seed=1 pas 5600/6250 perte 0.6175 (2227 s)
+EV R1 seed=1 step=5625/6250 cnt=[0, 45000, 0, 0, 0] R0=0.000 R0held=0.000 R1std=0.703 R1combo=0.320 R1newv=0.543 R1far=0.583 R1neg=0.683 R1multi=0.683 R2pair=0.477 R2dec=0.150 R3S=0.125 R4D=0.050 R4N=0.100 R4M=0.075 
+R1 seed=1 pas 5800/6250 perte 0.6068 (2369 s)
+R1 seed=1 pas 6000/6250 perte 0.6025 (2400 s)
+R1 seed=1 pas 6200/6250 perte 0.5832 (2430 s)
+EV R1 seed=1 step=6250/6250 cnt=[0, 50000, 0, 0, 0] R0=0.000 R0held=0.000 R1std=0.707 R1combo=0.400 R1newv=0.583 R1far=0.477 R1neg=0.700 R1multi=0.717 R2pair=0.470 R2dec=0.250 R3S=0.150 R4D=0.033 R4N=0.083 R4M=0.050 R2newv_pair=0.527 R2newv_dec=0.133 D_MASK=0.067 D_PERM=0.033 S_MASK=0.083 M_MASK=0.033 D_decoy=0.150 D_newv=0.050 CFjoint=0.000
+TRAIN_DONE cond=R1 seed=1 scale=1.00 secs=2900

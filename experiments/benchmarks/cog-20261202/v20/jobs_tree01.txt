@@ -1,0 +1,27 @@
+sh run_tree01.sh SHARED_lex17_s1 SHARED 1 1500 ktr=4 lex=17
+sh run_tree01.sh TREEbal_lex17_s1 TREE 1 1500 ktr=4 lex=17
+sh run_tree01.sh TREErand_lex17_s1 TREE 1 1500 ktr=4 lex=17 shape=rand
+sh run_tree01.sh SHARED_lex17_s2 SHARED 2 1500 ktr=4 lex=17
+sh run_tree01.sh TREEbal_lex17_s2 TREE 2 1500 ktr=4 lex=17
+sh run_tree01.sh TREErand_lex17_s2 TREE 2 1500 ktr=4 lex=17 shape=rand
+sh run_tree01.sh SHARED_lex17_s3 SHARED 3 1500 ktr=4 lex=17
+sh run_tree01.sh TREEbal_lex17_s3 TREE 3 1500 ktr=4 lex=17
+sh run_tree01.sh TREErand_lex17_s3 TREE 3 1500 ktr=4 lex=17 shape=rand
+sh run_tree01.sh SHARED_lex3_s1 SHARED 1 1500 ktr=4 lex=3
+sh run_tree01.sh TREEbal_lex3_s1 TREE 1 1500 ktr=4 lex=3
+sh run_tree01.sh TREErand_lex3_s1 TREE 1 1500 ktr=4 lex=3 shape=rand
+sh run_tree01.sh SHARED_lex3_s2 SHARED 2 1500 ktr=4 lex=3
+sh run_tree01.sh TREEbal_lex3_s2 TREE 2 1500 ktr=4 lex=3
+sh run_tree01.sh TREErand_lex3_s2 TREE 2 1500 ktr=4 lex=3 shape=rand
+sh run_tree01.sh SHARED_lex3_s3 SHARED 3 1500 ktr=4 lex=3
+sh run_tree01.sh TREEbal_lex3_s3 TREE 3 1500 ktr=4 lex=3
+sh run_tree01.sh TREErand_lex3_s3 TREE 3 1500 ktr=4 lex=3 shape=rand
+sh run_tree01.sh SHARED_lex5_s1 SHARED 1 1500 ktr=4 lex=5
+sh run_tree01.sh TREEbal_lex5_s1 TREE 1 1500 ktr=4 lex=5
+sh run_tree01.sh TREErand_lex5_s1 TREE 1 1500 ktr=4 lex=5 shape=rand
+sh run_tree01.sh SHARED_lex5_s2 SHARED 2 1500 ktr=4 lex=5
+sh run_tree01.sh TREEbal_lex5_s2 TREE 2 1500 ktr=4 lex=5
+sh run_tree01.sh TREErand_lex5_s2 TREE 2 1500 ktr=4 lex=5 shape=rand
+sh run_tree01.sh SHARED_lex5_s3 SHARED 3 1500 ktr=4 lex=5
+sh run_tree01.sh TREEbal_lex5_s3 TREE 3 1500 ktr=4 lex=5
+sh run_tree01.sh TREErand_lex5_s3 TREE 3 1500 ktr=4 lex=5 shape=rand

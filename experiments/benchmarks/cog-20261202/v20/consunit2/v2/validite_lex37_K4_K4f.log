@@ -1,0 +1,57 @@
+CONSUNIT2_V2 init=1 lex=37 construction=3000 N=60 | mA=9 N1=[7, 9] N2=[7, 2] | mB=3 B1=[7, 0] B2=[2, 5, 7] | idiome0 10·1 F=e3 | idiome1 0·2 F=e1 | contexte mD0=7 e=[0, 3, 1] | contexte mD1=4 e=[4, 0, 3] | non_affectes=[11, 5, 6, 8] classes=[0, 0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 1] | types=[true, true, true, true]
+CONSTRUCTION secs=152 unites_actives=28
+COND K4 init=1 lex=37 budget=2700 maj_par_ronde=900
+EXACTITUDE_PAR_TYPE avant→après a_invalide=0.260→0.995 b_subdiviser=0.385→0.990 c_fusionner=0.000→1.000 d_contexte=0.025→0.995 aucun=1.000→1.000
+MAJ_POUR_0.90 a_invalide=150 b_subdiviser=150 c_fusionner=150 d_contexte=150 aucun=150
+COURBE maj=150 a_invalide=0.990 b_subdiviser=0.980 c_fusionner=1.000 d_contexte=0.975 aucun=0.990
+COURBE maj=300 a_invalide=1.000 b_subdiviser=0.995 c_fusionner=1.000 d_contexte=0.990 aucun=1.000
+COURBE maj=450 a_invalide=0.995 b_subdiviser=1.000 c_fusionner=1.000 d_contexte=0.990 aucun=1.000
+COURBE maj=600 a_invalide=1.000 b_subdiviser=1.000 c_fusionner=1.000 d_contexte=0.990 aucun=1.000
+COURBE maj=750 a_invalide=1.000 b_subdiviser=1.000 c_fusionner=1.000 d_contexte=0.995 aucun=1.000
+COURBE maj=900 a_invalide=1.000 b_subdiviser=1.000 c_fusionner=1.000 d_contexte=0.995 aucun=1.000
+COURBE maj=1050 a_invalide=1.000 b_subdiviser=1.000 c_fusionner=1.000 d_contexte=0.995 aucun=1.000
+COURBE maj=1200 a_invalide=0.995 b_subdiviser=1.000 c_fusionner=1.000 d_contexte=1.000 aucun=1.000
+COURBE maj=1350 a_invalide=1.000 b_subdiviser=1.000 c_fusionner=1.000 d_contexte=0.995 aucun=0.995
+COURBE maj=1500 a_invalide=1.000 b_subdiviser=1.000 c_fusionner=1.000 d_contexte=1.000 aucun=1.000
+COURBE maj=1650 a_invalide=1.000 b_subdiviser=1.000 c_fusionner=1.000 d_contexte=0.995 aucun=1.000
+COURBE maj=1800 a_invalide=1.000 b_subdiviser=1.000 c_fusionner=1.000 d_contexte=0.995 aucun=1.000
+COURBE maj=1950 a_invalide=1.000 b_subdiviser=1.000 c_fusionner=1.000 d_contexte=0.995 aucun=1.000
+COURBE maj=2100 a_invalide=0.995 b_subdiviser=1.000 c_fusionner=1.000 d_contexte=1.000 aucun=1.000
+COURBE maj=2250 a_invalide=0.995 b_subdiviser=1.000 c_fusionner=0.995 d_contexte=0.990 aucun=1.000
+COURBE maj=2400 a_invalide=1.000 b_subdiviser=1.000 c_fusionner=1.000 d_contexte=1.000 aucun=1.000
+COURBE maj=2550 a_invalide=0.995 b_subdiviser=1.000 c_fusionner=1.000 d_contexte=1.000 aucun=1.000
+COURBE maj=2700 a_invalide=0.995 b_subdiviser=0.990 c_fusionner=1.000 d_contexte=0.995 aucun=1.000
+UNITES_AFFECTEES n=23 correctes=9 abandonnees=13 fausses_actives=1 | NON_AFFECTEES_CORRECTES_AVANT n=5 conservees_correctes=5 abandonnees=0 taux_conservation=1.000
+COUT_REPRESENTATION unites_actives=35 (avant 28) derive_vecteurs_non_affectes=0.217 derive_operateur=0.231
+COUT_COMPOSITION applications_operateur_par_flux=2.590
+COUT_REORGANISATION abandons=0 fusions=0 subdivisions=0 domaines=0 representations_modifiees=0 requetes_detection=0 requetes_experiences=0
+REPARATION_STRUCTURELLE a: N1=true N2=true cA_abandonne=true b: B1=true B2=true c: F0=true F1=true d: paires_contexte=12/12 domaines_cD_revises=0
+SECS 156
+COND K4f init=1 lex=37 budget=2700 maj_par_ronde=900
+EXACTITUDE_PAR_TYPE avant→après a_invalide=0.260→1.000 b_subdiviser=0.385→0.365 c_fusionner=0.000→1.000 d_contexte=0.025→0.450 aucun=1.000→1.000
+MAJ_POUR_0.90 a_invalide=300 b_subdiviser=>2700 c_fusionner=150 d_contexte=>2700 aucun=150
+COURBE maj=150 a_invalide=0.780 b_subdiviser=0.345 c_fusionner=0.975 d_contexte=0.405 aucun=1.000
+COURBE maj=300 a_invalide=0.900 b_subdiviser=0.355 c_fusionner=0.990 d_contexte=0.440 aucun=1.000
+COURBE maj=450 a_invalide=0.935 b_subdiviser=0.355 c_fusionner=1.000 d_contexte=0.445 aucun=1.000
+COURBE maj=600 a_invalide=0.980 b_subdiviser=0.355 c_fusionner=1.000 d_contexte=0.445 aucun=1.000
+COURBE maj=750 a_invalide=0.980 b_subdiviser=0.355 c_fusionner=1.000 d_contexte=0.445 aucun=1.000
+COURBE maj=900 a_invalide=0.985 b_subdiviser=0.355 c_fusionner=1.000 d_contexte=0.445 aucun=1.000
+COURBE maj=1050 a_invalide=0.990 b_subdiviser=0.350 c_fusionner=1.000 d_contexte=0.445 aucun=1.000
+COURBE maj=1200 a_invalide=0.995 b_subdiviser=0.345 c_fusionner=1.000 d_contexte=0.445 aucun=1.000
+COURBE maj=1350 a_invalide=1.000 b_subdiviser=0.340 c_fusionner=1.000 d_contexte=0.445 aucun=1.000
+COURBE maj=1500 a_invalide=1.000 b_subdiviser=0.340 c_fusionner=1.000 d_contexte=0.445 aucun=1.000
+COURBE maj=1650 a_invalide=1.000 b_subdiviser=0.340 c_fusionner=1.000 d_contexte=0.445 aucun=1.000
+COURBE maj=1800 a_invalide=1.000 b_subdiviser=0.340 c_fusionner=1.000 d_contexte=0.445 aucun=1.000
+COURBE maj=1950 a_invalide=1.000 b_subdiviser=0.340 c_fusionner=1.000 d_contexte=0.445 aucun=1.000
+COURBE maj=2100 a_invalide=1.000 b_subdiviser=0.345 c_fusionner=1.000 d_contexte=0.445 aucun=1.000
+COURBE maj=2250 a_invalide=1.000 b_subdiviser=0.355 c_fusionner=1.000 d_contexte=0.450 aucun=1.000
+COURBE maj=2400 a_invalide=1.000 b_subdiviser=0.355 c_fusionner=1.000 d_contexte=0.450 aucun=1.000
+COURBE maj=2550 a_invalide=1.000 b_subdiviser=0.355 c_fusionner=1.000 d_contexte=0.450 aucun=1.000
+COURBE maj=2700 a_invalide=1.000 b_subdiviser=0.365 c_fusionner=1.000 d_contexte=0.450 aucun=1.000
+UNITES_AFFECTEES n=23 correctes=8 abandonnees=13 fausses_actives=2 | NON_AFFECTEES_CORRECTES_AVANT n=5 conservees_correctes=5 abandonnees=0 taux_conservation=1.000
+COUT_REPRESENTATION unites_actives=35 (avant 28) derive_vecteurs_non_affectes=0.000 derive_operateur=0.000
+COUT_COMPOSITION applications_operateur_par_flux=2.590
+COUT_REORGANISATION abandons=0 fusions=0 subdivisions=0 domaines=0 representations_modifiees=0 requetes_detection=0 requetes_experiences=0
+REPARATION_STRUCTURELLE a: N1=true N2=true cA_abandonne=true b: B1=true B2=true c: F0=true F1=true d: paires_contexte=12/12 domaines_cD_revises=0
+SECS 158
+TOTAL_SECS 467

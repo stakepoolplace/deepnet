@@ -1,0 +1,14 @@
+G0_s1 fr.rcrn.icl.MlcS1Gen G0 1 6000 250
+G0_s2 fr.rcrn.icl.MlcS1Gen G0 2 6000 250
+G0_s3 fr.rcrn.icl.MlcS1Gen G0 3 6000 250
+G1_s1 fr.rcrn.icl.MlcS1Gen G1 1 6000 250
+G1_s2 fr.rcrn.icl.MlcS1Gen G1 2 6000 250
+G1_s3 fr.rcrn.icl.MlcS1Gen G1 3 6000 250
+G2_s1 fr.rcrn.icl.MlcS1Gen G2 1 6000 250
+G2_s2 fr.rcrn.icl.MlcS1Gen G2 2 6000 250
+G2_s3 fr.rcrn.icl.MlcS1Gen G2 3 6000 250
+G3_s1 fr.rcrn.icl.MlcS1Gen G3 1 6000 250
+G3_s2 fr.rcrn.icl.MlcS1Gen G3 2 6000 250
+G3_s3 fr.rcrn.icl.MlcS1Gen G3 3 6000 250
+TF6k_s2 fr.rcrn.icl.MlcS1Diag train 2 6000
+TF6k_s3 fr.rcrn.icl.MlcS1Diag train 3 6000

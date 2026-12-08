@@ -1,0 +1,41 @@
+OK   T0M : plat, frontières, TREE, flatPool
+OK   T0 : flatPool inactif (défaut)
+OK   selfc : selfConcept, sans prédiction conceptuelle, unités locales
+OK   D : selfConcept inactif (défaut)
+OK   copy() conserve flatPool/selfConcept
+params A=187790 B=183822 C=184998 D=184998 dff A=176 B=160
+OK   C et D : paramètres identiques
+OK   B apparié à D à 1 % près
+OK   B possède projF/lnzF, A non
+OK   C et D : mêmes valeurs initiales (même graine)
+OK   B : une ligne par unité fournie (J=6)
+OK   B : unité 0 = lnzF(projF(moyenne))
+OK   B : causalité (unités < J−1 inchangées)
+OK   B : la dernière unité change
+OK   B : sans_TREE modifie la réponse
+OK   C : unités locales (E_j, j ≥ 1, inchangés)
+OK   C : C_j (j ≥ 1) indépendant de l'unité 0 (max 0.0)
+OK   D : C_j dépend de l'unité 0 (témoin, max 2.119)
+OK   C : C_0 change avec l'unité 0
+OK   selfMask : diagonale seule
+  projF.W[2999] analytique=0.04260373935812098 numerique=0.04260373942521766
+  projF.W[3260] analytique=0.04341943972285332 numerique=0.043419439688108234
+  projF.W[2856] analytique=0.3368165758636432 numerique=0.33681657587436575
+OK   B : gradient projF par différences finies
+  s0.b0.at.wq0[749] analytique=0.04596436718945187 numerique=0.04596436724568775
+  s0.b0.at.wq0[815] analytique=-0.018529694671207297 numerique=-0.018529694534308305
+  s0.b0.at.wq0[714] analytique=0.024870481315128576 numerique=0.024870481274419372
+OK   B : gradient s0 par différences finies
+  lv1.st.b0.ff.l1.W[5999] analytique=0.0010019022578779953 numerique=0.0010019022056440008
+  lv1.st.b0.ff.l1.W[6520] analytique=-0.096689909749517 numerique=-0.09668990976763324
+  lv1.st.b0.ff.l1.W[5712] analytique=0.023432496220192334 numerique=0.02343249612124509
+OK   C : gradient lv1.st (MLP) par différences finies
+OK   C : Q/K conceptuels sans gradient (softmax sur une seule clé ; inactifs par construction, déclaré)
+OK   D : Q conceptuel avec gradient (témoin)
+  lv1.tree.cmp.l1.W[11998] analytique=-0.1886781141214781 numerique=-0.1886781140214566
+  lv1.tree.cmp.l1.W[13040] analytique=-0.032883094078218544 numerique=-0.032883094025493165
+  lv1.tree.cmp.l1.W[11425] analytique=0.10958003038738577 numerique=0.10958003038297191
+OK   C : gradient lv1.tree par différences finies
+OK   B : pas d'Adam déterministe et fini
+OK   C : pas d'Adam fini
+TOTAL ok=27 echecs=0 secs=2

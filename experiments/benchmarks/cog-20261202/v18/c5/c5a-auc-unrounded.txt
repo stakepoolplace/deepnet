@@ -1,0 +1,1 @@
+AUC R1w/Dw (moyenne sur mondes, valeur non arrondie): 0.695602 ; IC95% [0.614005 ; 0.781250] ; n=24 mondes ; seuil 0.70 -> non atteint (écart 0.004398)

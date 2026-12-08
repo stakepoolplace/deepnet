@@ -1,0 +1,5 @@
+C1 − B1 : toutes 0.083 [-0.208 ; 0.375] ; conditionnel (n=14) 0.214 [-0.143 ; 0.571]
+C1 − Rand : toutes -0.083 [-0.333 ; 0.167] ; conditionnel (n=14) 0.071 [-0.214 ; 0.357]
+E1 − B1 : toutes -0.167 [-0.458 ; 0.125] ; conditionnel (n=14) -0.286 [-0.714 ; 0.143]
+coût médian conditionnel C1 574 B1 5297 ; moyenne censurée C1 3724 B1 5255 Rand 3909 A1 5128
+moyenne conditionnelle (graines sans compétence d'allumage) : C1 0.40 B1 0.50

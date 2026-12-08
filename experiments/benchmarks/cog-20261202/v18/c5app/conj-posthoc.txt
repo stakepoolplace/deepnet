@@ -1,0 +1,12 @@
+501 col positifs: 7 dont lampe 4 dont ouvertures de porte 3 | ouvertures avec lampe allumée avant: 3
+   VS avec la lampe dans l'étiquette            P=7 règles cohérentes=0 correctes=0 (candidats littéraux 112)
+   VS en ignorant les clics lampe (instrument)  P=3 règles cohérentes=426 correctes=0 (candidats littéraux 161)
+502 shpr positifs: 13 dont lampe 6 dont ouvertures de porte 7 | ouvertures avec lampe allumée avant: 7
+   VS avec la lampe dans l'étiquette            P=13 règles cohérentes=0 correctes=0 (candidats littéraux 97)
+   VS en ignorant les clics lampe (instrument)  P=7 règles cohérentes=195 correctes=0 (candidats littéraux 136)
+503 ori positifs: 8 dont lampe 5 dont ouvertures de porte 3 | ouvertures avec lampe allumée avant: 3
+   VS avec la lampe dans l'étiquette            P=8 règles cohérentes=0 correctes=0 (candidats littéraux 99)
+   VS en ignorant les clics lampe (instrument)  P=3 règles cohérentes=93 correctes=0 (candidats littéraux 123)
+504 col positifs: 10 dont lampe 5 dont ouvertures de porte 5 | ouvertures avec lampe allumée avant: 5
+   VS avec la lampe dans l'étiquette            P=10 règles cohérentes=0 correctes=0 (candidats littéraux 104)
+   VS en ignorant les clics lampe (instrument)  P=5 règles cohérentes=2532 correctes=0 (candidats littéraux 240)

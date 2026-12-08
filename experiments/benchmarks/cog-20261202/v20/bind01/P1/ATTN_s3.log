@@ -1,0 +1,11 @@
+PARAMS 6168 arch=ATTN seed=3 steps=3000 dim_etat=128
+TRAIN secs=3
+N=2 role->entite=1.000 entite->role=0.135 (entrainement)
+N=3 role->entite=1.000 entite->role=0.155 (entrainement)
+N=4 role->entite=1.000 entite->role=0.135 (entrainement)
+N=5 role->entite=1.000 entite->role=0.115 (hors entrainement)
+N=6 role->entite=1.000 entite->role=0.100 (hors entrainement)
+N=7 role->entite=1.000 entite->role=0.135 (hors entrainement)
+N=8 role->entite=1.000 entite->role=0.125 (hors entrainement)
+SUBSTITUTION n=3 suit_nouvelle_entite=1.000 autres_roles_inchanges=1.000 ; PERMUTATION_ROLES=1.000
+SUBSTITUTION n=6 suit_nouvelle_entite=1.000 autres_roles_inchanges=1.000 ; PERMUTATION_ROLES=1.000

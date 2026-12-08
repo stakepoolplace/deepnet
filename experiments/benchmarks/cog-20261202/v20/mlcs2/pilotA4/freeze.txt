@@ -1,0 +1,8 @@
+MLC-S2 A4 gel 2026-12-07T22:48:04+01:00
+01713bb47ae61186a2955d977358925b4e0da2740a2ac3e2440c9d545e29d183  src/main/java/fr/rcrn/icl/MlcS2.java
+3d445cf7698bbdbdd642cc5576c7a26e702ecfc99e23aca114eecb18996f4014  src/main/java/fr/rcrn/icl/MlcS2Diag.java
+ae41ca6713a73f375457303ef4e322fb5bff84593b66e5322334016178fe3295  src/main/java/fr/rcrn/icl/MlcS2Test.java
+b6429b961618aa7ef1fcdc5c85d7f9e463fcf2a1f45e6a2fe0e9e1db2cfdc53b  experiments/benchmarks/cog-20261202/v20/mlcs2/ADDENDUM_A4_X3D_X4_8K.md
+/tmp/icl-rel77r fbc4fb50743502e4e3f6b497e76aa42958a5feac8ca1ae93dc0bc2a84fc0ba72  -
+# analyse.py rédigé pendant la campagne (2026-12-07T23:45:00+01:00), testé sur journaux partiels ≤ 3 750 maj. (avant tout retrait d'aide) ; aucun seuil nouveau
+f4320cddd35413ab1443a942470546e42c2d9de3a8f0e0bf5b23697a5dc08ced  analyse.py

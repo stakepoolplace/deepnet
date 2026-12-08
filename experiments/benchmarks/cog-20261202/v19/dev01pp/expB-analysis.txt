@@ -1,0 +1,30 @@
+graines : 90 | compétence d'allumage acquise (V0) : 0.644 [0.544 ; 0.744] | (Vcp) : 0.756 [0.667 ; 0.844]
+   -> Validité P maîtrise ≥ 0,90                                             OK 1.000 [1.000 ; 1.000]
+
+== W2 (coût = premier point de contrôle avec sonde ≥ 0,7, censuré à 8000) :
+   A1    maîtrisé 0.567 [0.467 ; 0.667] | coût médian 2520 | RMST(8000) 4188 | sonde finale 0.542 [0.451 ; 0.632] | cond. maîtrisé 0.534 [0.414 ; 0.655]
+   C1    maîtrisé 0.767 [0.678 ; 0.844] | coût médian 566 | RMST(8000) 2490 | sonde finale 0.721 [0.639 ; 0.798] | cond. maîtrisé 0.810 [0.707 ; 0.914]
+   C1cp  maîtrisé 0.756 [0.667 ; 0.844] | coût médian 567 | RMST(8000) 2508 | sonde finale 0.722 [0.639 ; 0.798] | cond. maîtrisé 0.845 [0.741 ; 0.931]
+   B1    maîtrisé 0.689 [0.589 ; 0.778] | coût médian 2284 | RMST(8000) 3924 | sonde finale 0.668 [0.576 ; 0.756] | cond. maîtrisé 0.655 [0.534 ; 0.776]
+   Rand  maîtrisé 0.722 [0.633 ; 0.811] | coût médian 2308 | RMST(8000) 3834 | sonde finale 0.688 [0.606 ; 0.764] | cond. maîtrisé 0.776 [0.655 ; 0.879]
+   P     maîtrisé 1.000 [1.000 ; 1.000] | coût médian 569 | RMST(8000) 568 | sonde finale 1.000 [1.000 ; 1.000] | cond. maîtrisé 1.000 [1.000 ; 1.000]
+   proportion maîtrisée selon le budget (1000, 2000, 4000, 8000) : A1 [0.29, 0.44, 0.53, 1.0] ; C1 [0.7, 0.71, 0.74, 1.0] ; C1cp [0.72, 0.73, 0.73, 1.0] ; B1 [0.0, 0.47, 0.58, 1.0] ; Rand [0.01, 0.39, 0.63, 1.0] ; P [1.0, 1.0, 1.0, 1.0]
+
+== Différences appariées (fraction maîtrisée ; rapport des RMST) :
+   A1 − B1 : -0.122 [-0.244 ; 0.011] ; RMST 1.07
+   C1 − A1 : 0.200 [0.078 ; 0.322] ; RMST 0.59
+   C1 − B1 : 0.078 [-0.056 ; 0.211] ; RMST 0.63
+   C1 − Rand : 0.044 [-0.089 ; 0.178] ; RMST 0.65
+   C1cp − C1 : -0.011 [-0.100 ; 0.067] ; RMST 1.01
+   C1cp − B1 : 0.067 [-0.067 ; 0.200] ; RMST 0.64
+   -> B-P1 C1 − B1 ≥ +0,10 (IC>0) et RMST ≤ 0,7 × B1                         NON 0.078 [-0.067 ; 0.211] ; 0.63
+   -> B-P2 C1 − Rand ≥ +0,10 (IC>0) et RMST ≤ 0,8 × Rand                     NON 0.044 [-0.089 ; 0.178] ; 0.65
+   -> B-P3 conditionnel (compétence acquise) C1 − B1 ≥ +0,20 (IC>0)          NON 0.155 [-0.017 ; 0.328] ; n=58 ; RMST 0.46
+   -> B-P4 non-infériorité C1 − B1 ≥ −0,05 (borne basse ≥ −0,12)             OK 0.078 [-0.056 ; 0.211]
+   -> B-P5 conservation de W1 (sonde après ≥ 0,8 × avant)                    OK 1.02 (n=58)
+
+== Coût total (graines avec compétence acquise, n=58) : C1 = acquisition W1 + coût W2 : médian 1784 ; B1 (coût W2 seul) : médian 4036 ; rapport des moyennes 0.83
+== Vitesse à maîtrise comparable (les deux maîtrisent, n=46) : coût médian C1 560 ; B1 1554
+== Effets contrôlables détectés en W2 : A1 6.8 ; C1 6.6 ; C1cp 6.6 ; B1 6.8 ; Rand 5.4 ; P 8.4 | ouvrir (sonde finale) : A1 0.17 ; C1 0.19 ; C1cp 0.18 ; B1 0.19 ; Rand 0.03 ; P 0.77
+
+PASSAGE à l'expérience de cascade (B-P1 ∧ B-P2 ∧ B-P3 ∧ B-P4 ∧ B-P5) : False

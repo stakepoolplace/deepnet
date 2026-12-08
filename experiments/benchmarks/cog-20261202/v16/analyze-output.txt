@@ -1,0 +1,45 @@
+paires 80
+cout censure par niveau : {'A': 127.1, 'X000': 282.4, 'X100': 100.8, 'X010': 157.4, 'X001': 112.3, 'X110': 98.2, 'X101': 100.3, 'X011': 109.1, 'X111': 103.7, 'XO': 11.1, 'BAN': 101.1, 'W000': 309.4, 'W100': 120.7, 'W111': 118.6}
+taux de resolution : {'A': 0.995, 'X000': 0.633, 'X100': 1.0, 'X010': 0.978, 'X001': 1.0, 'X110': 1.0, 'X101': 1.0, 'X011': 1.0, 'X111': 0.995, 'XO': 1.0, 'BAN': 1.0, 'W000': 0.645, 'W100': 1.0, 'W111': 1.0} 
+parties non terminees : {'A': 2, 'X000': 49, 'X100': 0, 'X010': 6, 'X001': 0, 'X110': 0, 'X101': 0, 'X011': 0, 'X111': 1, 'XO': 0, 'BAN': 0, 'W000': 47, 'W100': 0, 'W111': 0}
+H1 : effet principal de R = 64.6 [52.8 ; 75.3], relatif 0.39 -> CONFIRMEE
+H2 : effet principal de F = 31.9 [24.1 ; 40.0], relatif 0.21 -> REFUTEE
+H3 : effet principal de M = 53.3 [44.8 ; 61.8], relatif 0.33 -> CONFIRMEE
+H11 interaction RxF : 32.3 [23.9 ; 40.8]
+H11 interaction RxM : 55.8 [46.9 ; 64.4]
+H11 interaction FxM : 31.9 [23.9 ; 39.9]
+H11 interaction RxFxM : 29.0 [21.0 ; 36.8]
+H4 : X111 contre BAN : 103.7 vs 101.1 diff 2.5 [-7.7 ; 14.0] -> REFUTEE
+H5 : resolution X111 0.995 (A 0.995) -> CONFIRMEE
+H6 : X111 contre A : 103.7 vs 127.1 diff -23.4 [-38.7 ; -8.0] -> CONFIRMEE
+H7 : fausses revisees X111 0.89 [0.84;0.93] ; vraies preservees X111 nan [nan;nan] contre BAN nan -> REFUTEE
+H8 : Brier X111 0.277 contre X000 0.798 diff -0.521 [-0.575 ; -0.468] (n=78) ; attribution exacte 269/278 = 0.968 -> CONFIRMEE
+H9 : W111 118.6 contre W000 309.4 diff -190.8 [-208.8 ; -171.5] ; fausses revisees W111 0.98 -> CONFIRMEE
+V7 controle positif XO : resolution 1.000 (attendu 1,00)
+
+compteurs (somme par condition) :
+  X000: plans 35896 exec 31835 uninf 668 vrais 1693 faux 34203 non-pertinents 27697 repetes-apres-echec 29249 (justifies 411) discriminants 0 blame lien/relation/ambigu 23257/6125/0 | ouverts(oracle) 1690/12051 vies perdues 8000 clics en vies perdues 101275/122616
+  X100: plans 1595 exec 1407 uninf 315 vrais 754 faux 841 non-pertinents 734 repetes-apres-echec 187 (justifies 36) discriminants 52 blame lien/relation/ambigu 211/45/119 | ouverts(oracle) 754/1263 vies perdues 2280 clics en vies perdues 32704/44659
+  X010: plans 7737 exec 6868 uninf 838 vrais 808 faux 6929 non-pertinents 3506 repetes-apres-echec 4281 (justifies 325) discriminants 0 blame lien/relation/ambigu 1371/3874/0 | ouverts(oracle) 807/5458 vies perdues 3820 clics en vies perdues 55145/70241
+  X001: plans 4091 exec 3804 uninf 256 vrais 1143 faux 2948 non-pertinents 1922 repetes-apres-echec 733 (justifies 733) discriminants 0 blame lien/relation/ambigu 1323/1081/0 | ouverts(oracle) 1154/2885 vies perdues 2647 clics en vies perdues 37620/50328
+  X110: plans 1543 exec 1362 uninf 294 vrais 749 faux 794 non-pertinents 671 repetes-apres-echec 135 (justifies 36) discriminants 57 blame lien/relation/ambigu 180/20/141 | ouverts(oracle) 749/1237 vies perdues 2217 clics en vies perdues 31783/43662
+  X101: plans 1327 exec 1184 uninf 152 vrais 754 faux 573 non-pertinents 484 repetes-apres-echec 126 (justifies 126) discriminants 42 blame lien/relation/ambigu 174/4/111 | ouverts(oracle) 762/1069 vies perdues 2278 clics en vies perdues 32742/44768
+  X011: plans 3203 exec 2932 uninf 309 vrais 1059 faux 2144 non-pertinents 1182 repetes-apres-echec 609 (justifies 609) discriminants 0 blame lien/relation/ambigu 486/1098/0 | ouverts(oracle) 1058/2438 vies perdues 2466 clics en vies perdues 36164/48449
+  X111: plans 1972 exec 1313 uninf 165 vrais 873 faux 1099 non-pertinents 1007 repetes-apres-echec 109 (justifies 109) discriminants 38 blame lien/relation/ambigu 143/19/116 | ouverts(oracle) 881/1186 vies perdues 2331 clics en vies perdues 33822/45931
+  XO: plans 1545 ouverts 1545/1545 vies perdues 25
+  BAN: plans 2930 exec 2706 uninf 244 vrais 1012 faux 1918 non-pertinents 1450 repetes-apres-echec 0 (justifies 0) discriminants 0 blame lien/relation/ambigu 947/512/0 | ouverts(oracle) 1012/2044 vies perdues 2320 clics en vies perdues 33114/45066
+  W000: plans 29660 exec 28290 uninf 224 vrais 120 faux 29540 non-pertinents 9298 repetes-apres-echec 27086 (justifies 246) discriminants 0 blame lien/relation/ambigu 8015/19937/0 | ouverts(oracle) 118/20778 vies perdues 8546 clics en vies perdues 112481/133766
+  W100: plans 8057 exec 7448 uninf 184 vrais 865 faux 7192 non-pertinents 2444 repetes-apres-echec 2940 (justifies 1278) discriminants 1480 blame lien/relation/ambigu 1601/0/4756 | ouverts(oracle) 865/5948 vies perdues 3028 clics en vies perdues 41818/53934
+  W111: plans 7485 exec 6935 uninf 138 vrais 898 faux 6587 non-pertinents 2073 repetes-apres-echec 2414 (justifies 2414) discriminants 1030 blame lien/relation/ambigu 1358/5/4528 | ouverts(oracle) 899/5633 vies perdues 2970 clics en vies perdues 40896/52922
+calcul (cpu s/partie) : {'A': 0, 'X000': 6.3, 'X100': 4.4, 'X010': 5.5, 'X001': 4.6, 'X110': 4.3, 'X101': 4.4, 'X011': 4.6, 'X111': 4.4, 'XO': 1.5, 'BAN': 4.4, 'W000': 11.3, 'W100': 7.7, 'W111': 7.4}
+evolution de la confiance (debut <20 plans, fin) : {'X000': {'fausses': (87.2, 96.4), 'vraies': (84.1, 95.4)}, 'X111': {'fausses': (80.8, 86.4), 'vraies': (80.5, 85.3)}, 'W000': {'fausses': (87.8, 94.9), 'vraies': (83, 94.6)}, 'W111': {'fausses': (80.2, 80.0), 'vraies': (81.3, 80.2)}}
+
+cout censure par graine : {1: {'A': 131.2, 'X000': 297.6, 'X111': 96.7, 'BAN': 104.5}, 2: {'A': 137.0, 'X000': 275.9, 'X111': 106.5, 'BAN': 104.6}, 3: {'A': 120.8, 'X000': 293.4, 'X111': 108.1, 'BAN': 104.7}, 4: {'A': 130.9, 'X000': 299.4, 'X111': 109.9, 'BAN': 97.1}, 5: {'A': 115.3, 'X000': 245.9, 'X111': 97.1, 'BAN': 94.7}}
+cout censure par tache :
+  01 {'A': 66.5, 'X000': 217.8, 'X111': 60.5, 'BAN': 75.0}
+  02 {'A': 178.0, 'X000': 346.9, 'X111': 151.5, 'BAN': 126.5}
+  04 {'A': 80.3, 'X000': 262.5, 'X111': 73.1, 'BAN': 69.9}
+  06 {'A': 110.6, 'X000': 250.3, 'X111': 116.2, 'BAN': 90.8}
+  08 {'A': 143.2, 'X000': 361.6, 'X111': 99.8, 'BAN': 113.4}
+  12 {'A': 109.6, 'X000': 193.0, 'X111': 89.3, 'BAN': 92.3}
+  14 {'A': 164.1, 'X000': 313.6, 'X111': 119.5, 'BAN': 120.6}

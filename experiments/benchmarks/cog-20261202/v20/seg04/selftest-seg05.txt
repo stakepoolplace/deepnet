@@ -1,0 +1,15 @@
+OK   exécuteur : flux alignés = sémantique du générateur (2000 flux)
+OK   exécuteur : un préfixe strict de mot n'a aucun effet (43/43)
+OK   variantes retenues absentes des flux d'entraînement
+OK   découpage : mot reconnu comme une unité
+OK   abandon : une lettre n'est jamais abandonnée (repli)
+OK   abandon : l'unité n'est plus appariée
+OK   garder : réactivation
+OK   fusion : la paire devient une unité
+OK   subdivision : l'unité fusionnée est abandonnée, ses parties sont appariées
+OK   révision du domaine : unité appariée en début de flux seulement
+OK   T1 : gradient non nul vers les plongements des unités utilisées (2.55e+01) et vers l'opérateur
+OK   T2 : gradient non nul vers les plongements des unités utilisées (2.42e+01) et vers l'opérateur
+OK   phase d'expérience : opérateur figé, plongements mis à jour
+OK   sélection : utilités non nulles calculées par retrait et redécoupage
+TOTAL ok=14 echecs=0

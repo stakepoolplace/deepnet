@@ -1,0 +1,9 @@
+PARAMS 118597 task=MAIN:D1 arch=cnL4 seed=1 batch=8 lr=0.002000 idFirst=0.30 total=400000
+LADDER ex=2000 secs=11 loss_fenetre=0.9545 acc=0.508
+LADDER ex=5000 secs=28 loss_fenetre=0.7078 acc=0.492
+LADDER ex=10000 secs=56 loss_fenetre=0.7057 acc=0.502
+LADDER ex=20000 secs=110 loss_fenetre=0.6995 acc=0.495
+LADDER ex=50000 secs=270 loss_fenetre=0.6536 acc=0.537
+LADDER ex=100000 secs=548 loss_fenetre=0.6016 acc=0.507
+STOP_REGLE ex=100000 loss_fenetre=0.6016 > seuil 0.600
+TRAIN_DONE secs=549

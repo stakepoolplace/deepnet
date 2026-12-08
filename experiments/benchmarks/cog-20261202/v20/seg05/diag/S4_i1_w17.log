@@ -1,0 +1,28 @@
+SEG05DIAG cond=S4 init=1 lex=17 upd=3000 N=60 n_diag=200
+REPRODUCTION ACC_T1 LONG("K8", K uniforme 6-11)=0.875 LONG("K6")=0.880 K3=1.000
+BIBLIOTHEQUE_ACTIVE mots=15 regroupements=0 chevauchants=0
+PROFONDEUR K=1 propre[aleatoire/gauche/equilibre]=1.000/1.000/1.000 oracle_frontieres[a/g/e]=1.000/1.000/1.000 (n=200) classes[exact/regroupe/chevauchant]=200/0/0 exactitude_par_classe(aleatoire)=1.000/NA/NA unites/mot=1.000 jetons_unites[lettre/mot/regroupement/chevauchant]=0.000/1.000/0.000/0.000
+  PLI_GAUCHE_ORACLE K=1 decodage_intermediaire_par_profondeur=1.000
+PROFONDEUR K=2 propre[aleatoire/gauche/equilibre]=1.000/1.000/1.000 oracle_frontieres[a/g/e]=1.000/1.000/1.000 (n=200) classes[exact/regroupe/chevauchant]=200/0/0 exactitude_par_classe(aleatoire)=1.000/NA/NA unites/mot=1.000 jetons_unites[lettre/mot/regroupement/chevauchant]=0.000/1.000/0.000/0.000
+  PLI_GAUCHE_ORACLE K=2 decodage_intermediaire_par_profondeur=1.000,1.000 derniere_etape|precedent_correct=1.000 oracle_intermediaire[d=K-1]=1.000 oracle_intermediaire[d=K/2]=1.000
+PROFONDEUR K=3 propre[aleatoire/gauche/equilibre]=1.000/1.000/1.000 oracle_frontieres[a/g/e]=1.000/1.000/1.000 (n=200) classes[exact/regroupe/chevauchant]=200/0/0 exactitude_par_classe(aleatoire)=1.000/NA/NA unites/mot=1.000 jetons_unites[lettre/mot/regroupement/chevauchant]=0.000/1.000/0.000/0.000
+  PLI_GAUCHE_ORACLE K=3 decodage_intermediaire_par_profondeur=1.000,1.000,1.000 derniere_etape|precedent_correct=1.000 oracle_intermediaire[d=K-1]=1.000 oracle_intermediaire[d=K/2]=1.000
+PROFONDEUR K=4 propre[aleatoire/gauche/equilibre]=0.995/1.000/1.000 oracle_frontieres[a/g/e]=0.995/1.000/1.000 (n=200) classes[exact/regroupe/chevauchant]=200/0/0 exactitude_par_classe(aleatoire)=0.995/NA/NA unites/mot=1.000 jetons_unites[lettre/mot/regroupement/chevauchant]=0.000/1.000/0.000/0.000
+  PLI_GAUCHE_ORACLE K=4 decodage_intermediaire_par_profondeur=1.000,1.000,1.000,1.000 derniere_etape|precedent_correct=1.000 oracle_intermediaire[d=K-1]=1.000 oracle_intermediaire[d=K/2]=1.000
+PROFONDEUR K=5 propre[aleatoire/gauche/equilibre]=0.995/1.000/1.000 oracle_frontieres[a/g/e]=0.995/1.000/1.000 (n=200) classes[exact/regroupe/chevauchant]=200/0/0 exactitude_par_classe(aleatoire)=0.995/NA/NA unites/mot=1.000 jetons_unites[lettre/mot/regroupement/chevauchant]=0.000/1.000/0.000/0.000
+  PLI_GAUCHE_ORACLE K=5 decodage_intermediaire_par_profondeur=1.000,1.000,1.000,1.000,1.000 derniere_etape|precedent_correct=1.000 oracle_intermediaire[d=K-1]=1.000 oracle_intermediaire[d=K/2]=1.000
+PROFONDEUR K=6 propre[aleatoire/gauche/equilibre]=0.995/0.980/0.985 oracle_frontieres[a/g/e]=0.995/0.980/0.985 (n=200) classes[exact/regroupe/chevauchant]=200/0/0 exactitude_par_classe(aleatoire)=0.995/NA/NA unites/mot=1.000 jetons_unites[lettre/mot/regroupement/chevauchant]=0.000/1.000/0.000/0.000
+  PLI_GAUCHE_ORACLE K=6 decodage_intermediaire_par_profondeur=1.000,1.000,1.000,1.000,0.990,0.980 derniere_etape|precedent_correct=0.985 oracle_intermediaire[d=K-1]=1.000 oracle_intermediaire[d=K/2]=1.000
+PROFONDEUR K=7 propre[aleatoire/gauche/equilibre]=0.950/0.975/0.980 oracle_frontieres[a/g/e]=0.950/0.975/0.980 (n=200) classes[exact/regroupe/chevauchant]=200/0/0 exactitude_par_classe(aleatoire)=0.950/NA/NA unites/mot=1.000 jetons_unites[lettre/mot/regroupement/chevauchant]=0.000/1.000/0.000/0.000
+  PLI_GAUCHE_ORACLE K=7 decodage_intermediaire_par_profondeur=1.000,1.000,1.000,1.000,1.000,0.990,0.975 derniere_etape|precedent_correct=0.980 oracle_intermediaire[d=K-1]=1.000 oracle_intermediaire[d=K/2]=1.000
+PROFONDEUR K=8 propre[aleatoire/gauche/equilibre]=0.895/0.960/0.955 oracle_frontieres[a/g/e]=0.895/0.960/0.955 (n=200) classes[exact/regroupe/chevauchant]=200/0/0 exactitude_par_classe(aleatoire)=0.895/NA/NA unites/mot=1.000 jetons_unites[lettre/mot/regroupement/chevauchant]=0.000/1.000/0.000/0.000
+  PLI_GAUCHE_ORACLE K=8 decodage_intermediaire_par_profondeur=1.000,1.000,1.000,1.000,0.990,0.990,0.985,0.960 derniere_etape|precedent_correct=0.975 oracle_intermediaire[d=K-1]=1.000 oracle_intermediaire[d=K/2]=1.000
+PROFONDEUR K=9 propre[aleatoire/gauche/equilibre]=0.880/0.945/0.895 oracle_frontieres[a/g/e]=0.880/0.945/0.895 (n=200) classes[exact/regroupe/chevauchant]=200/0/0 exactitude_par_classe(aleatoire)=0.880/NA/NA unites/mot=1.000 jetons_unites[lettre/mot/regroupement/chevauchant]=0.000/1.000/0.000/0.000
+  PLI_GAUCHE_ORACLE K=9 decodage_intermediaire_par_profondeur=1.000,1.000,1.000,1.000,1.000,0.985,0.975,0.965,0.945 derniere_etape|precedent_correct=0.979 oracle_intermediaire[d=K-1]=1.000 oracle_intermediaire[d=K/2]=0.985
+PROFONDEUR K=10 propre[aleatoire/gauche/equilibre]=0.840/0.950/0.890 oracle_frontieres[a/g/e]=0.840/0.950/0.890 (n=200) classes[exact/regroupe/chevauchant]=200/0/0 exactitude_par_classe(aleatoire)=0.840/NA/NA unites/mot=1.000 jetons_unites[lettre/mot/regroupement/chevauchant]=0.000/1.000/0.000/0.000
+  PLI_GAUCHE_ORACLE K=10 decodage_intermediaire_par_profondeur=1.000,1.000,1.000,1.000,1.000,0.985,0.975,0.960,0.950,0.950 derniere_etape|precedent_correct=0.989 oracle_intermediaire[d=K-1]=1.000 oracle_intermediaire[d=K/2]=1.000
+ORACLE_FRONTIERES_PARENTHESAGE_ALEATOIRE exactitude_par_profondeur_d_arbre (entrainement K<=4 -> profondeur <= 4) p1=1.000(n200) p2=1.000(n268) p3=1.000(n343) p4=0.961(n507) p5=0.909(n416) p6=0.889(n199) p7=0.836(n61) p8=1.000(n5) p9=1.000(n1)
+REPRESENTATION_UNITES_SEULES (6 etats, ponderee par l'usage K=8) lettre=NA(unites 0, parfaites 0) mot=1.000(unites 15, parfaites 15) regroupement=NA(unites 0, parfaites 0) chevauchant=NA(unites 0, parfaites 0)
+SELECTION_ORACLE sans_chevauchant (0 retires) K3=1.000 K8=0.895
+SELECTION_ORACLE sans_regroupement (0 retires) K3=1.000 K8=0.895
+TOTAL_SECS 64

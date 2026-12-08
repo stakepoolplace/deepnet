@@ -1,0 +1,132 @@
+sh run_abs03.sh P0_k2_u400 FLAT 1 400 ktr=2
+sh run_abs03.sh P0_k2_u400 FLAT 2 400 ktr=2
+sh run_abs03.sh P0_k2_u400 FLAT 3 400 ktr=2
+sh run_abs03.sh P2_k2_u400 SHARED 1 400 ktr=2
+sh run_abs03.sh P2_k2_u400 SHARED 2 400 ktr=2
+sh run_abs03.sh P2_k2_u400 SHARED 3 400 ktr=2
+sh run_abs03.sh P2i_k2_u400 INDEP 1 400 ktr=2
+sh run_abs03.sh P2i_k2_u400 INDEP 2 400 ktr=2
+sh run_abs03.sh P2i_k2_u400 INDEP 3 400 ktr=2
+sh run_abs03.sh P2t_k2_u400 TREE 1 400 ktr=2
+sh run_abs03.sh P2t_k2_u400 TREE 2 400 ktr=2
+sh run_abs03.sh P2t_k2_u400 TREE 3 400 ktr=2
+sh run_abs03.sh P3_k2_u400 SHARED 1 400 ktr=2 sup=inter
+sh run_abs03.sh P3_k2_u400 SHARED 2 400 ktr=2 sup=inter
+sh run_abs03.sh P3_k2_u400 SHARED 3 400 ktr=2 sup=inter
+sh run_abs03.sh P3f_k2_u400 SHARED 1 400 ktr=2 sup=fade
+sh run_abs03.sh P3f_k2_u400 SHARED 2 400 ktr=2 sup=fade
+sh run_abs03.sh P3f_k2_u400 SHARED 3 400 ktr=2 sup=fade
+sh run_abs03.sh P4_k2_u400 SHARED 1 400 ktr=2 cur=len
+sh run_abs03.sh P4_k2_u400 SHARED 2 400 ktr=2 cur=len
+sh run_abs03.sh P4_k2_u400 SHARED 3 400 ktr=2 cur=len
+sh run_abs03.sh P5_k2_u400 SHARED 1 400 ktr=2 org=D2
+sh run_abs03.sh P5_k2_u400 SHARED 2 400 ktr=2 org=D2
+sh run_abs03.sh P5_k2_u400 SHARED 3 400 ktr=2 org=D2
+sh run_abs03.sh O1_k2_u400 SHARED 1 400 ktr=2 enc=exact
+sh run_abs03.sh O1_k2_u400 SHARED 2 400 ktr=2 enc=exact
+sh run_abs03.sh O1_k2_u400 SHARED 3 400 ktr=2 enc=exact
+sh run_abs03.sh O2_k2_u400 SHARED 1 400 ktr=2 enc=exact tf=1
+sh run_abs03.sh O2_k2_u400 SHARED 2 400 ktr=2 enc=exact tf=1
+sh run_abs03.sh O2_k2_u400 SHARED 3 400 ktr=2 enc=exact tf=1
+sh run_abs03.sh O3_k2_u400 SHARED 1 400 ktr=2 enc=exact clos=1
+sh run_abs03.sh O3_k2_u400 SHARED 2 400 ktr=2 enc=exact clos=1
+sh run_abs03.sh O3_k2_u400 SHARED 3 400 ktr=2 enc=exact clos=1
+sh run_abs03.sh P0_k2_u1500 FLAT 1 1500 ktr=2
+sh run_abs03.sh P0_k2_u1500 FLAT 2 1500 ktr=2
+sh run_abs03.sh P0_k2_u1500 FLAT 3 1500 ktr=2
+sh run_abs03.sh P2_k2_u1500 SHARED 1 1500 ktr=2
+sh run_abs03.sh P2_k2_u1500 SHARED 2 1500 ktr=2
+sh run_abs03.sh P2_k2_u1500 SHARED 3 1500 ktr=2
+sh run_abs03.sh P2i_k2_u1500 INDEP 1 1500 ktr=2
+sh run_abs03.sh P2i_k2_u1500 INDEP 2 1500 ktr=2
+sh run_abs03.sh P2i_k2_u1500 INDEP 3 1500 ktr=2
+sh run_abs03.sh P2t_k2_u1500 TREE 1 1500 ktr=2
+sh run_abs03.sh P2t_k2_u1500 TREE 2 1500 ktr=2
+sh run_abs03.sh P2t_k2_u1500 TREE 3 1500 ktr=2
+sh run_abs03.sh P3_k2_u1500 SHARED 1 1500 ktr=2 sup=inter
+sh run_abs03.sh P3_k2_u1500 SHARED 2 1500 ktr=2 sup=inter
+sh run_abs03.sh P3_k2_u1500 SHARED 3 1500 ktr=2 sup=inter
+sh run_abs03.sh P3f_k2_u1500 SHARED 1 1500 ktr=2 sup=fade
+sh run_abs03.sh P3f_k2_u1500 SHARED 2 1500 ktr=2 sup=fade
+sh run_abs03.sh P3f_k2_u1500 SHARED 3 1500 ktr=2 sup=fade
+sh run_abs03.sh P4_k2_u1500 SHARED 1 1500 ktr=2 cur=len
+sh run_abs03.sh P4_k2_u1500 SHARED 2 1500 ktr=2 cur=len
+sh run_abs03.sh P4_k2_u1500 SHARED 3 1500 ktr=2 cur=len
+sh run_abs03.sh P5_k2_u1500 SHARED 1 1500 ktr=2 org=D2
+sh run_abs03.sh P5_k2_u1500 SHARED 2 1500 ktr=2 org=D2
+sh run_abs03.sh P5_k2_u1500 SHARED 3 1500 ktr=2 org=D2
+sh run_abs03.sh O1_k2_u1500 SHARED 1 1500 ktr=2 enc=exact
+sh run_abs03.sh O1_k2_u1500 SHARED 2 1500 ktr=2 enc=exact
+sh run_abs03.sh O1_k2_u1500 SHARED 3 1500 ktr=2 enc=exact
+sh run_abs03.sh O2_k2_u1500 SHARED 1 1500 ktr=2 enc=exact tf=1
+sh run_abs03.sh O2_k2_u1500 SHARED 2 1500 ktr=2 enc=exact tf=1
+sh run_abs03.sh O2_k2_u1500 SHARED 3 1500 ktr=2 enc=exact tf=1
+sh run_abs03.sh O3_k2_u1500 SHARED 1 1500 ktr=2 enc=exact clos=1
+sh run_abs03.sh O3_k2_u1500 SHARED 2 1500 ktr=2 enc=exact clos=1
+sh run_abs03.sh O3_k2_u1500 SHARED 3 1500 ktr=2 enc=exact clos=1
+sh run_abs03.sh P0_k4_u400 FLAT 1 400 ktr=4
+sh run_abs03.sh P0_k4_u400 FLAT 2 400 ktr=4
+sh run_abs03.sh P0_k4_u400 FLAT 3 400 ktr=4
+sh run_abs03.sh P2_k4_u400 SHARED 1 400 ktr=4
+sh run_abs03.sh P2_k4_u400 SHARED 2 400 ktr=4
+sh run_abs03.sh P2_k4_u400 SHARED 3 400 ktr=4
+sh run_abs03.sh P2i_k4_u400 INDEP 1 400 ktr=4
+sh run_abs03.sh P2i_k4_u400 INDEP 2 400 ktr=4
+sh run_abs03.sh P2i_k4_u400 INDEP 3 400 ktr=4
+sh run_abs03.sh P2t_k4_u400 TREE 1 400 ktr=4
+sh run_abs03.sh P2t_k4_u400 TREE 2 400 ktr=4
+sh run_abs03.sh P2t_k4_u400 TREE 3 400 ktr=4
+sh run_abs03.sh P3_k4_u400 SHARED 1 400 ktr=4 sup=inter
+sh run_abs03.sh P3_k4_u400 SHARED 2 400 ktr=4 sup=inter
+sh run_abs03.sh P3_k4_u400 SHARED 3 400 ktr=4 sup=inter
+sh run_abs03.sh P3f_k4_u400 SHARED 1 400 ktr=4 sup=fade
+sh run_abs03.sh P3f_k4_u400 SHARED 2 400 ktr=4 sup=fade
+sh run_abs03.sh P3f_k4_u400 SHARED 3 400 ktr=4 sup=fade
+sh run_abs03.sh P4_k4_u400 SHARED 1 400 ktr=4 cur=len
+sh run_abs03.sh P4_k4_u400 SHARED 2 400 ktr=4 cur=len
+sh run_abs03.sh P4_k4_u400 SHARED 3 400 ktr=4 cur=len
+sh run_abs03.sh P5_k4_u400 SHARED 1 400 ktr=4 org=D2
+sh run_abs03.sh P5_k4_u400 SHARED 2 400 ktr=4 org=D2
+sh run_abs03.sh P5_k4_u400 SHARED 3 400 ktr=4 org=D2
+sh run_abs03.sh O1_k4_u400 SHARED 1 400 ktr=4 enc=exact
+sh run_abs03.sh O1_k4_u400 SHARED 2 400 ktr=4 enc=exact
+sh run_abs03.sh O1_k4_u400 SHARED 3 400 ktr=4 enc=exact
+sh run_abs03.sh O2_k4_u400 SHARED 1 400 ktr=4 enc=exact tf=1
+sh run_abs03.sh O2_k4_u400 SHARED 2 400 ktr=4 enc=exact tf=1
+sh run_abs03.sh O2_k4_u400 SHARED 3 400 ktr=4 enc=exact tf=1
+sh run_abs03.sh O3_k4_u400 SHARED 1 400 ktr=4 enc=exact clos=1
+sh run_abs03.sh O3_k4_u400 SHARED 2 400 ktr=4 enc=exact clos=1
+sh run_abs03.sh O3_k4_u400 SHARED 3 400 ktr=4 enc=exact clos=1
+sh run_abs03.sh P0_k4_u1500 FLAT 1 1500 ktr=4
+sh run_abs03.sh P0_k4_u1500 FLAT 2 1500 ktr=4
+sh run_abs03.sh P0_k4_u1500 FLAT 3 1500 ktr=4
+sh run_abs03.sh P2_k4_u1500 SHARED 1 1500 ktr=4
+sh run_abs03.sh P2_k4_u1500 SHARED 2 1500 ktr=4
+sh run_abs03.sh P2_k4_u1500 SHARED 3 1500 ktr=4
+sh run_abs03.sh P2i_k4_u1500 INDEP 1 1500 ktr=4
+sh run_abs03.sh P2i_k4_u1500 INDEP 2 1500 ktr=4
+sh run_abs03.sh P2i_k4_u1500 INDEP 3 1500 ktr=4
+sh run_abs03.sh P2t_k4_u1500 TREE 1 1500 ktr=4
+sh run_abs03.sh P2t_k4_u1500 TREE 2 1500 ktr=4
+sh run_abs03.sh P2t_k4_u1500 TREE 3 1500 ktr=4
+sh run_abs03.sh P3_k4_u1500 SHARED 1 1500 ktr=4 sup=inter
+sh run_abs03.sh P3_k4_u1500 SHARED 2 1500 ktr=4 sup=inter
+sh run_abs03.sh P3_k4_u1500 SHARED 3 1500 ktr=4 sup=inter
+sh run_abs03.sh P3f_k4_u1500 SHARED 1 1500 ktr=4 sup=fade
+sh run_abs03.sh P3f_k4_u1500 SHARED 2 1500 ktr=4 sup=fade
+sh run_abs03.sh P3f_k4_u1500 SHARED 3 1500 ktr=4 sup=fade
+sh run_abs03.sh P4_k4_u1500 SHARED 1 1500 ktr=4 cur=len
+sh run_abs03.sh P4_k4_u1500 SHARED 2 1500 ktr=4 cur=len
+sh run_abs03.sh P4_k4_u1500 SHARED 3 1500 ktr=4 cur=len
+sh run_abs03.sh P5_k4_u1500 SHARED 1 1500 ktr=4 org=D2
+sh run_abs03.sh P5_k4_u1500 SHARED 2 1500 ktr=4 org=D2
+sh run_abs03.sh P5_k4_u1500 SHARED 3 1500 ktr=4 org=D2
+sh run_abs03.sh O1_k4_u1500 SHARED 1 1500 ktr=4 enc=exact
+sh run_abs03.sh O1_k4_u1500 SHARED 2 1500 ktr=4 enc=exact
+sh run_abs03.sh O1_k4_u1500 SHARED 3 1500 ktr=4 enc=exact
+sh run_abs03.sh O2_k4_u1500 SHARED 1 1500 ktr=4 enc=exact tf=1
+sh run_abs03.sh O2_k4_u1500 SHARED 2 1500 ktr=4 enc=exact tf=1
+sh run_abs03.sh O2_k4_u1500 SHARED 3 1500 ktr=4 enc=exact tf=1
+sh run_abs03.sh O3_k4_u1500 SHARED 1 1500 ktr=4 enc=exact clos=1
+sh run_abs03.sh O3_k4_u1500 SHARED 2 1500 ktr=4 enc=exact clos=1
+sh run_abs03.sh O3_k4_u1500 SHARED 3 1500 ktr=4 enc=exact clos=1

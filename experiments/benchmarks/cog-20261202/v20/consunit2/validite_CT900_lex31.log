@@ -1,0 +1,10 @@
+CONSUNIT2 init=1 lex=31 construction=3000 N=60 | mA=3 cA=[8, 1, 0, 8, 6] N1=[8, 1]/e3 N2=[0, 8, 6, 5]/e1 | mB=2 cB=[8, 7, 0, 8, 6] B1=[8, 7]/e5 B2=[0, 8, 6]/e3 | mC1=9 mC2=7 F=[8, 8, 9, 9, 3, 9, 2]/e5 | mD=10 S=[1, 4, 8, 11] eD=2 eD'=5 | types=[true, true, true, true]
+CONSTRUCTION secs=145 unites_actives=26
+COND CT init=1 lex=31 maj_par_ronde=900
+EXACTITUDE_PAR_TYPE avant→après a_invalide=0.207→0.815 b_subdiviser=0.433→0.955 c_fusionner=0.007→0.950 d_contexte=0.013→0.955 aucun=1.000→0.990
+UNITES_AFFECTEES n=13 correctes=9 abandonnees=0 fausses_actives=4 | UNITES_NON_AFFECTEES_CORRECTES_AVANT n=13 conservees_correctes=11 abandonnees=0 taux_conservation=0.846
+REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=false b: B1=false B2=false c: F=false d: paires_S_cD=0 domaine_cD_revise=false
+DETECTION (cibles = unites fausses au moment de la detection) vp=0 fp=0 manques=0 rappel=0.000 precision=0.000
+RONDES | R1 - | R2 - | R3 -
+COUTS requetes_detection=0 requetes_experiences_revision=0 requetes_rejeu=0 secs=124
+TOTAL_SECS 270

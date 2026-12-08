@@ -1,0 +1,10 @@
+PARAMS 192773 task=MAIN:D1 arch=cn3L4r3 seed=1 batch=32 lr=0.001000 idFirst=0.00 total=400000
+LADDER ex=2016 secs=29 loss_fenetre=1.8912 acc=0.517
+LADDER ex=5024 secs=73 loss_fenetre=0.7331 acc=0.492
+LADDER ex=10016 secs=145 loss_fenetre=0.7065 acc=0.595
+LADDER ex=20000 secs=282 loss_fenetre=0.5972 acc=0.722
+LADDER ex=50016 secs=693 loss_fenetre=0.2756 acc=0.953
+LADDER ex=100000 secs=1397 loss_fenetre=0.0443 acc=0.993
+LADDER ex=200000 secs=2517 loss_fenetre=0.0197 acc=1.000
+LADDER ex=400000 secs=4294 loss_fenetre=0.0135 acc=1.000
+TRAIN_DONE secs=4295

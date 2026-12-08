@@ -1,0 +1,1 @@
+hypothèses d'extension identique à la gagnante sur les données de phase 1 : moyenne 3.0 ; familles compatibles moyennes 2.0 ; conservées par le moteur : 1 (une par extension) ; part des événements dissociés où leurs prédictions divergent : 0.29

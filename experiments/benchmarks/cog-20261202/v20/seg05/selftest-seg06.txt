@@ -1,0 +1,13 @@
+OK   triplets : variante = même conséquence que la base
+OK   triplets : variante et contraste ont des lettres différentes de la base
+OK   D0–D3 : mêmes éléments, mêmes expositions (900 éléments × 4 époques)
+OK   D1 : longueurs non décroissantes
+OK   D2 : base suivie de sa variante (300/300)
+OK   D3 : base suivie de son contraste (300/300)
+OK   D0 : adjacences rares (0, 0)
+OK   fusion : unités fusionnées ajoutées (8)
+OK   expériences de cohérence comptées (458 requêtes)
+OK   subdivision : candidats aléatoires incohérents → subdivisions proposées (3 unités, 0 moitiés nouvelles, moitiés existantes réactivées) ; domaine : 2
+OK   modifier la représentation : modèle non entraîné → réinitialisations (9)
+OK   changement de monde : effets restaurés après la mesure
+TOTAL ok=12 echecs=0

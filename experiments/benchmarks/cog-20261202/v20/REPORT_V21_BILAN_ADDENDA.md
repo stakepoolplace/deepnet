@@ -1,0 +1,10 @@
+# Bilan final des trois addenda V21 (EWC, mémoires associative/procédurale, raisonnement continu)
+
+| Addendum | Fichiers Java | Fonctions | Tests techniques | Résultats comportementaux | Limites | Expériences restantes |
+|---|---|---|---|---|---|---|
+| EWC / Online EWC | `fr.rcrn.neural.ad.Consolidation`, `ConsolidationSelfTest`, `RelEwc`, `RelEwcAudit` | Fisher SAMPLED/SEQUENCE/MEAN, classique/Online (γ), groupes par préfixe (a. p. t. x. l.), gel/multiplicateurs | 25 contrôles + audit d'échelles | EWC-01 : oubli reproduit, pas de compromis ; EWC-02 : grille {0,001–0,1} sans compromis exploitable | 1 graine, une chaîne, grille gelée | suspendu (E4, groupes, γ=1 non lancés) |
+| Mémoires associative/procédurale | `RelMem`, `RelMemTest` (+ `Replay`, `RelRep` pour la consolidation) | M0–M6, interface apprise (slots, FiLM), échanges bidirectionnels, greffes à donneurs stricts, audit d'information | 23 contrôles (oracle/fuite) | MEM-01 : pas de signal de composition ; M4 non évaluable ; greffes ≈ copie/inertie | 1 partition (E1), 3 graines, modules neuronaux sans stockage explicite | M5/E2 non déclenchés ; partitions E3/E4 réservées |
+| Raisonnement continu | `LatentReasoning`, `LatentTest`, `RelHop`, `CNet3Lat` | Soft Thinking, COCONUT, PAUSE, curriculum, inférence Soft Thinking, interventions causales, profondeur 0/1/2/4, désactivable, utilisable sur plat/CNet/associatif/procédural/échanges | 26 + autotest HOP | LAT-HOP : DISC 3/3, CUR 2/3 (usage causal prouvé), SOFT/COCO/PAUSE/direct au raccourci | n=2, 3 graines, un instrument, pas de test sur la composition | profondeurs 1/4, intégration longue non lancées |
+| Rejeu (REP-01) | `Replay`, `RelRep` | tampon générique, fraction, diversité, budget fixe | via LatentTest | R1000 ≈ conjoint (0,98 vs 0,99) ; diversité décisive | 3 graines, 1 chaîne | combinaisons interdites |
+
+Intégration minimale : couverte par `LatentTest` (modèle Two+C2+X1 : gel de groupes, EWC par groupes, rejeu, greffe, rollout latent) ; aucune expérience d'intégration longue lancée. Distinction : disponibilité technique ✓ ; apprentissage élémentaire (DISC, CUR) ✓ ; composition ✗ ; hypothèse cognitive non validée.

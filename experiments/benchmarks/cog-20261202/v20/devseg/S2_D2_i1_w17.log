@@ -1,0 +1,11 @@
+DEVSEG D=D2 lib=S2 init=1 lex=17 upd=3000 triplets=4000 epoques=8 elements_distincts_vus=12000 K_triplets=1-6
+SELECTION ronde=1 gardes=44 (vrais_mots 15) abandonnes=16 (vrais_mots 0) decisions_changees_par_T2=8 AUC_utilite_vrais_mots=0.994 requetes_validation=400 candidats_actifs=44
+SELECTION ronde=2 gardes=37 (vrais_mots 15) abandonnes=7 (vrais_mots 0) decisions_changees_par_T2=2 AUC_utilite_vrais_mots=1.000 requetes_validation=400 candidats_actifs=37
+COUTS secs_entrainement=109 exemples_T1=96000 experiences_T2=48000 compositions=393306
+BIBLIOTHEQUE candidats_actifs=37 vrais_mots_actifs=15/15
+DECOUPAGE F1_frontieres=0.916 unites/mots=0.897
+T3_BUDGET8 reussite=0.885 hasard=0.308
+SUBSTITUTION meme_effet_inchange=1.000 ressemblant_effet_different_correct=1.000
+ACC_K_EXACT[aleatoire/gauche/equilibre] K1=1.000/1.000/1.000 K2=1.000/1.000/1.000 K3=1.000/1.000/1.000 K4=1.000/1.000/1.000 K6=1.000/1.000/1.000 K8=0.995/1.000/0.990 K10=0.980/0.995/0.990
+PROFONDEUR_ARBRE profondeur<=4=0.995 5-6=0.988 >=7=1.000 (n 743/245/12)
+TOTAL_SECS 111

@@ -1,0 +1,3 @@
+sh run_seg03o.sh S1o_i1_w17 S1o 1 3000 lex=17
+sh run_seg03o.sh S1o_i2_w3 S1o 2 3000 lex=3
+sh run_seg03o.sh S1o_i3_w5 S1o 3 3000 lex=5

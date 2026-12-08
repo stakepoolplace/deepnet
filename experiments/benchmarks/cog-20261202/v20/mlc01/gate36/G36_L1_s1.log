@@ -1,0 +1,18 @@
+PARAMS 223132 regime=L1 seed=1 episodes=36000 org=D4 updates=4500
+EV ep=6000 secs=359 loss=1,5216
+EV ep=12000 secs=709 loss=1,2373
+EV ep=18000 secs=1030 loss=1,1582
+EV ep=24000 secs=1311 loss=1,1185
+EV ep=30000 secs=1592 loss=1,0734
+EV ep=36000 secs=1874 loss=1,0439
+FINAL regime=L1 params=223132 secs=1874
+TEST NEW niveau=1 exact=0,073 copie_voisine=0,007
+TEST NEW niveau=2 exact=0,033 copie_voisine=0,000
+TEST ELEM niveau=1 exact=0,080 copie_voisine=0,000
+TEST ELEM niveau=2 exact=0,067 copie_voisine=0,020
+TEST DEEP niveau=1 exact=0,000 copie_voisine=0,000
+TEST DEEP niveau=2 exact=0,000 copie_voisine=0,000
+TEST FAM niveau=1 exact=0,007 copie_voisine=0,073
+TEST FAM niveau=2 exact=0,007 copie_voisine=0,020
+TEST COPY niveau=1 exact=0,120 copie_voisine=0,973
+TEST COPY niveau=2 exact=0,053 copie_voisine=0,967

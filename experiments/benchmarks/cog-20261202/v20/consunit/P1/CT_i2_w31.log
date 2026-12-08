@@ -1,0 +1,10 @@
+CONSUNIT cond=CT init=2 lex=31 motifs_changes=[1, 5, 7] unites_avant=28 touchees=7 correctes_avant=28 secs_construction=83
+RONDE 1 
+RONDE 2 
+RONDE 3 
+UNITES_TOUCHEES n=7 corrigees(actives_correctes)=7 abandonnees=0 actives_fausses=0 | dont_regroupements(consequences_indirectes) n=4 corriges=4 abandonnes=0
+UNITES_NON_TOUCHEES_CORRECTES_AVANT n=21 conservees_correctes=21 abandonnees=0 | taux_conservation=1.000 taux_correction=1.000
+DETECTION vrais_positifs=0 faux_positifs=0 manques=0 rappel=0.000 precision=0.000
+PERFORMANCE K3_avant_adaptation=0.455 K3_apres=0.995 K3_avec_motif_change=1.000 K3_sans_motif_change=0.995 T3_BUDGET8=0.915 vrais_mots_actifs=14 candidats_actifs=28
+COUTS requetes_detection=0 requetes_verification_rejeu=0 requetes_experiences_reorganisation=5170 maj_adaptation=900
+TOTAL_SECS 110

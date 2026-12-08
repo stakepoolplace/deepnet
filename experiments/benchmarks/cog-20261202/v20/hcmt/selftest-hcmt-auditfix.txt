@@ -1,0 +1,29 @@
+OK   D1 : banque vide au départ
+OK   D1 : gradNorms(tok seul) ne remplit pas la banque
+OK   D1 : gradNorms(concept) : banque restaurée
+OK   D1 : gradVec/gradNorms laissent banque (63 → 63) et gradients préexistants intacts
+OK   D1 : gradVec répétable avec banque non vide (InfoNCE actif)
+OK   D1 : indépendance à l'ordre des objectifs (tok avant/après ans identiques)
+OK   R2 : gel exact : valeurs ET moments (m1, m2) de lv1.tree inchangés après 3 pas
+OK   R2 : moments non nuls avant gel (le test est discriminant)
+OK   R2 : dégel : lv1.tree bouge
+OK   R2 : pas avec gel déterministe
+OK   R2 : comportement historique documenté : policyStep (Adam global) déplace d'autres paramètres par leurs moments
+OK   R2 : isolatePolicy : policyStep ne modifie aucun autre paramètre
+OK   R2 : isolatePolicy : step() ne modifie pas la politique (valeurs, moments)
+OK   D4 : segUp=POLICY refusé aux niveaux ≥ 2
+OK   D4 : repli PROVIDED→LEARNED compté (1)
+OK   D4 : segUp=ENTROPY refusé aux niveaux ≥ 2
+OK   D2 : H4+local/SURPRISAL : logits du niveau 0 aux positions ≤ t identiques pour un même préfixe (38/38)
+OK   D2 : H4+local/SURPRISAL : frontières ≤ t−1 (latence 1) identiques (38/38)
+OK   D2 : H4+local/ENTROPY : logits du niveau 0 aux positions ≤ t identiques pour un même préfixe (38/38)
+OK   D2 : H4+local/ENTROPY : frontières ≤ t (strict) identiques (38/38)
+OK   D2 : H4+local/PROVIDED : logits du niveau 0 aux positions ≤ t identiques pour un même préfixe (38/38)
+OK   D2 : H4+local/PROVIDED : frontières ≤ t (strict) identiques (38/38)
+OK   D2 : H5+local/SURPRISAL : logits du niveau 0 aux positions ≤ t identiques pour un même préfixe (38/38)
+OK   D2 : H5+local/SURPRISAL : frontières ≤ t−1 (latence 1) identiques (38/38)
+OK   D2 : H4/SURPRISAL : logits du niveau 0 aux positions ≤ t identiques pour un même préfixe (38/38)
+OK   D2 : H4/SURPRISAL : frontières ≤ t−1 (latence 1) identiques (38/38)
+OK   D2 : SURPRISAL : frontière après 1 dépend du jeton 2 (latence 1, contrat déclaré)
+OK   D2 : ENTROPY : entropie d'une ligne indépendante du jeton observé ensuite (fonction des logits seuls)
+TOTAL ok=28 echecs=0 secs=6

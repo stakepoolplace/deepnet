@@ -1,0 +1,3 @@
+MLCS2 pos=REL obj=M0 aux_privilegie=false regime=JOINT monde=0 graine=1 upd=300 mode=essai_technique params=204892
+ACC upd=250 S1=0.385 S2=0.150 S3=0.190 perte=2.8291
+ARRET_MANUEL : essai interrompu après l'évaluation à 250 maj. (≈ 12,5 min sous charge 14 sur 8 cœurs, MLC-GEN2 en cours) pour respecter la limite de 10 min ; grille non exécutée (la grille est vérifiée par les contrôles techniques). Perte moyenne du lot à 250 maj. : 2,83 (≈ 8,5 au départ, contrôle 20 du selftest) ; exactitudes à 250 maj. non interprétables.

@@ -1,0 +1,6 @@
+CONS-UNIT2 v2 — gel du préenregistrement 2026-12-07T12:58:42+01:00 ; classes figées : /tmp/consunit2v2-classes-frozen (copie de /tmp/icl-rel66)
+d9729900b1914bfa0cd4cce57ae563b5533ef3c71015096fddfc37ef74ce700d  ../../../../src/main/java/fr/rcrn/icl/Seg10.java
+7c1479314e2ad70b953ab865c423b59baf7bd18c42233201f52f9b3d9a873381  ../../../../src/main/java/fr/rcrn/icl/Seg10Test.java
+4211d93ca82b8fe39328b66f4c2c9bfa6427d976a762f5fd20e00ce251d1d6eb  consunit2/v2/CRITERES_VALIDITE.md
+786759b18156405462bc87ec58e5e7185ab1b0ec9cbf2ebfbf72802dbea0b353  PREREGISTRATION_V21_CONSUNIT2_V2.md
+ee23a2bb513ebee874e016a3dce30b31b4355ae9f8c784e0709c423ef855bc16  consunit2/v2/analyse_validite.py

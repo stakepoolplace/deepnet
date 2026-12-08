@@ -1,0 +1,6 @@
+REP cond=R seed=2 perTask=1000 frac=0.50 distinct=0 steps=1500 params=118917
+STAGE 0 task=IDENT updates=1500 newExamples=48000 firstMasteredAtExamples=10240 acc=[1.000,0.484,0.490,0.499] secs=329 tampon: tâches=0 expériences=0 distinctes=0 cellules=0 relectures=0
+STAGE 1 task=REL_ID updates=1500 newExamples=24000 firstMasteredAtExamples=46080 acc=[1.000,0.940,0.214,0.235] secs=358 tampon: tâches=1 expériences=1000 distinctes=1000 cellules=1 relectures=24000
+STAGE 2 task=NONID_D1 updates=1500 newExamples=24000 firstMasteredAtExamples=35840 acc=[1.000,0.949,0.981,0.820] secs=343 tampon: tâches=2 expériences=2000 distinctes=1999 cellules=6 relectures=48000
+STAGE 3 task=NONID_E1 updates=1500 newExamples=24000 firstMasteredAtExamples=10240 acc=[0.999,0.968,0.979,0.990] secs=341 tampon: tâches=3 expériences=3000 distinctes=2999 cellules=12 relectures=72000
+TOTAL secs=1371 stockage_doubles=33000 relectures=72000

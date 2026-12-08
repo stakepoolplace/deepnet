@@ -1,0 +1,5 @@
+c060302c32c1d8f8be7c9db64fcf6a0d31c8219ed85a40559b51a0e904e72578  src/main/java/fr/rcrn/icl/Hcmt.java
+15f2ab04c756a8d6f766712f4c36d1a43175f93e3181d21e89543f542de63086  src/main/java/fr/rcrn/icl/HcmtRun.java
+29a3a9ec0eb1eefd1cd5cd80782f2b243f30c819d3999caee724dc9a50d26358  src/main/java/fr/rcrn/icl/HcmtWorld.java
+Mon Dec  7 17:31:37 CET 2026
+c5087072f9a813c5d39a94df401ba4d554adfae2e79bb322fd1f54ffcdd70666  experiments/benchmarks/cog-20261202/v20/PREREGISTRATION_V21_HCMT_PILOT1.md

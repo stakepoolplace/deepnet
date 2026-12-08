@@ -1,0 +1,6 @@
+OK   modèle de langage : la perte baisse (2.327479180215045 → 0.6619630486743427)
+OK   surprises : une par lettre, finies
+OK   arrière réaligné : dernière lettre prédite sans contexte
+OK   propositions : ≤ N, sous-chaînes du corpus, longueur 2–8 (30)
+OK   propose() ne reçoit ni le monde ni les frontières (signature : modèles, corpus de lettres, q, N)
+TOTAL ok=5 echecs=0

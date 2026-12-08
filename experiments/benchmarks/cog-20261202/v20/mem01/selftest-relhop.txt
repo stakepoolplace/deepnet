@@ -1,0 +1,10 @@
+PASS HOP : la chaîne et la réponse sont π^k(s) lus dans le contexte ; π est une permutation (6 paires distinctes)
+PASS HOP : réponses équilibrées sur les 6 symboles (chance 0,167) ; part de réponses = symbole de départ 0.34
+PASS HOP : exactitude maximale sachant le seul symbole de départ = 0.329 (aucun raccourci sans contexte)
+PASS condition T0 : perte finie, gradient non nul
+PASS condition DISC : perte finie, gradient non nul
+PASS condition SOFT : perte finie, gradient non nul
+PASS condition COCO : perte finie, gradient non nul
+PASS condition CUR : perte finie, gradient non nul
+PASS condition PAUSE : perte finie, gradient non nul
+SELFTEST_HOP_OK

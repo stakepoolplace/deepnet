@@ -1,0 +1,17 @@
+HCMTRUN cond=H0 unites=PROVIDED monde=0 graine=1 maj=6000 types=ALL params=187662 pos=REL local=false niveaux=0
+EVAL maj=500 exemples=8000 VAL/COMP=0.247 VAL/ASSOC=0.193 VAL/CTX=0.413 VAL/ASSOC_COMP=0.147 | intra_mot=0.769 pred_concept=NaN ref_bigramme=NaN E_sd=NaN E_cos=NaN cible_sd=NaN cible_cos=NaN | pertes tok=1.841 ans=2.212 secs=394
+EVAL maj=1000 exemples=16000 VAL/COMP=0.200 VAL/ASSOC=0.187 VAL/CTX=0.467 VAL/ASSOC_COMP=0.167 | intra_mot=0.828 pred_concept=NaN ref_bigramme=NaN E_sd=NaN E_cos=NaN cible_sd=NaN cible_cos=NaN | pertes tok=1.265 ans=1.926 secs=829
+EVAL maj=1500 exemples=24000 VAL/COMP=0.193 VAL/ASSOC=0.253 VAL/CTX=0.600 VAL/ASSOC_COMP=0.173 | intra_mot=0.844 pred_concept=NaN ref_bigramme=NaN E_sd=NaN E_cos=NaN cible_sd=NaN cible_cos=NaN | pertes tok=1.152 ans=1.791 secs=1247
+EVAL maj=2000 exemples=32000 VAL/COMP=0.240 VAL/ASSOC=0.373 VAL/CTX=0.780 VAL/ASSOC_COMP=0.267 | intra_mot=0.858 pred_concept=NaN ref_bigramme=NaN E_sd=NaN E_cos=NaN cible_sd=NaN cible_cos=NaN | pertes tok=1.108 ans=1.662 secs=1604
+EVAL maj=2500 exemples=40000 VAL/COMP=0.160 VAL/ASSOC=0.300 VAL/CTX=0.787 VAL/ASSOC_COMP=0.193 | intra_mot=0.837 pred_concept=NaN ref_bigramme=NaN E_sd=NaN E_cos=NaN cible_sd=NaN cible_cos=NaN | pertes tok=1.085 ans=1.570 secs=1917
+EVAL maj=3000 exemples=48000 VAL/COMP=0.227 VAL/ASSOC=0.473 VAL/CTX=0.920 VAL/ASSOC_COMP=0.173 | intra_mot=0.857 pred_concept=NaN ref_bigramme=NaN E_sd=NaN E_cos=NaN cible_sd=NaN cible_cos=NaN | pertes tok=1.067 ans=1.492 secs=2210
+EVAL maj=3500 exemples=56000 VAL/COMP=0.200 VAL/ASSOC=0.367 VAL/CTX=0.893 VAL/ASSOC_COMP=0.180 | intra_mot=0.848 pred_concept=NaN ref_bigramme=NaN E_sd=NaN E_cos=NaN cible_sd=NaN cible_cos=NaN | pertes tok=1.058 ans=1.417 secs=2497
+EVAL maj=4000 exemples=64000 VAL/COMP=0.247 VAL/ASSOC=0.353 VAL/CTX=0.953 VAL/ASSOC_COMP=0.227 | intra_mot=0.858 pred_concept=NaN ref_bigramme=NaN E_sd=NaN E_cos=NaN cible_sd=NaN cible_cos=NaN | pertes tok=1.047 ans=1.353 secs=2764
+EVAL maj=4500 exemples=72000 VAL/COMP=0.273 VAL/ASSOC=0.413 VAL/CTX=0.987 VAL/ASSOC_COMP=0.167 | intra_mot=0.861 pred_concept=NaN ref_bigramme=NaN E_sd=NaN E_cos=NaN cible_sd=NaN cible_cos=NaN | pertes tok=1.038 ans=1.344 secs=3028
+EVAL maj=5000 exemples=80000 VAL/COMP=0.347 VAL/ASSOC=0.353 VAL/CTX=0.980 VAL/ASSOC_COMP=0.240 | intra_mot=0.837 pred_concept=NaN ref_bigramme=NaN E_sd=NaN E_cos=NaN cible_sd=NaN cible_cos=NaN | pertes tok=1.032 ans=1.296 secs=3289
+EVAL maj=5500 exemples=88000 VAL/COMP=0.333 VAL/ASSOC=0.373 VAL/CTX=0.987 VAL/ASSOC_COMP=0.200 | intra_mot=0.848 pred_concept=NaN ref_bigramme=NaN E_sd=NaN E_cos=NaN cible_sd=NaN cible_cos=NaN | pertes tok=1.024 ans=1.280 secs=3550
+EVAL maj=6000 exemples=96000 VAL/COMP=0.413 VAL/ASSOC=0.400 VAL/CTX=0.940 VAL/ASSOC_COMP=0.207 | intra_mot=0.856 pred_concept=NaN ref_bigramme=NaN E_sd=NaN E_cos=NaN cible_sd=NaN cible_cos=NaN | pertes tok=1.023 ans=1.274 secs=3812
+FINAL_PAR_TYPE TRAIN/COMP=0.400 TRAIN/ASSOC=0.405 TRAIN/CTX=0.960 TRAIN/ASSOC_COMP=0.185 VAL/COMP=0.380 VAL/ASSOC=0.370 VAL/CTX=0.985 VAL/ASSOC_COMP=0.190 TEST_COMBOS/COMP=0.145 TEST_COMBOS/CTX=0.175 TEST_COMBOS/ASSOC_COMP=0.195 TEST_STRUCT/COMP=0.160 TEST_STRUCT/ASSOC=0.245 TEST_STRUCT/CTX=0.940 TEST_STRUCT/ASSOC_COMP=0.185 NEW_REALIZ/COMP=0.160 NEW_REALIZ/ASSOC=0.120 NEW_REALIZ/CTX=0.110 NEW_REALIZ/ASSOC_COMP=0.180 NEW_WORLD/COMP=0.160 NEW_WORLD/ASSOC=0.075 NEW_WORLD/CTX=0.050 NEW_WORLD/ASSOC_COMP=0.220
+SONDES identite_forme=NaN identite_fonctionnelle_synonyme_retenu=NaN
+CTX_COHERENCE_CONTREFACTUELLE=0.940
+TOTAL_SECS 3879

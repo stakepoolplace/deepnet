@@ -1,0 +1,12 @@
+monde=0 fixe=2 a=[1, 0, 2, 3] b=[0, 3, 2, 1] c=[2, 3, 1, 0] |<a,b>|=6 (tous fixent 2) |<a,b,c>|=24
+   identifiabilite : candidats pour c coherents avec les 96 observations d'acquisition = 1 ; avec 8 observations = 1 ; avec 2 = 1
+   sous-mots d'entrainement initial hors du sous-groupe (doit valoir 0) = 0
+monde=11 fixe=1 a=[0, 1, 3, 2] b=[3, 1, 2, 0] c=[3, 2, 1, 0] |<a,b>|=6 (tous fixent 1) |<a,b,c>|=24
+   identifiabilite : candidats pour c coherents avec les 96 observations d'acquisition = 1 ; avec 8 observations = 1 ; avec 2 = 1
+   sous-mots d'entrainement initial hors du sous-groupe (doit valoir 0) = 0
+monde=22 fixe=3 a=[2, 1, 0, 3] b=[1, 2, 0, 3] c=[3, 1, 2, 0] |<a,b>|=6 (tous fixent 3) |<a,b,c>|=24
+   identifiabilite : candidats pour c coherents avec les 96 observations d'acquisition = 1 ; avec 8 observations = 1 ; avec 2 = 1
+   sous-mots d'entrainement initial hors du sous-groupe (doit valoir 0) = 0
+monde=33 fixe=2 a=[3, 1, 2, 0] b=[1, 0, 2, 3] c=[3, 2, 0, 1] |<a,b>|=6 (tous fixent 2) |<a,b,c>|=24
+   identifiabilite : candidats pour c coherents avec les 96 observations d'acquisition = 1 ; avec 8 observations = 1 ; avec 2 = 1
+   sous-mots d'entrainement initial hors du sous-groupe (doit valoir 0) = 0

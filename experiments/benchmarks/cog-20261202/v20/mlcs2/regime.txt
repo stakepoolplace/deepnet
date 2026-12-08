@@ -1,0 +1,5 @@
+# MLC-S2 — choix du régime principal selon la règle §0 de PREREGISTRATION_V21_MLCS2.md (fixée avant le verdict M0)
+Verdict lu dans REPORT_V21_MLCGEN2.md (2026-12-07, 54/54 exécutions de MLC-GEN2 terminées) : REL M0 satisfait C1 (8/9 ; mondes 3/3, 3/3, 2/3), C3 (9/9) et C4 (8/9).
+=> P = M0 (bras G : objectif générique, position REL). M3 reste une référence diagnostique (R-M3).
+Réserve reportée dans le préenregistrement : la liaison REL M0 dépend de la distance clé–valeur (g2 moyenne 0,56) ; M0 coûte ~8× plus de mises à jour que M3 (médiane 8 250).
+Consigné le 2026-12-07, avant tout gel ou toute exécution principale de MLC-S2. Phase de développement non lancée.

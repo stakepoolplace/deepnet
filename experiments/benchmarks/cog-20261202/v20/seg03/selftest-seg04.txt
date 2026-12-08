@@ -1,0 +1,15 @@
+OK   S0 : décisions de frontière k<=j inchangées si lettres > j modifiées
+OK   S1 : décisions de frontière k<=j inchangées si lettres > j modifiées
+OK   S2 : décisions de frontière k<=j inchangées si lettres > j modifiées
+OK   S3 : décisions de frontière k<=j inchangées si lettres > j modifiées
+OK   S1o : décisions de frontière k<=j inchangées si lettres > j modifiées
+OK   S0 : sortie identique si les étiquettes de frontières sont corrompues
+OK   S3 : sortie identique si les étiquettes de frontières sont corrompues
+OK   D : sortie identique si les étiquettes de frontières sont corrompues
+OK   N : sortie identique si les étiquettes de frontières sont corrompues
+OK   contrôle positif : A utilise les frontières fournies
+OK   variantes retenues : présentes dans le générateur brut (5383) et absentes après filtrage (0)
+OK   S0 : gradient non nul vers le segmenteur
+OK   T3 (candidats isolés, prior déclaré) : aucun gradient vers le segmenteur
+OK   A : surapprentissage de 16 exemples (16/16)
+TOTAL ok=14 echecs=0

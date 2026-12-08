@@ -1,0 +1,6 @@
+INFORMATIF (non bloquant) : classification contrôlable/spontané sous exploration aléatoire 3000 pas : rappel 0.38 (rareté des événements contrôlables : la puissance de détection est limitée par l'exploration)  tp=18 fn=30 fp=0 tn=16
+faux contrôlables sur spontanés ≤ 0,2                                  OK 
+REACH appris par essais (≥ 0,85 sur 20 situations)                     OK essais 45
+plafond (compétence connue, domaines connus) : sonde lit ≥ 0,9         OK 
+hasard : sonde lit ≤ 0,15                                              OK 
+TOUS LES TESTS : OK

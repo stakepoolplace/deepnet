@@ -1,0 +1,48 @@
+CMP seed=1 pas 200/7500 perte 1.3620 (13 s)
+CMP seed=1 pas 400/7500 perte 0.8865 (25 s)
+CMP seed=1 pas 600/7500 perte 0.7130 (38 s)
+EV CMP seed=1 step=750/7500 cnt=[997, 5003, 0, 0, 0] R0=0.940 R0held=0.940 R1std=0.673 R1combo=0.670 R1newv=0.630 R1far=0.690 R1neg=0.683 R1multi=0.470 R2pair=0.490 R2dec=0.175 R3S=0.100 R4D=0.050 R4N=0.125 R4M=0.150 
+CMP seed=1 pas 800/7500 perte 0.6143 (105 s)
+CMP seed=1 pas 1000/7500 perte 0.5641 (118 s)
+CMP seed=1 pas 1200/7500 perte 0.5648 (130 s)
+CMP seed=1 pas 1400/7500 perte 0.5555 (140 s)
+EV CMP seed=1 step=1500/7500 cnt=[1993, 10007, 0, 0, 0] R0=1.000 R0held=1.000 R1std=0.617 R1combo=0.563 R1newv=0.473 R1far=0.527 R1neg=0.600 R1multi=0.567 R2pair=0.463 R2dec=0.100 R3S=0.150 R4D=0.050 R4N=0.075 R4M=0.125 
+CMP seed=1 pas 1600/7500 perte 0.5634 (207 s)
+CMP seed=1 pas 1800/7500 perte 0.5734 (220 s)
+CMP seed=1 pas 2000/7500 perte 0.5581 (232 s)
+CMP seed=1 pas 2200/7500 perte 0.5485 (244 s)
+EV CMP seed=1 step=2250/7500 cnt=[2984, 15016, 0, 0, 0] R0=1.000 R0held=1.000 R1std=0.670 R1combo=0.627 R1newv=0.580 R1far=0.647 R1neg=0.640 R1multi=0.540 R2pair=0.467 R2dec=0.100 R3S=0.075 R4D=0.075 R4N=0.125 R4M=0.100 
+CMP seed=1 pas 2400/7500 perte 0.5493 (307 s)
+CMP seed=1 pas 2600/7500 perte 0.5532 (318 s)
+CMP seed=1 pas 2800/7500 perte 0.5541 (330 s)
+CMP seed=1 pas 3000/7500 perte 0.5487 (341 s)
+EV CMP seed=1 step=3000/7500 cnt=[4020, 19980, 0, 0, 0] R0=1.000 R0held=1.000 R1std=0.620 R1combo=0.573 R1newv=0.483 R1far=0.583 R1neg=0.607 R1multi=0.567 R2pair=0.463 R2dec=0.175 R3S=0.150 R4D=0.000 R4N=0.075 R4M=0.075 
+CMP seed=1 pas 3200/7500 perte 0.5444 (400 s)
+CMP seed=1 pas 3400/7500 perte 0.5517 (410 s)
+CMP seed=1 pas 3600/7500 perte 0.5354 (421 s)
+EV CMP seed=1 step=3750/7500 cnt=[5067, 24933, 0, 0, 0] R0=1.000 R0held=1.000 R1std=0.670 R1combo=0.670 R1newv=0.620 R1far=0.690 R1neg=0.687 R1multi=0.477 R2pair=0.403 R2dec=0.200 R3S=0.100 R4D=0.025 R4N=0.075 R4M=0.150 
+CMP seed=1 pas 3800/7500 perte 0.5447 (488 s)
+CMP seed=1 pas 4000/7500 perte 0.5584 (501 s)
+CMP seed=1 pas 4200/7500 perte 0.5480 (511 s)
+CMP seed=1 pas 4400/7500 perte 0.5631 (521 s)
+EV CMP seed=1 step=4500/7500 cnt=[6054, 29946, 0, 0, 0] R0=1.000 R0held=1.000 R1std=0.647 R1combo=0.627 R1newv=0.583 R1far=0.640 R1neg=0.660 R1multi=0.513 R2pair=0.463 R2dec=0.275 R3S=0.100 R4D=0.075 R4N=0.075 R4M=0.075 
+CMP seed=1 pas 4600/7500 perte 0.5309 (576 s)
+CMP seed=1 pas 4800/7500 perte 0.5505 (584 s)
+CMP seed=1 pas 5000/7500 perte 0.5317 (591 s)
+CMP seed=1 pas 5200/7500 perte 0.5458 (601 s)
+EV CMP seed=1 step=5250/7500 cnt=[7071, 34929, 0, 0, 0] R0=1.000 R0held=1.000 R1std=0.673 R1combo=0.670 R1newv=0.630 R1far=0.687 R1neg=0.683 R1multi=0.473 R2pair=0.397 R2dec=0.225 R3S=0.125 R4D=0.025 R4N=0.050 R4M=0.100 
+CMP seed=1 pas 5400/7500 perte 0.5480 (656 s)
+CMP seed=1 pas 5600/7500 perte 0.5487 (669 s)
+CMP seed=1 pas 5800/7500 perte 0.5583 (682 s)
+CMP seed=1 pas 6000/7500 perte 0.5433 (693 s)
+EV CMP seed=1 step=6000/7500 cnt=[8012, 39988, 0, 0, 0] R0=1.000 R0held=1.000 R1std=0.673 R1combo=0.670 R1newv=0.630 R1far=0.690 R1neg=0.687 R1multi=0.477 R2pair=0.470 R2dec=0.200 R3S=0.075 R4D=0.025 R4N=0.075 R4M=0.150 
+CMP seed=1 pas 6200/7500 perte 0.5365 (744 s)
+CMP seed=1 pas 6400/7500 perte 0.5403 (757 s)
+CMP seed=1 pas 6600/7500 perte 0.5421 (764 s)
+EV CMP seed=1 step=6750/7500 cnt=[9027, 44973, 0, 0, 0] R0=1.000 R0held=1.000 R1std=0.673 R1combo=0.670 R1newv=0.633 R1far=0.690 R1neg=0.687 R1multi=0.483 R2pair=0.443 R2dec=0.175 R3S=0.150 R4D=0.075 R4N=0.100 R4M=0.200 
+CMP seed=1 pas 6800/7500 perte 0.5473 (820 s)
+CMP seed=1 pas 7000/7500 perte 0.5422 (833 s)
+CMP seed=1 pas 7200/7500 perte 0.5351 (845 s)
+CMP seed=1 pas 7400/7500 perte 0.5342 (854 s)
+EV CMP seed=1 step=7500/7500 cnt=[10000, 50000, 0, 0, 0] R0=1.000 R0held=1.000 R1std=0.673 R1combo=0.670 R1newv=0.630 R1far=0.683 R1neg=0.687 R1multi=0.473 R2pair=0.453 R2dec=0.200 R3S=0.133 R4D=0.050 R4N=0.067 R4M=0.133 R2newv_pair=0.463 R2newv_dec=0.100 D_MASK=0.033 D_PERM=0.050 S_MASK=0.133 M_MASK=0.133 D_decoy=0.050 D_newv=0.100 CFjoint=0.000
+TRAIN_DONE cond=CMP seed=1 scale=1.00 secs=1052

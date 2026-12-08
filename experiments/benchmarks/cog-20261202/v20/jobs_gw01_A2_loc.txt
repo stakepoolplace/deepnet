@@ -1,0 +1,4 @@
+sh run_gw01.sh G3 1 150000 gw01/A2
+sh run_gw01.sh G3 2 150000 gw01/A2
+sh run_gw01.sh G3 3 150000 gw01/A2
+sh run_gw01.sh G2 1 150000 gw01/A2

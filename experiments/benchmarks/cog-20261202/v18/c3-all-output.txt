@@ -1,0 +1,43 @@
+== c3_ceil.py 02:14:49
+== c3_auditrun.py 02:15:07
+== c3_dissoc.py 02:17:46
+C00 Q phase1 0.43 | Q phase1+2 1.00 | explications rivales ≥ 0,2 après phase 1 : 1.0 | poids leurre après phase 2 : 0.00 | poids forme : 1.00
+C10 Q phase1 0.43 | Q phase1+2 1.00 | explications rivales ≥ 0,2 après phase 1 : 1.0 | poids leurre après phase 2 : 0.00 | poids forme : 1.00
+C01 Q phase1 0.43 | Q phase1+2 1.00 | explications rivales ≥ 0,2 après phase 1 : 1.0 | poids leurre après phase 2 : 0.00 | poids forme : 1.00
+C11 Q phase1 0.43 | Q phase1+2 1.00 | explications rivales ≥ 0,2 après phase 1 : 1.0 | poids leurre après phase 2 : 0.00 | poids forme : 1.00
+position pertinente C00 Q 1.00 ; règle positionnelle conservée : 0.92
+position pertinente C11 Q 1.00 ; règle positionnelle conservée : 0.92
+== c3_run.py results-c3-run.jsonl 100,400 11,12,13 02:19:28
+02-5 ok
+02-3 ok
+01-5 ok
+01-3 ok
+02-0 ok
+01-2 ok
+01-0 ok
+02-2 ok
+04-5 ok
+04-0 ok
+04-2 ok
+04-3 ok
+06-2 ok
+06-3 ok
+06-0 ok
+06-5 ok
+08-2 ok
+08-0 ok
+08-5 ok
+08-3 ok
+12-2 ok
+12-3 ok
+12-0 ok
+12-5 ok
+16-2 ok
+16-5 ok
+16-0 ok
+16-3 ok
+== fin 02:48:04
+
+real	33m15.157s
+user	237m40.217s
+sys	1m19.633s

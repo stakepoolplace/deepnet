@@ -1,0 +1,30 @@
+CFOUND tick=9 A=4|f8035478f015b9c4|3|3|0 B=11|cb2c8a948b467b27|6|6|0 candidates=2
+CFOUND tick=14 A=4|f8035478f015b9c4|3|3|0 B=1|c7648e9acb46c81f|6|6|0 candidates=3
+CFOUND tick=14 A=11|cb2c8a948b467b27|6|6|0 B=1|c7648e9acb46c81f|6|6|0 candidates=3
+CPRED tick=16 pred=true actual=true ok=true target=12|c449bfd55338a86f|6|6|0 schema=(col=* shape=* w=* h=* in=0) enables (col=* shape=* w=6 h=6 in=0) [ok 5 fail 0 spec 4] enablersDone=4|f8035478f015b9c4|3|3|0;11|cb2c8a948b467b27|6|6|0;1|c7648e9acb46c81f|6|6|0; inertNow=1 logSize=6 nSchemas=1
+CFOUND tick=16 A=4|f8035478f015b9c4|3|3|0 B=12|c449bfd55338a86f|6|6|0 candidates=4
+CFOUND tick=16 A=11|cb2c8a948b467b27|6|6|0 B=12|c449bfd55338a86f|6|6|0 candidates=4
+CFOUND tick=16 A=1|c7648e9acb46c81f|6|6|0 B=12|c449bfd55338a86f|6|6|0 candidates=4
+CFOUND tick=4 A=12|280a62cf6c756ebf|3|3|0 B=6|47ab4a9a24f8ad3b|6|6|0 candidates=2
+CFOUND tick=11 A=2|69deb1150f6c5607|6|6|0 B=1|7374ca94ca8d34af|6|6|0 candidates=4
+CFOUND tick=7 A=7|67ffbee018e0eead|3|3|0 B=4|f8035478f015b9c4|3|3|0 candidates=2
+CFOUND tick=16 A=7|67ffbee018e0eead|3|3|0 B=11|4eacd53aeb42101b|3|3|0 candidates=3
+CFOUND tick=16 A=4|f8035478f015b9c4|3|3|0 B=11|4eacd53aeb42101b|3|3|0 candidates=3
+CFOUND tick=20 A=7|67ffbee018e0eead|3|3|0 B=5|7374ca94ca8d34af|6|6|0 candidates=4
+CFOUND tick=20 A=4|f8035478f015b9c4|3|3|0 B=5|7374ca94ca8d34af|6|6|0 candidates=4
+CFOUND tick=20 A=11|4eacd53aeb42101b|3|3|0 B=5|7374ca94ca8d34af|6|6|0 candidates=4
+CFOUND tick=25 A=7|67ffbee018e0eead|3|3|0 B=8|2e8825e6b2077d87|6|6|0 candidates=5
+CFOUND tick=25 A=4|f8035478f015b9c4|3|3|0 B=8|2e8825e6b2077d87|6|6|0 candidates=5
+CFOUND tick=25 A=11|4eacd53aeb42101b|3|3|0 B=8|2e8825e6b2077d87|6|6|0 candidates=5
+CFOUND tick=25 A=5|7374ca94ca8d34af|6|6|0 B=8|2e8825e6b2077d87|6|6|0 candidates=5
+CPRED tick=28 pred=true actual=true ok=true target=14|cb2c8a948b467b27|6|6|0 schema=(col=* shape=* w=* h=* in=0) enables (col=* shape=* w=6 h=6 in=0) [ok 5 fail 0 spec 4] enablersDone=7|67ffbee018e0eead|3|3|0;4|f8035478f015b9c4|3|3|0;11|4eacd53aeb42101b|3|3|0;5|7374ca94ca8d34af|6|6|0;8|2e8825e6b2077d87|6|6|0; inertNow=2 logSize=11 nSchemas=5
+CFOUND tick=28 A=7|67ffbee018e0eead|3|3|0 B=14|cb2c8a948b467b27|6|6|0 candidates=6
+CFOUND tick=28 A=4|f8035478f015b9c4|3|3|0 B=14|cb2c8a948b467b27|6|6|0 candidates=6
+CFOUND tick=28 A=11|4eacd53aeb42101b|3|3|0 B=14|cb2c8a948b467b27|6|6|0 candidates=6
+CFOUND tick=28 A=5|7374ca94ca8d34af|6|6|0 B=14|cb2c8a948b467b27|6|6|0 candidates=6
+CFOUND tick=28 A=8|2e8825e6b2077d87|6|6|0 B=14|cb2c8a948b467b27|6|6|0 candidates=6
+CPRED tick=2 pred=true actual=true ok=true target=11|4eacd53aeb42101b|3|3|0 schema=(col=* shape=* w=* h=* in=0) enables (col=11 shape=* w=* h=* in=0) [ok 2 fail 0 spec 3] enablersDone=7|67ffbee018e0eead|3|3|0; inertNow=0 logSize=19 nSchemas=5
+CPRED tick=3 pred=true actual=true ok=true target=4|f8035478f015b9c4|3|3|0 schema=(col=* shape=* w=* h=* in=0) enables (col=4 shape=* w=* h=* in=0) [ok 2 fail 0 spec 3] enablersDone=7|67ffbee018e0eead|3|3|0;11|4eacd53aeb42101b|3|3|0; inertNow=0 logSize=20 nSchemas=5
+CPRED tick=4 pred=true actual=true ok=true target=8|2e8825e6b2077d87|6|6|0 schema=(col=* shape=* w=* h=* in=0) enables (col=* shape=* w=6 h=6 in=0) [ok 6 fail 0 spec 4] enablersDone=7|67ffbee018e0eead|3|3|0;11|4eacd53aeb42101b|3|3|0;4|f8035478f015b9c4|3|3|0; inertNow=0 logSize=21 nSchemas=5
+CPRED tick=6 pred=true actual=true ok=true target=14|cb2c8a948b467b27|6|6|0 schema=(col=* shape=* w=* h=* in=0) enables (col=* shape=* w=6 h=6 in=0) [ok 7 fail 0 spec 4] enablersDone=7|67ffbee018e0eead|3|3|0;11|4eacd53aeb42101b|3|3|0;4|f8035478f015b9c4|3|3|0;8|2e8825e6b2077d87|6|6|0; inertNow=0 logSize=22 nSchemas=5
+CPRED tick=19 pred=true actual=true ok=true target=5|7374ca94ca8d34af|6|6|0 schema=(col=* shape=* w=* h=* in=0) enables (col=* shape=* w=6 h=6 in=0) [ok 8 fail 0 spec 4] enablersDone=7|67ffbee018e0eead|3|3|0;11|4eacd53aeb42101b|3|3|0;4|f8035478f015b9c4|3|3|0;8|2e8825e6b2077d87|6|6|0;14|cb2c8a948b467b27|6|6|0; inertNow=2 logSize=25 nSchemas=5

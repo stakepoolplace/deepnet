@@ -1,0 +1,9 @@
+MLCGEN2 pos=NOPE obj=M3 format=F3 monde=0 graine=1 upd=12000 mode=developpement params=204344
+ACC upd=250 np3=0.460 np4=0.425 np5=0.360
+ACC upd=500 np3=0.430 np4=0.380 np5=0.325
+ACC upd=750 np3=0.365 np4=0.390 np5=0.380
+ACC upd=1000 np3=0.950 np4=0.875 np5=0.835
+ACC upd=1250 np3=0.995 np4=1.000 np5=1.000
+ACC upd=1500 np3=1.000 np4=1.000 np5=0.990
+MAITRISE stable=1250 premiere=1250 secs=390
+TOTAL_SECS 390

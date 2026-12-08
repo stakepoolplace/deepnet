@@ -1,0 +1,6 @@
+355716fae13d4fd5b9614e143ab8bf3be27f2ea05d15221e400b9b46796bd434  src/main/java/fr/rcrn/icl/Hcmt.java
+b8da67eb09208c9b090a09fcf52791b3df7c2124eb6526d28456655d64b29207  src/main/java/fr/rcrn/icl/HcmtRun.java
+29a3a9ec0eb1eefd1cd5cd80782f2b243f30c819d3999caee724dc9a50d26358  src/main/java/fr/rcrn/icl/HcmtWorld.java
+fe92f6285b5f3d79fa897aa5f67ecc1a79388fbf8bd978eda33d5aa62d12b6a5  src/main/java/fr/rcrn/icl/HcmtDiag2.java
+4e40cf6a3378ead1e5ea279697431bcd83bd4b4350ab725dc8a12b12e74d79d9  experiments/benchmarks/cog-20261202/v20/PREREGISTRATION_V21_HCMT_REPLOC.md
+Mon Dec  7 18:50:11 CET 2026

@@ -1,0 +1,5 @@
+f77d80037a1b8b0e67c4b636aebbf0adf04809ff709f5941b709bedc1ebd77c2  PREREGISTRATION_V21_SEG01.md
+790203049792971e949d0bd97400250aa4cdfcc43ee1d9280f49b9cc8756b2f3  run_seg01.sh
+8a4054702f5877f4d27c29252946be1e1b9eac8c4b41ff7f6a69d9f373a86db7  jobs_seg01.txt
+5c06adbcdfae0da4faa371c90eff31b6937cafc6377dabb8434a3379b466a436  /home/eric/git/deepnet/src/main/java/fr/rcrn/icl/Seg03.java
+9c1c42b6e678c98c2f32d4eb182fb1f78743fc8a59f1a21c683b7cceafb31f65  /home/eric/git/deepnet/src/main/java/fr/rcrn/icl/Seg03Test.java

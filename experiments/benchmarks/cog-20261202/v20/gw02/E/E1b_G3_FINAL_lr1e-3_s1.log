@@ -1,0 +1,7 @@
+PARAMS 442058 task=E1b arch=G3 regime=FINAL seed=1 total=20000 lr=0.0010
+EV ex=4000 secs=92 loss=1.9135 TRAIN=0.367 GRAD A=0.580 B=2.37 C=1.21 autre=0.430 gw=4.93 head=3.40
+EV ex=8000 secs=191 loss=1.4629 TRAIN=0.603 GRAD A=0.305 B=1.67 C=0.821 autre=0.426 gw=5.75 head=5.30
+EV ex=12000 secs=287 loss=0.9167 TRAIN=0.660 GRAD A=0.145 B=1.74 C=0.775 autre=0.224 gw=4.67 head=4.16
+EV ex=16000 secs=381 loss=0.5721 TRAIN=0.847 GRAD A=0.0466 B=1.35 C=0.354 autre=0.106 gw=2.29 head=1.50
+EV ex=20000 secs=487 loss=0.3916 TRAIN=0.893 GRAD A=0.0292 B=1.46 C=0.203 autre=0.0731 gw=1.96 head=1.47
+FINAL task=E1b arch=G3 regime=FINAL params=442058 TRAIN_DIST=0.883 COMP_CELLULES_RETENUES=NaN secs=500

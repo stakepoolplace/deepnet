@@ -1,0 +1,1 @@
+Erratum: CUR évalué avec plan stage=99 (crash) → corrigé (stage=n) ; exécutions CUR relancées avec /tmp/icl-rel20. Aucune donnée non-CUR affectée.

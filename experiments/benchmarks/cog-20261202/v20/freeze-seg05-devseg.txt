@@ -1,0 +1,6 @@
+413b4b70901664e5112807beef33d6f59b09de42c8e53b8aa4e25ac59b7e443f  PREREGISTRATION_V21_SEG05.md
+b6cc734ee2acb7c2458574eaece4118bb05333885b44e327b891259100d31d6f  PREREGISTRATION_V21_DEVSEG.md
+a1e27df78e5ae20767e723fd38ed66cebfec3c0afc663f57ed29b79143b5c8d0  ../../../../src/main/java/fr/rcrn/icl/Seg06.java
+0d015c15639cdcc3f1d585cf4730e5e6ef609e97d238904fd67da1b767f76616  ../../../../src/main/java/fr/rcrn/icl/Seg05.java
+4e87439d6261605ee22defaba5d4b8d0ace9701369ce2a5e7b46d95b053fe0b2  ../../../../src/main/java/fr/rcrn/icl/Seg05Diag.java
+2026-12-06T18:30:39+01:00

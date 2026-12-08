@@ -1,0 +1,12 @@
+PARAMS 151877 mode=objRand spec=F1 seed=1 exemples=50000
+EV F1 objRand seed=1 ex=5000 secs=86 F1=0.600 F1_mask=0.300 
+EV F1 objRand seed=1 ex=10000 secs=162 F1=0.620 F1_mask=0.190 
+EV F1 objRand seed=1 ex=15000 secs=238 F1=0.740 F1_mask=0.350 
+EV F1 objRand seed=1 ex=20000 secs=314 F1=0.750 F1_mask=0.450 
+EV F1 objRand seed=1 ex=25000 secs=399 F1=0.730 F1_mask=0.570 
+EV F1 objRand seed=1 ex=30000 secs=483 F1=0.840 F1_mask=0.540 
+EV F1 objRand seed=1 ex=35000 secs=565 F1=0.830 F1_mask=0.450 
+EV F1 objRand seed=1 ex=40000 secs=651 F1=0.800 F1_mask=0.750 
+EV F1 objRand seed=1 ex=45000 secs=722 F1=0.760 F1_mask=0.640 
+EV F1 objRand seed=1 ex=50000 secs=784 F1=0.793 F1_mask=0.640 xF0=0.970 xF1=0.810 xF2=0.480 xF3=0.570 xF4=0.750 xF5=0.503 xF6=0.570 xF7=0.527 F1_combo=0.787 F1_newv=0.717 F1_distr0=0.840 F1_distr2=0.507 F1_distr5=0.507 F1_gap2=0.540 F1_gap5=0.543 F7_combo=0.507 F7_newv=0.503 F7_distr0=0.573 F7_distr2=0.493 F7_distr5=0.490 F7_gap2=0.493 F7_gap5=0.507 blindF0=0.751 blindF1=0.750 blindF2=0.739 blindF3=0.755 blindF4=0.835 blindF5=0.829 blindF6=0.832 blindF7=0.833 
+TRAIN_DONE spec=F1 mode=objRand seed=1 ex=50000 secs=811

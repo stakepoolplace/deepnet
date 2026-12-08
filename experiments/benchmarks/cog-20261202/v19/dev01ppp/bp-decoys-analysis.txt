@@ -1,0 +1,57 @@
+graines : 200 | allumage acquis V0 0.695 [0.630 ; 0.760] ; Vs 0.825 [0.770 ; 0.875] | validité P maîtrise 1.000 [1.000 ; 1.000]
+   -> Validité P ≥ 0,90                                                              OK 
+
+== W2 avec leurres (plot connu inerte, bloc inerte) ; coût = premier point de contrôle (sonde ≥ 0,7) ; censure 8000 :
+   C1     maîtrisé 0.090 [0.050 ; 0.130] | coût médian 8000 | RMST 7429 | sonde finale 0.086 [0.054 ; 0.119] | calcul 3.6 s
+   C1_Vs  maîtrisé 0.055 [0.025 ; 0.090] | coût médian 8000 | RMST 7637 | sonde finale 0.067 [0.042 ; 0.095] | calcul 4.0 s
+   B1     maîtrisé 0.375 [0.310 ; 0.445] | coût médian 8000 | RMST 6041 | sonde finale 0.358 [0.297 ; 0.421] | calcul 3.9 s
+   B1b    maîtrisé 0.425 [0.360 ; 0.495] | coût médian 8000 | RMST 5745 | sonde finale 0.408 [0.343 ; 0.473] | calcul 4.1 s
+   Rand   maîtrisé 0.340 [0.275 ; 0.410] | coût médian 8000 | RMST 6209 | sonde finale 0.335 [0.279 ; 0.395] | calcul 4.0 s
+   P      maîtrisé 1.000 [1.000 ; 1.000] | coût médian 571 | RMST 570 | sonde finale 1.000 [1.000 ; 1.000] | calcul 4.4 s
+   proportion maîtrisée selon le budget (≤ b ET non censuré) :
+      C1     {500: 0.0, 1000: 0.04, 2000: 0.07, 4000: 0.075, 7999: 0.09}
+      C1_Vs  {500: 0.0, 1000: 0.02, 2000: 0.04, 4000: 0.055, 7999: 0.055}
+      B1     {500: 0.0, 1000: 0.0, 2000: 0.145, 4000: 0.285, 7999: 0.375}
+      B1b    {500: 0.0, 1000: 0.005, 2000: 0.22, 4000: 0.32, 7999: 0.425}
+      Rand   {500: 0.0, 1000: 0.0, 2000: 0.125, 4000: 0.275, 7999: 0.34}
+      P      {500: 0.0, 1000: 1.0, 2000: 1.0, 4000: 1.0, 7999: 1.0}
+
+== Différences appariées (fraction maîtrisée ; rapport des RMST) :
+   C1 − B1 : -0.285 [-0.360 ; -0.210] ; RMST 1.23
+   C1_Vs − B1 : -0.320 [-0.395 ; -0.245] ; RMST 1.26
+   C1_Vs − C1 : -0.035 [-0.085 ; 0.015] ; RMST 1.03
+   C1 − Rand : -0.250 [-0.325 ; -0.175] ; RMST 1.20
+   C1_Vs − Rand : -0.285 [-0.360 ; -0.215] ; RMST 1.23
+   B1b − B1 : 0.050 [-0.045 ; 0.145] ; RMST 0.95
+   Interaction simplification × réutilisation = (C1_Vs − B1) − (C1 − B1) : -0.035 [-0.085 ; 0.015]
+
+== Critères historiques (réplication) pour C1 :
+   -> C1 B-P1 C1 − B1 ≥ +0,10 (IC>0) et RMST ≤ 0,7                                   NON -0.285 [-0.360 ; -0.205] ; 1.23
+   -> C1 B-P2 C1 − Rand ≥ +0,10 (IC>0) et RMST ≤ 0,8                                 NON -0.250 [-0.325 ; -0.175] ; 1.20
+   -> C1 B-P3 conditionnel (compétence acquise, n=139) ≥ +0,20 (IC>0)                NON -0.331 [-0.410 ; -0.252]
+   -> C1 B-P4 non-infériorité ≥ −0,05 (borne basse ≥ −0,12)                          NON -0.285 [-0.360 ; -0.210]
+   -> C1 B-P5 conservation ≥ 0,8                                                     OK 1.00 (n=139)
+   -> C1 H-eff : RMST ≤ 0,7 × B1 et non-infériorité (borne basse ≥ −0,10) vs B1      NON RMST 1.23 ; -0.285 [-0.365 ; -0.210]
+   -> C1 H-eff : RMST ≤ 0,8 × Rand et non-infériorité (borne basse ≥ −0,10) vs Rand  NON RMST 1.20 ; -0.250 [-0.325 ; -0.175]
+
+== Critères historiques (réplication) pour C1_Vs :
+   -> C1_Vs B-P1 C1_Vs − B1 ≥ +0,10 (IC>0) et RMST ≤ 0,7                             NON -0.320 [-0.390 ; -0.250] ; 1.26
+   -> C1_Vs B-P2 C1_Vs − Rand ≥ +0,10 (IC>0) et RMST ≤ 0,8                           NON -0.285 [-0.355 ; -0.215] ; 1.23
+   -> C1_Vs B-P3 conditionnel (compétence acquise, n=165) ≥ +0,20 (IC>0)             NON -0.370 [-0.442 ; -0.297]
+   -> C1_Vs B-P4 non-infériorité ≥ −0,05 (borne basse ≥ −0,12)                       NON -0.320 [-0.395 ; -0.250]
+   -> C1_Vs B-P5 conservation ≥ 0,8                                                  OK 1.03 (n=165)
+   -> C1_Vs H-eff : RMST ≤ 0,7 × B1 et non-infériorité (borne basse ≥ −0,10) vs B1   NON RMST 1.26 ; -0.320 [-0.395 ; -0.250]
+   -> C1_Vs H-eff : RMST ≤ 0,8 × Rand et non-infériorité (borne basse ≥ −0,10) vs Rand NON RMST 1.23 ; -0.285 [-0.360 ; -0.215]
+
+== Précision des domaines (leurres) et disponibilité (sur les graines où la compétence d'allumage existe) :
+   C1 : fausse généralisation (leurre dans le domaine) 1.00 ; couverture (bloc et plot dans le domaine) 0.00 ; précision moyenne des formes du domaine 0.04 (n=139 compétences)
+   -> C1 domaine : fausse généralisation ≤ 0,15 et couverture ≥ 0,70                 NON 
+   C1_Vs : fausse généralisation (leurre dans le domaine) 1.00 ; couverture (bloc et plot dans le domaine) 0.00 ; précision moyenne des formes du domaine 0.04 (n=165 compétences)
+   -> C1_Vs domaine : fausse généralisation ≤ 0,15 et couverture ≥ 0,70              NON 
+
+== Coûts totaux (interactions) : acquisition en W1 + W2 (graines avec compétence), et budget complet de développement (8 000) + W2 :
+   C1 : acquisition+W2 médian 9326 contre B1 (W2 seul) 8000 ; rapport des moyennes 1.61 ; développement complet (8000)+W2 moyen 15429 contre B1 6041 ; nombre de transferts de rentabilité ≈ 8000.0
+   C1_Vs : acquisition+W2 médian 9511 contre B1 (W2 seul) 8000 ; rapport des moyennes 1.63 ; développement complet (8000)+W2 moyen 15637 contre B1 6041 ; nombre de transferts de rentabilité ≈ 8000.0
+== Compétences non pertinentes / aléatoires : Rand maîtrisé 0.340 [0.275 ; 0.405] ; RMST 6209
+
+RÉPLICATION C1 (B-P1…B-P5) : False | C1_Vs (B-P1…B-P5) : False | H-eff C1_Vs : False

@@ -1,0 +1,7 @@
+CHAIN P1 cond=E0 lambda=0.00000 gamma=0.900000 seed=1 params=118917
+STAGE 0 task=LT_ID examples=15360 mastered=false acc=[0.965,0.519,0.268] disp=6.824 secs=109 penalty=0.000 mem=0
+NON_MAITRISEE stage 0 : conservation non mesurable pour la suite
+PERTURB_A base=0.965 top1%=0.961 bottom1%=0.965 random1%=0.968 top5%=0.968 bottom5%=0.965 random5%=0.964
+STAGE 1 task=SUC_ID examples=15360 mastered=true acc=[0.736,0.983,0.328] disp=5.454 secs=105 penalty=0.000 mem=0
+OVERLAP_FISHER_A_B(après B, Fisher A mesurée après A)=0.711
+STAGE 2 task=NONID_D1 examples=25600 mastered=true acc=[0.059,0.283,0.989] disp=6.730 secs=178 penalty=0.000 mem=0

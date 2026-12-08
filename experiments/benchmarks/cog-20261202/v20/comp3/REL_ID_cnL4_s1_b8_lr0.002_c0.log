@@ -1,0 +1,10 @@
+PARAMS 118597 task=REL_ID arch=cnL4 seed=1 batch=8 lr=0.002000 idFirst=0.00 total=400000
+LADDER ex=2000 secs=26 loss_fenetre=0.9438 acc=0.530
+LADDER ex=5000 secs=58 loss_fenetre=0.7240 acc=0.522
+LADDER ex=10000 secs=106 loss_fenetre=0.6997 acc=0.578
+LADDER ex=20000 secs=214 loss_fenetre=0.6701 acc=0.617
+LADDER ex=50000 secs=545 loss_fenetre=0.5917 acc=0.688
+LADDER ex=100000 secs=1159 loss_fenetre=0.4672 acc=0.737
+LADDER ex=200000 secs=2291 loss_fenetre=0.4654 acc=0.650
+STOP_REGLE ex=200000 loss_fenetre=0.4654 > seuil 0.450
+TRAIN_DONE secs=2292

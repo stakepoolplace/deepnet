@@ -1,0 +1,7 @@
+PARAMS 151877 mode=objB cfg=F4 seed=1 exemples=100000
+EV F4 objB seed=1 ex=20000 secs=271 SEEN=0.600
+EV F4 objB seed=1 ex=40000 secs=533 SEEN=0.640
+EV F4 objB seed=1 ex=60000 secs=804 SEEN=0.580
+EV F4 objB seed=1 ex=80000 secs=1072 SEEN=0.700
+EV F4 objB seed=1 ex=100000 secs=1355 SEEN=0.675 SEEN_mask=0.090 NL=0.563 NL_mask=0.035 ND=0.545 ND_mask=0.080 LONG=0.550 LONG_mask=0.010 DISTR=0.533 DISTR_mask=0.010 PPNEW=0.645 PPNEW_mask=0.105 MPNEW=0.595 MPNEW_mask=0.065 AGREE=0.775 blind=0.835
+TRAIN_DONE cfg=F4 mode=objB seed=1 ex=100000 secs=1382

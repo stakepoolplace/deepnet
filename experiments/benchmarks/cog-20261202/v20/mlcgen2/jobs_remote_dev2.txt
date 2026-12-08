@@ -1,0 +1,3 @@
+dev_ABS_M0_F1 fr.rcrn.icl.MlcGen2 ABS M0 1 0 1 12000 dev
+dev_REL_M0_F1 fr.rcrn.icl.MlcGen2 REL M0 1 0 1 12000 dev
+dev_REL_M0_F2 fr.rcrn.icl.MlcGen2 REL M0 2 0 1 12000 dev

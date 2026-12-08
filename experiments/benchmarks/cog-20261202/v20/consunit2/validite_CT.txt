@@ -1,0 +1,20 @@
+CONS-UNIT2 — contrôle de validité CT (préparation ; graine 1 ; construction STAT_reorg 3 000 maj., N = 60 ; 3 rondes ; tous les types actifs dans le même monde)
+Exactitude après adaptation, sur flux à un seul événement injecté (200 flux par type ; avant le changement, a/b/c/d = 0,21–0,43 / 0,00–0,01 ; aucun = 1,00)
+
+condition            lex  maj/ronde  a_invalide  b_subdiviser  c_fusionner  d_contexte  aucun  conservation non affectées
+CT  (tout plastique)  31     300       0.720        0.835         0.900        0.935     0.940   0.846
+CT                    37     300       0.900        0.790         0.875        0.875     0.960   1.000
+CT                    31     900       0.815        0.955         0.950        0.955     0.990   0.846
+CTU (opérateur figé)  31     300       0.480        0.670         0.820        0.780     0.925   0.846
+CTU                   37     300       0.550        0.535         0.630        0.565     0.865   1.000
+REF (biblio. oracle)  31     300       0.995        1.000         1.000        0.990     1.000   1.000
+REF                   37     300       1.000        1.000         1.000        0.995     1.000   1.000
+
+Lecture :
+- Résolubilité : REF ≥ 0,99 pour tous les types → W' est résoluble par le modèle avec les bonnes unités au même budget.
+- Exigence « CT < 0,80 par type » : NON satisfaite en général (satisfaite seulement pour a/lex31 et b/lex37 à 300 maj./ronde ; à 3 × budget, CT atteint 0,95 sur b, c, d et 0,815 sur a).
+  → L'opérateur TREE neuronal, lorsqu'il est plastique, absorbe l'idiome (c), la dépendance au contexte (d) et la subdivision (b, via les lettres en repli) ; (a) résiste le mieux.
+- Écart REF − CT à 300 maj./ronde : a +0,10/+0,28, b +0,04/+0,21, c +0,10/+0,13, d +0,06/+0,12 ; à 900 maj./ronde (lex 31) : a +0,18, b +0,05, c +0,05, d +0,04.
+- CTU (adaptation des seules représentations d'unités) : < 0,80 sur a, b, d dans les 2 lexiques et sur c dans 1/2 ; mais l'exactitude « aucun » baisse (0,87–0,93) : ajuster les vecteurs partagés pour compenser dégrade les tâches non affectées.
+- Conclusion de préparation : l'instrument ne satisfait PAS l'exigence « l'adaptation sans réorganisation ne suffit pas » pour CT tout plastique avec budget suffisant (b, c, d) ; il la satisfait pour (a) et pour CTU. Corrections proposées dans PREPARATION_V21_CONSUNIT2.md §7 (CTU comme référence principale, densité d'événements réduite, contextes/idiomes multiples, critère d'écart à REF à budget fixé avant gel).
+Journaux : validite_CT_lex31.log, validite_CT_lex37.log (CT, REF), validite_CTU_lex31.log, validite_CTU_lex37.log, validite_CT900_lex31.log.

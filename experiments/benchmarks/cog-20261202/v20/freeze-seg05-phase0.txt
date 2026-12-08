@@ -1,0 +1,4 @@
+61f5dcbaf95f2016d7c95293f863cb58ec32d640f775c61ad79117b6c0c38f7f  PREREGISTRATION_V21_SEG05_PHASE0.md
+4e87439d6261605ee22defaba5d4b8d0ace9701369ce2a5e7b46d95b053fe0b2  ../../../../src/main/java/fr/rcrn/icl/Seg05Diag.java
+0d015c15639cdcc3f1d585cf4730e5e6ef609e97d238904fd67da1b767f76616  ../../../../src/main/java/fr/rcrn/icl/Seg05.java
+2026-12-06T17:58:03+01:00

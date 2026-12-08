@@ -1,0 +1,142 @@
+Exécutions (lexique, init) : [(43, 1), (43, 2), (47, 1), (47, 2), (53, 1), (53, 2)] ; enregistrements : 60
+
+## Exactitude moyenne [min–max] sur les 6 exécutions, par condition × budget (a b c d aucun)
+ B= 300 K0 : 0.58 [0.45–0.71] | 0.65 [0.56–0.77] | 0.78 [0.72–0.89] | 0.46 [0.36–0.60] | 0.92 [0.91–0.95]
+ B= 300 K1 : 0.46 [0.32–0.60] | 0.53 [0.48–0.58] | 0.62 [0.47–0.78] | 0.27 [0.19–0.43] | 0.86 [0.75–0.93]
+ B= 300 K2 : 0.17 [0.12–0.28] | 0.33 [0.22–0.39] | 0.18 [0.10–0.29] | 0.21 [0.12–0.30] | 0.53 [0.35–0.81]
+ B= 300 K3 : 0.41 [0.30–0.59] | 0.49 [0.41–0.67] | 0.61 [0.51–0.70] | 0.31 [0.20–0.39] | 0.64 [0.56–0.81]
+ B= 300 K4 : 0.99 [0.98–1.00] | 0.99 [0.96–1.00] | 1.00 [1.00–1.00] | 0.96 [0.91–0.99] | 1.00 [0.99–1.00]
+ B= 300 K4f: 0.94 [0.90–0.98] | 0.96 [0.94–0.97] | 0.18 [0.00–0.46] | 0.68 [0.43–0.86] | 1.00 [0.99–1.00]
+ B= 900 K0 : 0.74 [0.56–0.82] | 0.80 [0.71–0.88] | 0.87 [0.82–0.96] | 0.68 [0.62–0.75] | 0.96 [0.94–0.97]
+ B= 900 K1 : 0.49 [0.36–0.62] | 0.57 [0.48–0.64] | 0.70 [0.62–0.80] | 0.39 [0.33–0.51] | 0.87 [0.81–0.92]
+ B= 900 K2 : 0.17 [0.12–0.29] | 0.35 [0.23–0.49] | 0.17 [0.10–0.27] | 0.21 [0.12–0.30] | 0.54 [0.35–0.83]
+ B= 900 K3 : 0.57 [0.41–0.78] | 0.65 [0.55–0.81] | 0.73 [0.65–0.88] | 0.44 [0.30–0.62] | 0.76 [0.67–0.89]
+ B= 900 K4 : 1.00 [0.99–1.00] | 0.99 [0.99–1.00] | 1.00 [0.99–1.00] | 0.98 [0.96–0.99] | 1.00 [1.00–1.00]
+ B= 900 K4f: 0.98 [0.97–0.99] | 0.99 [0.96–0.99] | 0.18 [0.00–0.46] | 0.71 [0.45–0.88] | 1.00 [0.99–1.00]
+ B=2700 K0 : 0.89 [0.82–0.92] | 0.92 [0.88–0.98] | 0.94 [0.92–0.98] | 0.81 [0.74–0.90] | 0.98 [0.97–0.99]
+ B=2700 K1 : 0.55 [0.38–0.67] | 0.64 [0.56–0.76] | 0.75 [0.69–0.86] | 0.47 [0.42–0.55] | 0.87 [0.83–0.91]
+ B=2700 K2 : 0.17 [0.12–0.29] | 0.36 [0.24–0.50] | 0.22 [0.12–0.56] | 0.21 [0.12–0.28] | 0.53 [0.35–0.81]
+ B=2700 K3 : 0.77 [0.54–0.90] | 0.84 [0.71–0.92] | 0.84 [0.75–0.92] | 0.65 [0.58–0.79] | 0.87 [0.80–0.95]
+ B=2700 K4 : 1.00 [0.99–1.00] | 1.00 [0.98–1.00] | 1.00 [1.00–1.00] | 0.99 [0.98–1.00] | 1.00 [0.99–1.00]
+ B=2700 K4f: 0.99 [0.99–1.00] | 1.00 [0.99–1.00] | 0.18 [0.00–0.46] | 0.71 [0.45–0.89] | 1.00 [0.99–1.00]
+
+## P1 (K3 − K0 ≥ +0,05 dans ≥ 5/6, conservation ≥ 0,90, « aucun » ≥ 0,95 ; décisif à 900 ou 2 700)
+ a_invalide B=300: 0/6 ; écarts ['-0.15', '-0.20', '-0.22', '-0.32', '-0.13', '-0.03'] (non décisif)
+ a_invalide B=900: 0/6 ; écarts ['-0.15', '-0.23', '-0.20', '-0.22', '-0.21', '-0.04']
+ a_invalide B=2700: 0/6 ; écarts ['-0.28', '-0.07', '-0.03', '-0.17', '-0.16', '+0.01']
+  → P1 a_invalide : non satisfait
+ b_subdiviser B=300: 0/6 ; écarts ['-0.31', '-0.15', '-0.10', '-0.17', '-0.12', '-0.10'] (non décisif)
+ b_subdiviser B=900: 0/6 ; écarts ['-0.26', '-0.14', '-0.21', '-0.14', '-0.07', '-0.06']
+ b_subdiviser B=2700: 0/6 ; écarts ['-0.21', '-0.04', '-0.04', '-0.04', '-0.07', '-0.07']
+  → P1 b_subdiviser : non satisfait
+ c_fusionner B=300: 0/6 ; écarts ['-0.10', '-0.25', '-0.20', '-0.32', '-0.06', '-0.07'] (non décisif)
+ c_fusionner B=900: 0/6 ; écarts ['-0.18', '-0.19', '-0.11', '-0.21', '-0.17', '+0.03']
+ c_fusionner B=2700: 0/6 ; écarts ['-0.19', '-0.09', '-0.10', '-0.17', '-0.06', '-0.02']
+  → P1 c_fusionner : non satisfait
+ d_contexte B=300: 0/6 ; écarts ['-0.35', '-0.16', '-0.16', '-0.11', '-0.11', '+0.01'] (non décisif)
+ d_contexte B=900: 0/6 ; écarts ['-0.35', '-0.32', '-0.31', '-0.33', '-0.13', '-0.04']
+ d_contexte B=2700: 0/6 ; écarts ['-0.24', '-0.24', '-0.12', '-0.20', '-0.13', '-0.02']
+  → P1 d_contexte : non satisfait
+
+## P2 (maj. jusqu’à 0,90 : K3 ≤ ½ K0 dans ≥ 4/6 ; exécutions à 2 700)
+ a_invalide: K3 ['∞', '∞', '∞', '∞', '∞', 1800] K0 ['∞', 2100, 2250, 2400, 1950, 2550] (K4 [150, 150, 150, 150, 150, 150]) → 0/6 → non
+ b_subdiviser: K3 ['∞', '∞', '∞', 2400, '∞', 1950] K0 [1800, 1950, 2550, 1650, '∞', 1050] (K4 [150, 150, 300, 150, 150, 150]) → 0/6 → non
+ c_fusionner: K3 ['∞', 2550, '∞', '∞', '∞', 2250] K0 [1500, 1500, 1200, 450, 2700, 1800] (K4 [150, 150, 150, 150, 150, 150]) → 0/6 → non
+ d_contexte: K3 ['∞', '∞', '∞', '∞', '∞', '∞'] K0 ['∞', '∞', '∞', '∞', '∞', '∞'] (K4 [150, 150, 300, 300, 150, 300]) → 0/6 → non
+
+## P3 (K2 − K1 ≥ +0,05 dans ≥ 5/6 ; lecture identique à P1 : décisif à 900 ou 2 700 ; écart à K4f rapporté)
+ a_invalide B=300: 0/6 ; K2−K1 ['-0.19', '-0.25', '-0.47', '-0.39', '-0.17', '-0.23'] ; K2−K4f ['-0.83', '-0.83', '-0.85', '-0.80', '-0.67', '-0.66']
+ a_invalide B=900: 0/6 ; K2−K1 ['-0.23', '-0.31', '-0.49', '-0.44', '-0.22', '-0.25'] ; K2−K4f ['-0.86', '-0.82', '-0.86', '-0.85', '-0.78', '-0.68']
+ a_invalide B=2700: 0/6 ; K2−K1 ['-0.26', '-0.41', '-0.54', '-0.43', '-0.34', '-0.30'] ; K2−K4f ['-0.88', '-0.85', '-0.87', '-0.86', '-0.79', '-0.71']
+  → P3 a_invalide : non satisfait
+ b_subdiviser B=300: 0/6 ; K2−K1 ['-0.33', '-0.17', '-0.14', '-0.20', '-0.12', '-0.21'] ; K2−K4f ['-0.72', '-0.66', '-0.61', '-0.61', '-0.57', '-0.57']
+ b_subdiviser B=900: 0/6 ; K2−K1 ['-0.37', '-0.22', '-0.20', '-0.27', '+0.01', '-0.24'] ; K2−K4f ['-0.76', '-0.68', '-0.65', '-0.65', '-0.49', '-0.57']
+ b_subdiviser B=2700: 0/6 ; K2−K1 ['-0.43', '-0.29', '-0.22', '-0.26', '-0.10', '-0.37'] ; K2−K4f ['-0.75', '-0.69', '-0.66', '-0.64', '-0.49', '-0.60']
+  → P3 b_subdiviser : non satisfait
+ c_fusionner B=300: 0/6 ; K2−K1 ['-0.32', '-0.40', '-0.48', '-0.67', '-0.37', '-0.40'] ; K2−K4f ['-0.31', '+0.13', '+0.05', '+0.10', '-0.16', '+0.18']
+ c_fusionner B=900: 0/6 ; K2−K1 ['-0.47', '-0.51', '-0.51', '-0.70', '-0.46', '-0.47'] ; K2−K4f ['-0.31', '+0.15', '+0.05', '+0.10', '-0.19', '+0.18']
+ c_fusionner B=2700: 0/6 ; K2−K1 ['-0.54', '-0.55', '-0.58', '-0.74', '-0.19', '-0.56'] ; K2−K4f ['-0.31', '+0.15', '+0.05', '+0.12', '+0.11', '+0.15']
+  → P3 c_fusionner : non satisfait
+ d_contexte B=300: 1/6 ; K2−K1 ['-0.25', '+0.05', '-0.07', '-0.03', '+0.01', '-0.04'] ; K2−K4f ['-0.26', '-0.61', '-0.36', '-0.64', '-0.43', '-0.51']
+ d_contexte B=900: 0/6 ; K2−K1 ['-0.33', '-0.08', '-0.24', '-0.14', '-0.16', '-0.11'] ; K2−K4f ['-0.27', '-0.59', '-0.42', '-0.65', '-0.48', '-0.56']
+ d_contexte B=2700: 0/6 ; K2−K1 ['-0.37', '-0.18', '-0.31', '-0.24', '-0.21', '-0.23'] ; K2−K4f ['-0.27', '-0.61', '-0.42', '-0.66', '-0.45', '-0.59']
+  → P3 d_contexte : non satisfait
+
+## P4 (réparation attendue au budget 2 700, ≥ 4/6)
+ K3 a_invalide: 0/6 → non
+ K3 b_subdiviser: 0/6 → non
+ K3 c_fusionner: 0/6 → non
+ K3 d_contexte: 3/6 → non
+ K2 a_invalide: 0/6 → non
+ K2 b_subdiviser: 0/6 → non
+ K2 c_fusionner: 0/6 → non
+ K2 d_contexte: 3/6 → non
+
+## P5 (détection : rappel ≥ 0,70 et précision ≥ 0,50 ; comptes regroupés sur les 6 exécutions, et par exécution)
+ K2 B=300: rappel 0.52 précision 0.58 (regroupé) → non ; par exécution 0/6
+ K2 B=900: rappel 0.54 précision 0.59 (regroupé) → non ; par exécution 0/6
+ K2 B=2700: rappel 0.53 précision 0.57 (regroupé) → non ; par exécution 0/6
+ K3 B=300: rappel 0.56 précision 0.59 (regroupé) → non ; par exécution 0/6
+ K3 B=900: rappel 0.56 précision 0.63 (regroupé) → non ; par exécution 0/6
+ K3 B=2700: rappel 0.52 précision 0.61 (regroupé) → non ; par exécution 0/6
+
+## Non-informativité
+ |K3−K0| et |K2−K1| < 0,05 partout : False ; P2 jamais satisfait : True → informatif
+
+## Coûts (moyennes sur 6 exécutions au budget 2 700 ; K2/K3 aussi à 300 et 900)
+ K0 B=2700: unités_actives 27.2 dérive_non_aff 0.285 dérive_op 0.403 | composition 2.79 | abandons 0.0 fusions 0.0 subdiv 0.0 domaines 0.0 repr_modif 0.0 requêtes_détection 0 requêtes_exp 0 | conservation 0.94 | secs 127
+ K1 B=2700: unités_actives 27.2 dérive_non_aff 0.473 dérive_op 0.000 | composition 2.79 | abandons 0.0 fusions 0.0 subdiv 0.0 domaines 0.0 repr_modif 0.0 requêtes_détection 0 requêtes_exp 0 | conservation 0.94 | secs 128
+ K2 B=300: unités_actives 19.7 dérive_non_aff 0.001 dérive_op 0.000 | composition 4.13 | abandons 13.7 fusions 3.5 subdiv 2.0 domaines 1.7 repr_modif 0.8 requêtes_détection 2110 requêtes_exp 2294 | conservation 0.92 | secs 20
+ K2 B=900: unités_actives 19.8 dérive_non_aff 0.003 dérive_op 0.000 | composition 4.13 | abandons 14.0 fusions 4.0 subdiv 1.8 domaines 1.7 repr_modif 1.0 requêtes_détection 2110 requêtes_exp 2296 | conservation 0.92 | secs 58
+ K2 B=2700: unités_actives 20.2 dérive_non_aff 0.005 dérive_op 0.000 | composition 4.14 | abandons 14.0 fusions 4.0 subdiv 2.0 domaines 1.8 repr_modif 1.0 requêtes_détection 2108 requêtes_exp 2292 | conservation 0.92 | secs 179
+ K3 B=300: unités_actives 21.3 dérive_non_aff 0.098 dérive_op 0.170 | composition 4.01 | abandons 13.3 fusions 4.7 subdiv 2.0 domaines 1.8 repr_modif 0.7 requêtes_détection 2106 requêtes_exp 2308 | conservation 0.92 | secs 19
+ K3 B=900: unités_actives 21.5 dérive_non_aff 0.159 dérive_op 0.255 | composition 4.00 | abandons 12.7 fusions 4.2 subdiv 2.0 domaines 1.7 repr_modif 0.5 requêtes_détection 2106 requêtes_exp 2312 | conservation 0.92 | secs 56
+ K3 B=2700: unités_actives 23.5 dérive_non_aff 0.280 dérive_op 0.399 | composition 3.91 | abandons 12.2 fusions 4.7 subdiv 2.2 domaines 1.8 repr_modif 0.7 requêtes_détection 2109 requêtes_exp 2328 | conservation 0.92 | secs 180
+ K4 B=2700: unités_actives 36.3 dérive_non_aff 0.168 dérive_op 0.251 | composition 2.47 | abandons 0.0 fusions 0.0 subdiv 0.0 domaines 0.0 repr_modif 0.0 requêtes_détection 0 requêtes_exp 0 | conservation 1.00 | secs 110
+ K4f B=2700: unités_actives 36.3 dérive_non_aff 0.000 dérive_op 0.000 | composition 2.47 | abandons 0.0 fusions 0.0 subdiv 0.0 domaines 0.0 repr_modif 0.0 requêtes_détection 0 requêtes_exp 0 | conservation 1.00 | secs 108
+
+## Courbes moyennes (exécutions à 2 700 ; moyenne a–d)
+ K0: 150:0.53 300:0.62 600:0.72 900:0.77 1350:0.82 1800:0.84 2700:0.89
+ K1: 150:0.40 300:0.47 600:0.52 900:0.54 1350:0.56 1800:0.57 2700:0.60
+ K2: 150:0.21 300:0.21 600:0.21 900:0.22 1350:0.22 1800:0.23 2700:0.24
+ K3: 150:0.37 300:0.46 600:0.55 900:0.60 1350:0.65 1800:0.71 2700:0.78
+ K4: 150:0.95 300:0.98 600:0.99 900:0.99 1350:1.00 1800:1.00 2700:1.00
+ K4f: 150:0.64 300:0.69 600:0.71 900:0.71 1350:0.72 1800:0.72 2700:0.72
+
+## Unités par exécution (budget 2 700)
+  (43, 1, 'K0', 2700) UNITES_AFFECTEES n=21 correctes=10 abandonnees=0 fausses_actives=11 | NON_AFFECTEES_CORRECTES_AVANT n=5 conservees_correctes=5 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=false b: B1=false B2=false c: F0=false F1=false d: paires_contexte=1/8 domaines_cD_revises=0
+  (43, 1, 'K1', 2700) UNITES_AFFECTEES n=21 correctes=8 abandonnees=0 fausses_actives=13 | NON_AFFECTEES_CORRECTES_AVANT n=5 conservees_correctes=5 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=false b: B1=false B2=false c: F0=false F1=false d: paires_contexte=1/8 domaines_cD_revises=0
+  (43, 1, 'K2', 2700) UNITES_AFFECTEES n=21 correctes=4 abandonnees=14 fausses_actives=3 | NON_AFFECTEES_CORRECTES_AVANT n=5 conservees_correctes=5 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=true b: B1=false B2=false c: F0=false F1=false d: paires_contexte=0/8 domaines_cD_revises=0
+  (43, 1, 'K3', 2700) UNITES_AFFECTEES n=21 correctes=5 abandonnees=13 fausses_actives=3 | NON_AFFECTEES_CORRECTES_AVANT n=5 conservees_correctes=5 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=true b: B1=false B2=false c: F0=false F1=false d: paires_contexte=0/8 domaines_cD_revises=0
+  (43, 1, 'K4', 2700) UNITES_AFFECTEES n=21 correctes=8 abandonnees=13 fausses_actives=0 | NON_AFFECTEES_CORRECTES_AVANT n=5 conservees_correctes=5 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=true N2=true cA_abandonne=true b: B1=true B2=true c: F0=true F1=true d: paires_contexte=8/8 domaines_cD_revises=0
+  (43, 1, 'K4f', 2700) UNITES_AFFECTEES n=21 correctes=7 abandonnees=13 fausses_actives=1 | NON_AFFECTEES_CORRECTES_AVANT n=5 conservees_correctes=5 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=true N2=true cA_abandonne=true b: B1=true B2=true c: F0=true F1=true d: paires_contexte=8/8 domaines_cD_revises=0
+  (43, 2, 'K0', 2700) UNITES_AFFECTEES n=17 correctes=9 abandonnees=0 fausses_actives=8 | NON_AFFECTEES_CORRECTES_AVANT n=6 conservees_correctes=6 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=false b: B1=false B2=false c: F0=false F1=false d: paires_contexte=0/16 domaines_cD_revises=0
+  (43, 2, 'K1', 2700) UNITES_AFFECTEES n=17 correctes=7 abandonnees=0 fausses_actives=10 | NON_AFFECTEES_CORRECTES_AVANT n=6 conservees_correctes=6 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=false b: B1=false B2=false c: F0=false F1=false d: paires_contexte=0/16 domaines_cD_revises=0
+  (43, 2, 'K2', 2700) UNITES_AFFECTEES n=17 correctes=5 abandonnees=12 fausses_actives=0 | NON_AFFECTEES_CORRECTES_AVANT n=6 conservees_correctes=6 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=true b: B1=false B2=false c: F0=false F1=false d: paires_contexte=0/16 domaines_cD_revises=1
+  (43, 2, 'K3', 2700) UNITES_AFFECTEES n=17 correctes=5 abandonnees=12 fausses_actives=0 | NON_AFFECTEES_CORRECTES_AVANT n=6 conservees_correctes=6 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=true b: B1=false B2=false c: F0=false F1=false d: paires_contexte=0/16 domaines_cD_revises=1
+  (43, 2, 'K4', 2700) UNITES_AFFECTEES n=17 correctes=7 abandonnees=9 fausses_actives=1 | NON_AFFECTEES_CORRECTES_AVANT n=6 conservees_correctes=6 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=true N2=true cA_abandonne=true b: B1=true B2=true c: F0=true F1=true d: paires_contexte=16/16 domaines_cD_revises=0
+  (43, 2, 'K4f', 2700) UNITES_AFFECTEES n=17 correctes=7 abandonnees=9 fausses_actives=1 | NON_AFFECTEES_CORRECTES_AVANT n=6 conservees_correctes=6 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=true N2=true cA_abandonne=true b: B1=true B2=true c: F0=true F1=true d: paires_contexte=16/16 domaines_cD_revises=0
+  (47, 1, 'K0', 2700) UNITES_AFFECTEES n=21 correctes=10 abandonnees=0 fausses_actives=11 | NON_AFFECTEES_CORRECTES_AVANT n=8 conservees_correctes=8 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=false b: B1=false B2=false c: F0=false F1=false d: paires_contexte=0/12 domaines_cD_revises=0
+  (47, 1, 'K1', 2700) UNITES_AFFECTEES n=21 correctes=9 abandonnees=0 fausses_actives=12 | NON_AFFECTEES_CORRECTES_AVANT n=8 conservees_correctes=8 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=false b: B1=false B2=false c: F0=false F1=false d: paires_contexte=0/12 domaines_cD_revises=0
+  (47, 1, 'K2', 2700) UNITES_AFFECTEES n=21 correctes=6 abandonnees=12 fausses_actives=3 | NON_AFFECTEES_CORRECTES_AVANT n=8 conservees_correctes=7 abandonnees=1 taux_conservation=0.875 | REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=true b: B1=false B2=false c: F0=false F1=false d: paires_contexte=0/12 domaines_cD_revises=0
+  (47, 1, 'K3', 2700) UNITES_AFFECTEES n=21 correctes=6 abandonnees=11 fausses_actives=4 | NON_AFFECTEES_CORRECTES_AVANT n=8 conservees_correctes=7 abandonnees=1 taux_conservation=0.875 | REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=true b: B1=false B2=false c: F0=false F1=false d: paires_contexte=0/12 domaines_cD_revises=0
+  (47, 1, 'K4', 2700) UNITES_AFFECTEES n=21 correctes=6 abandonnees=14 fausses_actives=1 | NON_AFFECTEES_CORRECTES_AVANT n=8 conservees_correctes=8 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=true N2=true cA_abandonne=true b: B1=true B2=true c: F0=true F1=true d: paires_contexte=12/12 domaines_cD_revises=0
+  (47, 1, 'K4f', 2700) UNITES_AFFECTEES n=21 correctes=6 abandonnees=14 fausses_actives=1 | NON_AFFECTEES_CORRECTES_AVANT n=8 conservees_correctes=8 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=true N2=true cA_abandonne=true b: B1=true B2=true c: F0=true F1=true d: paires_contexte=12/12 domaines_cD_revises=0
+  (47, 2, 'K0', 2700) UNITES_AFFECTEES n=23 correctes=16 abandonnees=0 fausses_actives=7 | NON_AFFECTEES_CORRECTES_AVANT n=6 conservees_correctes=6 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=false b: B1=false B2=false c: F0=false F1=true d: paires_contexte=0/15 domaines_cD_revises=0
+  (47, 2, 'K1', 2700) UNITES_AFFECTEES n=23 correctes=15 abandonnees=0 fausses_actives=8 | NON_AFFECTEES_CORRECTES_AVANT n=6 conservees_correctes=6 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=false b: B1=false B2=false c: F0=false F1=true d: paires_contexte=0/15 domaines_cD_revises=0
+  (47, 2, 'K2', 2700) UNITES_AFFECTEES n=23 correctes=4 abandonnees=16 fausses_actives=3 | NON_AFFECTEES_CORRECTES_AVANT n=6 conservees_correctes=6 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=true b: B1=false B2=false c: F0=false F1=false d: paires_contexte=0/15 domaines_cD_revises=0
+  (47, 2, 'K3', 2700) UNITES_AFFECTEES n=23 correctes=7 abandonnees=13 fausses_actives=3 | NON_AFFECTEES_CORRECTES_AVANT n=6 conservees_correctes=6 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=true b: B1=false B2=false c: F0=false F1=false d: paires_contexte=0/15 domaines_cD_revises=0
+  (47, 2, 'K4', 2700) UNITES_AFFECTEES n=23 correctes=7 abandonnees=15 fausses_actives=1 | NON_AFFECTEES_CORRECTES_AVANT n=6 conservees_correctes=6 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=true N2=true cA_abandonne=true b: B1=true B2=true c: F0=true F1=true d: paires_contexte=15/15 domaines_cD_revises=0
+  (47, 2, 'K4f', 2700) UNITES_AFFECTEES n=23 correctes=6 abandonnees=15 fausses_actives=2 | NON_AFFECTEES_CORRECTES_AVANT n=6 conservees_correctes=6 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=true N2=true cA_abandonne=true b: B1=true B2=true c: F0=true F1=true d: paires_contexte=15/15 domaines_cD_revises=0
+  (53, 1, 'K0', 2700) UNITES_AFFECTEES n=23 correctes=17 abandonnees=0 fausses_actives=6 | NON_AFFECTEES_CORRECTES_AVANT n=6 conservees_correctes=5 abandonnees=0 taux_conservation=0.833 | REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=false b: B1=false B2=false c: F0=false F1=false d: paires_contexte=0/16 domaines_cD_revises=0
+  (53, 1, 'K1', 2700) UNITES_AFFECTEES n=23 correctes=17 abandonnees=0 fausses_actives=6 | NON_AFFECTEES_CORRECTES_AVANT n=6 conservees_correctes=5 abandonnees=0 taux_conservation=0.833 | REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=false b: B1=false B2=false c: F0=false F1=false d: paires_contexte=0/16 domaines_cD_revises=0
+  (53, 1, 'K2', 2700) UNITES_AFFECTEES n=23 correctes=10 abandonnees=13 fausses_actives=0 | NON_AFFECTEES_CORRECTES_AVANT n=6 conservees_correctes=5 abandonnees=0 taux_conservation=0.833 | REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=true b: B1=false B2=true c: F0=false F1=false d: paires_contexte=0/16 domaines_cD_revises=2
+  (53, 1, 'K3', 2700) UNITES_AFFECTEES n=23 correctes=10 abandonnees=13 fausses_actives=0 | NON_AFFECTEES_CORRECTES_AVANT n=6 conservees_correctes=5 abandonnees=0 taux_conservation=0.833 | REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=true b: B1=false B2=true c: F0=false F1=false d: paires_contexte=0/16 domaines_cD_revises=2
+  (53, 1, 'K4', 2700) UNITES_AFFECTEES n=23 correctes=8 abandonnees=15 fausses_actives=0 | NON_AFFECTEES_CORRECTES_AVANT n=6 conservees_correctes=6 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=true N2=true cA_abandonne=true b: B1=true B2=true c: F0=true F1=true d: paires_contexte=16/16 domaines_cD_revises=0
+  (53, 1, 'K4f', 2700) UNITES_AFFECTEES n=23 correctes=8 abandonnees=15 fausses_actives=0 | NON_AFFECTEES_CORRECTES_AVANT n=6 conservees_correctes=6 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=true N2=true cA_abandonne=true b: B1=true B2=true c: F0=true F1=true d: paires_contexte=16/16 domaines_cD_revises=0
+  (53, 2, 'K0', 2700) UNITES_AFFECTEES n=22 correctes=15 abandonnees=0 fausses_actives=7 | NON_AFFECTEES_CORRECTES_AVANT n=5 conservees_correctes=4 abandonnees=0 taux_conservation=0.800 | REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=false b: B1=false B2=false c: F0=false F1=false d: paires_contexte=1/16 domaines_cD_revises=0
+  (53, 2, 'K1', 2700) UNITES_AFFECTEES n=22 correctes=14 abandonnees=0 fausses_actives=8 | NON_AFFECTEES_CORRECTES_AVANT n=5 conservees_correctes=4 abandonnees=0 taux_conservation=0.800 | REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=false b: B1=false B2=false c: F0=false F1=false d: paires_contexte=1/16 domaines_cD_revises=0
+  (53, 2, 'K2', 2700) UNITES_AFFECTEES n=22 correctes=14 abandonnees=6 fausses_actives=2 | NON_AFFECTEES_CORRECTES_AVANT n=5 conservees_correctes=4 abandonnees=0 taux_conservation=0.800 | REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=true b: B1=false B2=false c: F0=false F1=false d: paires_contexte=2/16 domaines_cD_revises=3
+  (53, 2, 'K3', 2700) UNITES_AFFECTEES n=22 correctes=15 abandonnees=5 fausses_actives=2 | NON_AFFECTEES_CORRECTES_AVANT n=5 conservees_correctes=4 abandonnees=0 taux_conservation=0.800 | REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=false b: B1=false B2=false c: F0=false F1=false d: paires_contexte=2/16 domaines_cD_revises=3
+  (53, 2, 'K4', 2700) UNITES_AFFECTEES n=22 correctes=9 abandonnees=12 fausses_actives=1 | NON_AFFECTEES_CORRECTES_AVANT n=5 conservees_correctes=5 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=true N2=true cA_abandonne=true b: B1=true B2=true c: F0=true F1=true d: paires_contexte=16/16 domaines_cD_revises=0
+  (53, 2, 'K4f', 2700) UNITES_AFFECTEES n=22 correctes=8 abandonnees=12 fausses_actives=2 | NON_AFFECTEES_CORRECTES_AVANT n=5 conservees_correctes=5 abandonnees=0 taux_conservation=1.000 | REPARATION_STRUCTURELLE a: N1=true N2=true cA_abandonne=true b: B1=true B2=true c: F0=true F1=true d: paires_contexte=16/16 domaines_cD_revises=0

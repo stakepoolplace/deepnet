@@ -1,0 +1,21 @@
+OK   monde 0 : idiomes sans fid commun, hors bigrammes retenus, effet ≠ composition pour tout x
+OK   monde 0 : taux 0 → épisodes identiques à l'instrument d'origine ; fins de phrases = fins d'unités
+OK   monde 0 : idiomes (taux 0,3) — solveur exact depuis les jetons 3000/3000 ; épisodes COMP avec idiome 0.54 ; solveur compositionnel faux 0.47
+OK   monde 0 : frontières de niveau 2 (ends2) alignées sur les unités de niveau 1 ; nombre de phrases exact
+OK   monde 1 : idiomes sans fid commun, hors bigrammes retenus, effet ≠ composition pour tout x
+OK   monde 1 : taux 0 → épisodes identiques à l'instrument d'origine ; fins de phrases = fins d'unités
+OK   monde 1 : idiomes (taux 0,3) — solveur exact depuis les jetons 3000/3000 ; épisodes COMP avec idiome 0.55 ; solveur compositionnel faux 0.51
+OK   monde 1 : frontières de niveau 2 (ends2) alignées sur les unités de niveau 1 ; nombre de phrases exact
+OK   monde 2 : idiomes sans fid commun, hors bigrammes retenus, effet ≠ composition pour tout x
+OK   monde 2 : taux 0 → épisodes identiques à l'instrument d'origine ; fins de phrases = fins d'unités
+OK   monde 2 : idiomes (taux 0,3) — solveur exact depuis les jetons 3000/3000 ; épisodes COMP avec idiome 0.53 ; solveur compositionnel faux 0.47
+OK   monde 2 : frontières de niveau 2 (ends2) alignées sur les unités de niveau 1 ; nombre de phrases exact
+OK   monde 3 : idiomes sans fid commun, hors bigrammes retenus, effet ≠ composition pour tout x
+OK   monde 3 : taux 0 → épisodes identiques à l'instrument d'origine ; fins de phrases = fins d'unités
+OK   monde 3 : idiomes (taux 0,3) — solveur exact depuis les jetons 3000/3000 ; épisodes COMP avec idiome 0.53 ; solveur compositionnel faux 0.47
+OK   monde 3 : frontières de niveau 2 (ends2) alignées sur les unités de niveau 1 ; nombre de phrases exact
+OK   niveau 2 (frontières de phrases fournies) : J1 = 4 → J2 = 3 = nombre de phrases 3
+OK   niveau 2 : la perte conceptuelle entraîne sa propre prédiction et sa propre attention (pred 12.166, st 11.544)
+OK   niveau 2 : la réponse (lue au niveau 2, TREE du niveau 2) entraîne niveau 2, niveau 1 et niveau 0
+OK   niveau 2 : attention causale (transplanter la dernière phrase ne change pas C2 des précédentes) et réponse modifiée
+TOTAL ok=20 echecs=0 secs=1

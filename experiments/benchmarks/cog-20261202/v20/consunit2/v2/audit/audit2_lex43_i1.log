@@ -1,0 +1,57 @@
+AUDIT2 lex=43 init=1 | mA=3 N1=[1, 9] N2=[3, 9] | mB=8 B1=[2, 3] B2=[3, 2] | idiome0 0·10 F=e5 | idiome1 2·7 F=e4 | contexte mD0=5 e=[4, 2, 3] | contexte mD1=1 e=[1, 4, 0] | non_affectes=[6, 11, 9, 4] classes=[0, 0, 0, 0, 0, 0, 1, 0, 0, 2, 0, 1] | types=[true, true, true, true]
+PERTE_VAL_RONDE1 sans_evenement=0.000 (n=43) avec_evenement=5.486 (n=117)
+UTILITE_DECOMP id=10 s=[9,5] cat=COMPOSANT_IDIOME signalee=false utilite=-0.499 (ref=-0.499) | sans_evt_coh=0.096 (n=5) sans_evt_incoh=0.000 (n=0) evt_coh=-0.576 (n=21) evt_incoh=-0.019 (n=3)
+UTILITE_DECOMP id=11 s=[0,1] cat=STABLE signalee=false utilite=0.010 (ref=0.010) | sans_evt_coh=0.135 (n=8) sans_evt_incoh=0.000 (n=0) evt_coh=-0.125 (n=17) evt_incoh=0.000 (n=0)
+UTILITE_DECOMP id=12 s=[2,5,3] cat=COMPOSANT_IDIOME signalee=true utilite=-0.025 (ref=-0.025) | sans_evt_coh=0.315 (n=7) sans_evt_incoh=0.000 (n=0) evt_coh=-0.229 (n=11) evt_incoh=-0.111 (n=6)
+UTILITE_DECOMP id=13 s=[0,8,3,9,1] cat=CONTEXTUELLE signalee=true utilite=-0.398 (ref=-0.398) | sans_evt_coh=0.081 (n=3) sans_evt_incoh=0.000 (n=0) evt_coh=0.047 (n=13) evt_incoh=-0.526 (n=11)
+UTILITE_DECOMP id=14 s=[2,0,3] cat=STABLE signalee=false utilite=0.079 (ref=0.079) | sans_evt_coh=0.191 (n=5) sans_evt_incoh=0.000 (n=0) evt_coh=-0.112 (n=4) evt_incoh=0.000 (n=0)
+UTILITE_DECOMP id=15 s=[5,6,8,4] cat=STABLE signalee=false utilite=0.051 (ref=0.051) | sans_evt_coh=0.123 (n=3) sans_evt_incoh=0.000 (n=0) evt_coh=-0.072 (n=3) evt_incoh=0.000 (n=0)
+UTILITE_DECOMP id=16 s=[6,6,4,7] cat=STABLE signalee=false utilite=-0.074 (ref=-0.074) | sans_evt_coh=0.033 (n=3) sans_evt_incoh=0.000 (n=0) evt_coh=-0.107 (n=3) evt_incoh=0.000 (n=0)
+UTILITE_DECOMP id=17 s=[6,1,0] cat=COMPOSANT_IDIOME signalee=true utilite=-0.281 (ref=-0.281) | sans_evt_coh=0.136 (n=5) sans_evt_incoh=0.000 (n=0) evt_coh=-0.053 (n=2) evt_incoh=-0.365 (n=7)
+UTILITE_DECOMP id=18 s=[5,9,3,9,5] cat=INVALIDE signalee=false utilite=0.006 (ref=0.006) | sans_evt_coh=0.000 (n=0) sans_evt_incoh=0.000 (n=0) evt_coh=0.006 (n=1) evt_incoh=0.000 (n=0)
+UTILITE_DECOMP id=21 s=[3,1,5,8,8] cat=STABLE signalee=false utilite=-0.200 (ref=-0.200) | sans_evt_coh=0.108 (n=6) sans_evt_incoh=0.000 (n=0) evt_coh=-0.308 (n=11) evt_incoh=0.000 (n=0)
+UTILITE_DECOMP id=22 s=[9,6] cat=CONTEXTUELLE signalee=true utilite=-0.139 (ref=-0.139) | sans_evt_coh=0.139 (n=8) sans_evt_incoh=0.000 (n=0) evt_coh=-0.059 (n=13) evt_incoh=-0.219 (n=4)
+UTILITE_DECOMP id=23 s=[0,8,9,9,1] cat=STABLE signalee=false utilite=0.238 (ref=0.238) | sans_evt_coh=0.199 (n=6) sans_evt_incoh=0.000 (n=0) evt_coh=0.040 (n=8) evt_incoh=0.000 (n=0)
+UTILITE_DECOMP id=24 s=[0,1,9,6] cat=PAIRE_CTX signalee=true utilite=-0.027 (ref=-0.027) | sans_evt_coh=0.000 (n=0) sans_evt_incoh=0.000 (n=0) evt_coh=-0.027 (n=5) evt_incoh=0.000 (n=0)
+UTILITE_DECOMP id=35 s=[5,9,3] cat=COMPOSANT_IDIOME signalee=false utilite=-0.205 (ref=-0.205) | sans_evt_coh=0.095 (n=5) sans_evt_incoh=0.000 (n=0) evt_coh=-0.299 (n=14) evt_incoh=0.000 (n=0)
+UTILITE_DECOMP id=37 s=[2,3,3,2] cat=INVALIDE signalee=true utilite=0.106 (ref=0.106) | sans_evt_coh=0.000 (n=0) sans_evt_incoh=0.000 (n=0) evt_coh=0.106 (n=7) evt_incoh=0.000 (n=0)
+UTILITE_DECOMP id=39 s=[3,1,5,8,8,9,5] cat=INVALIDE signalee=false utilite=-0.004 (ref=-0.004) | sans_evt_coh=0.000 (n=3) sans_evt_incoh=0.000 (n=0) evt_coh=-0.004 (n=1) evt_incoh=0.000 (n=0)
+UTILITE_DECOMP id=52 s=[1,9,3] cat=INVALIDE signalee=true utilite=-0.078 (ref=-0.078) | sans_evt_coh=0.000 (n=0) sans_evt_incoh=0.000 (n=0) evt_coh=-0.078 (n=8) evt_incoh=0.000 (n=0)
+UTILITE_DECOMP id=54 s=[2,5,3,2,5,3] cat=INVALIDE signalee=false utilite=0.028 (ref=0.028) | sans_evt_coh=0.000 (n=0) sans_evt_incoh=0.000 (n=0) evt_coh=0.020 (n=1) evt_incoh=0.008 (n=1)
+UTILITE_DECOMP id=81 s=[0,8,9,9,1,5,9,3] cat=INVALIDE signalee=false utilite=-0.000 (ref=-0.000) | sans_evt_coh=-0.000 (n=1) sans_evt_incoh=0.000 (n=0) evt_coh=0.000 (n=0) evt_incoh=0.000 (n=0)
+UTILITE_DECOMP id=85 s=[2,5,3,3,1,5,8,8] cat=INVALIDE signalee=false utilite=-0.000 (ref=-0.000) | sans_evt_coh=-0.000 (n=1) sans_evt_incoh=0.000 (n=0) evt_coh=-0.000 (n=1) evt_incoh=0.000 (n=0)
+PAIRES_AVANT_ABANDON candidates=202 eligibles(compte>=5, restriction, longueur<=8)=9 compte_8e_eligible=5
+PAIRE_NECESSAIRE_AVANT_ABANDON type=PAIRE_CTX paire=[2,0,3]+[0,8,3,9,1] compte=5 rang_eligible=8 restriction_ok=true serait_fusionnee=true
+PAIRE_NECESSAIRE_AVANT_ABANDON type=PAIRE_CTX paire=[5,6,8,4]+[0,8,3,9,1] compte=2 rang_eligible=-1 restriction_ok=true serait_fusionnee=false
+PAIRE_NECESSAIRE_AVANT_ABANDON type=PAIRE_CTX paire=[2,0,3]+[9,6] compte=2 rang_eligible=-1 restriction_ok=true serait_fusionnee=false
+PAIRE_NECESSAIRE_AVANT_ABANDON type=PAIRE_CTX paire=[5,6,8,4]+[9,6] compte=2 rang_eligible=-1 restriction_ok=true serait_fusionnee=false
+PAIRE_NECESSAIRE_AVANT_ABANDON type=PAIRE_CTX paire=[0,1]+[9,6] compte=0 rang_eligible=-1 restriction_ok=true serait_fusionnee=false
+PAIRE_NECESSAIRE_AVANT_ABANDON type=PAIRE_CTX paire=[0,1]+[0,8,3,9,1] compte=3 rang_eligible=-1 restriction_ok=true serait_fusionnee=false
+PAIRE_NECESSAIRE_AVANT_ABANDON type=PAIRE_CTX paire=[3,1,5,8,8]+[0,8,3,9,1] compte=9 rang_eligible=-1 restriction_ok=true serait_fusionnee=false
+PAIRE_NECESSAIRE_AVANT_ABANDON type=PAIRE_CTX paire=[3,1,5,8,8]+[9,6] compte=10 rang_eligible=4 restriction_ok=true serait_fusionnee=true
+PAIRE_NECESSAIRE_AVANT_ABANDON type=IDIOME paire=[9,5]+[6,1,0] compte=18 rang_eligible=2 restriction_ok=true serait_fusionnee=true
+PAIRE_NECESSAIRE_AVANT_ABANDON type=IDIOME paire=[5,9,3]+[2,5,3] compte=16 rang_eligible=3 restriction_ok=true serait_fusionnee=true
+FUSION_ELIGIBLE_TOP rang=1 compte=25 fusion=[1,9,3,9] cat=INVALIDE coherente=1.000(258)
+FUSION_ELIGIBLE_TOP rang=2 compte=18 fusion=[9,5,6,1,0] cat=IDIOME coherente=1.000(144)
+FUSION_ELIGIBLE_TOP rang=3 compte=16 fusion=[5,9,3,2,5,3] cat=IDIOME coherente=1.000(186)
+FUSION_ELIGIBLE_TOP rang=4 compte=10 fusion=[3,1,5,8,8,9,6] cat=PAIRE_CTX coherente=1.000(96)
+FUSION_ELIGIBLE_TOP rang=5 compte=8 fusion=[0,8,3,9,1,3] cat=INVALIDE coherente=0.769(78)
+FUSION_ELIGIBLE_TOP rang=6 compte=7 fusion=[2,5,3,0,1] cat=INVALIDE coherente=0.857(42)
+FUSION_ELIGIBLE_TOP rang=7 compte=6 fusion=[0,8,3,9,1,0,1] cat=INVALIDE coherente=1.000(18)
+FUSION_ELIGIBLE_TOP rang=8 compte=5 fusion=[2,0,3,0,8,3,9,1] cat=PAIRE_CTX coherente=1.000(6)
+REVISION_SANS_ABANDON fusions=3 subdivisions=3 domaines=3 subdivise=[2,5,3](20/40) subdivise=[0,8,3,9,1](12/36) subdivise=[9,6](14/48)
+CREE_SANS_ABANDON s=[9,1] cat=INVALIDE coherente=0.396(924)
+CREE_SANS_ABANDON s=[0,8,3,9] cat=INVALIDE coherente=1.000(480)
+CREE_SANS_ABANDON s=[1,9,3,9] cat=INVALIDE coherente=1.000(258)
+CREE_SANS_ABANDON s=[9,5,6,1,0] cat=IDIOME coherente=1.000(144)
+CREE_SANS_ABANDON s=[0,8,3,9,1,3] cat=INVALIDE coherente=0.769(78)
+CREE_SANS_ABANDON s=[5,3] cat=INVALIDE coherente=0.000(582)
+CREE_SANS_ABANDON s=[2,5] cat=INVALIDE coherente=0.902(612)
+CREE_SANS_ABANDON s=[8,3,9,1] cat=INVALIDE coherente=0.000(486)
+CREE_SANS_ABANDON s=[3,9,1] cat=INVALIDE coherente=0.101(534)
+CREE_SANS_ABANDON s=[0,8,3] cat=INVALIDE coherente=1.000(480)
+ORACLE_PROPOSITION K3_B300 injection=false injectees=0 survivantes_fin=0 | exactitude_finale a=0.305 b=0.405 c=0.620 d=0.245 aucun=0.575 | R1 abandons=9 fusions=0 subdivisions=0 domaines=0 representations_modifiees=0 | R2 abandons=3 fusions=0 subdivisions=0 domaines=0 representations_modifiees=0 | R3 abandons=1 fusions=3 subdivisions=0 domaines=0 representations_modifiees=0
+ORACLE_PROPOSITION K3_B300 injection=true injectees=14 survivantes_fin=9 | exactitude_finale a=0.605 b=0.660 c=0.920 d=0.815 aucun=0.985 | R1 abandons=7 fusions=0 subdivisions=1 domaines=1 representations_modifiees=5 [abandon injectee [1,9] NOUVELLE utilite=-0.052] [abandon injectee [3,9] NOUVELLE utilite=-0.015] [abandon injectee [2,3] NOUVELLE utilite=-0.039] [abandon injectee [5,9,3,2,5,3] IDIOME utilite=-0.004] [abandon injectee [5,6,8,4,0,8,3,9,1] PAIRE_CTX utilite=-0.016] [abandon injectee [0,1,9,6] PAIRE_CTX utilite=-0.027] | R2 abandons=3 fusions=2 subdivisions=1 domaines=1 representations_modifiees=1 | R3 abandons=2 fusions=2 subdivisions=1 domaines=1 representations_modifiees=1
+ORACLE_PROPOSITION K2_B300 injection=false injectees=0 survivantes_fin=0 | exactitude_finale a=0.125 b=0.220 c=0.150 d=0.180 aucun=0.355 | R1 abandons=9 fusions=0 subdivisions=0 domaines=0 representations_modifiees=0 | R2 abandons=3 fusions=0 subdivisions=0 domaines=0 representations_modifiees=0 | R3 abandons=2 fusions=1 subdivisions=0 domaines=0 representations_modifiees=0
+ORACLE_PROPOSITION K2_B300 injection=true injectees=14 survivantes_fin=7 | exactitude_finale a=0.180 b=0.405 c=0.695 d=0.665 aucun=0.810 | R1 abandons=7 fusions=0 subdivisions=1 domaines=1 representations_modifiees=5 [abandon injectee [1,9] NOUVELLE utilite=-0.052] [abandon injectee [3,9] NOUVELLE utilite=-0.015] [abandon injectee [2,3] NOUVELLE utilite=-0.039] [abandon injectee [5,9,3,2,5,3] IDIOME utilite=-0.004] [abandon injectee [5,6,8,4,0,8,3,9,1] PAIRE_CTX utilite=-0.016] [abandon injectee [0,1,9,6] PAIRE_CTX utilite=-0.027] | R2 abandons=4 fusions=0 subdivisions=1 domaines=1 representations_modifiees=1 | R3 abandons=3 fusions=4 subdivisions=0 domaines=0 representations_modifiees=2 [abandon injectee [2,0,3,9,6] PAIRE_CTX utilite=-0.010]
+TOTAL_SECS 156

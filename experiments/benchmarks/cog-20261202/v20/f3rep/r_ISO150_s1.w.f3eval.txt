@@ -1,0 +1,1 @@
+F3EVAL f3rep/r_ISO150_s1.w F3=0.616 F3_mask=0.224 F3_quad=0.080 F3_polE_N_at_eqmask=0.516 F3_combo=0.584 F3_newv=0.564 F3_eqonly=0.630 F3_neqonly=0.612 F1=0.646 F4=0.598 blindF3=0.755

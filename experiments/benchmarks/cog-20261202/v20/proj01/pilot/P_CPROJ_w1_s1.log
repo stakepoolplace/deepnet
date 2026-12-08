@@ -1,0 +1,37 @@
+PROJNET modele=CPROJ monde=1 graine=1 maj=3000 params=35336 lot=32 lr=1e-3
+EVAL maj=500 perte=0.337 VAL=1.000 TEST_PAIR=1.000 TEST_CTX=0.930 TEST_N6=1.000 cf_VAL=1.000 secs=34
+EVAL maj=1000 perte=0.002 VAL=1.000 TEST_PAIR=1.000 TEST_CTX=0.983 TEST_N6=1.000 cf_VAL=1.000 secs=68
+EVAL maj=1500 perte=0.001 VAL=1.000 TEST_PAIR=1.000 TEST_CTX=1.000 TEST_N6=1.000 cf_VAL=1.000 secs=100
+EVAL maj=2000 perte=0.001 VAL=1.000 TEST_PAIR=1.000 TEST_CTX=1.000 TEST_N6=1.000 cf_VAL=1.000 secs=128
+EVAL maj=2500 perte=0.001 VAL=1.000 TEST_PAIR=1.000 TEST_CTX=1.000 TEST_N6=1.000 cf_VAL=1.000 secs=168
+EVAL maj=3000 perte=0.000 VAL=1.000 TEST_PAIR=1.000 TEST_CTX=1.000 TEST_N6=1.000 cf_VAL=1.000 secs=208
+ACC_PAR_CONTEXTE VAL{0}=1.000 VAL{1}=1.000 VAL{2}=1.000 VAL{0,1}=1.000 VAL{0,2}=1.000 TEST_PAIR{0}=1.000 TEST_PAIR{1}=1.000 TEST_PAIR{2}=1.000 TEST_CTX{1,2}=1.000
+CONTREFACTUEL coherence_VAL=1.000 coherence_TEST_PAIR=1.000 transplant_suit_VAL=1.000 (hasard ~0,25)
+SELECTIVITE (ligne = contexte des vues ; colonnes = propriété mesurée P0 P1 P2)
+  vues{0}: P0=1.032 P1=-0.077 P2=-0.055 conj{0}=1.032
+  vues{1}: P0=-0.037 P1=1.010 P2=-0.101 conj{1}=1.010
+  vues{2}: P0=-0.057 P1=-0.080 P2=1.013 conj{2}=1.013
+  vues{0,1}: P0=0.516 P1=0.540 P2=-0.119 conj{0,1}=1.029
+  vues{0,2}: P0=0.540 P1=-0.122 P2=0.542 conj{0,2}=1.057
+  vues{1,2}: P0=-0.077 P1=0.355 P2=0.501 conj{1,2}=0.672
+SYNTHESE dSel_contexte=1.086 identite_inter_contextes=0.393 (hasard 0,037) vues_distinctes=1.000
+ALPHA par contexte : {0}=[0.07 0.04 0.09 0.09 0.40 0.04 0.05 0.22] {1}=[0.03 0.06 0.19 0.02 0.05 0.39 0.23 0.02] {2}=[0.20 0.36 0.03 0.19 0.04 0.03 0.07 0.08] {0,1}=[0.03 0.03 0.22 0.02 0.27 0.21 0.15 0.07] {0,2}=[0.17 0.15 0.03 0.21 0.19 0.01 0.04 0.20] {1,2}=[0.10 0.34 0.08 0.05 0.03 0.15 0.23 0.03]
+ALPHA_FORCE (α = indicatrice de la projection m ; sélectivité P0 P1 P2 des vues)
+  m0: P0=0.052 P1=0.005 P2=0.262
+  m1: P0=-0.002 P1=-0.022 P2=0.548
+  m2: P0=0.104 P1=0.248 P2=0.030
+  m3: P0=0.089 P1=0.001 P2=0.224
+  m4: P0=0.681 P1=-0.026 P2=-0.052
+  m5: P0=-0.031 P1=0.616 P2=-0.039
+  m6: P0=0.035 P1=0.292 P2=0.037
+  m7: P0=0.271 P1=0.011 P2=0.075
+NEUTRALISATION (projection m retirée → exactitude VAL par contexte simple {0},{1},{2})
+  sans m0: 1.000 1.000 1.000
+  sans m1: 1.000 1.000 0.787
+  sans m2: 1.000 1.000 1.000
+  sans m3: 1.000 1.000 1.000
+  sans m4: 0.627 1.000 1.000
+  sans m5: 1.000 0.907 1.000
+  sans m6: 1.000 1.000 1.000
+  sans m7: 1.000 1.000 1.000
+TOTAL_SECS 212

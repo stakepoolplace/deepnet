@@ -1,0 +1,46 @@
+Lexiques : [31, 37, 41]
+
+## Exactitude par type et budget (K0 / K1 / K4 / K4f)
+ lex 31 B=300: K0 0.46 0.69 0.72 0.47 0.89 | K1 0.41 0.55 0.56 0.30 0.87 | K4 0.98 0.97 1.00 0.93 0.99 | K4f 0.93 0.97 1.00 0.83 1.00
+ lex 31 B=900: K0 0.62 0.81 0.86 0.63 0.96 | K1 0.46 0.62 0.66 0.45 0.86 | K4 1.00 1.00 1.00 0.98 1.00 | K4f 0.98 0.98 1.00 0.88 1.00
+ lex 31 B=2700: K0 0.78 0.94 0.92 0.82 0.98 | K1 0.48 0.69 0.70 0.48 0.92 | K4 1.00 1.00 1.00 0.98 0.99 | K4f 0.99 0.99 1.00 0.89 1.00
+ lex 37 B=300: K0 0.66 0.64 0.78 0.56 0.94 | K1 0.46 0.47 0.51 0.37 0.89 | K4 1.00 0.99 1.00 0.99 1.00 | K4f 0.90 0.35 0.99 0.44 1.00
+ lex 37 B=900: K0 0.93 0.78 0.89 0.66 0.97 | K1 0.54 0.55 0.52 0.48 0.88 | K4 1.00 1.00 1.00 0.99 1.00 | K4f 0.98 0.35 1.00 0.45 1.00
+ lex 37 B=2700: K0 0.97 0.87 0.94 0.81 0.98 | K1 0.59 0.63 0.68 0.53 0.88 | K4 0.99 0.99 1.00 0.99 1.00 | K4f 1.00 0.36 1.00 0.45 1.00
+ lex 41 B=300: K0 0.58 0.57 0.76 0.58 0.90 | K1 0.28 0.46 0.58 0.34 0.76 | K4 0.99 0.99 0.99 0.99 1.00 | K4f 0.94 0.98 0.45 0.61 1.00
+ lex 41 B=900: K0 0.65 0.77 0.83 0.79 0.94 | K1 0.29 0.54 0.62 0.46 0.79 | K4 0.99 1.00 1.00 1.00 1.00 | K4f 0.99 0.99 0.47 0.62 1.00
+ lex 41 B=2700: K0 0.80 0.93 0.92 0.90 0.98 | K1 0.41 0.57 0.70 0.55 0.88 | K4 1.00 1.00 1.00 1.00 1.00 | K4f 0.99 0.99 0.47 0.62 1.00
+
+## Critères (types a–d)
+ a_invalide B=300: V1(≥900)=- V2=True V4=False écarts K4−K0=['+0.53', '+0.34', '+0.41']
+ a_invalide B=900: V1(≥900)=True V2=True V4=True écarts K4−K0=['+0.38', '+0.07', '+0.35']
+ a_invalide B=2700: V1(≥900)=True V2=True V4=True écarts K4−K0=['+0.22', '+0.03', '+0.20']
+ a_invalide: maj pour 0,90 K4=[300, 150, 150] K0=['∞', 750, '∞'] → V3=True ; informatif écart [900, 2700] ; informatif coût False
+ b_subdiviser B=300: V1(≥900)=- V2=True V4=False écarts K4−K0=['+0.29', '+0.35', '+0.43']
+ b_subdiviser B=900: V1(≥900)=True V2=True V4=True écarts K4−K0=['+0.19', '+0.22', '+0.23']
+ b_subdiviser B=2700: V1(≥900)=True V2=False V4=True écarts K4−K0=['+0.06', '+0.12', '+0.07']
+ b_subdiviser: maj pour 0,90 K4=[150, 150, 150] K0=[2100, 2550, 1800] → V3=True ; informatif écart [900] ; informatif coût False
+ c_fusionner B=300: V1(≥900)=- V2=True V4=False écarts K4−K0=['+0.28', '+0.22', '+0.23']
+ c_fusionner B=900: V1(≥900)=True V2=True V4=True écarts K4−K0=['+0.14', '+0.11', '+0.17']
+ c_fusionner B=2700: V1(≥900)=True V2=False V4=True écarts K4−K0=['+0.08', '+0.06', '+0.08']
+ c_fusionner: maj pour 0,90 K4=[150, 150, 150] K0=[1950, 1500, 1950] → V3=True ; informatif écart [900] ; informatif coût False
+ d_contexte B=300: V1(≥900)=- V2=True V4=False écarts K4−K0=['+0.46', '+0.43', '+0.41']
+ d_contexte B=900: V1(≥900)=True V2=True V4=True écarts K4−K0=['+0.35', '+0.33', '+0.21']
+ d_contexte B=2700: V1(≥900)=True V2=True V4=True écarts K4−K0=['+0.16', '+0.18', '+0.10']
+ d_contexte: maj pour 0,90 K4=[300, 150, 150] K0=['∞', '∞', 2700] → V3=True ; informatif écart [900, 2700] ; informatif coût False
+
+Types informatifs : 4/4 {'a_invalide': True, 'b_subdiviser': True, 'c_fusionner': True, 'd_contexte': True} → instrument VALIDE
+
+## Unités et coûts
+  (31, 'K0') UNITES_AFFECTEES n=20 correctes=13 abandonnees=0 fausses_actives=7 | NON_AFFECTEES_CORRECTES_AVANT n=6 conservees_correctes=6 abandonnees=0 taux_conservation=1.000 COUT_REPRESENTATION unites_actives=26 (avant 26) derive_vecteurs_non_affectes=0.367 derive_operateur=0.392 ; COUT_COMPOSITION applications_operateur_par_flux=3.000 ; COUT_REORGANISATION abandons=0 fusions=0 subdivisions=0 domaines=0 representations_modifiees=0 requetes_detection=0 requetes_experiences=0
+  (31, 'K1') UNITES_AFFECTEES n=20 correctes=12 abandonnees=0 fausses_actives=8 | NON_AFFECTEES_CORRECTES_AVANT n=6 conservees_correctes=6 abandonnees=0 taux_conservation=1.000 COUT_REPRESENTATION unites_actives=26 (avant 26) derive_vecteurs_non_affectes=0.540 derive_operateur=0.000 ; COUT_COMPOSITION applications_operateur_par_flux=3.000 ; COUT_REORGANISATION abandons=0 fusions=0 subdivisions=0 domaines=0 representations_modifiees=0 requetes_detection=0 requetes_experiences=0
+  (31, 'K4') UNITES_AFFECTEES n=20 correctes=9 abandonnees=11 fausses_actives=0 | NON_AFFECTEES_CORRECTES_AVANT n=6 conservees_correctes=6 abandonnees=0 taux_conservation=1.000 COUT_REPRESENTATION unites_actives=43 (avant 26) derive_vecteurs_non_affectes=0.236 derive_operateur=0.279 ; COUT_COMPOSITION applications_operateur_par_flux=2.540 ; COUT_REORGANISATION abandons=0 fusions=0 subdivisions=0 domaines=0 representations_modifiees=0 requetes_detection=0 requetes_experiences=0
+  (31, 'K4f') UNITES_AFFECTEES n=20 correctes=9 abandonnees=11 fausses_actives=0 | NON_AFFECTEES_CORRECTES_AVANT n=6 conservees_correctes=6 abandonnees=0 taux_conservation=1.000 COUT_REPRESENTATION unites_actives=43 (avant 26) derive_vecteurs_non_affectes=0.000 derive_operateur=0.000 ; COUT_COMPOSITION applications_operateur_par_flux=2.540 ; COUT_REORGANISATION abandons=0 fusions=0 subdivisions=0 domaines=0 representations_modifiees=0 requetes_detection=0 requetes_experiences=0
+  (37, 'K0') UNITES_AFFECTEES n=23 correctes=12 abandonnees=0 fausses_actives=11 | NON_AFFECTEES_CORRECTES_AVANT n=5 conservees_correctes=5 abandonnees=0 taux_conservation=1.000 COUT_REPRESENTATION unites_actives=28 (avant 28) derive_vecteurs_non_affectes=0.345 derive_operateur=0.415 ; COUT_COMPOSITION applications_operateur_par_flux=2.927 ; COUT_REORGANISATION abandons=0 fusions=0 subdivisions=0 domaines=0 representations_modifiees=0 requetes_detection=0 requetes_experiences=0
+  (37, 'K1') UNITES_AFFECTEES n=23 correctes=12 abandonnees=0 fausses_actives=11 | NON_AFFECTEES_CORRECTES_AVANT n=5 conservees_correctes=5 abandonnees=0 taux_conservation=1.000 COUT_REPRESENTATION unites_actives=28 (avant 28) derive_vecteurs_non_affectes=0.558 derive_operateur=0.000 ; COUT_COMPOSITION applications_operateur_par_flux=2.927 ; COUT_REORGANISATION abandons=0 fusions=0 subdivisions=0 domaines=0 representations_modifiees=0 requetes_detection=0 requetes_experiences=0
+  (37, 'K4') UNITES_AFFECTEES n=23 correctes=9 abandonnees=13 fausses_actives=1 | NON_AFFECTEES_CORRECTES_AVANT n=5 conservees_correctes=5 abandonnees=0 taux_conservation=1.000 COUT_REPRESENTATION unites_actives=35 (avant 28) derive_vecteurs_non_affectes=0.217 derive_operateur=0.231 ; COUT_COMPOSITION applications_operateur_par_flux=2.590 ; COUT_REORGANISATION abandons=0 fusions=0 subdivisions=0 domaines=0 representations_modifiees=0 requetes_detection=0 requetes_experiences=0
+  (37, 'K4f') UNITES_AFFECTEES n=23 correctes=8 abandonnees=13 fausses_actives=2 | NON_AFFECTEES_CORRECTES_AVANT n=5 conservees_correctes=5 abandonnees=0 taux_conservation=1.000 COUT_REPRESENTATION unites_actives=35 (avant 28) derive_vecteurs_non_affectes=0.000 derive_operateur=0.000 ; COUT_COMPOSITION applications_operateur_par_flux=2.590 ; COUT_REORGANISATION abandons=0 fusions=0 subdivisions=0 domaines=0 representations_modifiees=0 requetes_detection=0 requetes_experiences=0
+  (41, 'K0') UNITES_AFFECTEES n=17 correctes=9 abandonnees=0 fausses_actives=8 | NON_AFFECTEES_CORRECTES_AVANT n=5 conservees_correctes=5 abandonnees=0 taux_conservation=1.000 COUT_REPRESENTATION unites_actives=22 (avant 22) derive_vecteurs_non_affectes=0.234 derive_operateur=0.400 ; COUT_COMPOSITION applications_operateur_par_flux=2.737 ; COUT_REORGANISATION abandons=0 fusions=0 subdivisions=0 domaines=0 representations_modifiees=0 requetes_detection=0 requetes_experiences=0
+  (41, 'K1') UNITES_AFFECTEES n=17 correctes=8 abandonnees=0 fausses_actives=9 | NON_AFFECTEES_CORRECTES_AVANT n=5 conservees_correctes=5 abandonnees=0 taux_conservation=1.000 COUT_REPRESENTATION unites_actives=22 (avant 22) derive_vecteurs_non_affectes=0.438 derive_operateur=0.000 ; COUT_COMPOSITION applications_operateur_par_flux=2.737 ; COUT_REORGANISATION abandons=0 fusions=0 subdivisions=0 domaines=0 representations_modifiees=0 requetes_detection=0 requetes_experiences=0
+  (41, 'K4') UNITES_AFFECTEES n=17 correctes=7 abandonnees=10 fausses_actives=0 | NON_AFFECTEES_CORRECTES_AVANT n=5 conservees_correctes=5 abandonnees=0 taux_conservation=1.000 COUT_REPRESENTATION unites_actives=28 (avant 22) derive_vecteurs_non_affectes=0.117 derive_operateur=0.218 ; COUT_COMPOSITION applications_operateur_par_flux=2.463 ; COUT_REORGANISATION abandons=0 fusions=0 subdivisions=0 domaines=0 representations_modifiees=0 requetes_detection=0 requetes_experiences=0
+  (41, 'K4f') UNITES_AFFECTEES n=17 correctes=7 abandonnees=10 fausses_actives=0 | NON_AFFECTEES_CORRECTES_AVANT n=5 conservees_correctes=5 abandonnees=0 taux_conservation=1.000 COUT_REPRESENTATION unites_actives=28 (avant 22) derive_vecteurs_non_affectes=0.000 derive_operateur=0.000 ; COUT_COMPOSITION applications_operateur_par_flux=2.463 ; COUT_REORGANISATION abandons=0 fusions=0 subdivisions=0 domaines=0 representations_modifiees=0 requetes_detection=0 requetes_experiences=0

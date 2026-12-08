@@ -1,0 +1,33 @@
+# Audit théorique de l'expressivité du langage des schémas (v12, `ConceptMemory`) — 2 décembre 2026
+Audit sans modification de l'architecture évaluée en v14. Il distingue (P) les **primitives calculatoires fournies par le développeur** des (C) **concepts fonctionnels acquis** par l'agent.
+
+## 1. Ce que le langage actuel est exactement
+Un schéma = un couple de motifs `(A, B)` sur cinq attributs perçus par objet `{couleur, hash de forme, largeur, hauteur, « contenu »}`, chaque position étant une constante ou `*` (variable **anonyme**, sans nom, sans liaison entre positions ni entre A et B). Sémantique fixe, codée en dur : « un objet de motif B répond au premier clic ssi **au moins un** objet de motif A a déjà répondu **dans la vie courante** ». Score = ok/fail sur le journal ; généralisation = anti-unification par sous-ensembles d'attributs ; MDL = élagage de subsomption. Primitives (P) : attributs perçus, test d'égalité à une constante, `*`, quantificateur existentiel implicite, « a déjà répondu » (un seul prédicat temporel, historique cumulé). Rien d'autre.
+
+## 2. Capacité par capacité
+| Capacité demandée | Représentable ? | Détail et preuve |
+|---|---|---|
+| Propriétés des objets | oui, limité | 5 attributs figés ; pas de position, ni de rotation, ni de relation spatiale (voisinage). |
+| Relations entre propriétés | **non** | « même forme que » n'existe que comme conjonction d'instances (`forme=h1 → forme=h1`, `forme=h2 → forme=h2`…) ; jamais abstraite : 6,4 % des schémas normalisés seulement dans ≥ 2 environnements. |
+| Variables et liaison | **non** | `*` est anonyme : A.col=* et B.col=* ne sont pas la même variable. La relation vraie dans cogc/cogd (clé j ↔ porte j par égalité d'un attribut, avec décalage « succ ») est hors langage. |
+| Identité et différence | **non** | pas d'identité d'instance entre événements (seuls des attributs) ; pas de « différent de ». |
+| Relations conditionnelles | partielle | l'implication « A a répondu ⇒ B répond » seule ; pas de condition sur l'état, de « sauf si », de contexte (analyse des concepts : 0 schéma avec condition). |
+| Relations temporelles | minimale | un seul opérateur (historique) ; pas de « immédiatement avant », « depuis le dernier », « tant que » : c'est ce qui rend la main (KEY) et le jeton (EXCH, 83 % des erreurs) inexprimables. |
+| Relations d'ordre | non | pas de `<` sur taille ou position ; SEQ (ordre caché par grandeur) hors langage. |
+| Dépendances causales | partielle | association statistique sur journal passif ; aucune intervention pour distinguer cause et corrélat (attribution par leurres : 47 % de fondations fausses). |
+| États persistants / transitoires | non | l'activation est traitée comme historique (monotone) ; un état transitoire (main, jeton, reset d'ordre) n'est pas un objet du langage. |
+| Transformations | non | on prédit « répond / ne répond pas », pas la transformation (couleur→couleur, objet→main). |
+| Composition de relations | non | pas de jointure : A→B et B→C ne donnent pas A→C ; pas de conjonction (« toutes les portes » : la cause du 68 % d'erreurs sur le but de l'oracle v13). |
+| Relations entre concepts | non | un schéma ne peut référencer un autre schéma ; la mémoire est une liste plate. |
+| Abstractions de niveau supérieur | non | pas de méta-schéma (« tel attribut porte l'appariement », « tel attribut porte le rôle »). |
+
+## 3. Diagnostic
+La limite n'est pas un manque de prédicats (`SAME_COLOR`, `KEY`, `DOOR`…) mais l'absence de **structure relationnelle** : variables nommées avec liaison, égalité/inégalité, ordre événementiel, quantification (∃, ∀, comptage) et **noms réutilisables** pour les concepts appris. Ajouter des prédicats spécifiques ferait de v12 un renommage de prédicats prédéfinis (critère d'échec de la mission). Les résultats de v12 (dev 99,8 % sur un mécanisme monotone, ~65–72 % ailleurs) et de v13 (disjonction fausse sur le but) sont cohérents avec cette lecture, mais ne la démontrent pas : v14 ne teste pas le langage, seulement l'exploitation d'un concept exact.
+
+## 4. Langage relationnel minimal et compositionnel (proposition, non implémentée)
+**Primitives du développeur (P), génériques et sans sémantique de jeu** : (1) objets avec **accesseurs d'attribut indexés** `val_k(X)` pour tout attribut perçu k (couleur, forme, taille, position, orientation…), k est une variable de méta-niveau ; (2) **égalité et inégalité** de deux valeurs `V = W`, `V ≠ W` ; (3) **ordre** `V < W` sur les attributs ordinaux ; (4) **variables nommées** avec unification ; (5) **événements** `click(X, t)`, `changes(X, t)` et ordre temporel `t1 < t2`, `immédiatement_avant`, `depuis(E)` ; (6) **conjonction**, **négation par échec**, **quantificateurs** `∃`, `∀`, `count` sur des ensembles d'objets du même niveau ; (7) **définition de nouveaux prédicats** par des règles (`p(X̄) :- corps`), les prédicats définis pouvant apparaître dans les corps d'autres règles (récursion bornée) ; (8) un **score MDL** (longueur de description) pour choisir parmi des règles induites.
+**Concepts acquis (C)**, jamais fournis : par exemple `cle_de(X, Y) :- clic(X, t1), clic(Y, t2), t1 immédiatement_avant t2, Y change, val_k(X) = val_k(Y)` avec le **k induit** par l'agent (pas « couleur » inscrit), `porte_ouverte`, `tous_ouverts(M) :- ∀ Y∈M, ouvert(Y)`. Un concept appris reçoit un identifiant et devient un prédicat utilisable dans les corps suivants : **concept bâti sur des concepts** sans composition programmée (la composition est un effet de l'induction sur un vocabulaire qui s'enrichit). Analogie structurelle : appariement de corps de règles par unification de leur structure (forme, arités) avec correspondance de rôles ; anticipation de mécanismes inconnus : proposer comme hypothèses de test les règles d'un domaine dont la structure unifie avec les observations partielles du nouveau. La **frontière P/C** est testable : tout prédicat du langage doit s'écrire sans mention de clé, porte, main, jeton.
+**Coût et risques** : l'espace d'hypothèses croît (vers l'ILP/synthèse de programmes) ; il faut un biais d'induction (profondeur, MDL), des interventions (cf. attribution causale) et une mémoire des contextes de validité (conditions apprises, pas codées).
+
+## 5. Expérience minimale future (non lancée) pour tester la limite de langage
+Une famille de tâches où la relation vraie est une égalité d'attribut avec décalage, l'attribut porteur changeant par environnement, évaluée par transfert d'**un environnement à l'autre sans réexposition aux couleurs** : si le langage actuel échoue et un langage à égalité+variables nommées réussit sans prédicat spécifique, la limitation est démontrée ; sinon elle ne l'est pas. À préenregistrer après v14.

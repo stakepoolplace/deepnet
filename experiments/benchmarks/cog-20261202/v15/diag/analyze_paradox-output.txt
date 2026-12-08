@@ -1,0 +1,45 @@
+runs 48 solved all levels 16
+
+[1] predictions 22604 ok 21929 0.9701
+ (pred,actual,role) counts:
+    ('false', 'false', 'G') 12721
+    ('true', 'true', 'G') 3946
+    ('false', 'false', 'O') 3279
+    ('false', 'false', '-') 1551
+    ('true', 'true', 'A') 432
+    ('true', 'false', '-') 303
+    ('true', 'false', 'O') 144
+    ('true', 'false', 'G') 94
+    ('false', 'true', 'A') 90
+    ('false', 'true', 'G') 44
+ positives 4919 precision 0.89 | negatives 17685 precision 0.992
+  role A 522 acc 0.828
+  role G 16805 acc 0.992
+  role O 3423 acc 0.958
+  role - 1854 acc 0.837
+  role ? 0 acc 0.0
+ distinct (run,level,object): 358 mean repeats 63.1
+ per-run accuracy: mean 0.948 min 0.619 median 0.994
+
+[2] plans 8485
+ observed: {'broken': 2060, 'opened': 997, 'closed': 5428} | penalty plans 4656
+ untracked (a or b outside the grid area / unknown): 0
+ (role A, role B) of plans: {('A', 'G'): 4249, ('G', 'G'): 2224, ('G', 'O'): 793, ('O', 'G'): 563, ('A', 'O'): 417, ('A', 'A'): 133, ('G', 'A'): 105, ('O', 'A'): 1}
+ executed plans 6425 opened 997 -> conditional success 0.155
+ plans with fully wild enabler (A = '* * * *'): 2716
+ by spec of schema (number of '*' overall): {0: 1159, 1: 219, 2: 1582, 3: 2646, 4: 540, 5: 489, 6: 662, 7: 1188}
+ plans actor->gate : 4249 opened 997
+
+[3] plans repeating an earlier attempted pair (same level, cells): 6342 after an earlier failure: 5434 0.64
+ lives 10161 lost 4998 lost with >=1 plan: 4482 lost with penalised plan: 1869 clicks in lost lives 62488 of actions 74996
+
+[4] distinct concepts used in plans: 5251 ; share of plans by the 5 most used: 0.123
+    [354, 0, 354] (col=* shape=* w=6 h=6 in=0) enables (col=12 shape=c449bfd55338a86f w=6 h=6 in=0) [ok 267 fail 0 spec 8]
+    [293, 0, 0] (col=* shape=* w=* h=* in=0) enables (col=1 shape=* w=* h=* in=0) [ok 277 fail 0 spec 3]
+    [151, 0, 151] (col=* shape=* w=6 h=6 in=0) enables (col=* shape=419f510d20aaff83 w=6 h=6 in=0) [ok 171 fail 0 spec 7]
+    [130, 0, 0] (col=* shape=* w=* h=* in=0) enables (col=* shape=c449bfd55338a86f w=* h=* in=0) [ok 277 fail 0 spec 3]
+    [114, 0, 57] (col=* shape=* w=* h=* in=0) enables (col=10 shape=* w=6 h=6 in=0) [ok 277 fail 0 spec 5]
+ concepts with >=20 plans and zero success: 21 of 27
+ failed plans whose schema was dropped right after: 3 of 5428 ; confidence (fail count) increased: 161
+
+[5] per task (plans, opened, levels solved/available): {'01': (808, 17, 16, 30), '02': (1436, 280, 12, 30), '04': (1244, 34, 27, 30), '06': (1252, 46, 22, 30), '08': (859, 346, 11, 30), '12': (1016, 69, 36, 60), '14': (1870, 205, 44, 60)}

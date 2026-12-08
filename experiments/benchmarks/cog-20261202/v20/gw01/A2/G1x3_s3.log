@@ -1,0 +1,23 @@
+PARAMS 407178 arch=G1x3 cycles=3 seed=3 total=150000
+EV ex=29984 secs=362 loss=2,1247 TRAIN=0,150
+EV ex=59968 secs=723 loss=1,8283 TRAIN=0,160
+EV ex=89952 secs=1089 loss=1,8090 TRAIN=0,197
+EV ex=119936 secs=1438 loss=1,8018 TRAIN=0,177
+EV ex=149920 secs=1720 loss=1,7979 TRAIN=0,160
+FINAL arch=G1x3 cycles=3 params=407178 TRAIN_DIST=0,165 COMP_CELLULES_RETENUES=0,161 secs=1728
+ABLATION A=0,170
+ABLATION B=0,170
+ABLATION C=0,170
+CYCLES=0 acc=0,175
+CYCLES=1 acc=0,157
+CYCLES=2 acc=0,180
+DONNEUR A cycle=0 strict=255 suit_donneur=0,165 inertie=0,204 suit_donneur_tout=0,167
+DONNEUR A cycle=1 strict=262 suit_donneur=0,164 inertie=0,187 suit_donneur_tout=0,170
+DONNEUR A cycle=2 strict=256 suit_donneur=0,172 inertie=0,168 suit_donneur_tout=0,173
+DONNEUR B cycle=0 strict=241 suit_donneur=0,129 inertie=0,166 suit_donneur_tout=0,157
+DONNEUR B cycle=1 strict=248 suit_donneur=0,198 inertie=0,161 suit_donneur_tout=0,193
+DONNEUR B cycle=2 strict=256 suit_donneur=0,164 inertie=0,180 suit_donneur_tout=0,167
+DONNEUR C cycle=0 strict=219 suit_donneur=0,155 inertie=0,183 suit_donneur_tout=0,157
+DONNEUR C cycle=1 strict=223 suit_donneur=0,148 inertie=0,211 suit_donneur_tout=0,143
+DONNEUR C cycle=2 strict=228 suit_donneur=0,154 inertie=0,193 suit_donneur_tout=0,153
+COUT_INFERENCE_ms_par_exemple=2,41 mises_a_jour=4687

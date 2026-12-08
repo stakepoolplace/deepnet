@@ -1,0 +1,36 @@
+MLCS1G4 cond=G4e seed=3 upd=6000 tau=0.25 mesure_toutes=25 episodes_mesure=8 params=250300
+ACC upd=250 np3=0.440 np4=0.435 np5=0.315 alpha1=0.000 alpha2=0.001 top=23:0.955,15:0.034,9:0.004,8:0.003 sim1=0.020 sim2=0.066 secs=118
+ACC upd=500 np3=0.430 np4=0.425 np5=0.400 alpha1=0.000 alpha2=0.017 top=23:0.769,15:0.099,9:0.036,8:0.029 sim1=0.004 sim2=0.008 secs=229
+ACC upd=750 np3=0.475 np4=0.415 np5=0.390 alpha1=0.000 alpha2=0.035 top=23:0.507,15:0.187,13:0.062,9:0.058 sim1=0.031 sim2=0.018 secs=343
+ACC upd=1000 np3=0.475 np4=0.435 np5=0.290 alpha1=0.000 alpha2=0.045 top=23:0.406,15:0.176,8:0.084,13:0.078 sim1=0.003 sim2=0.020 secs=466
+ACC upd=1250 np3=0.410 np4=0.420 np5=0.340 alpha1=0.000 alpha2=0.052 top=23:0.314,15:0.223,13:0.136,8:0.088 sim1=0.005 sim2=0.005 secs=585
+ACC upd=1500 np3=0.350 np4=0.420 np5=0.385 alpha1=0.000 alpha2=0.066 top=23:0.252,15:0.209,13:0.147,8:0.098 sim1=0.004 sim2=-0.013 secs=706
+ACC upd=1750 np3=0.520 np4=0.495 np5=0.395 alpha1=0.000 alpha2=0.077 top=23:0.211,15:0.192,13:0.166,8:0.098 sim1=-0.013 sim2=0.006 secs=831
+ACC upd=2000 np3=0.450 np4=0.445 np5=0.370 alpha1=0.000 alpha2=0.091 top=23:0.173,15:0.161,13:0.147,8:0.096 sim1=0.010 sim2=0.012 secs=959
+ACC upd=2250 np3=0.455 np4=0.430 np5=0.365 alpha1=0.000 alpha2=0.101 top=23:0.170,15:0.155,13:0.150,2:0.101 sim1=0.010 sim2=0.004 secs=1079
+ACC upd=2500 np3=0.435 np4=0.420 np5=0.400 alpha1=0.000 alpha2=0.109 top=23:0.145,15:0.133,13:0.128,2:0.109 sim1=-0.003 sim2=0.001 secs=1193
+ACC upd=2750 np3=0.425 np4=0.425 np5=0.400 alpha1=0.000 alpha2=0.106 top=23:0.134,15:0.126,13:0.121,5:0.108 sim1=0.005 sim2=-0.007 secs=1312
+ACC upd=3000 np3=0.460 np4=0.440 np5=0.390 alpha1=0.000 alpha2=0.102 top=23:0.125,15:0.120,5:0.110,13:0.109 sim1=0.001 sim2=-0.013 secs=1441
+ACC upd=3250 np3=0.440 np4=0.450 np5=0.390 alpha1=0.000 alpha2=0.103 top=23:0.119,15:0.112,5:0.107,13:0.104 sim1=0.009 sim2=-0.009 secs=1568
+ACC upd=3500 np3=0.455 np4=0.445 np5=0.380 alpha1=0.000 alpha2=0.100 top=23:0.113,15:0.108,5:0.104,13:0.103 sim1=0.001 sim2=0.008 secs=1691
+ACC upd=3750 np3=0.465 np4=0.465 np5=0.375 alpha1=0.000 alpha2=0.102 top=23:0.108,5:0.104,15:0.104,13:0.102 sim1=-0.004 sim2=0.002 secs=1806
+ACC upd=4000 np3=0.450 np4=0.450 np5=0.375 alpha1=0.000 alpha2=0.097 top=23:0.105,5:0.102,15:0.101,13:0.101 sim1=-0.000 sim2=0.007 secs=1925
+ACC upd=4250 np3=0.410 np4=0.415 np5=0.350 alpha1=0.000 alpha2=0.101 top=23:0.105,5:0.102,13:0.102,15:0.102 sim1=0.011 sim2=0.012 secs=2047
+ACC upd=4500 np3=0.460 np4=0.465 np5=0.365 alpha1=0.000 alpha2=0.100 top=23:0.104,5:0.101,13:0.101,2:0.100 sim1=-0.009 sim2=-0.000 secs=2159
+ACC upd=4750 np3=0.400 np4=0.480 np5=0.360 alpha1=0.000 alpha2=0.099 top=23:0.102,15:0.100,2:0.099,5:0.099 sim1=-0.010 sim2=0.006 secs=2273
+ACC upd=5000 np3=0.605 np4=0.605 np5=0.455 alpha1=0.000 alpha2=0.105 top=23:0.109,2:0.105,13:0.102,8:0.099 sim1=-0.006 sim2=-0.006 secs=2394
+ACC upd=5250 np3=0.990 np4=0.950 np5=0.915 alpha1=0.000 alpha2=0.127 top=23:0.135,2:0.127,13:0.110,15:0.099 sim1=0.013 sim2=0.015 secs=2513
+ACC upd=5500 np3=1.000 np4=1.000 np5=1.000 alpha1=0.000 alpha2=0.113 top=23:0.115,2:0.113,15:0.106,9:0.100 sim1=-0.028 sim2=-0.000 secs=2626
+ACC upd=5750 np3=1.000 np4=1.000 np5=0.995 alpha1=0.000 alpha2=0.096 top=23:0.096,2:0.096,9:0.093,13:0.093 sim1=-0.034 sim2=0.019 secs=2743
+ACC upd=6000 np3=1.000 np4=1.000 np5=1.000 alpha1=0.000 alpha2=0.093 top=23:0.094,2:0.093,13:0.093,5:0.092 sim1=-0.051 sim2=0.006 secs=2859
+ACC_FINAL np1=1.000 np2=1.000 np3=1.000 np4=1.000 np5=1.000 np6=0.393 np7=0.317
+MAITRISE premiere=5500 stable(2 evaluations consecutives)=5500
+ALPHA_FINAL 1:0.000 2:0.093 3:0.000 4:0.089 5:0.092 6:0.085 7:0.092 8:0.091 9:0.091 10:0.000 11:0.000 12:0.000 13:0.093 14:0.000 15:0.091 16:0.000 17:0.090 18:0.000 19:0.000 20:0.000 21:0.000 22:0.000 23:0.094
+SIMILARITE_FINALE 1:-0.051 2:0.006 3:0.016 4:-0.003 5:-0.009 6:-0.012 7:0.001 8:-0.028 9:0.004 10:-0.045 11:-0.040 12:-0.068 13:-0.001 14:-0.036 15:-0.013 16:-0.057 17:0.005 18:-0.050 19:-0.047 20:-0.067 21:-0.124 22:0.007 23:-0.028
+PERTE_AUX_FINALE 1:8.693 2:0.001 3:9.275 4:0.013 5:0.005 6:0.025 7:0.006 8:0.007 9:0.006 10:6.000 11:10.265 12:7.725 13:0.003 14:8.140 15:0.006 16:10.138 17:0.010 18:7.510 19:10.891 20:9.129 21:9.027 22:8.508 23:0.000
+CORRELATION alpha~facilite(-perte)=0.978 alpha~similarite=0.606
+COUTS mises_a_jour=6000 jetons=3457708 cibles_aux=31331650 mesures=240 passes_mesure=46080 secs_entrainement=2867
+INTERVENTIONS cle_changee_suit=1.000 liaison_interrogee_changee_suit=1.000 autre_liaison_changee_inchange=1.000 permutation_inchange=1.000
+SONDE_CLE@ANS entree_couche0=0.140 entree_couche1=1.000 entree_couche2=1.000 entree_couche3=1.000 entree_couche4=0.993
+SONDE_VALEUR@ANS entree_couche0=0.193 entree_couche1=0.447 entree_couche2=0.443 entree_couche3=0.507 entree_couche4=1.000
+TOTAL_SECS 2906

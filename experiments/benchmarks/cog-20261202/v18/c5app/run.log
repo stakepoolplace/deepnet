@@ -1,0 +1,75 @@
+ok 908
+ok 901
+ok 906
+ok 905
+ok 902
+ok 904
+ok 907
+ok 909
+ok 911
+ok 912
+ok 914
+ok 915
+ok 920
+ok 919
+ok 910
+ok 903
+ok 921
+ok 922
+ok 923
+ok 918
+ok 916
+ok 917
+ok 913
+ok 924
+ok 958
+ok 956
+ok 957
+ok 954
+ok 951
+ok 955
+ok 952
+ok 953
+ok 961
+ok 962
+ok 959
+ok 960
+ok 977
+ok 975
+ok 978
+ok 976
+ok 979
+ok 982
+ok 972
+ok 974
+ok 980
+ok 971
+ok 981
+ok 973
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+           ^^^^^^^^^^^^^^^^
+  File "/home/eric/git/deepnet/experiments/benchmarks/cog-20261202/v18/c5ap/c5ap_fam.py", line 40, in job
+    res["FAM02_03_04"] = {"n_fam": len(reg.fams), "fams_same_ext": int(len(reg.fams) - len({f["ext_best"] for f in reg.fams})), "variants_distinct_kept": int(sum(len(f["vars"]) > 1 for f in reg.fams)), "n_models": int(sum(len(f["vars"]) for f in reg.fams)), "n_in_delta": reg.info["n_in_delta"], "n_fam_all": reg.info["n_fam_all"]}
+                                                                                                                                                                                                                                                                                ~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'n_in_delta'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/eric/git/deepnet/experiments/benchmarks/cog-20261202/v18/c5ap/c5ap_fam.py", line 53, in <module>
+    with Pool(8) as p: rows = p.map(job, range(s0, s1 + 1))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 774, in get
+    raise self._value
+KeyError: 'n_in_delta'

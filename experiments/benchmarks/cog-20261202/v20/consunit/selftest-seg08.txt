@@ -1,0 +1,7 @@
+OK   reconstruction déterministe (mêmes unités actives, mêmes plongements)
+OK   tampon : 400 items, couvre 44 unités
+OK   adaptation : unités non plastiques exactement figées, plastiques modifiées
+OK   rejeu : tout valide avant (400/400), filtré après changement (239), aucun item périmé rejoué
+OK   détection : unités touchées repérées (7/10), requêtes comptées
+OK   détection sans changement : peu d'unités repérées (4 vs 10)
+TOTAL ok=6 echecs=0

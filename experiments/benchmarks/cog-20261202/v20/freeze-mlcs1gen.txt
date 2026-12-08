@@ -1,0 +1,4 @@
+206cdec4812715159b2d90fbfed65603aceab8d546e00fba24b78cc652912d2b  PREREGISTRATION_V21_MLCS1GEN.md
+a26df7c410e1ccb5253d411ba071f219d233315eb98e393c712d532fc50f45b7  mlcs/gen_jobs.txt
+891786253f255f6454f993978c6f5e18f39c1f95c3acb6dcc7b9e7807f0346bb  /home/eric/git/deepnet/src/main/java/fr/rcrn/icl/MlcS1Gen.java
+fe0d6e2dc88aa01f3724b271df74762875d37863ca78a66e4031ed49753dfac4  mlcs/gen/selftest-mlcs1gen.txt

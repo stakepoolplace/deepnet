@@ -1,0 +1,18 @@
+clicks 18975 | module-object clicks (truth a/g) 12471 covered 12471 grounding-miss 0 | other-object clicks 3296 abstained 3296
+gate predictions: positive 3200 ok 3200 (1.0000) ; negative 3931 ok 3931 (1.0000) ; actor predictions 5340 ok 5340 (1.0000)
+overall exactness 12471/12471 = 1.0000 ; coverage 1.0000
+errors: {}
+  cogd-01 clicks 597 module 512 covered 512 pos 141/141 neg 122/122 actor 249/249
+  cogd-02 clicks 538 module 488 covered 488 pos 126/126 neg 152/152 actor 210/210
+  cogd-03 clicks 1911 module 1091 covered 1091 pos 301/301 neg 320/320 actor 470/470
+  cogd-04 clicks 670 module 603 covered 603 pos 148/148 neg 179/179 actor 276/276
+  cogd-05 clicks 1790 module 1589 covered 1589 pos 386/386 neg 522/522 actor 681/681
+  cogd-06 clicks 539 module 488 covered 488 pos 128/128 neg 181/181 actor 179/179
+  cogd-08 clicks 637 module 568 covered 568 pos 146/146 neg 185/185 actor 237/237
+  cogd-10 clicks 768 module 656 covered 656 pos 183/183 neg 189/189 actor 284/284
+  cogd-11 clicks 2454 module 704 covered 704 pos 185/185 neg 250/250 actor 269/269
+  cogd-12 clicks 1202 module 1096 covered 1096 pos 279/279 neg 386/386 actor 431/431
+  cogd-13 clicks 2291 module 808 covered 808 pos 219/219 neg 251/251 actor 338/338
+  cogd-14 clicks 1633 module 1493 covered 1493 pos 375/375 neg 490/490 actor 628/628
+  cogd-15 clicks 1758 module 1605 covered 1605 pos 373/373 neg 476/476 actor 756/756
+  cogd-16 clicks 2187 module 770 covered 770 pos 210/210 neg 228/228 actor 332/332

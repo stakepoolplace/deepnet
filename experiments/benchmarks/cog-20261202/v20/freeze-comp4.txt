@@ -1,0 +1,4 @@
+7f9bf82061d74f7ccc6a41bb906dc399bf2eabc28bf56cac92b72a956018fee5  PREREGISTRATION_V20_COMP4.md
+6998a680d4924bb27ab8448b2fb62cf6ac7f336e480ccd64d300e4a1e3588d48  run_comp4.sh
+272656730fde7ec416bb800aa3a7f43bbaed13439b73e8e96345a98d2d4f4b85  jobs_comp4.txt
+588b005442729bc2a5086f9f1d637a543db969ddeee8fc68fb2f4a6114c40469  /home/eric/git/deepnet/src/main/java/fr/rcrn/icl/RelComp5.java

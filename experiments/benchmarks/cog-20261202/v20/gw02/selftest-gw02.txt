@@ -1,0 +1,14 @@
+PASS oracle/curriculum : la réponse et f[s], g[s] sont préservés
+PASS oracle : tables constantes égales à f[s], g[s]
+PASS fonctions élémentaires : cibles exactes, vues non pertinentes masquées
+PASS curriculum : nombre de valeurs distinctes croissant ([500, 1241, 1259])
+PASS aucune cellule retenue dans les échantillons d'entraînement
+PASS G0 : la perte auxiliaire atteint les têtes auxiliaires et les encodeurs correspondants
+PASS G3 : la perte auxiliaire atteint les têtes auxiliaires et les encodeurs correspondants
+PASS régime FINAL (G3) : aucun gradient dans les têtes auxiliaires, gradients dans C et l'espace de travail
+PASS ensemble gelé : encodeurs et blocs, pas les têtes ni l'espace de travail
+PASS G0 : logits instrumentés identiques à Gw01 (écart 0.0)
+PASS G3 : logits instrumentés identiques à Gw01 (écart 0.0)
+PASS E1a : surapprentissage de 16 exemples (16/16)
+PASS E1c : surapprentissage de 16 exemples (16/16)
+RESUME 13 PASS, 0 FAIL

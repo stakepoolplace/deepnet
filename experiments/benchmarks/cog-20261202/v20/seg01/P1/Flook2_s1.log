@@ -1,0 +1,14 @@
+COND F seed=1 upd=3000 pre=1500 look=2 lex=17 params=47335
+TRAIN_SECS 416
+ACC_K K1=1.000(vu) K2=1.000(vu) K3=0.995(vu) K4=0.940(vu) K5=0.885(inedit) K6=0.795(inedit) K8=0.720(inedit)
+COMP_RETENUES K3=0.950 K4=0.875 LOOK K3=0.985
+FRONTIERES K=2 precision=0.177 rappel=0.740 F1=0.286 compatible_grossissement=0.010 segments_pred/vrais=2.59 acc_aligne=1.000 acc_grossi=nan acc_autre=0.995 parts(aligne,grossi,autre)=0.01,0.00,0.99
+FRONTIERES K=3 precision=0.232 rappel=0.760 F1=0.356 compatible_grossissement=0.005 segments_pred/vrais=2.51 acc_aligne=1.000 acc_grossi=nan acc_autre=0.990 parts(aligne,grossi,autre)=0.01,0.00,1.00
+FRONTIERES K=4 precision=0.257 rappel=0.792 F1=0.388 compatible_grossissement=0.000 segments_pred/vrais=2.56 acc_aligne=nan acc_grossi=nan acc_autre=0.965 parts(aligne,grossi,autre)=0.00,0.00,1.00
+FRONTIERES K=6 precision=0.283 rappel=0.760 F1=0.412 compatible_grossissement=0.000 segments_pred/vrais=2.41 acc_aligne=nan acc_grossi=nan acc_autre=0.875 parts(aligne,grossi,autre)=0.00,0.00,1.00
+PERMUTATION_ADJACENTE K=4 n=200 suit_nouvelle_reponse=0.935 inertie=0.010
+INVARIANCE_VARIANTE K=3 meme_prediction=0.965
+SUBSTITUABILITE_MOTIF K=3 meme_prediction=0.960 exactitude=0.970
+PROBE_IDENTITE_FONCTIONNELLE=0.781 (n_test=1232)
+FEUILLE_CONTEXTE cos(meme_mot,prefixes_differents)=0.949 cos(mots_differents,meme_effet)=0.000 cos(effets_differents)=0.034
+TOTAL_SECS 428

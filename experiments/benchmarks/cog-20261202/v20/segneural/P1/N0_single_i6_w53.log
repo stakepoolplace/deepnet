@@ -1,0 +1,18 @@
+SEGNEURAL src=N0 sched=single init=6 lex=53 upd=3000 N=60 candidats_initiaux=60 vrais_mots=10
+PROPOSITION_INITIALE n=60 rappel_vrais_mots=0.667 mots_exacts=10 regroupements=6 fragments=44 precision_valide=0.267 longueurs[2..8]=9,4,17,10,8,8,4 | cout operations=tirage secs_proposition=0.299
+RONDE 1 apres_maj=1000 garder=25 abandonner=35 (vrais_mots 0, deja_valides 0) fusionner=0 subdiviser=0 (moities_nouvelles 0) reviser_domaine=0 modifier_representation=0 requetes_validation=400 candidats_actifs=25 vrais_mots_actifs=10
+RONDE 2 apres_maj=2000 garder=16 abandonner=9 (vrais_mots 0, deja_valides 9) fusionner=0 subdiviser=0 (moities_nouvelles 0) reviser_domaine=0 modifier_representation=0 requetes_validation=400 candidats_actifs=16 vrais_mots_actifs=10
+COUTS secs_entrainement=140 requetes_env=48400 requetes_validation=800 requetes_experiences_reorganisation=0 compositions=383925 | proposition operations=tirage secs_proposition=0.299
+BIBLIOTHEQUE_FINALE n=16 rappel_vrais_mots=0.667 mots_exacts=10 regroupements=1 fragments=5 precision_valide=0.688 longueurs[2..8]=4,2,5,4,0,0,1
+BIBLIOTHEQUE candidats_actifs=16 vrais_mots_actifs=10/15
+DECOUPAGE F1_frontieres=0.745 unites/mots=1.363
+T3_BUDGET8 reussite=0.925 hasard=0.312
+SUBSTITUTION meme_effet_inchange=0.885 ressemblant_effet_different_correct=0.915
+ACC_K_EXACT[aleatoire/gauche/equilibre] K1=1.000/1.000/1.000 K2=0.965/0.975/0.985 K3=0.920/0.980/0.935 K4=0.805/0.895/0.850 K6=0.575/0.860/0.645 K8=0.415/0.715/0.530 K10=0.395/0.670/0.440
+PROFONDEUR_ARBRE profondeur<=4=0.876 5-6=0.524 >=7=0.338 (n 451/410/139)
+REUTILISATION ACC_T1 K2=0.975 K3=0.905 inedites_K3=0.845
+NOUVELLES_REALISATIONS identifiabilite(effets coherents par variante retenue): variante_16=1 variante_17=1 variante_18=1 | unites_ajoutees=8 abandonnees_apres_validation=5 variantes_retenues_dans_bibliotheque=true flux_experience=20 experiences_T2=60 | K2 avant=0.285 apres=0.865 K3 apres=0.690
+CHANGEMENT_RONDE 3 garder=15 abandonner=4 (vrais_mots 3, deja_valides 4) fusionner=0 subdiviser=0 (moities_nouvelles 0) reviser_domaine=0 modifier_representation=0 requetes_validation=400 candidats_actifs=15 vrais_mots_actifs=10
+CHANGEMENT_MONDE motifs=[0, 8, 9] K3_avant_adaptation=0.570 K3_apres=0.925 | unites_non_touchees: conservees=12/15 fonctionnellement_correctes=12 | unites_touchees: conservees=3/4 correctes_si_conservees=3 | T3_BUDGET8=0.945 vrais_mots_actifs=10
+NOUVEAU_LEXIQUE (200 flux d'experience) N1 n=60 rappel_vrais_mots=1.000 mots_exacts=15 regroupements=5 fragments=40 precision_valide=0.333 longueurs[2..8]=20,7,11,14,6,2,0 | N0 n=60 rappel_vrais_mots=0.467 mots_exacts=7 regroupements=2 fragments=51 precision_valide=0.150 longueurs[2..8]=19,10,12,12,7,0,0 | N2_neuf n=60 rappel_vrais_mots=0.933 mots_exacts=14 regroupements=2 fragments=44 precision_valide=0.267 longueurs[2..8]=21,15,13,8,3,0,0 | N2_transfere(+300maj) n=47 rappel_vrais_mots=1.000 mots_exacts=15 regroupements=1 fragments=31 precision_valide=0.340 longueurs[2..8]=14,14,11,7,1,0,0
+TOTAL_SECS 256

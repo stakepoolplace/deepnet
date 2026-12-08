@@ -1,0 +1,117 @@
+== monde 0
+OK   déterminisme du monde
+OK   déterminisme du générateur
+OK   plan factoriel complet : 27 triplets distincts, 9 entités par valeur et par propriété
+OK   paires (propriété, sonde) retenues : 12 (4 par propriété, chaque valeur représentée)
+OK   TRAIN : réponse unique = oracle ; contraintes anti-raccourci (i), (ii), (iii) ; positions équilibrées [0.230 ; 0.265]
+OK   VAL : réponse unique = oracle ; contraintes anti-raccourci (i), (ii), (iii) ; positions équilibrées [0.232 ; 0.265]
+OK   TEST_PAIR : réponse unique = oracle ; contraintes anti-raccourci (i), (ii), (iii) ; positions équilibrées [0.230 ; 0.260]
+OK   TEST_CTX : réponse unique = oracle ; contraintes anti-raccourci (i), (ii), (iii) ; positions équilibrées [0.243 ; 0.256]
+OK   TEST_N6 : réponse unique = oracle ; contraintes anti-raccourci (i), (ii), (iii) ; positions équilibrées [0.155 ; 0.184]
+OK   TRAIN (30 000 tirages) : aucune paire (propriété du contexte, sonde) retenue ; contexte {1,2} jamais présent
+OK   résolubilité de TEST_PAIR : chaque sonde retenue apparaît comme CANDIDATE dans un contexte contenant sa propriété en TRAIN (min 1844 fois / 30 000)
+OK   TEST_PAIR : contexte simple et paire toujours retenue
+OK   paires contrefactuelles VAL : même sonde et mêmes candidats, contextes différents, réponses différentes et exactes
+OK   paires contrefactuelles TEST_PAIR : même sonde et mêmes candidats, contextes différents, réponses différentes et exactes
+OK   non-fuite : jetons dans le vocabulaire (identités anonymes, propriétés anonymes, SEP, Q), aucune valeur de propriété
+   références VAL : oracle=1.000 contexte_seul=0.243 identite_seule=0.378 recouvrement_min=0.023 une_propriete_quelconque=0.345 propriete_fixe_0/1/2=0.410/0.345/0.338
+OK   références VAL : oracle 1,00 ; meilleure référence non contextuelle 0.410 ≤ 0,50
+   références TEST_PAIR : oracle=1.000 contexte_seul=0.249 identite_seule=0.321 recouvrement_min=0.034 une_propriete_quelconque=0.367 propriete_fixe_0/1/2=0.398/0.395/0.393
+OK   références TEST_PAIR : oracle 1,00 ; meilleure référence non contextuelle 0.398 ≤ 0,50
+   références TEST_CTX : oracle=1.000 contexte_seul=0.255 identite_seule=0.452 recouvrement_min=0.002 une_propriete_quelconque=0.281 propriete_fixe_0/1/2=0.000/0.485/0.489
+OK   références TEST_CTX : oracle 1,00 ; meilleure référence non contextuelle 0.489 ≤ 0,50
+   références TEST_N6 : oracle=1.000 contexte_seul=0.159 identite_seule=0.338 recouvrement_min=0.002 une_propriete_quelconque=0.253 propriete_fixe_0/1/2=0.396/0.309/0.305
+OK   références TEST_N6 : oracle 1,00 ; meilleure référence non contextuelle 0.396 ≤ 0,50
+== monde 1
+OK   déterminisme du monde
+OK   déterminisme du générateur
+OK   plan factoriel complet : 27 triplets distincts, 9 entités par valeur et par propriété
+OK   paires (propriété, sonde) retenues : 12 (4 par propriété, chaque valeur représentée)
+OK   TRAIN : réponse unique = oracle ; contraintes anti-raccourci (i), (ii), (iii) ; positions équilibrées [0.246 ; 0.253]
+OK   VAL : réponse unique = oracle ; contraintes anti-raccourci (i), (ii), (iii) ; positions équilibrées [0.244 ; 0.254]
+OK   TEST_PAIR : réponse unique = oracle ; contraintes anti-raccourci (i), (ii), (iii) ; positions équilibrées [0.244 ; 0.256]
+OK   TEST_CTX : réponse unique = oracle ; contraintes anti-raccourci (i), (ii), (iii) ; positions équilibrées [0.248 ; 0.252]
+OK   TEST_N6 : réponse unique = oracle ; contraintes anti-raccourci (i), (ii), (iii) ; positions équilibrées [0.148 ; 0.174]
+OK   TRAIN (30 000 tirages) : aucune paire (propriété du contexte, sonde) retenue ; contexte {1,2} jamais présent
+OK   résolubilité de TEST_PAIR : chaque sonde retenue apparaît comme CANDIDATE dans un contexte contenant sa propriété en TRAIN (min 1681 fois / 30 000)
+OK   TEST_PAIR : contexte simple et paire toujours retenue
+OK   paires contrefactuelles VAL : même sonde et mêmes candidats, contextes différents, réponses différentes et exactes
+OK   paires contrefactuelles TEST_PAIR : même sonde et mêmes candidats, contextes différents, réponses différentes et exactes
+OK   non-fuite : jetons dans le vocabulaire (identités anonymes, propriétés anonymes, SEP, Q), aucune valeur de propriété
+   références VAL : oracle=1.000 contexte_seul=0.260 identite_seule=0.368 recouvrement_min=0.028 une_propriete_quelconque=0.342 propriete_fixe_0/1/2=0.416/0.333/0.336
+OK   références VAL : oracle 1,00 ; meilleure référence non contextuelle 0.416 ≤ 0,50
+   références TEST_PAIR : oracle=1.000 contexte_seul=0.256 identite_seule=0.317 recouvrement_min=0.036 une_propriete_quelconque=0.366 propriete_fixe_0/1/2=0.401/0.390/0.395
+OK   références TEST_PAIR : oracle 1,00 ; meilleure référence non contextuelle 0.401 ≤ 0,50
+   références TEST_CTX : oracle=1.000 contexte_seul=0.260 identite_seule=0.465 recouvrement_min=0.002 une_propriete_quelconque=0.283 propriete_fixe_0/1/2=0.000/0.458/0.475
+OK   références TEST_CTX : oracle 1,00 ; meilleure référence non contextuelle 0.475 ≤ 0,50
+   références TEST_N6 : oracle=1.000 contexte_seul=0.174 identite_seule=0.342 recouvrement_min=0.002 une_propriete_quelconque=0.246 propriete_fixe_0/1/2=0.395/0.320/0.306
+OK   références TEST_N6 : oracle 1,00 ; meilleure référence non contextuelle 0.395 ≤ 0,50
+== monde 2
+OK   déterminisme du monde
+OK   déterminisme du générateur
+OK   plan factoriel complet : 27 triplets distincts, 9 entités par valeur et par propriété
+OK   paires (propriété, sonde) retenues : 12 (4 par propriété, chaque valeur représentée)
+OK   TRAIN : réponse unique = oracle ; contraintes anti-raccourci (i), (ii), (iii) ; positions équilibrées [0.243 ; 0.256]
+OK   VAL : réponse unique = oracle ; contraintes anti-raccourci (i), (ii), (iii) ; positions équilibrées [0.247 ; 0.252]
+OK   TEST_PAIR : réponse unique = oracle ; contraintes anti-raccourci (i), (ii), (iii) ; positions équilibrées [0.238 ; 0.262]
+OK   TEST_CTX : réponse unique = oracle ; contraintes anti-raccourci (i), (ii), (iii) ; positions équilibrées [0.240 ; 0.267]
+OK   TEST_N6 : réponse unique = oracle ; contraintes anti-raccourci (i), (ii), (iii) ; positions équilibrées [0.157 ; 0.181]
+OK   TRAIN (30 000 tirages) : aucune paire (propriété du contexte, sonde) retenue ; contexte {1,2} jamais présent
+OK   résolubilité de TEST_PAIR : chaque sonde retenue apparaît comme CANDIDATE dans un contexte contenant sa propriété en TRAIN (min 1787 fois / 30 000)
+OK   TEST_PAIR : contexte simple et paire toujours retenue
+OK   paires contrefactuelles VAL : même sonde et mêmes candidats, contextes différents, réponses différentes et exactes
+OK   paires contrefactuelles TEST_PAIR : même sonde et mêmes candidats, contextes différents, réponses différentes et exactes
+OK   non-fuite : jetons dans le vocabulaire (identités anonymes, propriétés anonymes, SEP, Q), aucune valeur de propriété
+   références VAL : oracle=1.000 contexte_seul=0.250 identite_seule=0.388 recouvrement_min=0.019 une_propriete_quelconque=0.332 propriete_fixe_0/1/2=0.438/0.335/0.330
+OK   références VAL : oracle 1,00 ; meilleure référence non contextuelle 0.438 ≤ 0,50
+   références TEST_PAIR : oracle=1.000 contexte_seul=0.249 identite_seule=0.322 recouvrement_min=0.037 une_propriete_quelconque=0.372 propriete_fixe_0/1/2=0.385/0.404/0.393
+OK   références TEST_PAIR : oracle 1,00 ; meilleure référence non contextuelle 0.404 ≤ 0,50
+   références TEST_CTX : oracle=1.000 contexte_seul=0.256 identite_seule=0.452 recouvrement_min=0.002 une_propriete_quelconque=0.289 propriete_fixe_0/1/2=0.000/0.479/0.472
+OK   références TEST_CTX : oracle 1,00 ; meilleure référence non contextuelle 0.479 ≤ 0,50
+   références TEST_N6 : oracle=1.000 contexte_seul=0.167 identite_seule=0.333 recouvrement_min=0.002 une_propriete_quelconque=0.254 propriete_fixe_0/1/2=0.393/0.313/0.307
+OK   références TEST_N6 : oracle 1,00 ; meilleure référence non contextuelle 0.393 ≤ 0,50
+== monde 3
+OK   déterminisme du monde
+OK   déterminisme du générateur
+OK   plan factoriel complet : 27 triplets distincts, 9 entités par valeur et par propriété
+OK   paires (propriété, sonde) retenues : 12 (4 par propriété, chaque valeur représentée)
+OK   TRAIN : réponse unique = oracle ; contraintes anti-raccourci (i), (ii), (iii) ; positions équilibrées [0.245 ; 0.254]
+OK   VAL : réponse unique = oracle ; contraintes anti-raccourci (i), (ii), (iii) ; positions équilibrées [0.246 ; 0.253]
+OK   TEST_PAIR : réponse unique = oracle ; contraintes anti-raccourci (i), (ii), (iii) ; positions équilibrées [0.240 ; 0.263]
+OK   TEST_CTX : réponse unique = oracle ; contraintes anti-raccourci (i), (ii), (iii) ; positions équilibrées [0.240 ; 0.263]
+OK   TEST_N6 : réponse unique = oracle ; contraintes anti-raccourci (i), (ii), (iii) ; positions équilibrées [0.156 ; 0.175]
+OK   TRAIN (30 000 tirages) : aucune paire (propriété du contexte, sonde) retenue ; contexte {1,2} jamais présent
+OK   résolubilité de TEST_PAIR : chaque sonde retenue apparaît comme CANDIDATE dans un contexte contenant sa propriété en TRAIN (min 1683 fois / 30 000)
+OK   TEST_PAIR : contexte simple et paire toujours retenue
+OK   paires contrefactuelles VAL : même sonde et mêmes candidats, contextes différents, réponses différentes et exactes
+OK   paires contrefactuelles TEST_PAIR : même sonde et mêmes candidats, contextes différents, réponses différentes et exactes
+OK   non-fuite : jetons dans le vocabulaire (identités anonymes, propriétés anonymes, SEP, Q), aucune valeur de propriété
+   références VAL : oracle=1.000 contexte_seul=0.240 identite_seule=0.386 recouvrement_min=0.022 une_propriete_quelconque=0.343 propriete_fixe_0/1/2=0.434/0.328/0.335
+OK   références VAL : oracle 1,00 ; meilleure référence non contextuelle 0.434 ≤ 0,50
+   références TEST_PAIR : oracle=1.000 contexte_seul=0.242 identite_seule=0.316 recouvrement_min=0.037 une_propriete_quelconque=0.366 propriete_fixe_0/1/2=0.403/0.384/0.401
+OK   références TEST_PAIR : oracle 1,00 ; meilleure référence non contextuelle 0.403 ≤ 0,50
+   références TEST_CTX : oracle=1.000 contexte_seul=0.255 identite_seule=0.455 recouvrement_min=0.002 une_propriete_quelconque=0.290 propriete_fixe_0/1/2=0.000/0.479/0.473
+OK   références TEST_CTX : oracle 1,00 ; meilleure référence non contextuelle 0.479 ≤ 0,50
+   références TEST_N6 : oracle=1.000 contexte_seul=0.166 identite_seule=0.329 recouvrement_min=0.002 une_propriete_quelconque=0.256 propriete_fixe_0/1/2=0.388/0.308/0.304
+OK   références TEST_N6 : oracle 1,00 ; meilleure référence non contextuelle 0.388 ≤ 0,50
+== modèles
+   paramètres : {EMB=2048, CONCAT=35308, MHA=38033, CPROJ=35336, CPROJ_PRIV=14336}
+OK   paramètres appariés à ±10 % de CPROJ (CONCAT, MHA)
+OK   EMB : gradient non nul sur tous les groupes de paramètres hors table de jetons (0/0)
+OK   CONCAT : gradient non nul sur tous les groupes de paramètres hors table de jetons (4/4)
+OK   MHA : gradient non nul sur tous les groupes de paramètres hors table de jetons (47/47)
+OK   CPROJ : gradient non nul sur tous les groupes de paramètres hors table de jetons (10/10)
+OK   CPROJ_PRIV : gradient non nul sur tous les groupes de paramètres hors table de jetons (projections du contexte) (2/2)
+OK   EMB : la transplantation du contexte NE change PAS les scores (Σ|Δ| = 0.000)
+OK   CONCAT : la transplantation du contexte change les scores (Σ|Δ| = 10.517)
+OK   MHA : la transplantation du contexte change les scores (Σ|Δ| = 3.056)
+OK   CPROJ : la transplantation du contexte change les scores (Σ|Δ| = 2.772)
+OK   CPROJ_PRIV : la transplantation du contexte change les scores (Σ|Δ| = 8.867)
+OK   CPROJ : α forcé change les scores (5.467) ; projection neutralisée change les scores (2.544) ; Σα = 1.000
+OK   CPROJ : l'identité (table d'entités) est indépendante du contexte ; les vues dépendent du contexte (1 − cos moyen = 0.279)
+OK   CPROJ_PRIV : α = indicatrice des propriétés du contexte (privilégié) [0.5, 0.0, 0.5]
+OK   CPROJ : la perte baisse en 150 mises à jour (2.275 → 0.076)
+OK   déterminisme de l'entraînement (deux exécutions identiques)
+OK   MHA : la perte baisse en 150 mises à jour (1.499 → 1.017)
+OK   CPROJ : scores équivariants à la permutation des candidats
+TOTAL ok=94 echecs=0 secs=18

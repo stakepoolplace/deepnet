@@ -1,0 +1,1 @@
+Erratum de dénombrement (avant toute lecture de résultat) : le préenregistrement écrit « 198 exécutions » ; le produit 11 conditions × 2 ktr × 2 budgets × 3 graines vaut 132, et c'est ce que contient jobs_abs03_P3.txt (gel inchangé).

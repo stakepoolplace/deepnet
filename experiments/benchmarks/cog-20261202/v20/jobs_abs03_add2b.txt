@@ -1,0 +1,10 @@
+sh run_abs03c.sh ORGD2L_k4_u500 SHARED 1 500 ktr=4 org=D2L
+sh run_abs03c.sh ORGD2L_k4_u500 SHARED 2 500 ktr=4 org=D2L
+sh run_abs03c.sh ORGD2L_k4_u500 SHARED 3 500 ktr=4 org=D2L
+sh run_abs03c.sh ORGD2L_k4_u500 SHARED 4 500 ktr=4 org=D2L
+sh run_abs03c.sh ORGD2L_k4_u500 SHARED 5 500 ktr=4 org=D2L
+sh run_abs03c.sh ORGD3L_k4_u500 SHARED 1 500 ktr=4 org=D3L
+sh run_abs03c.sh ORGD3L_k4_u500 SHARED 2 500 ktr=4 org=D3L
+sh run_abs03c.sh ORGD3L_k4_u500 SHARED 3 500 ktr=4 org=D3L
+sh run_abs03c.sh ORGD3L_k4_u500 SHARED 4 500 ktr=4 org=D3L
+sh run_abs03c.sh ORGD3L_k4_u500 SHARED 5 500 ktr=4 org=D3L

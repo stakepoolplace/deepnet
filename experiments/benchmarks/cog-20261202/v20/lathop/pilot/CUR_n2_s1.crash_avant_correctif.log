@@ -1,0 +1,10 @@
+PARAMS 79557 cond=CUR n=2 K=3 seed=1 total=120000
+Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: arraycopy: last source index 4160 out of bounds for double[4096]
+	at java.base/java.lang.System.arraycopy(Native Method)
+	at fr.rcrn.neural.ad.Ops.gatherRows(Ops.java:290)
+	at fr.rcrn.neural.Embedding.lookup(Embedding.java:14)
+	at fr.rcrn.icl.LatTransformer.positionRow(LatTransformer.java:33)
+	at fr.rcrn.icl.LatentReasoning.rollout(LatentReasoning.java:55)
+	at fr.rcrn.icl.RelHop.acc(RelHop.java:45)
+	at fr.rcrn.icl.RelHop.run(RelHop.java:55)
+	at fr.rcrn.icl.RelHop.main(RelHop.java:72)

@@ -1,0 +1,18 @@
+# CLOSURE/STAB gel 2026-12-07T23:24:53+01:00 — préenregistrement + addendum A
+10a74c86ddb53a4fb8f706d1437f0528788535d6dbaf8cf14fde7aff8cfaa0ad  experiments/benchmarks/cog-20261202/v20/PREREGISTRATION_V21_HCMT_CLOSURE.md
+d37a3cdfde578b5063b24a72aefb28a89ae41e6482a85f2c5cf49a610ad2720e  src/main/java/fr/rcrn/icl/Hcmt.java
+289f134654d501bf5e275b39a692942c48afa1d3f16c079dcf3a61ea878e2aff  src/main/java/fr/rcrn/icl/HcmtRun.java
+73f00b82506c8b8519b8c325c3588a3e8b5c2adf610b754fcda507d86eefba6e  src/main/java/fr/rcrn/icl/HcmtClosure.java
+ff77ecb5bdd74137b59e61224db20776e750bea861d79d71e8238737481f45c2  src/main/java/fr/rcrn/icl/HcmtSubst.java
+fe92f6285b5f3d79fa897aa5f67ecc1a79388fbf8bd978eda33d5aa62d12b6a5  src/main/java/fr/rcrn/icl/HcmtDiag2.java
+29a3a9ec0eb1eefd1cd5cd80782f2b243f30c819d3999caee724dc9a50d26358  src/main/java/fr/rcrn/icl/HcmtWorld.java
+7e424373739fb32918d25e2e4842d9f1e8261ac9080a48fc8638f8613911236e  src/main/java/fr/rcrn/neural/ad/AdamState.java
+47178f0cec08c753f567ea32d94bd2a689ada7f98069fc403f4178b17b2382fb  experiments/benchmarks/cog-20261202/v20/hcmt/closure/jobs_local.txt
+2532aa44414eaa399b3ce31e88d6641aa826cb2b8386d6062871453ef088f340  experiments/benchmarks/cog-20261202/v20/hcmt/closure/jobs_remote.txt
+cd0514aa60b7469faf28f6f31c5070965ef80e37deb7716bcf6a8e800716643b  experiments/benchmarks/cog-20261202/v20/hcmt/closure/run_local.sh
+# classes
+83c299bb0ff549f7eee0ba9fa168ca86101df870202ae2b4cd292afd65fb06f7  icl-rel81 (Hcmt*.class)
+6a5724e80b5e3fa781eb177060cab7432493794d52eed4164d81efcc36a0a43d  icl-rel81r (Hcmt*.class)
+# tests rel81 : Closure 24/24, AuditFix 28/28, Hcmt 42/42, Joint 16/16, FlatCtl 27/27, Idiom 20/20 ; D pilote 1 w1s1 bit à bit à 500 maj.
+# analyse.py rédigé après lancement, avant toute lecture des résultats des mondes 1–3 (2026-12-07T23:27:24+01:00) ; testé sur les journaux du pilote de développement renommés (scratchpad)
+6cda34e22f7399d0f252553f7f8462629410d7146aa3cb1194d80615b4be181a  analyse.py

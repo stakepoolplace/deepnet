@@ -1,0 +1,3 @@
+PARAMS 265477 part=E2 arch=M4 seed=1 total=100000 pool=25000 batch=32 lr=0.001000
+EV ex=25024 secs=245 loss_fenetre=0.7782 TRAIN=0.507 IID=0.527 CF_IID=0.000
+EV ex=50016 secs=411 loss_fenetre=0.6734 TRAIN=0.587 IID=0.578 CF_IID=0.000

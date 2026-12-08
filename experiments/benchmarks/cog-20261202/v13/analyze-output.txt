@@ -1,0 +1,9 @@
+parties : {'A': 65, 'D': 65, 'Do': 65, 'X': 65, 'Xo': 65}
+actions/niveau : {'A': 26.3, 'D': 26.2, 'Do': 23.9, 'X': 25.0, 'Xo': 26.6}
+niveaux/partie : {'A': 5, 'Do': 5, 'D': 5, 'X': 5, 'Xo': 5}
+H-a: REFUTEE (D-oracle <= 0,85 x A : 23.9 contre A 26.3 ; seuil 22.4 ; IC95 Do-A [-3.4 ; -1.6], n=65)
+H-b: REFUTEE (X-oracle <= 0,75 x A : 26.6 contre A 26.3 ; seuil 19.8 ; IC95 Xo-A [-0.5 ; 1.0], n=65)
+H-c: REFUTEE (X <= 0,90 x A : 25.0 contre A 26.3 ; seuil 23.7 ; IC95 X-A [-2.2 ; -0.6], n=65)
+H-d (oracle exact) : REFUTEE (precision de X-oracle 2416/3356 = 0.72) ; plans X-oracle 1844 ; X 664
+INVALIDE si H-d refutee ou si aucun plan declenche.
+H-e : CONFIRMEE (niveaux X 5.00 ; 0,95 x A 4.75)

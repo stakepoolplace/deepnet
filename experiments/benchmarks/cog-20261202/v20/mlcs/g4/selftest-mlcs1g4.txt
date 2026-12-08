@@ -1,0 +1,12 @@
+OK   α initial uniforme, somme 1
+OK   α uniforme : perte identique à G2 (18.35889144743916 vs 18.35889144743916)
+OK   la mesure ne modifie pas les poids
+OK   α après mesure : somme 1 (1.0)
+OK   similarités de gradient calculées (non nulles)
+OK   tronc / têtes séparés (86 tenseurs de tronc, 50 de têtes)
+OK   G4e : le poids maximal va au décalage de plus faible perte
+OK   la mesure ne compte pas de cibles auxiliaires d'entraînement
+OK   FIX : α = 0,5 sur 1 et 2, 0 ailleurs
+OK   FIX : la mesure ne change pas α
+OK   FIX:1,2 ≡ G3 avec décalages {1,2} (14.815430214802067 vs 14.815430214802067)
+TOTAL ok=11 echecs=0

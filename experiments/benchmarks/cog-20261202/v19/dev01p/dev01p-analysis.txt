@@ -1,0 +1,48 @@
+graines : 24 | compétence d'allumage acquise en W1 : 0.583 [0.375 ; 0.792] | REACH : 1.000 [1.000 ; 1.000] | saisie : 1.000 [1.000 ; 1.000] | sonde lit W1 : 0.558 [0.369 ; 0.735]
+
+== Disponibilité (§11) : emplacements de la compétence d'allumage : [[2], [2], [2], [2], [2], [2], [2], [2], [3], [2], [3], [3], [3], [2]]
+
+== Validité : P maîtrise dans ≥ 0,90 : 1.000 [1.000 ; 1.000]
+   -> Validité P ≥ 0,90                                                        OK
+
+== W2 (but : allumer un plot, formes nouvelles ; maîtrise = sonde ≥ 0,7 ; censure 8 000) — toutes les graines | graines avec compétence d'allumage :
+   A1    maîtrisé 0.500 [0.292 ; 0.708] | cond. 0.500 [0.214 ; 0.786] | coût médian 7286 | cond. 6269 | sonde finale 0.512 [0.348 ; 0.681] | ouvrir 0.121 [0.062 ; 0.183]
+   B1    maîtrisé 0.542 [0.333 ; 0.750] | cond. 0.571 [0.286 ; 0.857] | coût médian 7254 | cond. 5297 | sonde finale 0.531 [0.340 ; 0.713] | ouvrir 0.121 [0.067 ; 0.185]
+   Rand  maîtrisé 0.708 [0.500 ; 0.875] | cond. 0.714 [0.500 ; 0.929] | coût médian 2048 | cond. 2048 | sonde finale 0.644 [0.477 ; 0.796] | ouvrir 0.021 [0.008 ; 0.037]
+   C1    maîtrisé 0.625 [0.417 ; 0.833] | cond. 0.786 [0.571 ; 1.000] | coût médian 1054 | cond. 574 | sonde finale 0.544 [0.365 ; 0.713] | ouvrir 0.140 [0.079 ; 0.206]
+   D1    maîtrisé 0.375 [0.167 ; 0.583] | cond. 0.429 [0.143 ; 0.714] | coût médian 8000 | cond. 8000 | sonde finale 0.202 [0.117 ; 0.308] | ouvrir 0.019 [0.000 ; 0.054]
+   E1    maîtrisé 0.375 [0.208 ; 0.583] | cond. 0.286 [0.071 ; 0.500] | coût médian 8000 | cond. 8000 | sonde finale 0.262 [0.150 ; 0.394] | ouvrir 0.048 [0.000 ; 0.115]
+   P     maîtrisé 1.000 [1.000 ; 1.000] | cond. 1.000 [1.000 ; 1.000] | coût médian 571 | cond. 571 | sonde finale 1.000 [1.000 ; 1.000] | ouvrir 0.773 [0.746 ; 0.802]
+
+== Différences appariées (fraction maîtrisée) :
+   A1 − B1 : -0.042 [-0.292 ; 0.208] ; rapport des coûts médians 1.00
+   C1 − A1 : 0.125 [-0.125 ; 0.375] ; rapport des coûts médians 0.14
+   D1 − A1 : -0.125 [-0.333 ; 0.083] ; rapport des coûts médians 1.10
+   E1 − A1 : -0.125 [-0.375 ; 0.125] ; rapport des coûts médians 1.10
+   C1 − B1 : 0.083 [-0.208 ; 0.375] ; rapport des coûts médians 0.15
+   E1 − B1 : -0.167 [-0.458 ; 0.125] ; rapport des coûts médians 1.10
+   C1 − Rand : -0.083 [-0.333 ; 0.167] ; rapport des coûts médians 0.51
+   E1 − Rand : -0.333 [-0.542 ; -0.125] ; rapport des coûts médians 3.91
+   E1 − C1 : -0.250 [-0.500 ; 0.000] ; rapport des coûts médians 7.59
+
+== PRIMAIRE (sélection contextuelle) : C1
+   -> C1 P1 C1 − B1 ≥ +0,15 (IC>0) et coût médian ≤ 0,6 × B1                   NON
+   -> C1 P2 C1 − Rand ≥ +0,15 (IC>0) et coût médian ≤ 0,6 × Rand               NON
+   -> C1 P3 (conditionnel : compétence d'allumage acquise) C1 − B1 ≥ +0,20 (IC>0) et coût ≤ 0,6 × B1 NON
+   -> C1 P4 non-infériorité : C1 − B1 ≥ −0,05 (borne basse ≥ −0,15)            NON
+   -> C1 P5 conservation : sonde W1 après W2 ≥ 0,8 × avant                     OK
+
+== SECONDAIRE (sélection + adaptation) : E1
+   -> E1 P1 E1 − B1 ≥ +0,15 (IC>0) et coût médian ≤ 0,6 × B1                   NON
+   -> E1 P2 E1 − Rand ≥ +0,15 (IC>0) et coût médian ≤ 0,6 × Rand               NON
+   -> E1 P3 (conditionnel : compétence d'allumage acquise) E1 − B1 ≥ +0,20 (IC>0) et coût ≤ 0,6 × B1 NON
+   -> E1 P4 non-infériorité : E1 − B1 ≥ −0,05 (borne basse ≥ −0,15)            NON
+   -> E1 P5 conservation : sonde W1 après W2 ≥ 0,8 × avant                     OK
+   -> P6a effet de la sélection contextuelle : C1 − A1 ≥ +0,15 (IC>0)          NON
+   -> P6b effet de l'adaptation : D1 − A1 ≥ +0,15 (IC>0)                       NON
+
+== §12 progression : types d'effets contrôlables détectés en W2 (tp moyen) : A1 6.2 ; B1 5.9 ; Rand 5.9 ; C1 6.7 ; D1 5.8 ; E1 5.8 ; P 8.3 | ouvrir (sonde finale) : A1 0.12 ; B1 0.12 ; Rand 0.02 ; C1 0.14 ; D1 0.02 ; E1 0.05 ; P 0.77
+== Première exécution de l'instance correcte (instrument) : A1 médiane 34.5 ; C1 médiane 72.0 ; D1 médiane 26.0 ; E1 médiane 62.0
+== Calcul (s) : A1 3.0 ; B1 2.8 ; Rand 3.0 ; C1 2.6 ; D1 3.1 ; E1 2.7 ; P 3.4
+
+DEV-01′ PRIMAIRE (C1 P1–P5) : False | SECONDAIRE (E1 P1–P5) : False

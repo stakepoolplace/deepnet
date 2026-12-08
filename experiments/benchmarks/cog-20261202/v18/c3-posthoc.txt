@@ -1,0 +1,15 @@
+POST-HOC (non préenregistré)
+Dissociation, famille dominante après la phase 1 (C00, 12 graines) : {'couleur': 12} | moyenne des poids : {'forme': 0.0, 'couleur': 1.0, 'position': 0.0}
+Condition (primaire, N=400) : règles relationnelles ; positionnel hors zone de main (parasite corrigé) ; zone de main présente
+  C00   n=46  parasite corrigé 0.35  zone de main 0.02  (ancienne mesure 0.15)
+  C10   n=31  parasite corrigé 0.68  zone de main 0.03  (ancienne mesure 0.48)
+  C01   n=43  parasite corrigé 0.35  zone de main 0.02  (ancienne mesure 0.16)
+  C11   n=32  parasite corrigé 0.66  zone de main 0.03  (ancienne mesure 0.50)
+  W     n=47  parasite corrigé 0.49  zone de main 0.02  (ancienne mesure 0.34)
+  B     n=49  parasite corrigé 0.61  zone de main 0.02  (ancienne mesure 0.61)
+  GATE  n=48  parasite corrigé 1.00  zone de main 0.00  (ancienne mesure 0.90)
+
+Part des exécutions dont une règle contient zone de main ET égalité sur l'attribut d'appariement (C00 / C11 / GATE) :
+  C00 0.02 (n=60)
+  C11 0.02 (n=60)
+  GATE 0.00 (n=60)

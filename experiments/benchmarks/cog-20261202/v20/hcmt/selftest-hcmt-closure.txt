@@ -1,0 +1,30 @@
+CLOSURE treeIn=E oracle_coherent=94/94 auto_transplantation_ecart_max=0.0 | unite_reelle=0.106 (gauche 0.135, droite 0.088, n=94, reponse_inchangee=0.372) compose=0.128 (gauche 0.135, droite 0.123, n=94, reponse_inchangee=0.372) compose_prof2=0.181 (gauche 0.270, droite 0.123, n=94, reponse_inchangee=0.383) aleatoire=NaN (gauche NaN, droite NaN, n=0, reponse_inchangee=0.394) | entree_TREE: unite_reelle_T=0.149 (gauche 0.216, droite 0.105, n=94, reponse_inchangee=0.521) compose_T=0.106 (gauche 0.135, droite 0.088, n=94, reponse_inchangee=0.511) compose_prof2_T=0.160 (gauche 0.189, droite 0.140, n=94, reponse_inchangee=0.553) aleatoire_T=NaN (gauche NaN, droite NaN, n=0, reponse_inchangee=0.553) | modele_constant_max=0.213 | recuperation_ppv_compose=0.081 prof2=0.081 | decodabilite_sonde_unites_sur_composes=0.054 | predicteur_cos(compose,unite_meme_f)=NaN reference_cos(autre_f,unite)=NaN | lexique=16 donneurs=37
+OK   oracle symbolique = réponse du monde pour tous les épisodes (94/94)
+OK   auto-transplantation : effet nul exact
+OK   substitutions discriminantes : un modèle qui ignore l'injection a 0 (reponse_inchangee ne compte pas comme réussite)
+OK   côtés de feuille de l'arbre équilibré (J=4 : 0,1 gauche/droite ; 2,3 gauche/droite)
+CLOSURE treeIn=E oracle_coherent=94/94 auto_transplantation_ecart_max=0.0 | unite_reelle=0.191 (gauche 0.243, droite 0.158, n=94, reponse_inchangee=1.000) compose=0.213 (gauche 0.162, droite 0.246, n=94, reponse_inchangee=1.000) compose_prof2=0.213 (gauche 0.189, droite 0.228, n=94, reponse_inchangee=1.000) aleatoire=NaN (gauche NaN, droite NaN, n=0, reponse_inchangee=1.000) | entree_TREE: unite_reelle_T=0.191 (gauche 0.243, droite 0.158, n=94, reponse_inchangee=1.000) compose_T=0.213 (gauche 0.162, droite 0.246, n=94, reponse_inchangee=1.000) compose_prof2_T=0.213 (gauche 0.189, droite 0.228, n=94, reponse_inchangee=1.000) aleatoire_T=NaN (gauche NaN, droite NaN, n=0, reponse_inchangee=1.000) | modele_constant_max=0.213 | recuperation_ppv_compose=0.081 prof2=0.081 | decodabilite_sonde_unites_sur_composes=0.054 | predicteur_cos(compose,unite_meme_f)=NaN reference_cos(autre_f,unite)=NaN | lexique=16 donneurs=37
+OK   modèle constant : interchangeabilité ≤ fréquence majoritaire des réponses attendues (0.213 ≤ 0.213) et ≤ 0,25
+OK   modèle constant : réponse toujours inchangée (1,0)
+OK   plats et autres entrées de TREE : non applicable
+OK   SE : diagnostic applicable (entrée de TREE = T), oracle cohérent, auto-transplantation nulle
+SUBSTITUTION2(COMP) oracle_coherent=60/60 | synonyme_deux_justes=0.067 (reponse_inchangee=0.450, n=60) autre_fonction_discriminante_deux_justes=0.000 (n=60) | alignement_plages=1.000 cos_E_synonyme_aligne=0.269 cos_E_autre_aligne=0.152
+SUBSTITUTION2(COMP) oracle_coherent=60/60 | synonyme_deux_justes=0.183 (reponse_inchangee=1.000, n=60) autre_fonction_discriminante_deux_justes=0.000 (n=60) | alignement_plages=1.000 cos_E_synonyme_aligne=0.269 cos_E_autre_aligne=0.152
+OK   SUBSTITUTION2 : oracle après échange = réponse du monde quand le mot est inchangé (60/60)
+OK   SUBSTITUTION2 : modèle constant → discriminant « deux justes » = 0 et synonyme ≤ fréquence de la classe
+SUBSTITUTION2(COMP) oracle_coherent=40/40 | synonyme_deux_justes=0.025 (reponse_inchangee=0.125, n=40) autre_fonction_discriminante_deux_justes=0.000 (n=40) | alignement_plages=0.000 cos_E_synonyme_aligne=NaN cos_E_autre_aligne=NaN
+OK   SUBSTITUTION2 : frontières découvertes : couverture de l'alignement rapportée
+OK   ADDENDUM : auto-injection à l'entrée de TREE sans effet (H3+local+nocpt, 82 injections, écart max 0.0)
+OK   ADDENDUM : auto-injection à l'entrée de TREE sans effet (H3+local+nocpt+tSE, 82 injections, écart max 0.0)
+OK   ADDENDUM : série entree_TREE rapportée
+OK   +fold : probabilité 0,5, paramètres identiques à D
+OK   +fold : à l'entraînement, J−1 unités dans ~50 % des passes (20/40), formes cohérentes
+OK   +fold : jamais à l'évaluation (rnd = null)
+OK   +fold : passe pliée trouvée pour le test de gradient
+OK   +fold : gradient fini vers TREE à travers le composé
+OK   +fold refusé avec la prédiction conceptuelle (cible par unité incohérente)
+OK   +tSE : capacité appariée à L0 (186094 contre 184998)
+OK   +tSE : S = lnc(sHead(Ev)) (depuis les unités)
+OK   +tSE : S des unités antérieures inchangé quand la dernière unité change (unités locales)
+OK   +tSE+stab : gradient de stabilité vers sHead (0.897), pas vers kHead (0.0)
+TOTAL ok=24 echecs=0 secs=29

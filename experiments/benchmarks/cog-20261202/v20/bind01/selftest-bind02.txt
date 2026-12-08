@@ -1,0 +1,5 @@
+PASS UNIQ : la réponse inverse est toujours un singleton (0 ambiguïtés)
+PASS MULTI : l'entité interrogée occupe ≥ 2 rôles dans une fraction notable des épisodes (960/2000) ; réponse = ensemble
+PASS TPRO + tête bilinéaire (biais fourni) : lecture entité→rôle apprise rapidement (0.9933333333333333 à 400 pas, n=3)
+PASS tête MLP de référence : logits [1×8]
+RESUME 4 PASS, 0 FAIL

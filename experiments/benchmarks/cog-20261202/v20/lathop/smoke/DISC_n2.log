@@ -1,0 +1,5 @@
+PARAMS 79557 cond=DISC n=0 K=3 seed=1 total=16000
+EV ex=3200 secs=102 loss=7.4640 ACC_train_dist=0.217
+EV ex=6400 secs=181 loss=5.2650 ACC_train_dist=0.317
+EV ex=9600 secs=241 loss=4.9657 ACC_train_dist=0.287
+EV ex=12800 secs=306 loss=4.5962 ACC_train_dist=0.247

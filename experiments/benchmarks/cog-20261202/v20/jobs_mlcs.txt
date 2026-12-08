@@ -1,0 +1,10 @@
+JOINT_s1 JOINT 1 updates=2000
+CUR_s1 CUR 1 updates=2000 cap=400
+JOINTAUX_s1 JOINT 1 updates=2000 aux=0.5
+CURAUX_s1 CUR 1 updates=2000 cap=400 aux=0.5
+JOINT2X_s1 JOINT 1 updates=4000
+JOINT_s2 JOINT 2 updates=2000
+CUR_s2 CUR 2 updates=2000 cap=400
+JOINTAUX_s2 JOINT 2 updates=2000 aux=0.5
+CURAUX_s2 CUR 2 updates=2000 cap=400 aux=0.5
+JOINT2X_s2 JOINT 2 updates=4000

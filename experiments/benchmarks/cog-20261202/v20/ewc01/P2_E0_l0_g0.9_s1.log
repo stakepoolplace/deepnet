@@ -1,0 +1,6 @@
+CHAIN P2 cond=E0 lambda=0.00000 gamma=0.900000 seed=1 params=118917
+STAGE 0 task=IDENT examples=10240 mastered=true acc=[1.000,0.510,0.543] disp=7.583 secs=76 penalty=0.000 mem=0
+PERTURB_A base=1.000 top1%=1.000 bottom1%=1.000 random1%=1.000 top5%=1.000 bottom5%=1.000 random5%=1.000
+STAGE 1 task=REL_ID examples=30720 mastered=true acc=[0.200,0.979,0.188] disp=8.517 secs=211 penalty=0.000 mem=0
+OVERLAP_FISHER_A_B(après B, Fisher A mesurée après A)=0.670
+STAGE 2 task=NONID_D1 examples=20480 mastered=true acc=[0.099,0.181,0.990] disp=6.223 secs=137 penalty=0.000 mem=0

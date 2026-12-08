@@ -1,0 +1,105 @@
+MLCS2 pos=REL obj=M0 aux_privilegie=false regime=D9 monde=1 graine=1 upd=8000 mode=developpement params=205672 diag=1000 condition=X3
+DIAG upd=0 etapes S1=0.040 S2=0.045 D9=0.060 D10=0.025 D11=0.025 P1_conjoint=0.000
+SONDE couleur_recuperee@mot L0=0.173 L1=0.330 L2=0.460 L3=0.450 L4=0.435
+SONDE couleur_recuperee@reponse L0=0.168 L1=0.483 L2=0.470 L3=0.460 L4=0.455
+SONDE transformation@fonction L0=0.098 L1=0.088 L2=0.103 L3=0.103 L4=0.080
+SONDE transformation@reponse L0=0.065 L1=0.098 L2=0.105 L3=0.098 L4=0.100
+SONDE effets@fonction(moyenne_sur_6_arguments_fixes) L0=0.165 L1=0.183 L2=0.183 L3=0.175 L4=0.168
+SONDE reponse@reponse L4=0.168 tete_sortie=0.038 sorties_couleur=0.193 (42 s)
+ACC upd=250 S9=0.185 apparie=0.192 non_apparie=0.181 standard(2_demos,sans_aide)=0.145 non_apparie=0.148 perte=4.3611
+ACC upd=500 S9=0.130 apparie=0.110 non_apparie=0.142 standard(2_demos,sans_aide)=0.175 non_apparie=0.157 perte=4.1118
+ACC upd=750 S9=0.215 apparie=0.274 non_apparie=0.181 standard(2_demos,sans_aide)=0.175 non_apparie=0.183 perte=4.0159
+DIAG upd=1000 etapes S1=0.205 S2=0.250 D9=0.215 D10=0.195 D11=0.200 P1_conjoint=0.020
+SONDE couleur_recuperee@mot L0=0.173 L1=0.335 L2=0.375 L3=0.365 L4=0.330
+SONDE couleur_recuperee@reponse L0=0.168 L1=0.468 L2=0.505 L3=0.465 L4=0.495
+SONDE transformation@fonction L0=0.098 L1=0.113 L2=0.125 L3=0.130 L4=0.148
+SONDE transformation@reponse L0=0.065 L1=0.173 L2=0.145 L3=0.178 L4=0.150
+SONDE effets@fonction(moyenne_sur_6_arguments_fixes) L0=0.165 L1=0.198 L2=0.231 L3=0.243 L4=0.244
+SONDE reponse@reponse L4=0.218 tete_sortie=0.188 sorties_couleur=1.000 (39 s)
+ACC upd=1000 S9=0.225 apparie=0.205 non_apparie=0.236 standard(2_demos,sans_aide)=0.250 non_apparie=0.191 perte=3.9982
+ACC upd=1250 S9=0.185 apparie=0.219 non_apparie=0.165 standard(2_demos,sans_aide)=0.170 non_apparie=0.226 perte=3.8123
+ACC upd=1500 S9=0.220 apparie=0.219 non_apparie=0.220 standard(2_demos,sans_aide)=0.270 non_apparie=0.287 perte=3.8639
+ACC upd=1750 S9=0.210 apparie=0.288 non_apparie=0.165 standard(2_demos,sans_aide)=0.245 non_apparie=0.243 perte=3.8244
+DIAG upd=2000 etapes S1=0.295 S2=0.155 D9=0.305 D10=0.265 D11=0.180 P1_conjoint=0.010
+SONDE couleur_recuperee@mot L0=0.173 L1=0.270 L2=0.393 L3=0.383 L4=0.440
+SONDE couleur_recuperee@reponse L0=0.168 L1=0.415 L2=0.480 L3=0.480 L4=0.468
+SONDE transformation@fonction L0=0.098 L1=0.168 L2=0.198 L3=0.210 L4=0.208
+SONDE transformation@reponse L0=0.065 L1=0.185 L2=0.215 L3=0.203 L4=0.195
+SONDE effets@fonction(moyenne_sur_6_arguments_fixes) L0=0.165 L1=0.265 L2=0.284 L3=0.293 L4=0.278
+SONDE reponse@reponse L4=0.190 tete_sortie=0.175 sorties_couleur=1.000 (40 s)
+ACC upd=2000 S9=0.280 apparie=0.356 non_apparie=0.236 standard(2_demos,sans_aide)=0.250 non_apparie=0.278 perte=3.7079
+ACC upd=2250 S9=0.355 apparie=0.438 non_apparie=0.307 standard(2_demos,sans_aide)=0.350 non_apparie=0.383 perte=3.6163
+ACC upd=2500 S9=0.420 apparie=0.438 non_apparie=0.409 standard(2_demos,sans_aide)=0.490 non_apparie=0.496 perte=3.1170
+ACC upd=2750 S9=0.365 apparie=0.370 non_apparie=0.362 standard(2_demos,sans_aide)=0.450 non_apparie=0.478 perte=2.8497
+DIAG upd=3000 etapes S1=0.245 S2=0.220 D9=0.520 D10=0.250 D11=0.240 P1_conjoint=0.070
+SONDE couleur_recuperee@mot L0=0.173 L1=0.215 L2=0.398 L3=0.393 L4=0.395
+SONDE couleur_recuperee@reponse L0=0.168 L1=0.410 L2=0.463 L3=0.445 L4=0.395
+SONDE transformation@fonction L0=0.098 L1=0.130 L2=0.160 L3=0.133 L4=0.175
+SONDE transformation@reponse L0=0.065 L1=0.153 L2=0.163 L3=0.190 L4=0.170
+SONDE effets@fonction(moyenne_sur_6_arguments_fixes) L0=0.165 L1=0.258 L2=0.273 L3=0.235 L4=0.249
+SONDE reponse@reponse L4=0.228 tete_sortie=0.188 sorties_couleur=1.000 (39 s)
+ACC upd=3000 S9=0.440 apparie=0.466 non_apparie=0.425 standard(2_demos,sans_aide)=0.540 non_apparie=0.591 perte=2.5904
+ACC upd=3250 S9=0.510 apparie=0.575 non_apparie=0.472 standard(2_demos,sans_aide)=0.605 non_apparie=0.600 perte=2.2720
+ACC upd=3500 S9=0.585 apparie=0.685 non_apparie=0.528 standard(2_demos,sans_aide)=0.675 non_apparie=0.643 perte=2.3541
+ACC upd=3750 S9=0.620 apparie=0.685 non_apparie=0.583 standard(2_demos,sans_aide)=0.745 non_apparie=0.757 perte=2.1865
+DIAG upd=4000 etapes S1=0.215 S2=0.150 D9=0.735 D10=0.190 D11=0.260 P1_conjoint=0.040
+SONDE couleur_recuperee@mot L0=0.173 L1=0.210 L2=0.320 L3=0.390 L4=0.398
+SONDE couleur_recuperee@reponse L0=0.168 L1=0.365 L2=0.408 L3=0.425 L4=0.425
+SONDE transformation@fonction L0=0.098 L1=0.138 L2=0.148 L3=0.138 L4=0.120
+SONDE transformation@reponse L0=0.065 L1=0.178 L2=0.178 L3=0.173 L4=0.148
+SONDE effets@fonction(moyenne_sur_6_arguments_fixes) L0=0.165 L1=0.248 L2=0.253 L3=0.231 L4=0.229
+SONDE reponse@reponse L4=0.178 tete_sortie=0.185 sorties_couleur=1.000 (40 s)
+ACC upd=4000 S9=0.740 apparie=0.767 non_apparie=0.724 standard(2_demos,sans_aide)=0.780 non_apparie=0.757 perte=2.2959
+ACC upd=4250 S9=0.710 apparie=0.795 non_apparie=0.661 standard(2_demos,sans_aide)=0.740 non_apparie=0.696 perte=2.0559
+ACC upd=4500 S9=0.705 apparie=0.808 non_apparie=0.646 standard(2_demos,sans_aide)=0.780 non_apparie=0.730 perte=1.9973
+ACC upd=4750 S9=0.780 apparie=0.849 non_apparie=0.740 standard(2_demos,sans_aide)=0.835 non_apparie=0.826 perte=2.0129
+DIAG upd=5000 etapes S1=0.115 S2=0.155 D9=0.770 D10=0.195 D11=0.215 P1_conjoint=0.030
+SONDE couleur_recuperee@mot L0=0.173 L1=0.225 L2=0.283 L3=0.355 L4=0.325
+SONDE couleur_recuperee@reponse L0=0.168 L1=0.335 L2=0.423 L3=0.418 L4=0.438
+SONDE transformation@fonction L0=0.098 L1=0.120 L2=0.130 L3=0.120 L4=0.125
+SONDE transformation@reponse L0=0.065 L1=0.178 L2=0.178 L3=0.143 L4=0.148
+SONDE effets@fonction(moyenne_sur_6_arguments_fixes) L0=0.165 L1=0.233 L2=0.246 L3=0.218 L4=0.218
+SONDE reponse@reponse L4=0.183 tete_sortie=0.205 sorties_couleur=1.000 (38 s)
+ACC upd=5000 S9=0.785 apparie=0.808 non_apparie=0.772 standard(2_demos,sans_aide)=0.850 non_apparie=0.870 perte=2.0016
+ACC upd=5250 S9=0.790 apparie=0.849 non_apparie=0.756 standard(2_demos,sans_aide)=0.855 non_apparie=0.843 perte=1.7615
+ACC upd=5500 S9=0.775 apparie=0.849 non_apparie=0.732 standard(2_demos,sans_aide)=0.850 non_apparie=0.878 perte=1.5806
+ACC upd=5750 S9=0.745 apparie=0.767 non_apparie=0.732 standard(2_demos,sans_aide)=0.865 non_apparie=0.870 perte=1.4533
+DIAG upd=6000 etapes S1=0.085 S2=0.180 D9=0.805 D10=0.190 D11=0.250 P1_conjoint=0.010
+SONDE couleur_recuperee@mot L0=0.173 L1=0.238 L2=0.315 L3=0.393 L4=0.343
+SONDE couleur_recuperee@reponse L0=0.168 L1=0.338 L2=0.430 L3=0.483 L4=0.463
+SONDE transformation@fonction L0=0.098 L1=0.123 L2=0.145 L3=0.145 L4=0.163
+SONDE transformation@reponse L0=0.065 L1=0.180 L2=0.173 L3=0.163 L4=0.155
+SONDE effets@fonction(moyenne_sur_6_arguments_fixes) L0=0.165 L1=0.232 L2=0.244 L3=0.245 L4=0.261
+SONDE reponse@reponse L4=0.213 tete_sortie=0.193 sorties_couleur=1.000 (36 s)
+ACC upd=6000 S9=0.800 apparie=0.863 non_apparie=0.764 standard(2_demos,sans_aide)=0.830 non_apparie=0.835 perte=1.9304
+ACC upd=6250 S9=0.805 apparie=0.849 non_apparie=0.780 standard(2_demos,sans_aide)=0.830 non_apparie=0.817 perte=1.7681
+ACC upd=6500 S9=0.820 apparie=0.836 non_apparie=0.811 standard(2_demos,sans_aide)=0.845 non_apparie=0.852 perte=1.8607
+ACC upd=6750 S9=0.820 apparie=0.863 non_apparie=0.795 standard(2_demos,sans_aide)=0.830 non_apparie=0.800 perte=1.8141
+DIAG upd=7000 etapes S1=0.085 S2=0.155 D9=0.825 D10=0.140 D11=0.230 P1_conjoint=0.050
+SONDE couleur_recuperee@mot L0=0.173 L1=0.220 L2=0.360 L3=0.355 L4=0.345
+SONDE couleur_recuperee@reponse L0=0.168 L1=0.378 L2=0.450 L3=0.473 L4=0.450
+SONDE transformation@fonction L0=0.098 L1=0.133 L2=0.145 L3=0.120 L4=0.158
+SONDE transformation@reponse L0=0.065 L1=0.163 L2=0.163 L3=0.128 L4=0.145
+SONDE effets@fonction(moyenne_sur_6_arguments_fixes) L0=0.165 L1=0.228 L2=0.240 L3=0.225 L4=0.261
+SONDE reponse@reponse L4=0.180 tete_sortie=0.148 sorties_couleur=0.995 (35 s)
+ACC upd=7000 S9=0.810 apparie=0.808 non_apparie=0.811 standard(2_demos,sans_aide)=0.880 non_apparie=0.870 perte=1.9065
+ACC upd=7250 S9=0.775 apparie=0.808 non_apparie=0.756 standard(2_demos,sans_aide)=0.865 non_apparie=0.852 perte=1.4727
+ACC upd=7500 S9=0.815 apparie=0.877 non_apparie=0.780 standard(2_demos,sans_aide)=0.865 non_apparie=0.852 perte=1.1315
+ACC upd=7750 S9=0.820 apparie=0.808 non_apparie=0.827 standard(2_demos,sans_aide)=0.870 non_apparie=0.870 perte=1.6365
+DIAG upd=8000 etapes S1=0.080 S2=0.195 D9=0.830 D10=0.170 D11=0.160 P1_conjoint=0.020
+SONDE couleur_recuperee@mot L0=0.173 L1=0.258 L2=0.368 L3=0.400 L4=0.375
+SONDE couleur_recuperee@reponse L0=0.168 L1=0.395 L2=0.430 L3=0.490 L4=0.440
+SONDE transformation@fonction L0=0.098 L1=0.123 L2=0.138 L3=0.133 L4=0.160
+SONDE transformation@reponse L0=0.065 L1=0.170 L2=0.163 L3=0.125 L4=0.148
+SONDE effets@fonction(moyenne_sur_6_arguments_fixes) L0=0.165 L1=0.231 L2=0.234 L3=0.236 L4=0.238
+SONDE reponse@reponse L4=0.185 tete_sortie=0.185 sorties_couleur=0.995 (35 s)
+ACC upd=8000 S9=0.825 apparie=0.849 non_apparie=0.811 standard(2_demos,sans_aide)=0.860 non_apparie=0.861 perte=1.3811
+MAITRISE stable=-1 premiere=-1 secs=5892
+DIAG upd=fin etapes S1=0.080 S2=0.195 D9=0.830 D10=0.170 D11=0.160 P1_conjoint=0.020
+SONDE couleur_recuperee@mot L0=0.173 L1=0.258 L2=0.368 L3=0.400 L4=0.375
+SONDE couleur_recuperee@reponse L0=0.168 L1=0.395 L2=0.430 L3=0.490 L4=0.440
+SONDE transformation@fonction L0=0.098 L1=0.123 L2=0.138 L3=0.133 L4=0.160
+SONDE transformation@reponse L0=0.065 L1=0.170 L2=0.163 L3=0.125 L4=0.148
+SONDE effets@fonction(moyenne_sur_6_arguments_fixes) L0=0.165 L1=0.231 L2=0.234 L3=0.236 L4=0.238
+SONDE reponse@reponse L4=0.185 tete_sortie=0.185 sorties_couleur=0.995 (35 s)
+TOTAL_SECS 5928

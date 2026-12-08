@@ -1,0 +1,13 @@
+SEG05 cond=S2 init=3 monde(lex)=5 upd=3000 N=60 candidats_initiaux=60 dont_vrais_mots=15 params_operateur=30950
+COUVERTURE_PROPOSITION (rappel des 15 mots d'entrainement) N15=0.667 N30=1.000 N60=1.000 N120=1.000 N240=1.000 | aleatoires N60=0.200
+SELECTION ronde=1 gardes=48 (vrais_mots 15) abandonnes=12 (vrais_mots 0) decisions_changees_par_T2=6 AUC_utilite_vrais_mots=1.000 requetes_validation=400 candidats_actifs=48
+SELECTION ronde=2 gardes=39 (vrais_mots 15) abandonnes=9 (vrais_mots 0) decisions_changees_par_T2=4 AUC_utilite_vrais_mots=1.000 requetes_validation=400 candidats_actifs=39
+BIBLIOTHEQUE candidats_actifs=39 vrais_mots_actifs=15/15
+COUTS secs_entrainement=51 exemples_T1=96000 experiences_T2=48000 requetes_env=48400 compositions=271798
+ACC_T1 K1=1.000 K2=1.000 K3=1.000 K4=1.000 K6=0.755 K8=0.780 inedites_K3=1.000
+T3_BUDGET8 reussite=0.865 hasard=0.293 candidats_evalues/episode=5.040 | sans_budget candidats_evalues/episode=5.040
+T3_SELECTION_BUT (transfert, non entraine) reussite=0.865 hasard=0.293 | MOTS_ISOLES (eval. privilegiee)=1.000
+DECOUPAGE F1_frontieres=0.895 unites/mots=0.873 compositions/flux(K3)=2.620
+SUBSTITUTION meme_effet_inchange=1.000 ressemblant_effet_different_correct=1.000
+NOUVELLES_REALISATIONS identifiabilite(effets coherents par variante retenue): variante_16=1 variante_17=1 variante_18=1 | unites_ajoutees=8 abandonnees_apres_validation=5 variantes_retenues_dans_bibliotheque=true flux_experience=20 experiences_T2=60 | K2 avant=0.250 apres=0.960 K3 apres=0.915
+TOTAL_SECS 54

@@ -1,0 +1,7 @@
+77dd536ba06f5aebef96ab42ee27e7be3d3cf6212672dd4b55cced30de4333c7  PREREGISTRATION_V21_EWC01.md
+7bc50360241834681de560d8c68bf52456e13fba0410323da2b032577acbb431  selftest-relewc.txt
+c7a134c297cf765d6319db36764101c058200e1fdf77494eaab730ac966eba85  selftest-consolidation.txt
+91457bf159a574629e4d186e9d4abe649a2a63a2be1e184b23045851367fccc9  run_ewc01.sh
+261858cd9ddd50d7a485a958a4c3eb5c3404b1308d4d359302044751c5ae66fa  /home/eric/git/deepnet/src/main/java/fr/rcrn/icl/RelEwc.java
+e9bbfe955debb53a6f351416933065f7788be453376f218a7a5359de18a12d89  /home/eric/git/deepnet/src/main/java/fr/rcrn/neural/ad/Consolidation.java
+run_ewc01.sh corrigé avant tout résultat (argument 'run' manquant : la première exécution a échoué par ArrayIndexOutOfBounds, aucune sortie produite)

@@ -1,0 +1,4 @@
+# MLC-S1 — diagnostic de récupération associative (plan fixé avant les exécutions des bras ; graine 1 ; 2 000 mises à jour = budget de MLC-S ; np ∈ 2–5)
+Références (`refs.txt`) : solveur exact 1,000 ; couleur présente au hasard np=3 0,43, np=4 0,38. Surapprentissage de 32 épisodes : 32/32 (400 maj.). Masque causal vérifié.
+Bras : TF (référence MLC-S) ; TF pos=none ; TF bind=1 (liaison mot→couleur FOURNIE) ; TF qry=1 (identification de la clé FOURNIE) ; TF bind=1 qry=1 ; KV (récupération clé-valeur FOURNIE, plongements appris) ; TPR (liaison + lecture bilinéaire FOURNIES, composants BIND-01) ; TF à 6 000 maj. (sensibilité au budget, < 20 000).
+Lecture : un bras « fourni » qui réussit localise l'échec de TF dans le mécanisme correspondant. Critère de maîtrise S1 : ≥ 0,95 à np = 3–5. Aucune campagne S2–S5 ni extension n'est lancée sur ces résultats sans décision.

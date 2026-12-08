@@ -1,0 +1,18 @@
+HCMTRUN cond=H3+nocpt+selfc unites=PROVIDED monde=2 graine=1 maj=4000 types=COMP params=184998 pos=REL local=false niveaux=1
+COUT parametres_alloues=184998 parametres_actifs=150776 tenseurs_actifs=88/121 noeuds_par_episode=376 ms_avant_arriere=6.240 inactifs=ctx.E,cons0.W,cons0.b,lv1.bnd.W,lv1.bnd.b,lv1.st.b0.at.wq0,lv1.st.b0.at.wk0,lv1.st.b0.at.wq1,lv1.st.b0.at.wk1,lv1.st.b0.at.wq2,lv1.st.b0.at.wk2,lv1.st.b0.at.wq3,lv1.st.b0.at.wk3,lv1.st.b0.at.theta,lv1.st.b1.at.wq0,lv1.st.b1.at.wk0,lv1.st.b1.at.wq1,lv1.st.b1.at.wk1,lv1.st.b1.at.wq2,lv1.st.b1.at.wk2,lv1.st.b1.at.wq3,lv1.st.b1.at.wk3,lv1.st.b1.at.theta,lv1.pred.l1.W,lv1.pred.l1.b,lv1.pred.l2.W,lv1.pred.l2.b,lv1.cons.W,lv1.cons.b,lv1.policy.l1.W,lv1.policy.l1.b,lv1.policy.l2.W,lv1.policy.l2.b,
+EVAL maj=500 exemples=8000 VAL/COMP=0.253 | intra_mot=0.657 pred_concept=0.120 ref_bigramme=0.370 E_sd=0.668 E_cos=0.488 cible_sd=0.668 cible_cos=0.488 | pertes tok=1.713 ans=1.913 secs=30
+EVAL maj=1000 exemples=16000 VAL/COMP=0.427 | intra_mot=0.724 pred_concept=0.113 ref_bigramme=0.370 E_sd=0.743 E_cos=0.388 cible_sd=0.743 cible_cos=0.388 | pertes tok=1.186 ans=1.597 secs=60
+EVAL maj=1500 exemples=24000 VAL/COMP=0.460 | intra_mot=0.749 pred_concept=0.168 ref_bigramme=0.370 E_sd=0.811 E_cos=0.271 cible_sd=0.811 cible_cos=0.271 | pertes tok=1.138 ans=1.182 secs=90
+EVAL maj=2000 exemples=32000 VAL/COMP=0.580 | intra_mot=0.754 pred_concept=0.224 ref_bigramme=0.370 E_sd=0.829 E_cos=0.252 cible_sd=0.829 cible_cos=0.252 | pertes tok=1.105 ans=0.907 secs=124
+EVAL maj=2500 exemples=40000 VAL/COMP=0.540 | intra_mot=0.789 pred_concept=0.198 ref_bigramme=0.370 E_sd=0.860 E_cos=0.209 cible_sd=0.860 cible_cos=0.209 | pertes tok=1.088 ans=0.806 secs=158
+EVAL maj=3000 exemples=48000 VAL/COMP=0.700 | intra_mot=0.798 pred_concept=0.179 ref_bigramme=0.370 E_sd=0.873 E_cos=0.176 cible_sd=0.873 cible_cos=0.176 | pertes tok=1.081 ans=0.729 secs=193
+EVAL maj=3500 exemples=56000 VAL/COMP=0.740 | intra_mot=0.794 pred_concept=0.170 ref_bigramme=0.370 E_sd=0.894 E_cos=0.118 cible_sd=0.894 cible_cos=0.118 | pertes tok=1.077 ans=0.583 secs=228
+EVAL maj=4000 exemples=64000 VAL/COMP=0.867 | intra_mot=0.782 pred_concept=0.174 ref_bigramme=0.370 E_sd=0.914 E_cos=0.108 cible_sd=0.914 cible_cos=0.108 | pertes tok=1.073 ans=0.392 secs=262
+FINAL_PAR_TYPE TRAIN/COMP=0.860 TRAIN/ASSOC=0.050 TRAIN/CTX=0.100 TRAIN/ASSOC_COMP=0.165 VAL/COMP=0.865 VAL/ASSOC=0.100 VAL/CTX=0.100 VAL/ASSOC_COMP=0.165 TEST_COMBOS/COMP=0.710 TEST_COMBOS/CTX=0.090 TEST_COMBOS/ASSOC_COMP=0.150 TEST_STRUCT/COMP=0.495 TEST_STRUCT/ASSOC=0.080 TEST_STRUCT/CTX=0.100 TEST_STRUCT/ASSOC_COMP=0.155 NEW_REALIZ/COMP=0.150 NEW_REALIZ/ASSOC=0.055 NEW_REALIZ/CTX=0.085 NEW_REALIZ/ASSOC_COMP=0.180 NEW_WORLD/COMP=0.195 NEW_WORLD/ASSOC=0.115 NEW_WORLD/CTX=0.085 NEW_WORLD/ASSOC_COMP=0.185
+SONDES identite_forme=0.997 identite_fonctionnelle_synonyme_retenu=0.989
+INTERVENTIONS baisse_VAL neutralisation=0.303 seule_derniere_unite=0.270 sans_TREE=0.207
+SUBSTITUTION(COMP) reponse_inchangee_synonyme=0.880 reponse_inchangee_autre_fonction=0.090 cos_E_synonymes=0.922 cos_E_autres=0.084
+NOUVELLES_COMPOSITIONS(TEST_COMBOS) exact=0.380 baisse_neutralisation=0.205
+CTX_COHERENCE_CONTREFACTUELLE=0.000
+REPDIAG treeIn=E local=false | cos_meme_mot=0.959 cos_synonymes=0.891 cos_autres=0.078 | sonde_fid=1.000 sonde_pente=0.984 sonde_decalage=1.000 | contamination_voisin=0.034 changement_propre=0.890 cos_substitution_synonyme_meme_position=0.920 | composition: cos_TREE_synonyme=0.968 sonde_unites_sur_TREE=0.845 sonde_TREE_sur_TREE=0.948 n=880
+TOTAL_SECS 290

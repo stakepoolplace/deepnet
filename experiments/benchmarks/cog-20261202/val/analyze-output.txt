@@ -1,0 +1,29 @@
+runs par mode : {'v9': 240, 'v12-b': 240, 'v12-c': 240, 'v12-d': 240, 'v12-d-noanti': 144, 'v12-d-nomdl': 144}
+niveaux/partie : {'v9': 3.02, 'v12-b': 3.02, 'v12-c': 3.02, 'v12-d': 3.02, 'v12-d-noanti': 3.06, 'v12-d-nomdl': 3.06}
+H1 (COG-01/02/15) : REFUTEE (taux de resolution A 0.67 ; D 0.67 ; seuil A+0,20)
+H2 (COG-04) : REFUTEE (precision de B 46/87 = 0.53 ; reference A = 0,5 par declaration)
+H3 (COG-12 et niveaux >= 2) : REFUTEE (actions/niveau>=2 : A 144.8 ; D 133.0 ; seuil 0,7 x A = 101.4 ; IC95 D-A [-26.6 ; -1.1])
+H4 (transfert entre environnements) : voir transfer_analysis (script de chaines)
+H5 (COG-13/16) : REFUTEE (taux d'erreur des prédictions 0.50 ; actions D 765 contre A 765)
+H6 : non mesure par ce harnais (declare)
+H7 (ablation sans variables) : REFUTEE (gain d'actions D 5.0 ; sans anti-unification 4.8)
+H8 (non-regression ARC) : voir run ARC de non-regression
+
+par tâche (niveaux moyens et actions moyennes par partie) A / B / C / D :
+  COG-01 4.1/728 | 4.1/728 | 4.1/728 | 4.1/729
+  COG-02 3.7/735 | 3.7/735 | 3.7/735 | 3.7/736
+  COG-03 2.4/1424 | 2.4/1424 | 2.4/1424 | 2.3/1417
+  COG-04 1.5/1961 | 1.5/1961 | 1.5/1961 | 1.5/1989
+  COG-05 2.3/2000 | 2.3/2000 | 2.3/2000 | 2.3/2000
+  COG-06 3.3/807 | 3.3/807 | 3.3/807 | 3.3/813
+  COG-07 5.0/37 | 5.0/37 | 5.0/37 | 5.0/37
+  COG-08 3.7/786 | 3.7/786 | 3.7/786 | 3.7/775
+  COG-09 1.9/1402 | 1.9/1402 | 1.9/1402 | 2.0/1402
+  COG-10 1.3/2000 | 1.3/2000 | 1.3/2000 | 1.2/2000
+  COG-11 2.3/2000 | 2.3/2000 | 2.3/2000 | 2.4/2000
+  COG-12 3.3/1543 | 3.3/1543 | 3.3/1543 | 3.3/1540
+  COG-13 3.3/772 | 3.3/772 | 3.3/772 | 3.3/772
+  COG-14 3.3/759 | 3.3/759 | 3.3/759 | 3.3/757
+  COG-15 3.3/791 | 3.3/791 | 3.3/791 | 3.3/787
+  COG-16 3.5/758 | 3.5/758 | 3.5/758 | 3.5/757
+predictions justes / totales / actions guidees : {'v12-b': (679, 949, 0), 'v12-c': (1734, 2590, 0), 'v12-d': (1282, 2113, 13600), 'v12-d-noanti': (405, 639, 5681), 'v12-d-nomdl': (743, 1194, 9320)}

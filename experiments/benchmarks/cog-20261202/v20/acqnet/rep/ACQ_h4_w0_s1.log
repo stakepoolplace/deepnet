@@ -1,0 +1,8 @@
+REP init=1 monde=0 generateurs=[6, 2, 1] retenus=[17, 18, 13, 14] upd=8000 secs=114
+ACC_L L2=1.000 L4=1.000 L6=1.000 L8=0.963 L12=0.807 INJECTION_UNITE=0.863
+COND S valides_niv1=6/6 dont_elements_retenus=3/3 niv2=3/3 | reut2=1.000 reut4=1.000 reut_retenus=1.000 reut_connus=1.000 reut_niv2=1.000 | ACQ compositions=0 requetes=120 pas_gradient=0 stockes=6 | USAGE compositions/item=0.000 consultations/item=3.000
+COND T valides_niv1=6/6 dont_elements_retenus=3/3 niv2=2/3 | reut2=0.877 reut4=0.550 reut_retenus=0.853 reut_connus=0.890 reut_niv2=0.893 | ACQ compositions=513 requetes=120 pas_gradient=0 stockes=20 | USAGE compositions/item=8.602 consultations/item=1.995
+COND R valides_niv1=6/6 dont_elements_retenus=3/3 niv2=3/3 | reut2=0.493 reut4=0.270 reut_retenus=0.457 reut_connus=0.627 reut_niv2=0.557 | ACQ compositions=0 requetes=120 pas_gradient=0 stockes=240 | USAGE compositions/item=0.000 consultations/item=1.588
+COND M valides_niv1=6/6 dont_elements_retenus=3/3 niv2=2/3 | reut2=0.877 reut4=0.550 reut_retenus=0.853 reut_connus=0.890 reut_niv2=0.893 | ACQ compositions=233 requetes=120 pas_gradient=0 stockes=384 | USAGE compositions/item=3.960 consultations/item=1.995
+COND P valides_niv1=6/6 dont_elements_retenus=3/3 niv2=3/3 | reut2=0.743 reut4=0.357 reut_retenus=0.683 reut_connus=0.787 reut_niv2=0.667 | ACQ compositions=33069 requetes=120 pas_gradient=900 stockes=384 | USAGE compositions/item=3.960 consultations/item=1.995
+TOTAL_SECS 125

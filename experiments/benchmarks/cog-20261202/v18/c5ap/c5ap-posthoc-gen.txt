@@ -1,0 +1,5 @@
+règle [eq(T) ∧ zone de main] fonctionnellement correcte : 10 / 36 mondes ; présente comme littéraux : 36
+compressive (bits < règle nulle) quand correcte : 10 / 10 ; positifs de porte observés quand correcte : 9.5 ; quand non correcte : 7.7
+col 3 / 12
+shpr 5 / 12
+ori 2 / 12

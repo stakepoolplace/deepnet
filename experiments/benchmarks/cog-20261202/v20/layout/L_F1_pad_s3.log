@@ -1,0 +1,7 @@
+PARAMS 118917 mode=pad cfg=F1 seed=3 exemples=100000
+EV F1 pad seed=3 ex=20000 secs=209 SEEN=0.630
+EV F1 pad seed=3 ex=40000 secs=433 SEEN=0.630
+EV F1 pad seed=3 ex=60000 secs=639 SEEN=0.530
+EV F1 pad seed=3 ex=80000 secs=847 SEEN=0.570
+EV F1 pad seed=3 ex=100000 secs=1065 SEEN=0.605 SEEN_mask=0.020 NL=0.513 NL_mask=0.035 ND=0.523 ND_mask=0.035 LONG=0.548 LONG_mask=0.050 DISTR=0.583 DISTR_mask=0.045 PPNEW=0.570 PPNEW_mask=0.045 MPNEW=0.563 MPNEW_mask=0.035 AGREE=0.675 blind=0.750
+TRAIN_DONE cfg=F1 mode=pad seed=3 ex=100000 secs=1089

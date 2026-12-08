@@ -1,0 +1,19 @@
+graines : 60
+
+== Développement V0 :
+   full             REACH 1.000 [1.000 ; 1.000] | saisie 1.000 [1.000 ; 1.000] | allumage utile 0.383 [0.267 ; 0.500] | rappel contrôlabilité 0.89 | Δutile vs full 0.000 [0.000 ; 0.000]
+   no_contact       REACH 1.000 [1.000 ; 1.000] | saisie 1.000 [1.000 ; 1.000] | allumage utile 0.383 [0.267 ; 0.517] | rappel contrôlabilité 0.83 | Δutile vs full 0.000 [-0.117 ; 0.117]
+   abs_coords       REACH 0.250 [0.150 ; 0.367] | saisie 0.250 [0.150 ; 0.367] | allumage utile 0.000 [0.000 ; 0.000] | rappel contrôlabilité 0.44 | Δutile vs full -0.383 [-0.517 ; -0.267]
+   nopref           REACH 1.000 [1.000 ; 1.000] | saisie 1.000 [1.000 ; 1.000] | allumage utile 0.200 [0.100 ; 0.317] | rappel contrôlabilité 0.81 | Δutile vs full -0.183 [-0.333 ; -0.033]
+   random_start     REACH 1.000 [1.000 ; 1.000] | saisie 1.000 [1.000 ; 1.000] | allumage utile 0.450 [0.333 ; 0.583] | rappel contrôlabilité 0.95 | Δutile vs full 0.067 [-0.100 ; 0.233]
+   ctx_action_only  REACH 1.000 [1.000 ; 1.000] | saisie 1.000 [1.000 ; 1.000] | allumage utile 0.383 [0.267 ; 0.500] | rappel contrôlabilité 0.65 | Δutile vs full 0.000 [0.000 ; 0.000]
+
+== Développement Vs :
+   full             REACH 1.000 [1.000 ; 1.000] | saisie 1.000 [1.000 ; 1.000] | allumage utile 0.500 [0.367 ; 0.633] | rappel contrôlabilité 0.90 | Δutile vs full 0.000 [0.000 ; 0.000]
+   no_contact       REACH 1.000 [1.000 ; 1.000] | saisie 1.000 [1.000 ; 1.000] | allumage utile 0.467 [0.350 ; 0.600] | rappel contrôlabilité 0.82 | Δutile vs full -0.033 [-0.167 ; 0.100]
+   abs_coords       REACH 0.250 [0.150 ; 0.367] | saisie 0.250 [0.150 ; 0.367] | allumage utile 0.000 [0.000 ; 0.000] | rappel contrôlabilité 0.42 | Δutile vs full -0.500 [-0.633 ; -0.367]
+   nopref           REACH 1.000 [1.000 ; 1.000] | saisie 1.000 [1.000 ; 1.000] | allumage utile 0.200 [0.100 ; 0.300] | rappel contrôlabilité 0.79 | Δutile vs full -0.300 [-0.467 ; -0.133]
+   random_start     REACH 1.000 [1.000 ; 1.000] | saisie 1.000 [1.000 ; 1.000] | allumage utile 0.717 [0.600 ; 0.833] | rappel contrôlabilité 0.98 | Δutile vs full 0.217 [0.050 ; 0.383]
+   ctx_action_only  REACH 1.000 [1.000 ; 1.000] | saisie 1.000 [1.000 ; 1.000] | allumage utile 0.500 [0.367 ; 0.633] | rappel contrôlabilité 0.65 | Δutile vs full 0.000 [0.000 ; 0.000]
+
+Dépendance (borne haute de la baisse ≤ −0,15 sur REACH, saisie ou allumage utile) : {'V0|no_contact': False, 'V0|abs_coords': True, 'V0|nopref': False, 'V0|random_start': False, 'V0|ctx_action_only': False, 'Vs|no_contact': False, 'Vs|abs_coords': True, 'Vs|nopref': False, 'Vs|random_start': False, 'Vs|ctx_action_only': False}

@@ -1,0 +1,5 @@
+PARAMS 79557 cond=SOFT n=2 K=3 seed=1 total=16000
+EV ex=3200 secs=102 loss=2.4768 ACC_train_dist=0.180
+EV ex=6400 secs=184 loss=1.7719 ACC_train_dist=0.247
+EV ex=9600 secs=253 loss=1.7646 ACC_train_dist=0.343
+EV ex=12800 secs=317 loss=1.7395 ACC_train_dist=0.323

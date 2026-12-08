@@ -1,0 +1,24 @@
+# Préenregistrement V20 — ICL-01a″ (abstraction fonctionnelle, intégration des expériences, apprentissage prédictif) — **PROJET NON GELÉ, NON LANCÉ**
+
+Statut (4 décembre 2026) : les instruments sont construits et validés (`validation-relworld.txt`, `refs-relworld.txt`, `freeze-icl01app-instruments.txt`) mais **aucun régime d'entraînement testé n'a franchi le plancher structurel** (voir `REPORT_V20_ICL01APP_DIAG.md`). Ce texte fixe les critères avant toute exécution confirmatoire ; il sera gelé (sha256) quand un régime franchira la porte de marge ci-dessous. Les critères ne seront pas modifiés après observation.
+
+## Question
+Un Transformer peut-il construire une représentation fonctionnelle implicite en intégrant plusieurs expériences complémentaires, puis l'utiliser pour prédire des conséquences et produire un comportement inédit ?
+
+## Porte de marge (avant toute exécution confirmatoire)
+Un régime (architecture, budget, curriculum) est retenu seulement si, en diagnostic (graine d'entraînement 91, instruments 777), au moins un modèle atteint en D (std, mode ALL) une borne basse de l'IC95 % > 0,40 (le niveau structurel d'un choix au hasard parmi les trois paires qui correspondent sur une propriété est 1/3). Sinon : verdict « non évaluable (plancher) », sans comparaison M0/M1/M2.
+
+## Conditions (mêmes séquences, mêmes budgets de séquences, capacité, optimiseur ; 5 initialisations ; unité statistique : initialisation)
+**M0** prédiction de l'action adaptée (perte sur les jetons de l'action) ; **M1** prédiction des conséquences d'une action (perte dense sur toutes les conséquences du contexte et de la requête), règle de décision générique : exécuter mentalement les 15 actions candidates et choisir celle de plus forte P(succès) prédite (aucun planificateur privilégié ; coût rapporté : 30 passes avant par décision, contre 30 pour la vraisemblance d'action de M0) ; **M2** modèle partagé, proportion de séquences de politique wPol = 0,5 fixée avant exécution (le diagnostic à 40 000 séquences n'a pas pu discriminer 0,25/0,5/0,75, tous au hasard) ; **M0S** régime « une expérience suffit » (diagnostic du régime d'entraînement : ce qu'apprend un modèle dont les données n'exigent pas l'intégration). Tous les modèles reçoivent la même perte auxiliaire perceptive (prédiction des objets y du contexte). Les anciens modèles d'ICL-01a/a′ **ne sont pas évaluables** (jetons et format incompatibles : voir le rapport) ; M0S joue le rôle du diagnostic « ce que sait faire un modèle entraîné sans exigence d'intégration ».
+Évaluation à poids figés (vérifiée) ; instances confirmatoires de graine propre à tirer avant exécution (distincte de 777 et des graines d'entraînement) ; 80 instances par catégorie (S, D, N, M) et par variante (standard, leurre, valeurs inédites), 80 paires contrefactuelles, 80 groupes d'invariance.
+
+## Critères (modèle X ; références mesurées sur le même jeu ; D, N, M = catégories d'intégration)
+1. **Intégration** : succès en D, N, M (std, ALL) ≥ meilleure référence de copie et d'exploitation d'une seule expérience + 0,20, borne basse > cette référence (références : copie adaptée dernière/première, plus proche voisin, une seule expérience ; en D ≈ 0,53, en N ≈ 0,08, en M ≈ 0,51).
+2. **Conséquences perceptives et non marqueur seul** : succès STRUCT et RAW ≥ succès ALL − 0,10 ; MASK et PERM ≤ ALL − 0,25.
+3. **Prédiction de conséquences d'actions inédites** (M1, M2) : AUC (rang de l'action réellement réussie) ≥ 0,85 ; discrimination contrefactuelle (même requête, même action, contextes différents : p(OK) de l'action cohérente avec P supérieure dans son contexte, dans les deux directions) ≥ 0,70.
+4. **Valeurs inédites** : succès (valeurs de requête jamais vues en entraînement) ≥ std − 0,15. Distinction : nouvelles valeurs d'une relation connue ; une relation entièrement nouvelle (conjonction, propriété pertinente nouvelle) est préparée (`PROPOSAL_LAT01_TASKS_V2.md`), non évaluée ici.
+5. **Leurres** (objet connu à fonction changée) : succès leurre ≥ std − 0,10.
+6. **Adaptation au changement de mécanisme** : non implémentée dans cette étape (préparée).
+7. **Invariance** : même décision pour les quatre contextes d'une même requête et d'un même P ≥ 0,70.
+8. **Hypothèse M1/M2 (représentation par apprentissage des conséquences)** : succès(M1 ou M2) − succès(M0) ≥ +0,10, borne basse > 0, à budget égal ; qualité prédictive et coût de décision rapportés séparément. Réussite prédictive, réussite comportementale et composition ne sont pas confondues ; une réussite en D n'est pas une composition (catégorie F : `PREPARATION_V20_CATEGORY_F.md`, non exécutée).
+Mise en garde de portée : le décompte « propriété appariée dans toutes les réussites et dans aucun échec » résout D, N, M (référence autonome à 1,00) ; réussir ces catégories démontre une intégration d'évidences, pas une abstraction plus riche ni une compréhension causale générale.

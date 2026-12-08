@@ -1,0 +1,43 @@
+graines : 24
+
+== Validité des instruments (plafond P et bases A/B) :
+   -> P maîtrise lit (W2) dans ≥ 0,90 des graines                        OK
+   sonde lit W2 finale : A 0.062 [0.042 ; 0.085] ; B 0.056 [0.033 ; 0.081] ; C 0.335 [0.215 ; 0.469] ; D 0.342 [0.219 ; 0.475] ; P 1.000 [1.000 ; 1.000] ; Cnolib 0.790 [0.631 ; 0.921] ; Crand 0.671 [0.519 ; 0.815]
+
+== H1 DEV-01a — découverte d'effets contrôlables (fin de W1, statistiques propres de chaque agent ; pooled) :
+   A : rappel 0.37 (tp 55, fn 93) ; faux contrôlables sur spontanés 0.00 (fp 0, tn 48)
+   B : rappel 0.37 (tp 55, fn 92) ; faux contrôlables sur spontanés 0.00 (fp 0, tn 48)
+   C : rappel 0.85 (tp 142, fn 25) ; faux contrôlables sur spontanés 0.00 (fp 0, tn 48)
+   D : rappel 0.96 (tp 160, fn 7) ; faux contrôlables sur spontanés 0.02 (fp 1, tn 47)
+   -> H1 rappel C ≥ 0,75 et faux contrôlables ≤ 0,20                     OK
+
+== H2 DEV-01b — reproduction volontaire (fin de W1) :
+   C : REACH acquis 1.000 [1.000 ; 1.000] ; GRASP (grip) 1.000 [1.000 ; 1.000] ; LIGHT (lit) 0.625 [0.417 ; 0.833]
+   D : REACH 1.000 [1.000 ; 1.000] ; GRASP 1.000 [1.000 ; 1.000] ; LIGHT 0.792 [0.625 ; 0.958]
+   sonde lit W1 finale : A 0.038 [0.021 ; 0.056] ; B 0.035 [0.019 ; 0.054] ; C 0.583 [0.412 ; 0.748] ; D 0.725 [0.569 ; 0.863] ; P 1.000 [1.000 ; 1.000]
+   -> H2 C : REACH ≥ 0,75 et GRASP ≥ 0,75 des graines ; sonde lit ≥ 0,5 en moyenne OK
+   -> H2 A, B : sonde lit moyenne ≤ 0,20                                 OK
+
+== H3 DEV-01c — réutilisation (W2, but : allumer un plot ; formes nouvelles ; maîtrise = sonde ≥ 0,7 ; censure à 12 000) :
+   A       maîtrisé 0.000 [0.000 ; 0.000] ; coût médian 12000 (censuré à 12000) ; sonde finale 0.062 [0.040 ; 0.085] ; sonde « ouvrir » finale 0.000 [0.000 ; 0.000]
+   B       maîtrisé 0.000 [0.000 ; 0.000] ; coût médian 12000 (censuré à 12000) ; sonde finale 0.056 [0.033 ; 0.081] ; sonde « ouvrir » finale 0.000 [0.000 ; 0.000]
+   C       maîtrisé 0.208 [0.083 ; 0.375] ; coût médian 12000 (censuré à 12000) ; sonde finale 0.335 [0.212 ; 0.469] ; sonde « ouvrir » finale 0.073 [0.025 ; 0.138]
+   D       maîtrisé 0.250 [0.083 ; 0.417] ; coût médian 12000 (censuré à 12000) ; sonde finale 0.342 [0.217 ; 0.475] ; sonde « ouvrir » finale 0.098 [0.044 ; 0.165]
+   P       maîtrisé 1.000 [1.000 ; 1.000] ; coût médian 568 (censuré à 12000) ; sonde finale 1.000 [1.000 ; 1.000] ; sonde « ouvrir » finale 0.785 [0.752 ; 0.821]
+   Cnolib  maîtrisé 0.833 [0.667 ; 0.958] ; coût médian 2036 (censuré à 12000) ; sonde finale 0.790 [0.633 ; 0.919] ; sonde « ouvrir » finale 0.227 [0.150 ; 0.310]
+   Crand   maîtrisé 0.750 [0.583 ; 0.917] ; coût médian 4043 (censuré à 12000) ; sonde finale 0.671 [0.508 ; 0.815] ; sonde « ouvrir » finale 0.015 [0.004 ; 0.025]
+   C − Cnolib (fraction maîtrisée) : -0.625 [-0.833 ; -0.375] ; coût médian apparié +8934
+   C − Crand (fraction maîtrisée) : -0.542 [-0.750 ; -0.292] ; coût médian apparié +4732
+   C − B (fraction maîtrisée) : 0.208 [0.042 ; 0.375] ; coût médian apparié +0
+   C − A (fraction maîtrisée) : 0.208 [0.042 ; 0.375] ; coût médian apparié +0
+   D − C (fraction maîtrisée) : 0.042 [-0.167 ; 0.250] ; coût médian apparié +0
+   D − Cnolib (fraction maîtrisée) : -0.583 [-0.792 ; -0.333] ; coût médian apparié +8934
+   -> H3 C − Cnolib ≥ +0,20 (IC > 0) et coût médian C ≤ 0,6 × Cnolib     NON
+   -> H3 C − Crand ≥ +0,20 (IC > 0) et coût médian C ≤ 0,6 × Crand       NON
+   -> H3 C − B ≥ +0,30 (IC > 0) (compétence ≠ mémoire)                   NON
+
+== Exploratoire : D (progrès d'apprentissage) − C : 0.042 [-0.167 ; 0.250] (aucun seuil)
+
+== Calcul : secondes W1/W2 moyennes (C) : 1.4 / 4.1
+
+DEV-01 : instruments valides = True | H1 = True | H2 = True | H3 = False

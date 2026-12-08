@@ -1,0 +1,38 @@
+LIFE no=0 level=0 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=17
+LIFE no=1 level=0 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=2 level=0 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=14
+LIFE no=3 level=0 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=4 level=0 reason=UP plans=0 penaltyPlans=0 clicks=12
+LIFE no=5 level=1 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=10
+LIFE no=6 level=1 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=7 level=1 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=12
+LIFE no=8 level=1 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=9 level=1 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=14
+LIFE no=10 level=1 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=11 level=1 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=13
+LIFE no=12 level=1 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=13 level=1 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=12
+LIFE no=14 level=1 reason=R plans=0 penaltyPlans=0 clicks=0
+LIFE no=15 level=1 reason=UP plans=0 penaltyPlans=0 clicks=10
+CFOUND tick=6 A=3|e402b5bc77bad002|3|3|0 B=4|d93eaa289a57a7bf|6|6|0 candidates=2
+LIFE no=16 level=2 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=10
+LIFE no=17 level=2 reason=R plans=0 penaltyPlans=0 clicks=0
+CPRED level=2 loc=53,38,58,43 orig=learned tick=2 pred=true actual=true ok=true target=4|d93eaa289a57a7bf|6|6|0 schema=(col=3 shape=e402b5bc77bad002 w=3 h=3 in=0) enables (col=4 shape=d93eaa289a57a7bf w=6 h=6 in=0) [ok 2 fail 0 spec 10] enablersDone=3|e402b5bc77bad002|3|3|0; inertNow=0 logSize=81 nSchemas=1
+PLAN level=2 life=18 tick=0 prov=learned concept=[(col=3 shape=e402b5bc77bad002 w=3 h=3 in=0) enables (col=4 shape=d93eaa289a57a7bf w=6 h=6 in=0) [ok 2 fail 0 spec 10]] conf=2/0 ctx=history hand=- vars=A=3|e402b5bc77bad002|3|3|0 B=4|d93eaa289a57a7bf|6|6|0 expected=opens observed=opened penalty=false priorTries=0 priorFails=0 confAfter=3/0 alive=true cells=5>52
+CFOUND tick=9 A=1|54e3e2e76b0f74ae|3|3|0 B=12|7374ca94ca8d34af|6|6|0 candidates=6
+LIFE no=18 level=2 reason=UP plans=1 penaltyPlans=0 clicks=9
+CPRED level=3 loc=29,30,34,35 orig=learned tick=2 pred=true actual=true ok=true target=0|d93eaa289a57a7bf|6|6|0 schema=(col=* shape=* w=3 h=3 in=0) enables (col=* shape=d93eaa289a57a7bf w=6 h=6 in=0) [ok 3 fail 0 spec 7] enablersDone=13|e402b5bc77bad002|3|3|0; inertNow=0 logSize=90 nSchemas=3
+PLAN level=3 life=19 tick=0 prov=learned concept=[(col=* shape=* w=3 h=3 in=0) enables (col=* shape=d93eaa289a57a7bf w=6 h=6 in=0) [ok 3 fail 0 spec 7]] conf=3/0 ctx=history hand=- vars=A=13|e402b5bc77bad002|3|3|0 B=0|d93eaa289a57a7bf|6|6|0 expected=opens observed=opened penalty=false priorTries=0 priorFails=0 confAfter=4/0 alive=true cells=17>27
+CFOUND tick=11 A=9|4a7f443f857a7d4d|3|3|0 B=9|7374ca94ca8d34af|6|6|0 candidates=6
+LIFE no=19 level=3 reason=GAME_OVER plans=1 penaltyPlans=0 clicks=14
+LIFE no=20 level=3 reason=R plans=0 penaltyPlans=0 clicks=0
+CPRED level=3 loc=29,30,34,35 orig=learned tick=2 pred=true actual=true ok=true target=0|d93eaa289a57a7bf|6|6|0 schema=(col=* shape=* w=3 h=3 in=0) enables (col=* shape=d93eaa289a57a7bf w=6 h=6 in=0) [ok 4 fail 0 spec 7] enablersDone=13|e402b5bc77bad002|3|3|0; inertNow=0 logSize=100 nSchemas=5
+PLAN level=3 life=21 tick=0 prov=learned concept=[(col=* shape=* w=3 h=3 in=0) enables (col=* shape=d93eaa289a57a7bf w=6 h=6 in=0) [ok 4 fail 0 spec 7]] conf=4/0 ctx=history hand=- vars=A=13|e402b5bc77bad002|3|3|0 B=0|d93eaa289a57a7bf|6|6|0 expected=opens observed=opened penalty=false priorTries=1 priorFails=0 confAfter=5/0 alive=true cells=17>27
+CPRED level=3 loc=37,46,42,51 orig=learned tick=4 pred=true actual=true ok=true target=9|7374ca94ca8d34af|6|6|0 schema=(col=9 shape=4a7f443f857a7d4d w=3 h=3 in=0) enables (col=9 shape=7374ca94ca8d34af w=6 h=6 in=0) [ok 2 fail 0 spec 10] enablersDone=13|e402b5bc77bad002|3|3|0;0|d93eaa289a57a7bf|6|6|0;9|4a7f443f857a7d4d|3|3|0; inertNow=0 logSize=102 nSchemas=5
+PLAN level=3 life=21 tick=2 prov=learned concept=[(col=9 shape=4a7f443f857a7d4d w=3 h=3 in=0) enables (col=9 shape=7374ca94ca8d34af w=6 h=6 in=0) [ok 2 fail 0 spec 10]] conf=2/0 ctx=history hand=- vars=A=9|4a7f443f857a7d4d|3|3|0 B=9|7374ca94ca8d34af|6|6|0 expected=opens observed=closed penalty=true priorTries=0 priorFails=0 confAfter=3/0 alive=true cells=13>37
+LIFE no=21 level=3 reason=UP plans=2 penaltyPlans=1 clicks=16
+LIFE no=22 level=4 reason=GAME_OVER plans=0 penaltyPlans=0 clicks=17
+LIFE no=23 level=4 reason=R plans=0 penaltyPlans=0 clicks=0
+CFOUND tick=6 A=9|a62a429d566608a4|3|3|0 B=3|c74db42a7c904a5f|6|6|0 candidates=5
+CFOUND tick=6 A=4|67ffbee018e0eead|3|3|0 B=3|c74db42a7c904a5f|6|6|0 candidates=5
+LIFE no=24 level=4 reason=UP plans=0 penaltyPlans=0 clicks=15

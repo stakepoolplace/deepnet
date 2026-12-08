@@ -1,0 +1,23 @@
+| exécution | K1 | K2 | K3 | K4 | K6 | K8 | T3 | T3h | mots | F1 | u/m | comp | subS | subL | nrK2av | nrK2 | nrK3 | actifs | vrais | req |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| S0_i1_w17 | 0.96 | 0.325 | 0.2 | 0.17 | 0.145 | 0.175 | 0.35 | 0.191 | 0.956 | 0.305 | 4.033 | 12.1 | 0.285 | 0.17 | 0.14 | 0.15 | 0.175 | 0 | 0 | 48000 |
+| S0_i2_w3 | 0.94 | 0.395 | 0.205 | 0.205 | 0.21 | 0.16 | 0.325 | 0.206 | 0.933 | 0.286 | 4.33 | 12.99 | 0.48 | 0.215 | 0.39 | 0.465 | 0.21 | 0 | 0 | 48000 |
+| S1_i1_w17 | 1.0 | 1.0 | 1.0 | 1.0 | 0.825 | 0.78 | 0.81 | 0.286 | 1.0 | 0.86 | 0.837 | 2.51 | 0.995 | 1.0 | 0.18 | 0.65 | 0.555 | 60 | 15 | 48200 |
+| S1_i2_w3 | 1.0 | 1.0 | 1.0 | 0.985 | 0.695 | 0.755 | 0.745 | 0.258 | 1.0 | 0.909 | 0.888 | 2.665 | 0.995 | 0.995 | 0.06 | 0.96 | 0.79 | 60 | 15 | 48200 |
+| S4_i1_w17 | 1.0 | 1.0 | 1.0 | 1.0 | 0.88 | 0.875 | 1.0 | 0.326 | 1.0 | 1.0 | 1.0 | 3.0 | 1.0 | 1.0 | 0.27 | 0.96 | 0.905 | 15 | 15 | 48200 |
+| S4_i2_w3 | 1.0 | 1.0 | 1.0 | 0.995 | 0.925 | 0.905 | 1.0 | 0.313 | 1.0 | 1.0 | 1.0 | 3.0 | 1.0 | 1.0 | 0.17 | 0.95 | 0.88 | 15 | 15 | 48200 |
+| SEQ_i1_w17 | 1.0 | 0.955 | 0.48 | 0.28 | 0.135 | 0.17 | 0.99 | 0.244 | 1.0 | 0.0 | 0.333 | 1.0 | 0.545 | 0.315 | 0.13 | 0.13 | 0.145 | 0 | 0 | 48000 |
+| SEQ_i2_w3 | 1.0 | 1.0 | 0.66 | 0.335 | 0.185 | 0.19 | 1.0 | 0.253 | 1.0 | 0.0 | 0.333 | 1.0 | 0.685 | 0.51 | 0.35 | 0.35 | 0.22 | 0 | 0 | 48000 |
+| W2_i1_w17 | 1.0 | 1.0 | 1.0 | 1.0 | 0.305 | 0.3 | 0.535 | 0.217 | 1.0 | 0.667 | 0.667 | 2.0 | 1.0 | 0.97 | 0.185 | 0.26 | 0.215 | 179 | 15 | 48200 |
+| W2_i2_w3 | 1.0 | 1.0 | 1.0 | 1.0 | 0.46 | 0.34 | 0.555 | 0.223 | 1.0 | 0.667 | 0.667 | 2.0 | 1.0 | 0.985 | 0.175 | 0.31 | 0.28 | 189 | 15 | 48200 |
+
+S0_i1_w17 couverture60=1.0 aleatoire60=0.467 identifiabilite:variante_16=1 variante_17=1 variante_18=1
+S0_i2_w3 couverture60=1.0 aleatoire60=0.4 identifiabilite:variante_16=1 variante_17=1 variante_18=1
+S1_i1_w17 couverture60=1.0 aleatoire60=0.467 identifiabilite:variante_16=1 variante_17=1 variante_18=1 AUC T1=1.0 T2=1.0 T1+T2=1.0
+S1_i2_w3 couverture60=1.0 aleatoire60=0.4 identifiabilite:variante_16=1 variante_17=1 variante_18=1 AUC T1=0.999 T2=0.999 T1+T2=1.0
+S4_i1_w17 couverture60=1.0 aleatoire60=0.467 identifiabilite:variante_16=1 variante_17=1 variante_18=1 AUC T1=nan T2=nan T1+T2=nan
+S4_i2_w3 couverture60=1.0 aleatoire60=0.4 identifiabilite:variante_16=1 variante_17=1 variante_18=1 AUC T1=nan T2=nan T1+T2=nan
+SEQ_i1_w17 couverture60=1.0 aleatoire60=0.467 identifiabilite:variante_16=1 variante_17=1 variante_18=1
+SEQ_i2_w3 couverture60=1.0 aleatoire60=0.4 identifiabilite:variante_16=1 variante_17=1 variante_18=1
+W2_i1_w17 couverture60=1.0 aleatoire60=0.467 identifiabilite:variante_16=1 variante_17=1 variante_18=1 AUC T1=0.996 T2=0.998 T1+T2=0.998
+W2_i2_w3 couverture60=1.0 aleatoire60=0.4 identifiabilite:variante_16=1 variante_17=1 variante_18=1 AUC T1=0.991 T2=0.999 T1+T2=0.998

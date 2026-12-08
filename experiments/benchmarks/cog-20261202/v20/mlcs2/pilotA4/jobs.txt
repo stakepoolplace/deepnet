@@ -1,0 +1,8 @@
+A4_M0_w1 - REL M0 0 D9 1 1 8000 devfull 1000 X0
+A4_X3_w1 - REL M0 0 D9 1 1 8000 devfull 1000 X3
+A4_X3D_w1 -Dmlcs2.x3d.full=0.5,-Dmlcs2.x3d.zero=0.625 REL M0 0 D9 1 1 8000 devfull 1000 X3D
+A4_X4_w1 - REL M0 0 D9 1 1 8000 devfull 1000 X4
+A4_M0_w2 - REL M0 0 D9 2 1 8000 devfull 1000 X0
+A4_X3_w2 - REL M0 0 D9 2 1 8000 devfull 1000 X3
+A4_X3D_w2 -Dmlcs2.x3d.full=0.5,-Dmlcs2.x3d.zero=0.625 REL M0 0 D9 2 1 8000 devfull 1000 X3D
+A4_X4_w2 - REL M0 0 D9 2 1 8000 devfull 1000 X4

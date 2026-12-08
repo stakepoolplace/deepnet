@@ -1,0 +1,41 @@
+modèles : {'B': 1, 'C': 1, 'D': 1, 'DAD': 1}
+
+== modèle B
+  A   : absent 0.200 [0.075 ; 0.325]
+  C    : absent 0.100 [0.033 ; 0.183]
+  C  * : absent 0.200 [0.100 ; 0.300]
+  Cp  : absent 0.050 [0.000 ; 0.125]
+  E   : absent 0.125 [0.025 ; 0.225]
+  C  décisions différentes sur les paires contrefactuelles nan [nan ; nan] ; contexte du partenaire : succès dans le monde du partenaire nan [nan ; nan] / dans son propre monde nan [nan ; nan]
+  C* décisions différentes sur les paires contrefactuelles nan [nan ; nan] ; contexte du partenaire : succès dans le monde du partenaire nan [nan ; nan] / dans son propre monde nan [nan ; nan]
+  Cp invariance : même première action sous actions de contexte différentes nan [nan ; nan]
+
+== modèle C
+  A   : full 1.000 [1.000 ; 1.000] | absent 0.100 [0.025 ; 0.200]
+  C    : full 0.300 [0.183 ; 0.417] | absent 0.083 [0.017 ; 0.167] | noEvents 0.133 [0.050 ; 0.217] | noEnd 0.267 [0.150 ; 0.383] | actionsOnly 0.117 [0.050 ; 0.200] | swapEnd 0.267 [0.167 ; 0.383] | partner 0.267 [0.167 ; 0.383] | irrelevant 0.100 [0.033 ; 0.183]
+  C  * : full 0.383 [0.267 ; 0.500] | absent 0.150 [0.067 ; 0.250] | noEvents 0.183 [0.083 ; 0.283] | noEnd 0.383 [0.267 ; 0.517] | actionsOnly 0.200 [0.100 ; 0.300] | swapEnd 0.367 [0.250 ; 0.483] | partner 0.217 [0.117 ; 0.317] | irrelevant 0.083 [0.017 ; 0.167]
+  Cp  : full 0.200 [0.075 ; 0.325] | absent 0.050 [0.000 ; 0.125] | noEvents 0.175 [0.075 ; 0.300] | noEnd 0.200 [0.075 ; 0.325] | actionsOnly 0.150 [0.050 ; 0.275] | swapEnd 0.175 [0.075 ; 0.300] | partner 0.200 [0.075 ; 0.325] | irrelevant 0.150 [0.050 ; 0.275]
+  E   : full 0.075 [0.000 ; 0.175] | absent 0.075 [0.000 ; 0.175] | noEvents 0.175 [0.075 ; 0.300] | noEnd 0.075 [0.000 ; 0.175] | actionsOnly 0.175 [0.075 ; 0.300] | swapEnd 0.050 [0.000 ; 0.125] | partner 0.025 [0.000 ; 0.075] | irrelevant 0.075 [0.000 ; 0.175]
+  C  décisions différentes sur les paires contrefactuelles 0.467 [0.300 ; 0.633] ; contexte du partenaire : succès dans le monde du partenaire 0.300 [0.183 ; 0.417] / dans son propre monde 0.267 [0.167 ; 0.383]
+  C* décisions différentes sur les paires contrefactuelles 0.500 [0.333 ; 0.667] ; contexte du partenaire : succès dans le monde du partenaire 0.383 [0.267 ; 0.500] / dans son propre monde 0.217 [0.117 ; 0.333]
+  Cp invariance : même première action sous actions de contexte différentes 0.200 [0.050 ; 0.400]
+
+== modèle D
+  A   : full 0.300 [0.175 ; 0.450] | absent 0.050 [0.000 ; 0.125]
+  C    : full 0.250 [0.150 ; 0.367] | absent 0.083 [0.017 ; 0.167] | noEvents 0.250 [0.150 ; 0.367] | noEnd 0.267 [0.167 ; 0.383] | actionsOnly 0.250 [0.150 ; 0.367] | swapEnd 0.283 [0.167 ; 0.400] | partner 0.050 [0.000 ; 0.117] | irrelevant 0.067 [0.017 ; 0.133]
+  C  * : full 0.200 [0.100 ; 0.300] | absent 0.100 [0.033 ; 0.183] | noEvents 0.100 [0.033 ; 0.183] | noEnd 0.200 [0.100 ; 0.300] | actionsOnly 0.133 [0.050 ; 0.217] | swapEnd 0.183 [0.083 ; 0.283] | partner 0.083 [0.017 ; 0.167] | irrelevant 0.017 [0.000 ; 0.050]
+  Cp  : full 0.175 [0.075 ; 0.300] | absent 0.100 [0.025 ; 0.200] | noEvents 0.225 [0.100 ; 0.350] | noEnd 0.175 [0.075 ; 0.300] | actionsOnly 0.225 [0.100 ; 0.350] | swapEnd 0.150 [0.050 ; 0.275] | partner 0.175 [0.075 ; 0.300] | irrelevant 0.125 [0.025 ; 0.250]
+  E   : full 0.000 [0.000 ; 0.000] | absent 0.050 [0.000 ; 0.125] | noEvents 0.025 [0.000 ; 0.075] | noEnd 0.000 [0.000 ; 0.000] | actionsOnly 0.025 [0.000 ; 0.075] | swapEnd 0.000 [0.000 ; 0.000] | partner 0.000 [0.000 ; 0.000] | irrelevant 0.025 [0.000 ; 0.075]
+  C  décisions différentes sur les paires contrefactuelles 0.600 [0.433 ; 0.767] ; contexte du partenaire : succès dans le monde du partenaire 0.250 [0.150 ; 0.367] / dans son propre monde 0.050 [0.000 ; 0.117]
+  C* décisions différentes sur les paires contrefactuelles 0.567 [0.400 ; 0.733] ; contexte du partenaire : succès dans le monde du partenaire 0.200 [0.100 ; 0.300] / dans son propre monde 0.083 [0.017 ; 0.150]
+  Cp invariance : même première action sous actions de contexte différentes 0.350 [0.150 ; 0.550]
+
+== modèle DAD
+  A   : full 0.500 [0.350 ; 0.650] | absent 0.375 [0.225 ; 0.525]
+  C    : full 0.317 [0.200 ; 0.433] | absent 0.350 [0.233 ; 0.467] | noEvents 0.200 [0.100 ; 0.300] | noEnd 0.300 [0.183 ; 0.417] | actionsOnly 0.233 [0.133 ; 0.350] | swapEnd 0.317 [0.200 ; 0.433] | partner 0.217 [0.117 ; 0.317] | irrelevant 0.150 [0.067 ; 0.250]
+  C  * : full 0.400 [0.283 ; 0.517] | absent 0.200 [0.100 ; 0.300] | noEvents 0.117 [0.050 ; 0.200] | noEnd 0.450 [0.333 ; 0.583] | actionsOnly 0.117 [0.050 ; 0.200] | swapEnd 0.433 [0.317 ; 0.567] | partner 0.300 [0.183 ; 0.417] | irrelevant 0.100 [0.033 ; 0.183]
+  Cp  : full 0.225 [0.100 ; 0.350] | absent 0.250 [0.125 ; 0.400] | noEvents 0.125 [0.025 ; 0.250] | noEnd 0.200 [0.075 ; 0.325] | actionsOnly 0.125 [0.025 ; 0.225] | swapEnd 0.225 [0.100 ; 0.350] | partner 0.225 [0.100 ; 0.350] | irrelevant 0.150 [0.050 ; 0.275]
+  E   : full 0.025 [0.000 ; 0.075] | absent 0.150 [0.050 ; 0.275] | noEvents 0.075 [0.000 ; 0.175] | noEnd 0.025 [0.000 ; 0.075] | actionsOnly 0.075 [0.000 ; 0.175] | swapEnd 0.025 [0.000 ; 0.075] | partner 0.000 [0.000 ; 0.000] | irrelevant 0.150 [0.050 ; 0.275]
+  C  décisions différentes sur les paires contrefactuelles 0.600 [0.433 ; 0.767] ; contexte du partenaire : succès dans le monde du partenaire 0.317 [0.200 ; 0.433] / dans son propre monde 0.217 [0.117 ; 0.333]
+  C* décisions différentes sur les paires contrefactuelles 0.700 [0.533 ; 0.867] ; contexte du partenaire : succès dans le monde du partenaire 0.400 [0.283 ; 0.517] / dans son propre monde 0.300 [0.183 ; 0.417]
+  Cp invariance : même première action sous actions de contexte différentes 0.450 [0.250 ; 0.650]

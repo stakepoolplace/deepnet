@@ -1,0 +1,28 @@
+OK   solveur symbolique indépendant = réponse du générateur (5760 épisodes : S1–S5, S5x, paires retenues, peigne gauche, 2 mondes, décalage, intercalaires, distracteurs, clé–valeur, démonstrations inversées)
+OK   unicité de la réponse (énumération des transformations cohérentes)
+OK   RT adjacent jamais à l'entraînement (6000 tirages)
+OK   paires de transformations retenues (contrôle de mémorisation) jamais adjacentes à l'entraînement
+OK   profondeur 4 (S5x) jamais à l'entraînement
+OK   peigne gauche à profondeur 3 jamais à l'entraînement
+OK   démonstrations inversées jamais à l'entraînement
+OK   ensemble de paires retenues non vide et disjoint de RT (16 paires)
+OK   règles variables : chaque mot-fonction reçoit les 12 transformations au fil des épisodes
+OK   formats de présentation tirés par épisode (F1/F2/F3 : 1991/1970/2039)
+OK   étapes d'entraînement JOINT = {1,2,3,5} (S4 jamais)
+OK   aucune démonstration n'utilise un mot interrogé
+OK   références S2 : copies < 0,45 et solveur = 1 (REF S2 hasard=0.167 majorite=0.183 copie_couleur_mot=0.159 copie_derniere_paire=0.162 copie_derniere_demo=0.187 solveur=1.000)
+OK   références S3 : copies < 0,45 et solveur = 1 (REF S3 hasard=0.167 majorite=0.178 copie_couleur_mot=0.160 copie_derniere_paire=0.169 copie_derniere_demo=0.175 solveur=1.000)
+OK   références S5 : copies < 0,45 et solveur = 1 (REF S5 hasard=0.167 majorite=0.181 copie_couleur_mot=0.156 copie_derniere_paire=0.163 copie_derniere_demo=0.184 solveur=1.000)
+OK   P1 : démonstrations remplacées → réponse changée, solveur d'accord, entrées des démonstrations identiques (300/300 construites)
+OK   P2 (RR) : ordre échangé → réponse changée, solveur d'accord (200)
+OK   parenthésages (plat, peigne gauche, peigne droit, aléatoire) : réponse identique, seuls les « ( ) » changent
+OK   monde 1 = réétiquetage des jetons (mêmes positions spéciales, contenus différents)
+OK   longueur maximale + décalage = 139 ≤ 256
+OK   décalage absolu : REL et NOPE invariants (0.0, 0.0), ABS sensible (10.960)
+OK   causalité : les jetons postérieurs à la 1re réponse n'influencent pas sa prédiction
+OK   paramètres : pos seulement ABS, θ relatif seulement REL, tête privilégiée seulement AUX (REL 204892, ABS 221116, NOPE 204732)
+OK   gradients non nuls pour tous les paramètres (REL, M3, AUX) []
+OK   objectifs : M3 ajoute des termes à la perte de M0 (7.177 > 4.572)
+OK   entraînement court (60 maj.) : perte 8.534 → 3.295
+OK   CUM : S5 absent au début, S1 toujours présent à la fin (0, 509)
+TOTAL ok=27 echecs=0 secs=129

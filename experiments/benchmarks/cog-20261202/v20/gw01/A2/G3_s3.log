@@ -1,0 +1,21 @@
+PARAMS 442058 arch=G3 cycles=2 seed=3 total=150000
+EV ex=29984 secs=400 loss=1.8950 TRAIN=0.120
+EV ex=59968 secs=761 loss=1.8045 TRAIN=0.160
+EV ex=89952 secs=1130 loss=1.7993 TRAIN=0.197
+EV ex=119936 secs=1501 loss=1.7994 TRAIN=0.177
+EV ex=149920 secs=1866 loss=1.8033 TRAIN=0.160
+FINAL arch=G3 cycles=2 params=442058 TRAIN_DIST=0.165 COMP_CELLULES_RETENUES=0.161 secs=1876
+ABLATION A=0.163
+ABLATION B=0.163
+ABLATION C=0.168
+CYCLES=0 acc=0.177
+CYCLES=1 acc=0.157
+WS_RESET_CHAQUE_CYCLE acc=0.160
+WS_LECTURE_NULLE acc=0.167
+DONNEUR A cycle=0 strict=255 suit_donneur=0.165 inertie=0.204 suit_donneur_tout=0.167
+DONNEUR A cycle=1 strict=262 suit_donneur=0.164 inertie=0.187 suit_donneur_tout=0.170
+DONNEUR B cycle=0 strict=241 suit_donneur=0.129 inertie=0.166 suit_donneur_tout=0.157
+DONNEUR B cycle=1 strict=248 suit_donneur=0.198 inertie=0.161 suit_donneur_tout=0.193
+DONNEUR C cycle=0 strict=219 suit_donneur=0.155 inertie=0.183 suit_donneur_tout=0.157
+DONNEUR C cycle=1 strict=223 suit_donneur=0.148 inertie=0.211 suit_donneur_tout=0.143
+COUT_INFERENCE_ms_par_exemple=2.98 mises_a_jour=4687

@@ -1,0 +1,6 @@
+CHAIN P2 cond=E3 lambda=0.100000 gamma=0.900000 seed=1 params=118917
+STAGE 0 task=IDENT examples=10240 mastered=true acc=[1.000,0.510,0.543] disp=7.583 secs=104 penalty=0.000 mem=0
+STAGE 1 task=REL_ID examples=80000 mastered=false acc=[0.586,0.961,0.254] disp=8.221 secs=563 penalty=0.1922 mem=237834
+NON_MAITRISEE stage 1 : conservation non mesurable pour la suite
+STAGE 2 task=NONID_D1 examples=56320 mastered=false acc=[0.428,0.344,0.969] disp=5.137 secs=453 penalty=0.2327 mem=237834
+NON_MAITRISEE stage 2 : conservation non mesurable pour la suite

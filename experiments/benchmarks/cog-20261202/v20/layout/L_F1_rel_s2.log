@@ -1,0 +1,7 @@
+PARAMS 108677 mode=rel cfg=F1 seed=2 exemples=100000
+EV F1 rel seed=2 ex=20000 secs=186 SEEN=0.660
+EV F1 rel seed=2 ex=40000 secs=372 SEEN=0.610
+EV F1 rel seed=2 ex=60000 secs=567 SEEN=0.590
+EV F1 rel seed=2 ex=80000 secs=756 SEEN=0.610
+EV F1 rel seed=2 ex=100000 secs=942 SEEN=0.555 SEEN_mask=0.165 NL=0.560 NL_mask=0.100 ND=0.533 ND_mask=0.145 LONG=0.498 LONG_mask=0.060 DISTR=0.563 DISTR_mask=0.085 PPNEW=0.608 PPNEW_mask=0.205 MPNEW=0.540 MPNEW_mask=0.165 AGREE=0.940 blind=0.750
+TRAIN_DONE cfg=F1 mode=rel seed=2 ex=100000 secs=961

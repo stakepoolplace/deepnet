@@ -1,0 +1,5 @@
+ACQEXT_DIAG init=3 monde=33 (post hoc, exploratoire)
+DIAG D3full (depuis zero, mots quelconques sur {a,b,c}, donnees illimitees) | nouvelle_1c=1.000 compositions_2-3c=1.000 anciennes=1.000 | fermeture u×c3=1.000 c3×u=1.000 c3×c3=1.000 | L8 aleatoire=0.997 equilibre=0.990 gauche=1.000 | reutilisation stockee=1.000 recalcul=1.000 compositions/usage stockee=2.990 recalcul=4.977
+DIAG D2m (A2 avec 96 observations a 1-3 c) | nouvelle_1c=0.773 compositions_2-3c=0.603 anciennes=1.000 | fermeture u×c3=0.893 c3×u=0.963 c3×c3=0.440 | L8 aleatoire=0.437 equilibre=0.287 gauche=0.570 | reutilisation stockee=0.613 recalcul=0.610 compositions/usage stockee=2.990 recalcul=4.977
+DIAG D2f (A2 avec experiences nouvelles illimitees sur {a,b,c}) | nouvelle_1c=0.950 compositions_2-3c=0.733 anciennes=1.000 | fermeture u×c3=0.920 c3×u=0.983 c3×c3=0.560 | L8 aleatoire=0.663 equilibre=0.603 gauche=0.680 | reutilisation stockee=0.767 recalcul=0.773 compositions/usage stockee=2.990 recalcul=4.977
+TOTAL_SECS 335

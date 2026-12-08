@@ -1,0 +1,8 @@
+OK   longueur = 1 + np(4 + d) + f + 3 (33)
+OK   réponse = couleur liée au mot interrogé
+OK   NOPE : invariant au décalage de position
+OK   ABS : sensible au décalage de position
+OK   apprentissage : la perte baisse (14.02721522535526 → 3.9002671195719905)
+OK   évaluation hors bornes de position → NA
+OK   OFF : décalages de départ variés à l'entraînement
+TOTAL ok=7 echecs=0

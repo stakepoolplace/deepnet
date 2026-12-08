@@ -1,0 +1,84 @@
+PASS lexique 17 : code préfixe-libre
+PASS lexique 17 : paires ressemblantes (Hamming 1, effets différents)
+PASS lexique 17 : référence symbolique exacte (4000/4000)
+PASS lexique 17 : aucune paire retenue à l'entraînement
+PASS lexique 17 : les 6 réponses apparaissent
+PASS lexique 17 : COMP/LONG/LOOK conformes et résolubles
+PASS lexique 17 : longueur max 57 ≤ 64
+PASS lexique 17 : variantes équivalentes → même réponse
+PASS lexique 1 : code préfixe-libre
+PASS lexique 1 : paires ressemblantes (Hamming 1, effets différents)
+PASS lexique 1 : référence symbolique exacte (4000/4000)
+PASS lexique 1 : aucune paire retenue à l'entraînement
+PASS lexique 1 : les 6 réponses apparaissent
+PASS lexique 1 : COMP/LONG/LOOK conformes et résolubles
+PASS lexique 1 : longueur max 53 ≤ 64
+PASS lexique 1 : variantes équivalentes → même réponse
+PASS lexique 2 : code préfixe-libre
+PASS lexique 2 : paires ressemblantes (Hamming 1, effets différents)
+PASS lexique 2 : référence symbolique exacte (4000/4000)
+PASS lexique 2 : aucune paire retenue à l'entraînement
+PASS lexique 2 : les 6 réponses apparaissent
+PASS lexique 2 : COMP/LONG/LOOK conformes et résolubles
+PASS lexique 2 : longueur max 47 ≤ 64
+PASS lexique 2 : variantes équivalentes → même réponse
+PASS lexique 3 : code préfixe-libre
+PASS lexique 3 : paires ressemblantes (Hamming 1, effets différents)
+PASS lexique 3 : référence symbolique exacte (4000/4000)
+PASS lexique 3 : aucune paire retenue à l'entraînement
+PASS lexique 3 : les 6 réponses apparaissent
+PASS lexique 3 : COMP/LONG/LOOK conformes et résolubles
+PASS lexique 3 : longueur max 54 ≤ 64
+PASS lexique 3 : variantes équivalentes → même réponse
+répartition des réponses (IID) : [3476, 3241, 3296, 3378, 3375, 3234]
+référence symbolique (trie + produit) : 1.0000
+majorité : 0.174
+type + K seulement : 0.179
+premier motif + dernier motif : 0.392
+sac de motifs (comptes, sans ordre) : 0.641
+signature (signe du produit) seulement : 0.336
+deux derniers motifs : 0.381
+exemples d'entraînement contenant une paire retenue : 0 (doit valoir 0)
+COMP contient une paire retenue : 2000/2000 ; LOOK contient une paire ressemblante : 2000/2000 ; LONG analysable : 2000/2000
+
+paramètres : H0=238356 H1=246948 H2=246948 H3=247013 H4=247013 H5=251237 H6=246948
+PASS H0 et H3 : paramètres à moins de 15 %
+PASS H0 : logits de la lettre suivante inchangés aux positions ≤ 5 quand le futur change (écart 0.0)
+PASS H1 : logits de la lettre suivante inchangés aux positions ≤ 5 quand le futur change (écart 0.0)
+PASS H1 : frontières et concepts des segments complets avant la coupure inchangés (1 segments, écart 0.0)
+PASS H2 : logits de la lettre suivante inchangés aux positions ≤ 5 quand le futur change (écart 0.0)
+PASS H2 : frontières et concepts des segments complets avant la coupure inchangés (0 segments, écart 0.0)
+PASS H3 : logits de la lettre suivante inchangés aux positions ≤ 5 quand le futur change (écart 0.0)
+PASS H3 : frontières et concepts des segments complets avant la coupure inchangés (3 segments, écart 0.0)
+PASS H4 : logits de la lettre suivante inchangés aux positions ≤ 5 quand le futur change (écart 0.0)
+PASS H4 : frontières et concepts des segments complets avant la coupure inchangés (3 segments, écart 0.0)
+PASS H5 : logits de la lettre suivante inchangés aux positions ≤ 5 quand le futur change (écart 0.0)
+PASS H5 : frontières et concepts des segments complets avant la coupure inchangés (3 segments, écart 0.0)
+PASS H6 : logits de la lettre suivante inchangés aux positions ≤ 5 quand le futur change (écart 0.0)
+PASS H6 : frontières et concepts des segments complets avant la coupure inchangés (0 segments, écart 0.0)
+PASS FIXED : vecteur conceptuel = projection de la moyenne du segment (écart 1.1102230246251565E-15)
+PASS FIXED : chaque position appartient à un unique segment, dernier segment clos
+PASS LEARNED : la passe avant est exactement le regroupement dur (straight-through, écart 0.0)
+PASS LEARNED : le gradient de la réponse atteint la tête de frontière (0.08774498143058325)
+PASS EXACT : frontières = celles du générateur, J = K
+PASS L1 seule (cible EMA) : gradient dans le prédicteur, rien dans réponse/recon/tête lettre
+PASS encodeur cible EMA : aucun gradient
+PASS mise à jour EMA = combinaison convexe des paramètres
+PASS cibles SG et GRAD : gradients distincts (dérive des cibles contrôlée par SG/EMA)
+PASS RECON seule : gradient dans la tête de reconstruction uniquement
+PASS CONSEQUENCES seules : gradient dans la tête de conséquences uniquement
+PASS descendant (H5) : la perte lettre atteint la projection descendante ET le prédicteur du niveau supérieur
+PASS H0 : gradients réponse et lettre suivante
+PASS InfoNCE : prédicteur parfait 0.0002 ≪ prédicteur aléatoire 2.740
+PASS transplantation donneur = soi-même : réponse identique (écart 0.0)
+PASS neutralisation d'un concept : la réponse est modifiée (écart 2.264764003309703)
+PASS deux niveaux conceptuels : 3 → 2 unités
+PASS récursivité : la perte atteint les niveaux 1 et 2 (même classe HLevel)
+PASS H0 : surapprentissage de 16 exemples (16/16)
+PASS H4 : surapprentissage de 16 exemples (16/16)
+PASS H6 : surapprentissage de 16 exemples (16/16)
+PASS D0–D3 : exactement les mêmes 180 séquences, organisées différemment
+PASS D1 : longueur K non décroissante d'une unité à l'autre
+PASS D2 : paires consécutives = même séquence de motifs (surface variée), même réponse (60/60)
+PASS D3 : paires minimales consécutives (un motif remplacé, réponse différente) (60/60)
+RESUME 71 PASS, 0 FAIL

@@ -1,0 +1,4 @@
+2026-12-06 : file locale (xargs) arretee apres demarrage de G0x s2/s3 et G1x3 s1/s2 (ils continuent).
+Jobs deplaces sur le PC distant (autorise par l'utilisateur) : G3 s1-3, G2 s1-3, G1x3 s3.
+Distant : JDK 21.0.11 (Temurin), memes classes (rel7..rel23 + target/classes), meme commande Gw01 <arch> <seed> 150000, priorite BelowNormal, 4 jobs max.
+Sorties distantes : C:\gw01run\out\*.log, rapatriees ici sans modification. Ecarts de bas de bit possibles (JDK different).

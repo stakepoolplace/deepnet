@@ -1,0 +1,11 @@
+sh run_repdist01.sh R0 1 200 0.5 1500 0 repdist/main
+sh run_repdist01.sh R0 2 200 0.5 1500 0 repdist/main
+sh run_repdist01.sh R0 3 200 0.5 1500 0 repdist/main
+sh run_repdist01.sh R1u 1 200 0.5 1500 0 repdist/main
+sh run_repdist01.sh R1u 2 200 0.5 1500 0 repdist/main
+sh run_repdist01.sh R1u 3 200 0.5 1500 0 repdist/main
+sh run_repdist01.sh R1d 1 200 0.5 1500 0 repdist/main
+sh run_repdist01.sh R1d 2 200 0.5 1500 0 repdist/main
+sh run_repdist01.sh R1d 3 200 0.5 1500 0 repdist/main
+sh run_repdist01.sh R1p 1 200 0.5 1500 0 repdist/main
+sh run_repdist01.sh R1p 2 200 0.5 1500 0 repdist/main

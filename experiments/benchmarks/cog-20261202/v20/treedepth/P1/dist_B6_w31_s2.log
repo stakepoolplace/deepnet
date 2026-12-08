@@ -1,0 +1,12 @@
+TREEDEPTH partie=distribution cond=B6 lex=31 graine=2 maj=1500 params=25926
+AGREGATS vu(K<=6,d<=5)=0.998 profond_inedit(d>=7)=0.934 long_peu_profond(K12-16,d4-5)=0.888 K8d7=0.958
+GRILLE K4 d2=1.000 d3=1.000
+GRILLE K6 d3=1.000 d4=0.993 d5=0.997
+GRILLE K8 d3=0.997 d4=0.980 d5=0.987 d7=0.970
+GRILLE K12 d4=0.947 d5=0.920 d6=0.957 d7=0.917 d9=0.930 d11=0.920
+GRILLE K16 d4=0.890 d5=0.837 d6=0.857 d7=0.860 d9=0.883 d11=0.897 d15=0.820
+FORMES K6bal=1.000 K6rand=1.000 K6left=1.000 K6right=0.970 K8bal=0.997 K8rand=0.997 K8left=1.000 K8right=0.897 K12bal=0.990 K12rand=0.963 K12left=1.000 K12right=0.723
+CHARGE_x_PROFONDEUR (K12/16; lignes b=1|2|3-4|>=5 ; colonnes d<=5|6-8|>=9 ; exactitude(n)) b1:NA(0)|NA(0)|0.857(154) b2:NA(0)|0.932(44)|0.919(273) b3-4:0.953(213)|0.896(714)|0.881(277) b>=5:0.886(403)|0.879(815)|0.832(107)
+MEME_SEQUENCE K8 d3=0.995 d4=0.985 d5=0.975 d7=0.965 coherence_toutes_profondeurs=0.925
+MEME_SEQUENCE K12 d4=0.965 d5=0.925 d6=0.940 d7=0.935 d9=0.920 d11=0.880 coherence_toutes_profondeurs=0.645
+TOTAL_SECS 53

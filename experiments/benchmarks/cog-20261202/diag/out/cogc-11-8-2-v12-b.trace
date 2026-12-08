@@ -1,0 +1,10 @@
+CFOUND tick=16 A=1|6d389fcebfc23e27|6|6|0 B=1|e40ce4bc77c37464|3|3|0 candidates=6
+CFOUND tick=5 A=6|cb63111ea5c6a46f|6|6|0 B=6|f8035478f015b9c4|3|3|0 candidates=3
+CDROP (col=6 shape=cb63111ea5c6a46f w=6 h=6 in=0) enables (col=6 shape=f8035478f015b9c4 w=3 h=3 in=0) [ok 5 fail 7 spec 10]
+CFOUND tick=12 A=1|cb63111ea5c6a46f|6|6|0 B=6|f8035478f015b9c4|3|3|0 candidates=4
+CDROP (col=1 shape=cb63111ea5c6a46f w=6 h=6 in=0) enables (col=6 shape=f8035478f015b9c4 w=3 h=3 in=0) [ok 7 fail 13 spec 10]
+CFOUND tick=14 A=1|cb63111ea5c6a46f|6|6|0 B=1|f8035478f015b9c4|3|3|0 candidates=4
+CDROP (col=1 shape=cb63111ea5c6a46f w=6 h=6 in=0) enables (col=1 shape=f8035478f015b9c4 w=3 h=3 in=0) [ok 13 fail 21 spec 10]
+CFOUND tick=9 A=6|cb63111ea5c6a46f|6|6|0 B=6|f8035478f015b9c4|3|3|0 candidates=5
+CDROP (col=6 shape=cb63111ea5c6a46f w=6 h=6 in=0) enables (col=6 shape=f8035478f015b9c4 w=3 h=3 in=0) [ok 9 fail 19 spec 10]
+CFOUND tick=9 A=8|cb63111ea5c6a46f|6|6|0 B=6|f8035478f015b9c4|3|3|0 candidates=5

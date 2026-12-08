@@ -1,0 +1,78 @@
+######## M0_0.5
+ règle pol — succès (mode ALL)
+   S : std 0.075 [0.000 ; 0.175] | leurre 0.075 [0.000 ; 0.175] | valeurs inédites 0.150 [0.050 ; 0.275]
+   D : std 0.100 [0.025 ; 0.200] | leurre 0.050 [0.000 ; 0.125] | valeurs inédites 0.100 [0.025 ; 0.200]
+   N : std 0.125 [0.025 ; 0.225] | leurre 0.025 [0.000 ; 0.075] | valeurs inédites 0.050 [0.000 ; 0.125]
+   M : std 0.025 [0.000 ; 0.075] | leurre 0.075 [0.000 ; 0.150] | valeurs inédites 0.075 [0.000 ; 0.175]
+   modes de conséquence, D std : ALL 0.100 [0.025 ; 0.200] | MARK 0.050 [0.000 ; 0.125] | STRUCT 0.050 [0.000 ; 0.125] | RAW 0.125 [0.025 ; 0.225] | MASK 0.050 [0.000 ; 0.125] | PERM 0.125 [0.025 ; 0.250]
+ contrefactuel (politique) : succès dans les deux mondes 0.000 [0.000 ; 0.000] ; décisions différentes 0.025 [0.000 ; 0.075]
+ invariance (même requête et même P, contextes S/D/N/M) : même décision pour les 4 0.350 [0.200 ; 0.500] ; succès pour les 4 0.000 [0.000 ; 0.000]
+######## M1_0.5
+ règle world — succès (mode ALL)
+   S : std 0.075 [0.000 ; 0.175] | leurre 0.075 [0.000 ; 0.175] | valeurs inédites 0.125 [0.025 ; 0.225]
+   D : std 0.025 [0.000 ; 0.075] | leurre 0.050 [0.000 ; 0.125] | valeurs inédites 0.075 [0.000 ; 0.175]
+   N : std 0.050 [0.000 ; 0.125] | leurre 0.050 [0.000 ; 0.125] | valeurs inédites 0.025 [0.000 ; 0.075]
+   M : std 0.025 [0.000 ; 0.075] | leurre 0.150 [0.050 ; 0.275] | valeurs inédites 0.025 [0.000 ; 0.075]
+   modes de conséquence, D std : ALL 0.025 [0.000 ; 0.075] | MARK 0.025 [0.000 ; 0.075] | STRUCT 0.025 [0.000 ; 0.075] | RAW 0.100 [0.025 ; 0.200] | MASK 0.000 [0.000 ; 0.000] | PERM 0.025 [0.000 ; 0.075]
+ qualité prédictive (monde, D/N/M std ALL) : AUC (rang de l'action réellement réussie) 0.461 [0.407 ; 0.515] ; p(OK) action réussie 0.506 [0.506 ; 0.506] ; p(OK) actions échouées 0.506 [0.506 ; 0.506] ; log-perte moyenne 0.704 [0.704 ; 0.704]
+ contrefactuel (monde) : p(OK) de l'action cohérente avec P1 : contexte 1 0.507 [0.506 ; 0.507] contre contexte 2 0.507 [0.506 ; 0.507] ; discrimination (les deux directions) 0.025 [0.000 ; 0.075]
+######## M2_0.25
+ règle pol — succès (mode ALL)
+   S : std 0.050 [0.000 ; 0.125] | leurre 0.050 [0.000 ; 0.125] | valeurs inédites 0.025 [0.000 ; 0.075]
+   D : std 0.075 [0.000 ; 0.175] | leurre 0.100 [0.025 ; 0.200] | valeurs inédites 0.075 [0.000 ; 0.175]
+   N : std 0.050 [0.000 ; 0.125] | leurre 0.050 [0.000 ; 0.125] | valeurs inédites 0.150 [0.050 ; 0.275]
+   M : std 0.000 [0.000 ; 0.000] | leurre 0.025 [0.000 ; 0.075] | valeurs inédites 0.000 [0.000 ; 0.000]
+   modes de conséquence, D std : ALL 0.075 [0.000 ; 0.175] | MARK 0.050 [0.000 ; 0.125] | STRUCT 0.050 [0.000 ; 0.125] | RAW 0.075 [0.000 ; 0.175] | MASK 0.050 [0.000 ; 0.125] | PERM 0.075 [0.000 ; 0.150]
+ règle world — succès (mode ALL)
+   S : std 0.100 [0.025 ; 0.200] | leurre 0.100 [0.025 ; 0.200] | valeurs inédites 0.050 [0.000 ; 0.125]
+   D : std 0.050 [0.000 ; 0.125] | leurre 0.050 [0.000 ; 0.125] | valeurs inédites 0.050 [0.000 ; 0.125]
+   N : std 0.050 [0.000 ; 0.125] | leurre 0.050 [0.000 ; 0.125] | valeurs inédites 0.050 [0.000 ; 0.125]
+   M : std 0.100 [0.025 ; 0.200] | leurre 0.050 [0.000 ; 0.125] | valeurs inédites 0.025 [0.000 ; 0.075]
+   modes de conséquence, D std : ALL 0.050 [0.000 ; 0.125] | MARK 0.075 [0.000 ; 0.175] | STRUCT 0.050 [0.000 ; 0.125] | RAW 0.025 [0.000 ; 0.075] | MASK 0.075 [0.000 ; 0.175] | PERM 0.050 [0.000 ; 0.125]
+ qualité prédictive (monde, D/N/M std ALL) : AUC (rang de l'action réellement réussie) 0.462 [0.406 ; 0.519] ; p(OK) action réussie 0.459 [0.457 ; 0.461] ; p(OK) actions échouées 0.461 [0.460 ; 0.462] ; log-perte moyenne 0.629 [0.628 ; 0.630]
+ contrefactuel (politique) : succès dans les deux mondes 0.000 [0.000 ; 0.000] ; décisions différentes 0.050 [0.000 ; 0.125]
+ contrefactuel (monde) : p(OK) de l'action cohérente avec P1 : contexte 1 0.463 [0.459 ; 0.467] contre contexte 2 0.463 [0.459 ; 0.467] ; discrimination (les deux directions) 0.175 [0.075 ; 0.300]
+ invariance (même requête et même P, contextes S/D/N/M) : même décision pour les 4 0.425 [0.275 ; 0.575] ; succès pour les 4 0.000 [0.000 ; 0.000]
+######## M2_0.5
+ règle pol — succès (mode ALL)
+   S : std 0.000 [0.000 ; 0.000] | leurre 0.075 [0.000 ; 0.150] | valeurs inédites 0.050 [0.000 ; 0.125]
+   D : std 0.075 [0.000 ; 0.175] | leurre 0.050 [0.000 ; 0.125] | valeurs inédites 0.075 [0.000 ; 0.175]
+   N : std 0.125 [0.025 ; 0.225] | leurre 0.000 [0.000 ; 0.000] | valeurs inédites 0.075 [0.000 ; 0.175]
+   M : std 0.000 [0.000 ; 0.000] | leurre 0.050 [0.000 ; 0.125] | valeurs inédites 0.000 [0.000 ; 0.000]
+   modes de conséquence, D std : ALL 0.075 [0.000 ; 0.150] | MARK 0.025 [0.000 ; 0.075] | STRUCT 0.050 [0.000 ; 0.125] | RAW 0.050 [0.000 ; 0.125] | MASK 0.050 [0.000 ; 0.125] | PERM 0.075 [0.000 ; 0.175]
+ règle world — succès (mode ALL)
+   S : std 0.100 [0.025 ; 0.200] | leurre 0.075 [0.000 ; 0.175] | valeurs inédites 0.025 [0.000 ; 0.075]
+   D : std 0.000 [0.000 ; 0.000] | leurre 0.075 [0.000 ; 0.175] | valeurs inédites 0.075 [0.000 ; 0.175]
+   N : std 0.025 [0.000 ; 0.075] | leurre 0.100 [0.025 ; 0.200] | valeurs inédites 0.125 [0.025 ; 0.250]
+   M : std 0.025 [0.000 ; 0.075] | leurre 0.075 [0.000 ; 0.175] | valeurs inédites 0.025 [0.000 ; 0.075]
+   modes de conséquence, D std : ALL 0.000 [0.000 ; 0.000] | MARK 0.000 [0.000 ; 0.000] | STRUCT 0.000 [0.000 ; 0.000] | RAW 0.000 [0.000 ; 0.000] | MASK 0.000 [0.000 ; 0.000] | PERM 0.000 [0.000 ; 0.000]
+ qualité prédictive (monde, D/N/M std ALL) : AUC (rang de l'action réellement réussie) 0.465 [0.415 ; 0.516] ; p(OK) action réussie 0.503 [0.501 ; 0.504] ; p(OK) actions échouées 0.504 [0.503 ; 0.504] ; log-perte moyenne 0.700 [0.699 ; 0.701]
+ contrefactuel (politique) : succès dans les deux mondes 0.000 [0.000 ; 0.000] ; décisions différentes 0.175 [0.075 ; 0.300]
+ contrefactuel (monde) : p(OK) de l'action cohérente avec P1 : contexte 1 0.506 [0.503 ; 0.509] contre contexte 2 0.506 [0.503 ; 0.509] ; discrimination (les deux directions) 0.250 [0.125 ; 0.400]
+ invariance (même requête et même P, contextes S/D/N/M) : même décision pour les 4 0.325 [0.175 ; 0.475] ; succès pour les 4 0.000 [0.000 ; 0.000]
+######## M2_0.75
+ règle pol — succès (mode ALL)
+   S : std 0.050 [0.000 ; 0.125] | leurre 0.050 [0.000 ; 0.125] | valeurs inédites 0.000 [0.000 ; 0.000]
+   D : std 0.125 [0.025 ; 0.225] | leurre 0.050 [0.000 ; 0.125] | valeurs inédites 0.000 [0.000 ; 0.000]
+   N : std 0.025 [0.000 ; 0.075] | leurre 0.000 [0.000 ; 0.000] | valeurs inédites 0.100 [0.025 ; 0.200]
+   M : std 0.125 [0.025 ; 0.225] | leurre 0.025 [0.000 ; 0.075] | valeurs inédites 0.075 [0.000 ; 0.150]
+   modes de conséquence, D std : ALL 0.125 [0.025 ; 0.225] | MARK 0.100 [0.025 ; 0.200] | STRUCT 0.050 [0.000 ; 0.125] | RAW 0.050 [0.000 ; 0.125] | MASK 0.100 [0.025 ; 0.200] | PERM 0.125 [0.025 ; 0.225]
+ règle world — succès (mode ALL)
+   S : std 0.050 [0.000 ; 0.125] | leurre 0.025 [0.000 ; 0.075] | valeurs inédites 0.075 [0.000 ; 0.175]
+   D : std 0.075 [0.000 ; 0.175] | leurre 0.075 [0.000 ; 0.175] | valeurs inédites 0.175 [0.075 ; 0.300]
+   N : std 0.125 [0.025 ; 0.225] | leurre 0.100 [0.025 ; 0.200] | valeurs inédites 0.050 [0.000 ; 0.125]
+   M : std 0.050 [0.000 ; 0.125] | leurre 0.075 [0.000 ; 0.175] | valeurs inédites 0.025 [0.000 ; 0.075]
+   modes de conséquence, D std : ALL 0.075 [0.000 ; 0.175] | MARK 0.050 [0.000 ; 0.125] | STRUCT 0.050 [0.000 ; 0.125] | RAW 0.100 [0.025 ; 0.200] | MASK 0.050 [0.000 ; 0.125] | PERM 0.075 [0.000 ; 0.175]
+ qualité prédictive (monde, D/N/M std ALL) : AUC (rang de l'action réellement réussie) 0.543 [0.493 ; 0.595] ; p(OK) action réussie 0.508 [0.506 ; 0.510] ; p(OK) actions échouées 0.507 [0.507 ; 0.508] ; log-perte moyenne 0.706 [0.705 ; 0.707]
+ contrefactuel (politique) : succès dans les deux mondes 0.000 [0.000 ; 0.000] ; décisions différentes 0.075 [0.000 ; 0.175]
+ contrefactuel (monde) : p(OK) de l'action cohérente avec P1 : contexte 1 0.507 [0.504 ; 0.510] contre contexte 2 0.507 [0.505 ; 0.510] ; discrimination (les deux directions) 0.125 [0.025 ; 0.225]
+ invariance (même requête et même P, contextes S/D/N/M) : même décision pour les 4 0.325 [0.200 ; 0.475] ; succès pour les 4 0.050 [0.000 ; 0.125]
+######## M0S_0.5
+ règle pol — succès (mode ALL)
+   S : std 0.025 [0.000 ; 0.075] | leurre 0.050 [0.000 ; 0.125] | valeurs inédites 0.025 [0.000 ; 0.075]
+   D : std 0.025 [0.000 ; 0.075] | leurre 0.125 [0.025 ; 0.225] | valeurs inédites 0.050 [0.000 ; 0.125]
+   N : std 0.100 [0.025 ; 0.200] | leurre 0.125 [0.025 ; 0.225] | valeurs inédites 0.050 [0.000 ; 0.125]
+   M : std 0.100 [0.025 ; 0.200] | leurre 0.150 [0.050 ; 0.275] | valeurs inédites 0.100 [0.025 ; 0.200]
+   modes de conséquence, D std : ALL 0.025 [0.000 ; 0.075] | MARK 0.075 [0.000 ; 0.175] | STRUCT 0.075 [0.000 ; 0.175] | RAW 0.050 [0.000 ; 0.125] | MASK 0.050 [0.000 ; 0.125] | PERM 0.025 [0.000 ; 0.075]
+ contrefactuel (politique) : succès dans les deux mondes 0.000 [0.000 ; 0.000] ; décisions différentes 0.025 [0.000 ; 0.075]
+ invariance (même requête et même P, contextes S/D/N/M) : même décision pour les 4 0.400 [0.250 ; 0.550] ; succès pour les 4 0.000 [0.000 ; 0.000]

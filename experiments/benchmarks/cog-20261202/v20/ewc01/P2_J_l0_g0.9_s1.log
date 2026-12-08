@@ -1,0 +1,3 @@
+CHAIN P2 cond=J lambda=0.00000 gamma=0.900000 seed=1 params=118917
+STAGE J1 tasks=2 examples=61440 acc=[1.000,0.984,0.185] secs=485
+STAGE J2 tasks=3 examples=180000 acc=[1.000,0.970,0.966] secs=1747

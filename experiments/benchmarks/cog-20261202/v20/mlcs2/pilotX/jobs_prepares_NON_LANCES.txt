@@ -1,0 +1,7 @@
+# Préparés, NON lancés (addendum A3). Format : nom pos obj aux reg monde graine maj mode diagEvery xmode
+pX_D9_X3D REL M0 0 D9 0 1 4000 dev 1000 X3D
+# À décider par l'utilisateur (hors plafond des pilotes ou étape suivante) :
+# pX_D9_X3D_8k REL M0 0 D9 0 1 8000 dev 1000 X3D
+# pX_D9_X4_8k  REL M0 0 D9 0 1 8000 dev 1000 X4
+# pX_S12_X3D   REL M0 0 S12 0 1 4000 dev 1000 X3D
+# pX_CUMX_X0   REL M0 0 CUMX 0 1 4000 dev 1000 X0

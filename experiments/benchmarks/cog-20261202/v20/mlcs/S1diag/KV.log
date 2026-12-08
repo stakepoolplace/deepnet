@@ -1,0 +1,8 @@
+MLCS1DIAG mode=train arch=KV pos=learned bind=false qry=false layers=4 np=2-5 upd=2000 seed=1
+GRAD_NORMES tok=2.35e-01 pos=0.00e+00 b0=0.00e+00 b1=0.00e+00 b2=0.00e+00 b3=0.00e+00 out=6.03e-01 kq=1.52e-02 kk=1.41e-02 kv=7.18e-01
+ACC upd=500 np1=1.000 np2=1.000 np3=1.000 np4=1.000 np5=1.000 np6=1.000 secs=4
+ACC upd=1000 np1=1.000 np2=1.000 np3=1.000 np4=1.000 np5=1.000 np6=1.000 secs=9
+ACC upd=1500 np1=1.000 np2=1.000 np3=1.000 np4=1.000 np5=1.000 np6=1.000 secs=13
+ACC upd=2000 np1=1.000 np2=1.000 np3=1.000 np4=1.000 np5=1.000 np6=1.000 secs=17
+GRAD_NORMES tok=2.86e-04 pos=0.00e+00 b0=0.00e+00 b1=0.00e+00 b2=0.00e+00 b3=0.00e+00 out=4.24e-04 kq=1.79e-05 kk=1.82e-05 kv=3.44e-04
+TOTAL_SECS 17

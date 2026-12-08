@@ -1,0 +1,26 @@
+PASS pénalité nulle au point d'ancrage
+PASS gradient EWC nul au point d'ancrage
+PASS gradient analytique = différences finies (erreur relative max) : 1.75e-09
+PASS λ = 0 : trajectoire identique à l'apprentissage sans consolidation
+PASS estimation de Fisher : poids inchangés
+PASS estimation de Fisher : gradients préexistants conservés
+PASS Fisher finie et non négative
+PASS Fisher échantillonnée = Fisher analytique du softmax linéaire (40 000 tirages, erreur relative max) : 0.021
+PASS Fisher empirique ≠ Fisher échantillonnée (même modèle, une cible observée) : écart 0.358
+PASS carré par échantillon : gradients opposés ne s'annulent pas (F > 0) : F=0.2500
+PASS Online EWC : accumulation exacte F* = γ F* + F (erreur max) : 0.0e+00
+PASS Online EWC : stockage constant (1 enregistrement, mémoire identique après 3 consolidations) : 32 doubles
+PASS EWC classique : stockage linéaire en nombre de tâches (3 enregistrements)
+PASS sauvegarde/restauration : pénalité et gradient identiques
+PASS paramètre partagé (ajouté 2 fois) compté une seule fois : pénalité ½·2·1·1² = 1 : 1.0000
+PASS paramètre partagé : gradient EWC = λ F Δ = 2 (non doublé) : 2.0000
+PASS paramètres gelés : pas de gradient EWC et gradients masqués
+PASS paramètres gelés : valeurs restaurées par enforceFrozen
+PASS nouveaux paramètres (architecture enrichie) : pénalité inchangée, non pénalisés avant consolidation
+PASS nouveaux paramètres : gradient EWC nul
+PASS masque de perte : Fisher nulle pour les paramètres de la ligne non supervisée : W0=0.00 W1=2.03
+PASS normalisation MEAN : Fisher moyenne = 1
+PASS Fisher permutée : même somme, association détruite
+PASS stabilité numérique (λ=1e9, F=1e6, Δ=1e3) : finis ; clipping + Adam bornent le pas
+PASS réseau réel (flat, 118 917 paramètres) : poids inchangés, Fisher finie ≥ 0, non nulle (somme 595)
+SELFTEST_OK (25 contrôles)

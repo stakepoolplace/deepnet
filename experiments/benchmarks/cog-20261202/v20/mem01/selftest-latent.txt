@@ -1,0 +1,27 @@
+PASS softMixRows : (r×V)·(V×d) → r×d : 3×7
+PASS Two+C2+X1 : zRelation 4×64, zOperation 1×64, sortie 1×V
+PASS CNet3Lat+C2 : sortie 1×V
+PASS softMixRows = LatTransformer.softEmbed (même table, mêmes logits) : 0.0
+PASS probabilités : somme 1, support ≤ n ; mélange dans l'enveloppe convexe (norme ≤ plus grande norme d'embedding) : somme 1.000000000000 support 5
+PASS stabilité : 8 étapes latentes (COCONUT, Soft τ=1e-3, prototypes à grande échelle) sur Two, CNet3Lat et LatTransformer, sorties finies
+PASS gradient = différences finies : M3+C2 : erreur relative max 3.9e-08
+PASS gradient = différences finies : M3+S2 : erreur relative max 2.5e-09
+PASS gradient = différences finies : M4+P2 : erreur relative max 1.0e-08
+PASS gradient = différences finies : M3+X1 : erreur relative max 3.7e-08
+PASS gradient = différences finies : M6+C1 : erreur relative max 4.4e-08
+PASS gradient = différences finies : CNet3Lat+C2 : 1.4e-07
+PASS gradient à travers étapes latentes + jeton supervisé (LatTransformer, COCONUT) = différences finies : 3.1e-08
+PASS gradient à travers étapes latentes + jeton supervisé (LatTransformer, SOFT) = différences finies : 4.6e-08
+PASS causalité : ajouter une position latente ne change pas les logits des positions antérieures (LatTransformer) : 0.0
+PASS pas de fuite d'étiquette : l'entrée (sans étiquette) ne dépend pas du libellé de l'instance ; la sortie est identique
+PASS reproductibilité : même graine ⇒ mêmes logits initiaux et mêmes logits après 5 pas d'entraînement
+PASS sauvegarde/restauration (Two+S2+X1, prototypes et échange inclus) : logits identiques
+PASS sauvegarde/restauration (CNet3Lat+S2)
+PASS équivalence avec le modèle de référence mécanisme désactivé (Two M2–M6, CNet3Lat, rollout à plan vide) : mêmes paramètres, sorties identiques bit à bit
+PASS les étapes latentes influencent la réponse : COCONUT-2, Soft-2, pause-2 ≠ référence ; perturber l'état intermédiaire de l'étape 1 change l'état final : écarts 2.60 3.66 1.03 0.500
+PASS EWC : Fisher finie et ≥ 0 couvrant systèmes associatif (a.), procédural (p.) et échange (x.) ; pénalité > 0 après déplacement : pénalité 2074
+PASS EWC par groupe : multiplicateur 0 sur le groupe associatif supprime son gradient de consolidation sans toucher le procédural (activation/désactivation indépendantes) : a: 2.93e+04→0.00 ; p: 2.08e+04→2.08e+04
+PASS gel du groupe procédural : ses paramètres restent inchangés après un pas d'optimisation, les autres évoluent
+PASS rejeu : capacité par tâche respectée (50+50), échantillonnage uniforme, statistiques : tampon: tâches=2 expériences=100 distinctes=100 cellules=18 relectures=500
+PASS interfaces conceptuelles : transplantation exécutable avec raisonnement latent et échange ; transplanter son propre zOp ne change pas la sortie : n=20
+TESTS LATENT : 26 OK, 0 échec

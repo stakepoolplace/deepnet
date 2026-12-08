@@ -1,0 +1,17 @@
+CONSUNIT2 init=1 lex=37 construction=3000 N=60 | mA=9 cA=[7, 9, 7] N1=[7, 9]/e3 N2=[7, 2]/e5 | mB=3 cB=[7, 0, 2, 5, 7] B1=[7, 0]/e5 B2=[2, 5, 7]/e2 | mC1=10 mC2=1 F=[1, 1, 2, 0]/e3 | mD=0 S=[2, 4, 5, 8] eD=1 eD'=3 | types=[true, true, true, true]
+CONSTRUCTION secs=107 unites_actives=28
+COND CT init=1 lex=37 maj_par_ronde=300
+EXACTITUDE_PAR_TYPE avant→après a_invalide=0.227→0.900 b_subdiviser=0.387→0.790 c_fusionner=0.000→0.875 d_contexte=0.000→0.875 aucun=1.000→0.960
+UNITES_AFFECTEES n=20 correctes=13 abandonnees=0 fausses_actives=7 | UNITES_NON_AFFECTEES_CORRECTES_AVANT n=8 conservees_correctes=8 abandonnees=0 taux_conservation=1.000
+REPARATION_STRUCTURELLE a: N1=false N2=false cA_abandonne=false b: B1=false B2=false c: F=false d: paires_S_cD=0 domaine_cD_revise=false
+DETECTION (cibles = unites fausses au moment de la detection) vp=0 fp=0 manques=0 rappel=0.000 precision=0.000
+RONDES | R1 - | R2 - | R3 -
+COUTS requetes_detection=0 requetes_experiences_revision=0 requetes_rejeu=0 secs=38
+COND REF init=1 lex=37 maj_par_ronde=300
+EXACTITUDE_PAR_TYPE avant→après a_invalide=0.227→1.000 b_subdiviser=0.387→1.000 c_fusionner=0.000→1.000 d_contexte=0.000→0.995 aucun=1.000→1.000
+UNITES_AFFECTEES n=20 correctes=7 abandonnees=13 fausses_actives=0 | UNITES_NON_AFFECTEES_CORRECTES_AVANT n=8 conservees_correctes=8 abandonnees=0 taux_conservation=1.000
+REPARATION_STRUCTURELLE a: N1=true N2=true cA_abandonne=true b: B1=true B2=true c: F=true d: paires_S_cD=14 domaine_cD_revise=false
+DETECTION (cibles = unites fausses au moment de la detection) vp=0 fp=0 manques=0 rappel=0.000 precision=0.000
+RONDES | R1 - | R2 - | R3 -
+COUTS requetes_detection=0 requetes_experiences_revision=0 requetes_rejeu=0 secs=41
+TOTAL_SECS 187

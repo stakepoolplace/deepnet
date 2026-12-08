@@ -1,0 +1,7 @@
+PARAMS 151877 mode=objRand cfg=F1 seed=3 exemples=100000
+EV F1 objRand seed=3 ex=20000 secs=265 SEEN=0.630
+EV F1 objRand seed=3 ex=40000 secs=541 SEEN=0.660
+EV F1 objRand seed=3 ex=60000 secs=832 SEEN=0.520
+EV F1 objRand seed=3 ex=80000 secs=1127 SEEN=0.540
+EV F1 objRand seed=3 ex=100000 secs=1428 SEEN=0.640 SEEN_mask=0.050 NL=0.573 NL_mask=0.020 ND=0.510 ND_mask=0.025 LONG=0.530 LONG_mask=0.020 DISTR=0.565 DISTR_mask=0.015 PPNEW=0.570 PPNEW_mask=0.035 MPNEW=0.568 MPNEW_mask=0.035 AGREE=0.810 blind=0.750
+TRAIN_DONE cfg=F1 mode=objRand seed=3 ex=100000 secs=1458

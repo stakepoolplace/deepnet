@@ -1,0 +1,7 @@
+# Rôle des cinq prédispositions fortes de V19 (DEV-01″ §16 ; documentation, ablations préparées, non exécutées)
+1. **Contextes de contrôlabilité** (action ; action×saisie ; action×saisie×contact) — fixent l'espace des causes candidates ; sans eux, l'agent ne peut pas distinguer l'effet contrôlable du spontané. *Ablation prévue* : remplacer par des contextes aléatoires de même taille ; mesurer la détection.
+2. **Coordonnées relatives main→entité** (signe de Δx, Δy) — rendent REACH apprenable en ≈ 50 essais. *Ablation* : coordonnées absolues (table 36×36) ; mesurer le coût d'acquisition de REACH.
+3. **Attribution d'un allumage à l'agent par contact lors d'un relâchement** — critère de contact, **pas un apprentissage causal autonome** : il encode que « un effet au contact de la main lors d'un relâchement est causé par l'agent ». Sans lui, les événements spontanés polluent les compétences (constaté en pilotage). *Ablation* : retirer le critère et mesurer la pollution et l'acquisition ; ou le remplacer par un test d'intervention (répéter avec/sans action).
+4. **Préférence pour les entités inchangées** (cible de REACH) — nécessaire pour répéter un effet sur de nouvelles entités ; *Ablation* : cible aléatoire.
+5. **Début de situation canonique** (main en (0,0), pas d'entité) — simplifie le graphe abstrait ; *Ablation* : positions de départ aléatoires.
+Ces ablations ne sont pas mélangées à l'expérience principale.

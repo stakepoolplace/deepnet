@@ -1,0 +1,18 @@
+PARAMS 246948 cond=H1 seed=1 total=64000 wL0=1.00 wAns=1.00 wL1=0.00 wRec=0.00 wCons=0.00 tgt=EMA td=false levels=1 sched=joint kcur=false lex=17
+EV ex=10656 secs=161 L0=1.477 ANS=1.820 L1=0.000 REC=0.000 CONS=0.000 J=4.88 IID=0.225
+EV ex=21312 secs=328 L0=1.008 ANS=1.656 L1=0.000 REC=0.000 CONS=0.000 J=4.90 IID=0.265
+EV ex=31968 secs=497 L0=0.935 ANS=1.562 L1=0.000 REC=0.000 CONS=0.000 J=4.88 IID=0.330
+EV ex=42624 secs=660 L0=0.880 ANS=1.476 L1=0.000 REC=0.000 CONS=0.000 J=4.89 IID=0.330
+EV ex=53280 secs=823 L0=0.854 ANS=1.431 L1=0.000 REC=0.000 CONS=0.000 J=4.91 IID=0.425
+EV ex=63936 secs=989 L0=0.836 ANS=1.390 L1=0.000 REC=0.000 CONS=0.000 J=4.89 IID=0.385
+FINAL cond=H1 params=246948 secs=991
+ACC IID=0.428 COMP=0.145 LONG=0.157 LOOK=0.405
+L0_ACC_LETTRE_SUIVANTE=0.676 dont_premiere_lettre_de_motif=0.346
+VARIANTES_EQUIVALENTES meme_prediction=0.870 exactitude=0.383
+SUBSTITUTION_MOTIF strict=300 suit_nouvelle_reponse=0.300 inertie=0.123
+PERMUTATION_ADJACENTE strict=300 suit_nouvelle_reponse=0.350 inertie=0.113
+FRONTIERES precision=0.336 rappel=0.471 segments_moy=4.93 segments_alignes_sur_motif=0.051
+PREDICTION_CONCEPT top1_dans_sequence=0.193 hasard=0.195
+EFFONDREMENT ecart_type_moyen=0.8022 rang_effectif_PR=3.33 (borne 64) n=76
+CONCEPT_IDENTITE_motif_par_centroide=0.763 (hasard 0.083) cos_meme_variante=0.695 cos_variante_equivalente=0.239 cos_motifs_differents=0.163
+TRANSPLANT_CONCEPT meme_motif_inchange=1.000 (n=2) autre_motif strict=3 suit_donneur=0.333 inertie=0.333 ; NEUTRALISATION_vecteur_nul prediction_modifiee=0.143 (n=7)

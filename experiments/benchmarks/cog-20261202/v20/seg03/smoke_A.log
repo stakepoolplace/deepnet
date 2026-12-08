@@ -1,0 +1,10 @@
+SEG04 bras=A init=99 monde(lex)=17 upd=30 params=47639
+COUTS secs_entrainement=1 exemples_T1=960 episodes_T3=0 requetes_env_supplementaires=0
+ACC_K K1=0.195 K2=0.155 K3=0.180 K4=0.180 K6=0.190 K8=0.185
+COMPOSITIONS_INEDITES K3=0.175 | NOUVELLES_REALISATIONS(variantes retenues, sans adaptation) K1=0.205 K3=0.135
+FRONTIERES K=3 precision=1.000 rappel=1.000 F1=1.000 segments/vrais=1.000
+UNITES cos(meme_mot,contextes_differents)=1.000 cos(motifs_differents,meme_effet)=-0.042 cos(effets_differents)=0.031 cos(ressemblants,effets_differents)=0.040
+SUBSTITUTION meme_effet_prediction_inchangee=0.410 ressemblant_effet_different_correct=0.175
+TRANSFERT_TACHES T3_selection_sans_entrainement_T3=0.330 T2_equivalence_derivee=0.785
+NOUVEAU_LEXIQUE 200maj_K<=2 puis K3-4 : depuis_modele=0.333 depuis_zero=0.275
+TOTAL_SECS 8

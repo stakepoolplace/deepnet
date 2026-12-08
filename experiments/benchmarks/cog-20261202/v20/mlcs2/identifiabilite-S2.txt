@@ -1,0 +1,13 @@
+IDENTIFIABILITE MLC-S2 (espace : 12 transformations ±x+b mod 6 ; N=20000 par cellule)
+GENERATEUR S2 (2 demonstrations, filtre d'unicite de la reponse) : transformation_unique=0.922 taille_moyenne_ensemble=1.079 reponse_unique=1.000 plafond_bayes=1.000 | requete_de_meme_couleur_qu_une_entree_demontree=0.389 ; episodes_ambigus=1570 dont requete_sur_entree_demontree=1570
+GENERATEUR D9 (2 demonstrations, filtre d'unicite de la reponse) : transformation_unique=0.923 taille_moyenne_ensemble=1.077 reponse_unique=1.000 plafond_bayes=1.000 | requete_de_meme_couleur_qu_une_entree_demontree=0.385 ; episodes_ambigus=1541 dont requete_sur_entree_demontree=1541
+RACCOURCI S2 copie_appariee (fonction interrogee) : couverture=0.385 exactitude_avec_hasard_ailleurs=0.487 | copie_appariee sans identifier la fonction (toutes demos, vote) : exactitude_esperee=0.443
+RACCOURCI D9 copie_appariee (fonction interrogee) : couverture=0.386 exactitude_avec_hasard_ailleurs=0.488 | copie_appariee sans identifier la fonction (toutes demos, vote) : exactitude_esperee=0.444
+SANS_FILTRE k = nombre de demonstrations (entrees distinctes), transformation uniforme, requete uniforme | requete hors entrees demontrees
+  k=1 transformation_unique=0.000 taille_moyenne=2.000 plafond_bayes_requete_uniforme=0.669 plafond_bayes_requete_nouvelle=0.602
+  k=2 transformation_unique=0.800 taille_moyenne=1.201 plafond_bayes_requete_uniforme=0.933 plafond_bayes_requete_nouvelle=0.900
+  k=3 transformation_unique=1.000 taille_moyenne=1.000 plafond_bayes_requete_uniforme=1.000 plafond_bayes_requete_nouvelle=1.000
+  k=4 transformation_unique=1.000 taille_moyenne=1.000 plafond_bayes_requete_uniforme=1.000 plafond_bayes_requete_nouvelle=1.000
+  k=5 transformation_unique=1.000 taille_moyenne=1.000 plafond_bayes_requete_uniforme=1.000 plafond_bayes_requete_nouvelle=1.000
+SELECTION 2 demonstrations : tirages rejetes par le filtre d'unicite de la reponse=0.136 (ambiguite seulement si |x1-x2|=3 ; alors seules les requetes sur une entree demontree, ou de meme couleur, restent acceptees)
+ANALYTIQUE deux demonstrations x1!=x2 : eps*(x1-x2)=y1-y2 ; +1 et -1 tous deux compatibles ssi 2(x1-x2)=0 mod 6 ssi x1-x2=3 (proba 1/5 pour une paire distincte uniforme) ; alors les deux hypotheses donnent la meme reponse ssi q = x1 mod 3.

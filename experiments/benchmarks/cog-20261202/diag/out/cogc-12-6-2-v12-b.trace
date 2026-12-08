@@ -1,0 +1,19 @@
+CFOUND tick=4 A=9|dbe6d20762802387|6|6|0 B=9|f8035478f015b9c4|3|3|0 candidates=3
+CFOUND tick=5 A=9|dbe6d20762802387|6|6|0 B=9|f8035478f015b9c4|3|3|0 candidates=4
+CPRED tick=5 pred=true actual=false ok=false target=9|f8035478f015b9c4|3|3|0 schema=(col=9 shape=dbe6d20762802387 w=6 h=6 in=0) enables (col=9 shape=f8035478f015b9c4 w=3 h=3 in=0) [ok 5 fail 1 spec 10] enablersDone=5|dbe6d20762802387|6|6|0;12|dbe6d20762802387|6|6|0;9|dbe6d20762802387|6|6|0;11|dbe6d20762802387|6|6|0; inertNow=0 logSize=49 nSchemas=1
+CDROP (col=9 shape=dbe6d20762802387 w=6 h=6 in=0) enables (col=9 shape=f8035478f015b9c4 w=3 h=3 in=0) [ok 5 fail 7 spec 10]
+CFOUND tick=27 A=5|dbe6d20762802387|6|6|0 B=9|f8035478f015b9c4|3|3|0 candidates=5
+CDROP (col=5 shape=dbe6d20762802387 w=6 h=6 in=0) enables (col=9 shape=f8035478f015b9c4 w=3 h=3 in=0) [ok 7 fail 17 spec 10]
+CFOUND tick=27 A=12|dbe6d20762802387|6|6|0 B=9|f8035478f015b9c4|3|3|0 candidates=5
+CDROP (col=12 shape=dbe6d20762802387 w=6 h=6 in=0) enables (col=9 shape=f8035478f015b9c4 w=3 h=3 in=0) [ok 7 fail 17 spec 10]
+CFOUND tick=27 A=9|dbe6d20762802387|6|6|0 B=9|f8035478f015b9c4|3|3|0 candidates=5
+CDROP (col=9 shape=dbe6d20762802387 w=6 h=6 in=0) enables (col=9 shape=f8035478f015b9c4 w=3 h=3 in=0) [ok 9 fail 15 spec 10]
+CFOUND tick=7 A=9|dbe6d20762802387|6|6|0 B=9|f8035478f015b9c4|3|3|0 candidates=4
+CDROP (col=9 shape=dbe6d20762802387 w=6 h=6 in=0) enables (col=9 shape=f8035478f015b9c4 w=3 h=3 in=0) [ok 14 fail 28 spec 10]
+CFOUND tick=5 A=9|dbe6d20762802387|6|6|0 B=9|f8035478f015b9c4|3|3|0 candidates=4
+CDROP (col=9 shape=dbe6d20762802387 w=6 h=6 in=0) enables (col=9 shape=f8035478f015b9c4 w=3 h=3 in=0) [ok 16 fail 28 spec 10]
+CFOUND tick=15 A=9|dbe6d20762802387|6|6|0 B=9|f8035478f015b9c4|3|3|0 candidates=5
+CDROP (col=9 shape=dbe6d20762802387 w=6 h=6 in=0) enables (col=9 shape=f8035478f015b9c4 w=3 h=3 in=0) [ok 19 fail 28 spec 10]
+CFOUND tick=9 A=9|dbe6d20762802387|6|6|0 B=9|f8035478f015b9c4|3|3|0 candidates=5
+CDROP (col=9 shape=dbe6d20762802387 w=6 h=6 in=0) enables (col=9 shape=f8035478f015b9c4 w=3 h=3 in=0) [ok 23 fail 28 spec 10]
+CFOUND tick=14 A=5|dbe6d20762802387|6|6|0 B=5|f8035478f015b9c4|3|3|0 candidates=2

@@ -1,0 +1,11 @@
+CFOUND tick=4 A=14|c7648e9acb46c81f|6|6|0 B=14|f8035478f015b9c4|3|3|0 candidates=3
+CFOUND tick=4 A=14|c7648e9acb46c81f|6|6|0 B=14|f8035478f015b9c4|3|3|0 candidates=3
+CPRED tick=8 pred=true actual=false ok=false target=14|f8035478f015b9c4|3|3|0 schema=(col=14 shape=c7648e9acb46c81f w=6 h=6 in=0) enables (col=14 shape=f8035478f015b9c4 w=3 h=3 in=0) [ok 5 fail 1 spec 10] enablersDone=4|c7648e9acb46c81f|6|6|0;14|c7648e9acb46c81f|6|6|0;2|c7648e9acb46c81f|6|6|0; inertNow=0 logSize=40 nSchemas=1
+CFOUND tick=60 A=3|c7648e9acb46c81f|6|6|0 B=14|f8035478f015b9c4|3|3|0 candidates=5
+CDROP (col=3 shape=c7648e9acb46c81f w=6 h=6 in=0) enables (col=14 shape=f8035478f015b9c4 w=3 h=3 in=0) [ok 5 fail 7 spec 10]
+CDROP (col=14 shape=c7648e9acb46c81f w=6 h=6 in=0) enables (col=14 shape=f8035478f015b9c4 w=3 h=3 in=0) [ok 6 fail 8 spec 10]
+CFOUND tick=23 A=14|c7648e9acb46c81f|6|6|0 B=14|f8035478f015b9c4|3|3|0 candidates=5
+CDROP (col=14 shape=c7648e9acb46c81f w=6 h=6 in=0) enables (col=14 shape=f8035478f015b9c4 w=3 h=3 in=0) [ok 8 fail 11 spec 10]
+CFOUND tick=6 A=14|c7648e9acb46c81f|6|6|0 B=14|f8035478f015b9c4|3|3|0 candidates=4
+CFOUND tick=51 A=2|c7648e9acb46c81f|6|6|0 B=2|f8035478f015b9c4|3|3|0 candidates=5
+CDROP (col=2 shape=c7648e9acb46c81f w=6 h=6 in=0) enables (col=2 shape=f8035478f015b9c4 w=3 h=3 in=0) [ok 10 fail 12 spec 10]

@@ -1,0 +1,13 @@
+CFOUND tick=27 A=4|efba9ea813519d9e|3|3|0 B=4|cb2c8a948b467b27|6|6|0 candidates=3
+CPRED tick=2 pred=true actual=true ok=true target=4|cb2c8a948b467b27|6|6|0 schema=(col=4 shape=efba9ea813519d9e w=3 h=3 in=0) enables (col=4 shape=cb2c8a948b467b27 w=6 h=6 in=0) [ok 4 fail 0 spec 10] enablersDone=4|efba9ea813519d9e|3|3|0; inertNow=0 logSize=79 nSchemas=1
+CPRED tick=2 pred=false actual=false ok=true target=4|cb2c8a948b467b27|6|6|0 schema=(col=4 shape=efba9ea813519d9e w=3 h=3 in=0) enables (col=4 shape=cb2c8a948b467b27 w=6 h=6 in=0) [ok 5 fail 0 spec 10] enablersDone=14|efba9ea813519d9e|3|3|0; inertNow=0 logSize=138 nSchemas=1
+CPRED tick=26 pred=true actual=false ok=false target=4|cb2c8a948b467b27|6|6|0 schema=(col=4 shape=efba9ea813519d9e w=3 h=3 in=0) enables (col=4 shape=cb2c8a948b467b27 w=6 h=6 in=0) [ok 6 fail 0 spec 10] enablersDone=14|efba9ea813519d9e|3|3|0;14|cb2c8a948b467b27|6|6|0;10|efba9ea813519d9e|3|3|0;6|efba9ea813519d9e|3|3|0;4|efba9ea813519d9e|3|3|0; inertNow=3 logSize=145 nSchemas=1
+CPRED tick=35 pred=true actual=false ok=false target=4|cb2c8a948b467b27|6|6|0 schema=(col=4 shape=efba9ea813519d9e w=3 h=3 in=0) enables (col=4 shape=cb2c8a948b467b27 w=6 h=6 in=0) [ok 6 fail 1 spec 10] enablersDone=14|efba9ea813519d9e|3|3|0;14|cb2c8a948b467b27|6|6|0;10|efba9ea813519d9e|3|3|0;6|efba9ea813519d9e|3|3|0;4|efba9ea813519d9e|3|3|0; inertNow=3 logSize=147 nSchemas=1
+CDROP (col=4 shape=efba9ea813519d9e w=3 h=3 in=0) enables (col=4 shape=cb2c8a948b467b27 w=6 h=6 in=0) [ok 6 fail 8 spec 10]
+CFOUND tick=35 A=4|efba9ea813519d9e|3|3|0 B=4|cb2c8a948b467b27|6|6|0 candidates=4
+CDROP (col=4 shape=efba9ea813519d9e w=3 h=3 in=0) enables (col=4 shape=cb2c8a948b467b27 w=6 h=6 in=0) [ok 9 fail 14 spec 10]
+CFOUND tick=61 A=6|efba9ea813519d9e|3|3|0 B=14|cb2c8a948b467b27|6|6|0 candidates=6
+CDROP (col=6 shape=efba9ea813519d9e w=3 h=3 in=0) enables (col=14 shape=cb2c8a948b467b27 w=6 h=6 in=0) [ok 7 fail 10 spec 10]
+CFOUND tick=32 A=4|efba9ea813519d9e|3|3|0 B=4|cb2c8a948b467b27|6|6|0 candidates=4
+CDROP (col=4 shape=efba9ea813519d9e w=3 h=3 in=0) enables (col=4 shape=cb2c8a948b467b27 w=6 h=6 in=0) [ok 16 fail 18 spec 10]
+CFOUND tick=34 A=4|efba9ea813519d9e|3|3|0 B=4|cb2c8a948b467b27|6|6|0 candidates=4

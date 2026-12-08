@@ -1,0 +1,7 @@
+OK   forme : états du niveau 2 = 1 + nombre d'unités (6 = 1 + 5), D = 64
+OK   entrées = unités validées (actives) du niveau 1
+OK   niveau 1 intact après entraînement du niveau 2 (vecteurs détachés, magasins séparés)
+OK   objectif propre du niveau 2 : la perte baisse (4.862 → 2.825)
+OK   accord mesuré : niveau 2 0.370 / TREE 0.640 / accord 0.380
+OK   cohérence avec TREE (optionnelle) : le niveau 1 reste intact
+TOTAL ok=6 echecs=0

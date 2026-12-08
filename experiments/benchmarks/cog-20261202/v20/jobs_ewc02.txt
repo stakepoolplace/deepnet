@@ -1,0 +1,9 @@
+sh run_ewc02.sh P2 E1 0.001 0.9 1
+sh run_ewc02.sh P2 E1 0.01 0.9 1
+sh run_ewc02.sh P2 E1 0.1 0.9 1
+sh run_ewc02.sh P2 E2 0.001 0.9 1
+sh run_ewc02.sh P2 E2 0.01 0.9 1
+sh run_ewc02.sh P2 E2 0.1 0.9 1
+sh run_ewc02.sh P2 E3 0.001 0.9 1
+sh run_ewc02.sh P2 E3 0.01 0.9 1
+sh run_ewc02.sh P2 E3 0.1 0.9 1

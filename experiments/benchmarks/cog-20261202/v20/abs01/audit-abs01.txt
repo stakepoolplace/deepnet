@@ -1,0 +1,11 @@
+répartition des réponses (IID) : [10268, 9825, 9911, 10083, 10211, 9702]
+référence symbolique (trie + produit) : 1.0000
+majorité : 0.171
+type + K seulement : 0.179
+premier motif + dernier motif : 0.392
+sac de motifs (comptes, sans ordre) : 0.694
+signature (signe du produit) seulement : 0.334
+deux derniers motifs : 0.383
+exemples d'entraînement contenant une paire retenue : 0 (doit valoir 0)
+COMP contient une paire retenue : 2000/2000 ; LOOK contient une paire ressemblante : 2000/2000 ; LONG analysable : 2000/2000
+

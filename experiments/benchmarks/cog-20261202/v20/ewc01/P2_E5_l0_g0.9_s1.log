@@ -1,0 +1,4 @@
+CHAIN P2 cond=E5 lambda=0.00000 gamma=0.900000 seed=1 params=118917
+STAGE 0 task=IDENT examples=10240 mastered=true acc=[1.000,0.510,0.543] disp=7.583 secs=83 penalty=0.000 mem=0
+STAGE 1 task=REL_ID examples=66560 mastered=true acc=[0.995,0.983,0.210] disp=11.857 secs=508 penalty=0.000 mem=0
+STAGE 2 task=NONID_D1 examples=35840 mastered=true acc=[1.000,0.951,0.984] disp=8.605 secs=277 penalty=0.000 mem=0

@@ -1,0 +1,9 @@
+sh run_repdist01.sh R1u 1 200 0.5 1500 1 repdist/corr
+sh run_repdist01.sh R1u 2 200 0.5 1500 1 repdist/corr
+sh run_repdist01.sh R1u 3 200 0.5 1500 1 repdist/corr
+sh run_repdist01.sh R2 1 200 0.5 1500 1 repdist/corr
+sh run_repdist01.sh R2 2 200 0.5 1500 1 repdist/corr
+sh run_repdist01.sh R2 3 200 0.5 1500 1 repdist/corr
+sh run_repdist01.sh R3 1 200 0.5 1500 1 repdist/corr
+sh run_repdist01.sh R3 2 200 0.5 1500 1 repdist/corr
+sh run_repdist01.sh R3 3 200 0.5 1500 1 repdist/corr

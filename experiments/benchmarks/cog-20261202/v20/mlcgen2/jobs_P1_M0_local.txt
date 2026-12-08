@@ -1,0 +1,7 @@
+/home/eric/tools/jdk-21.0.13+9/bin/java -cp /tmp/mlcgen2-classes-frozen:$CP fr.rcrn.icl.MlcGen2 ABS M0 1 1 101 12000 > mlcgen2/P1/P1_ABS_M0_w1_s101.log 2>&1
+/home/eric/tools/jdk-21.0.13+9/bin/java -cp /tmp/mlcgen2-classes-frozen:$CP fr.rcrn.icl.MlcGen2 ABS M0 2 2 102 12000 > mlcgen2/P1/P1_ABS_M0_w2_s102.log 2>&1
+/home/eric/tools/jdk-21.0.13+9/bin/java -cp /tmp/mlcgen2-classes-frozen:$CP fr.rcrn.icl.MlcGen2 ABS M0 3 3 103 12000 > mlcgen2/P1/P1_ABS_M0_w3_s103.log 2>&1
+/home/eric/tools/jdk-21.0.13+9/bin/java -cp /tmp/mlcgen2-classes-frozen:$CP fr.rcrn.icl.MlcGen2 REL M0 1 1 101 12000 > mlcgen2/P1/P1_REL_M0_w1_s101.log 2>&1
+/home/eric/tools/jdk-21.0.13+9/bin/java -cp /tmp/mlcgen2-classes-frozen:$CP fr.rcrn.icl.MlcGen2 REL M0 2 2 102 12000 > mlcgen2/P1/P1_REL_M0_w2_s102.log 2>&1
+/home/eric/tools/jdk-21.0.13+9/bin/java -cp /tmp/mlcgen2-classes-frozen:$CP fr.rcrn.icl.MlcGen2 REL M0 3 3 103 12000 > mlcgen2/P1/P1_REL_M0_w3_s103.log 2>&1
+/home/eric/tools/jdk-21.0.13+9/bin/java -cp /tmp/mlcgen2-classes-frozen:$CP fr.rcrn.icl.MlcGen2 NOPE M0 2 2 101 12000 > mlcgen2/P1/P1_NOPE_M0_w2_s101.log 2>&1

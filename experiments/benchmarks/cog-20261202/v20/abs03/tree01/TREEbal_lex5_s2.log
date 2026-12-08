@@ -1,0 +1,21 @@
+PARAMS 46780 arch=TREE seed=2 updates=1500 examples=48000 sup=final wi=1.00 cur=none org=D4 ktr=4 enc=learned tf=false clos=false
+FINAL secs=21
+ACC_K K1=1.000(vu) K2=1.000(vu) K3=1.000(vu) K4=1.000(vu) K5=0.995(inedit) K6=1.000(inedit) K8=0.935(inedit)
+BAG_REF K3=0.697 K4=0.514 K6=0.248
+COMP_RETENUES K3=0.910 K4=0.895
+STEP_ACC K4 etat1=0.000 etat2=0.000 etat3=0.000
+STEP_ACC K6 etat1=0.000 etat2=0.000 etat3=0.000 etat4=0.000 etat5=0.000
+PERMUTATION_ADJACENTE K=3 n=200 suit_nouvelle_reponse=1.000 inertie=0.000
+PERMUTATION_ADJACENTE K=4 n=200 suit_nouvelle_reponse=0.990 inertie=0.000
+PERMUTATION_ADJACENTE K=6 n=200 suit_nouvelle_reponse=0.975 inertie=0.000
+EQUIV_MOTIF K=3 meme_prediction=1.000 exactitude=1.000
+EQUIV_COMPOSITION K=3 n=200 meme_prediction=0.990 exactitude=0.990
+EQUIV_MOTIF K=6 meme_prediction=0.990 exactitude=0.990
+EQUIV_COMPOSITION K=6 n=200 meme_prediction=0.955 exactitude=0.960
+Z_COSINUS produit_egal=0.627 produit_different=0.023
+INJECTION_FEUILLE resultat_compose_comme_unite=0.953 controle_unite_primitive=0.980 n=400
+INJECTION_FORMES p2u2=0.970 p1u2=0.953 p1u3=0.933 p3u2=0.920 p3u3=0.923 p2u4=0.890
+FERMETURE_EMPLACEMENTS uxu=0.993 c2xu=0.983 uxc2=0.970 c2xc2=0.947 c3xu=0.973 uxc3=0.940 c3xc3=0.893 c4xc4=0.760
+PARENTHESAGE_ALEATOIRE K4=0.980 K6=0.923 K8=0.833
+INTERCHANGEABILITE meme_produit_meme_prediction=0.930 produit_different_prediction_change=0.977 n=300
+PROBE_IDENTITE_FONCTIONNELLE=1.000

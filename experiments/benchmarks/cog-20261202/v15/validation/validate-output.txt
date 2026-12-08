@@ -1,0 +1,8 @@
+V1 regression X00 == v13-x-noep : 16/16  -> OK
+V2 suiveur d'etat en partie : 7032/7032 = 1.0000 -> OK
+V3 fuite : cout Xw1 375.0 contre A 108.1 (seuil 0,9 x A = 97.3) -> OK
+V4 X11 : plans executes 309, ouverts 309 (1.000) ; plans X01 3677, X10 309 -> OK
+cout censure (seed 11) : {'X10': 10.9, 'A': 108.1, 'X01': 140.7, 'X11': 10.9, 'X00': 297.1, 'Xw1': 375.0, 'N': 297.1}
+V5 fuite d'apprentissage : plans appris (X01) avant toute ouverture observee : 0 -> OK
+(descriptif) environnements ou X01 differe de X00 : 12/16 ; X10 differe de X11 : 0/16
+(descriptif) X01 plans 3677 executes 371 ouverts 263

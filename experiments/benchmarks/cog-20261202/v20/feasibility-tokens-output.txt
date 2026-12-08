@@ -1,0 +1,3 @@
+tentative experte (4 macro-actions) : jetons niveau macro 11 ; niveau primitif complet 190 ; primitif avec jetons de changement seulement 25
+contexte de 3 démonstrations + requête (4 tentatives) : macro ≈ 44 jetons ; primitif complet ≈ 761 ; primitif-changements ≈ 99
+vocabulaire : actions 5 + formes anonymisées par séquence (pool 60) + événements (≈ 8 types) + positions relatives signées (3) + drapeaux : ≈ 100 jetons

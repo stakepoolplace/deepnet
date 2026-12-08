@@ -1,0 +1,36 @@
+# Rapport v15 — contenu × contexte des concepts, paradoxe des 96 % (2 décembre 2026)
+Préenregistrement `docs/ARC3_V15_PREREGISTRATION_2026-12-02.md` (+ amendement §8 avant parties), gel `addendum-freeze.md`, sortie `analyze-output.txt`, validations `validation/` (et `validation-1-plannerfilter-only/`), traces `diag/`, `diag2/`, audit `AUDIT_REVISION.md`, proposition `PROPOSAL_METACOGNITION.md`, audit de langage `../v14/AUDIT_LANGUAGE_EXPRESSIVITY.md`. v12–v14 inchangés. Périmètre : 16 environnements Key de cogd (split de développement), 5 graines, 2 000 actions ; **aucune généralisation à d'autres familles**. Rien n'est commité ni poussé.
+
+## Validité
+V1–V5 satisfaits avant les parties (X00 ≡ v13-x sans hook 16/16 ; suiveur d'état exact 100 % ; témoin de fuite Xw1 375,0 contre A 108,1 ; X11 plans 309/309 ; aucun plan appris avant une ouverture observée). Une première validation avait révélé que C défini comme filtre de plan n'avait aucun levier (X01≡X00, X10≡X11) : protocole amendé avant toute partie principale. Erratum de lecture : mon diagnostic préalable des traces (préenregistrement §1) ne portait que sur les plans **suivis** par l'oracle (37 % des plans) : les 63 % restants sont décrits plus bas.
+
+## Résultats (480 parties ; coût censuré par niveau = actions ÷ niveaux)
+| Condition | P | C | Coût censuré | Niveaux résolus | Réussite des plans (suivis) | Parties non terminées |
+|---|---|---|---|---|---|---|
+| A (v9) | – | – | 127,1 | 99,5 % | – | 2 |
+| X00 | appris | actuel | 282,4 | 63,2 % | 14,0 % | 49 |
+| X01 | appris | exact | 120,5 | 88,9 % | 45,0 % | 14 |
+| X10 | exact | actuel | 11,1 | 100 % | 100 % | 0 |
+| X11 | exact | exact | 11,1 | 100 % | 100 % | 0 |
+| Xw1 (témoin) | faux | exact | 375,0 | 0 % | 0 % | 80 |
+- **Effets** (IC95 % bootstrap apparié, 80 paires) : effet principal de P = **190,4 [169,9 ; 211,9]** (H-P confirmée, relatif 0,94) ; effet principal de C = **80,9 [64,4 ; 97,7]** (H-C confirmée, relatif 0,55) ; **interaction I = 161,9 [128,8 ; 195,5]** (H-I confirmée : P compte plus sous contexte pauvre) ; |mP|−|mC| = 109,4 [86,0 ; 135,8] : **H-principal = P**. H-X00 confirmée (2,22 × A ; différence à 1,5 × A : +91,8 [61,8 ; 123,9]), H-X11 confirmée (0,087 × A), H-S confirmée.
+- X01 − A = −6,5 [−32,0 ; +20,3] : avec un contexte exact **et** des relations apprises, l'agent se ramène au niveau de la référence v9 sans la dépasser, tout en restant très loin de X11.
+- Lecture de l'interaction (descriptive) : l'effet de P est 271 sous C0 et 109 sous C1 ; l'effet de C est 162 avec P appris et **0** avec P exact (le filtre de plan est inerte quand les relations sont exactes). L'effet de C ne s'exerce donc que par l'apprentissage des relations : un contexte exact corrige 57 % du déficit de contenu mais pas le reste.
+- Limites de la séparation : C1 regroupe l'acteur exact en main et la localisation exacte de l'effet (non séparables) ; P1 impose aussi un ordre de paires. Le facteur C n'a de levier que via l'apprentissage ; le facteur P1 supprime l'apprentissage.
+
+## Q1 — Contenu ou contexte ? 
+Dans ce périmètre, **le contenu relationnel appris est le principal déficit** (effet 2,4 fois celui du contexte), mais le contexte est un déficit réel (−58 % de coût quand il est exact) et **les deux interagissent**. Prudence : C1 rend la cause (l'acteur en main) identifiable, ce qui rapproche la qualité des relations apprises de la qualité du contexte ; le facteur P est « relations apprises avec le contexte donné » et non « apprentissage indépendant du contexte ».
+## Q2 — Interaction : oui, I = 161,9 [128,8 ; 195,5] (sous-additivité : le contexte exact et les relations exactes corrigent en partie le même défaut).
+## Q3 — Pourquoi 96 % de précision entraînent une forte dégradation (`diag/analyze_paradox-output.txt`, `diag2`)
+1. **La précision est dominée par des négatifs triviaux et répétés** : 22 604 prédictions, 97,0 % justes, dont 78 % sont des négatifs sur des portes (précision 99,2 %), répétés 63 fois par objet (358 objets distincts) ; positifs : 89 % ; acteurs : 82,8 % ; précision par partie : médiane 0,994, minimum 0,62.
+2. **Les prédictions ne sont pas ce qui décide** : les plans viennent des schémas ; **réussite effective des plans 14,0 %** (X00, 1 690/12 051 exécutés). Précision conditionnelle des prédictions décisives ≈ 14 % (23 % pour les plans acteur → porte, mesurés dans les 8 485 plans suivis du rejeu).
+3. **63 % des plans visent des objets hors de la grille de jeu** (14 393/22 885 dans les rejeux) : dans 97 % de ces cas l'un des objets est un **carré de progression** de l'interface (A dans 83 %, B dans 15 %), jamais cliquable utilement : confusion entre identité perceptive (un objet de l'image) et identité fonctionnelle (un objet du mécanisme). C'est une erreur d'**instanciation**.
+4. **Rôles confondus** : parmi les plans suivis, 26 % ont une porte comme enabler, 32 % un enabler entièrement joker ; le langage ne peut pas lier A et B par égalité d'attribut (audit de langage).
+5. **Révision à contresens** : après un plan échoué, la confiance du schéma monte dans 77 % des cas (4 163/5 428) et baisse dans 3 % ; en X00 sur les 480 parties : monte 9 693 fois, baisse 315 fois, 9 schémas abandonnés. L'échec est compté comme confirmation par vacuité (antécédent faux, prédiction « inerte » juste).
+6. **Coûts** : en X00, 8 078 vies perdues, **83 % des actions** dans des vies perdues (102 339/122 616). X00 et X01 : 49 et 14 parties non terminées sur 80.
+## Q4 — L'agent répète-t-il des raisonnements contredits ? **Oui.** X00 : 10 379 plans repris après un échec identique (71 % des plans suivis ; 64 % dans les 8 485 du rejeu) ; la mémoire des essais est vidée à chaque vie. Xw1 (relations fausses, contexte exact) : 61 200 reprises après échec, 0 ouverture, 80/80 parties non terminées : **sans mémoire d'échec inter-vies, un concept faux ne s'éteint jamais**. Avec relations exactes, 75 reprises, 0 après échec.
+## Q5 — Révision suffisante ? **Non** (`AUDIT_REVISION.md`) : pas d'attribution du plan au concept, pas de distinction connaissance/application, confiance de mauvais signe, pas d'inhibition, pas de spécialisation du contexte, pas de mémoire inter-vies. Le mécanisme corrige le modèle du monde seulement par rescoring d'événements ; le processus de planification n'est pas corrigé du tout.
+## Q6 — Modification minimale à tester ensuite : une **boucle d'attribution d'erreur générique** (prémisses du plan observées → ancrage / relation / contexte → révision du concept ou de sa liaison → nouvelle décision), sans liste noire, avec un témoin « interdiction arbitraire » ; c'est `PROPOSAL_METACOGNITION.md` (non préenregistrée, non exécutée). Prérequis identifiés : (a) distinguer objets de jeu et objets d'interface (identité fonctionnelle) ; (b) une comptabilité qui ne confirme pas par vacuité ; (c) une mémoire des tentatives qui survit aux vies.
+
+## Limites
+Famille Key de cogd, split de développement ; X11 ≈ solution des paires (l'effet mesure l'exploitation d'un concept exact) ; C1 composite ; aucune comparaison entre familles ; langage des schémas, composition de concepts, conditions apprises, causalité par intervention : toujours non réalisés ; pas de phase 5, pas d'ARC-AGI-3.

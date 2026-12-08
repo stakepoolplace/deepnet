@@ -1,0 +1,12 @@
+PARAMS 118917 mode=flat spec=MIX:F3,R2,R2 seed=1 exemples=150000
+EV MIX:F3,R2,R2 flat seed=1 ex=15000 secs=225 F3=0.530 F3_mask=0.000 R2_pair=0.490 R2_dec=0.100 
+EV MIX:F3,R2,R2 flat seed=1 ex=30000 secs=451 F3=0.530 F3_mask=0.000 R2_pair=0.490 R2_dec=0.200 
+EV MIX:F3,R2,R2 flat seed=1 ex=45000 secs=679 F3=0.480 F3_mask=0.010 R2_pair=0.440 R2_dec=0.000 
+EV MIX:F3,R2,R2 flat seed=1 ex=60000 secs=921 F3=0.400 F3_mask=0.060 R2_pair=0.550 R2_dec=0.200 
+EV MIX:F3,R2,R2 flat seed=1 ex=75000 secs=1158 F3=0.450 F3_mask=0.230 R2_pair=0.600 R2_dec=0.100 
+EV MIX:F3,R2,R2 flat seed=1 ex=90000 secs=1403 F3=0.560 F3_mask=0.070 R2_pair=0.650 R2_dec=0.200 
+EV MIX:F3,R2,R2 flat seed=1 ex=105000 secs=1650 F3=0.490 F3_mask=0.020 R2_pair=0.660 R2_dec=0.300 
+EV MIX:F3,R2,R2 flat seed=1 ex=120000 secs=1896 F3=0.580 F3_mask=0.090 R2_pair=0.610 R2_dec=0.300 
+EV MIX:F3,R2,R2 flat seed=1 ex=135000 secs=2135 F3=0.520 F3_mask=0.100 R2_pair=0.730 R2_dec=0.350 
+EV MIX:F3,R2,R2 flat seed=1 ex=150000 secs=2316 F3=0.530 F3_mask=0.110 R2_pair=0.667 R2_dec=0.483 xF0=0.480 xF1=0.493 xF2=0.497 xF3=0.523 xF4=0.520 xF5=0.453 xF6=0.590 xF7=0.517 F1_combo=0.477 F1_newv=0.510 F1_distr0=0.523 F1_distr2=0.507 F1_distr5=0.483 F1_gap2=0.477 F1_gap5=0.523 F7_combo=0.513 F7_newv=0.473 F7_distr0=0.500 F7_distr2=0.467 F7_distr5=0.460 F7_gap2=0.533 F7_gap5=0.507 blindF0=0.751 blindF1=0.750 blindF2=0.739 blindF3=0.755 blindF4=0.835 blindF5=0.829 blindF6=0.832 blindF7=0.833 
+TRAIN_DONE spec=MIX:F3,R2,R2 mode=flat seed=1 ex=150000 secs=2336

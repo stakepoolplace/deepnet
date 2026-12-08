@@ -1,0 +1,7 @@
+PARAMS 118917 cond=T4 n=4 cfg=F3 seed=1
+EV T4 n=4 F3 seed=1 ex=10000 secs=91 acc=0.530
+EV T4 n=4 F3 seed=1 ex=20000 secs=182 acc=0.530
+EV T4 n=4 F3 seed=1 ex=30000 secs=267 acc=0.470
+EV T4 n=4 F3 seed=1 ex=40000 secs=343 acc=0.530
+EV T4 n=4 F3 seed=1 ex=50000 secs=402 acc=0.487
+FINAL T4 n=4 F3 seed=1 acc=0.457 combo=0.513 newv=0.477 secs=403

@@ -1,0 +1,8 @@
+PASS cn2L4 : sortie 1×V, gradient non nul, params=164165
+PASS cn2I4 : sortie 1×V, gradient non nul, params=164165
+PASS cn2R4 : sortie 1×V, gradient non nul, params=164165
+PASS cn2L6 : sortie 1×V, gradient non nul, params=164421
+PASS impose (concaténation) : permuter deux valeurs de propriétés change l'unité x (écart 3.251)
+PASS MAIN:D1 : aucune cellule tenue à part n'est tirée
+PASS partitions confirmatoires refusées
+SELFTEST_OK

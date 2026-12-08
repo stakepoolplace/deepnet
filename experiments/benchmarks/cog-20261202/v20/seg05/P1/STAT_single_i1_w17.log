@@ -1,0 +1,14 @@
+SEG05 cond=STAT_single init=1 lex=17 upd=3000 N=60 candidats_initiaux=60 vrais_mots=15
+RONDE 1 apres_maj=1000 garder=44 abandonner=16 (vrais_mots 0, deja_valides 0) fusionner=0 subdiviser=0 (moities_nouvelles 0) reviser_domaine=0 modifier_representation=0 requetes_validation=400 candidats_actifs=44 vrais_mots_actifs=15
+RONDE 2 apres_maj=2000 garder=30 abandonner=14 (vrais_mots 0, deja_valides 14) fusionner=0 subdiviser=0 (moities_nouvelles 0) reviser_domaine=0 modifier_representation=0 requetes_validation=400 candidats_actifs=30 vrais_mots_actifs=15
+COUTS secs_entrainement=107 requetes_env=48400 requetes_experiences_reorganisation=0 compositions=277023
+BIBLIOTHEQUE candidats_actifs=30 vrais_mots_actifs=15/15
+DECOUPAGE F1_frontieres=0.925 unites/mots=0.907
+T3_BUDGET8 reussite=0.860 hasard=0.291
+SUBSTITUTION meme_effet_inchange=1.000 ressemblant_effet_different_correct=1.000
+ACC_K_EXACT[aleatoire/gauche/equilibre] K1=1.000/1.000/1.000 K2=1.000/1.000/1.000 K3=1.000/1.000/1.000 K4=0.985/1.000/1.000 K6=0.960/0.995/0.965 K8=0.910/0.980/0.860 K10=0.690/0.940/0.765
+PROFONDEUR_ARBRE profondeur<=4=0.974 5-6=0.822 >=7=0.842 (n 722/259/19)
+NOUVELLES_REALISATIONS identifiabilite(effets coherents par variante retenue): variante_16=1 variante_17=1 variante_18=1 | unites_ajoutees=8 abandonnees_apres_validation=6 variantes_retenues_dans_bibliotheque=false flux_experience=20 experiences_T2=60 | K2 avant=0.150 apres=0.710 K3 apres=0.515
+CHANGEMENT_RONDE 3 garder=23 abandonner=9 (vrais_mots 2, deja_valides 9) fusionner=0 subdiviser=0 (moities_nouvelles 0) reviser_domaine=0 modifier_representation=0 requetes_validation=400 candidats_actifs=23 vrais_mots_actifs=15
+CHANGEMENT_MONDE motifs=[1, 4, 5] K3_avant_adaptation=0.455 K3_apres=0.995 | unites_non_touchees: conservees=15/17 fonctionnellement_correctes=15 | unites_touchees: conservees=8/15 correctes_si_conservees=8 | T3_BUDGET8=0.945 vrais_mots_actifs=15
+TOTAL_SECS 144

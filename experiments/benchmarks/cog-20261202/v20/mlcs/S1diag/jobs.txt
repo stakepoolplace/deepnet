@@ -1,0 +1,8 @@
+TF 2000
+TFnopos 2000 pos=none
+TFbind 2000 bind=1
+TFqry 2000 qry=1
+TFbindqry 2000 bind=1 qry=1
+KV 2000 arch=KV
+TPR 2000 arch=TPR
+TF6k 6000

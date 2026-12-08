@@ -1,0 +1,26 @@
+sh run_seg01.sh E E 1 3000
+sh run_seg01.sh E E 2 3000
+sh run_seg01.sh E E 3 3000
+sh run_seg01.sh E2 E2 1 3000
+sh run_seg01.sh E2 E2 2 3000
+sh run_seg01.sh E2 E2 3 3000
+sh run_seg01.sh F F 1 3000
+sh run_seg01.sh F F 2 3000
+sh run_seg01.sh F F 3 3000
+sh run_seg01.sh D D 1 3000
+sh run_seg01.sh D D 2 3000
+sh run_seg01.sh D D 3 3000
+sh run_seg01.sh A A 1 3000
+sh run_seg01.sh A A 2 3000
+sh run_seg01.sh A A 3 3000
+sh run_seg01.sh B B 1 3000
+sh run_seg01.sh B B 2 3000
+sh run_seg01.sh B B 3 3000
+sh run_seg01.sh C C 1 3000
+sh run_seg01.sh C C 2 3000
+sh run_seg01.sh C C 3 3000
+sh run_seg01.sh N N 1 3000
+sh run_seg01.sh N N 2 3000
+sh run_seg01.sh N N 3 3000
+sh run_seg01.sh Flook1 F 1 3000 look=1
+sh run_seg01.sh Flook2 F 1 3000 look=2

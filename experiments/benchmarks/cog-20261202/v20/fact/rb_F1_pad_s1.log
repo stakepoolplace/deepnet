@@ -1,0 +1,12 @@
+PARAMS 118917 mode=pad spec=F1 seed=1 exemples=50000
+EV F1 pad seed=1 ex=5000 secs=70 F1=0.650 F1_mask=0.130 
+EV F1 pad seed=1 ex=10000 secs=137 F1=0.720 F1_mask=0.260 
+EV F1 pad seed=1 ex=15000 secs=203 F1=0.790 F1_mask=0.320 
+EV F1 pad seed=1 ex=20000 secs=262 F1=0.820 F1_mask=0.390 
+EV F1 pad seed=1 ex=25000 secs=328 F1=0.790 F1_mask=0.670 
+EV F1 pad seed=1 ex=30000 secs=391 F1=0.880 F1_mask=0.550 
+EV F1 pad seed=1 ex=35000 secs=454 F1=0.840 F1_mask=0.660 
+EV F1 pad seed=1 ex=40000 secs=516 F1=0.780 F1_mask=0.670 
+EV F1 pad seed=1 ex=45000 secs=577 F1=0.800 F1_mask=0.610 
+EV F1 pad seed=1 ex=50000 secs=646 F1=0.810 F1_mask=0.660 xF0=1.000 xF1=0.810 xF2=0.520 xF3=0.490 xF4=0.737 xF5=0.480 xF6=0.500 xF7=0.503 F1_combo=0.790 F1_newv=0.760 F1_distr0=0.863 F1_distr2=0.440 F1_distr5=0.513 F1_gap2=0.453 F1_gap5=0.463 F7_combo=0.507 F7_newv=0.497 F7_distr0=0.523 F7_distr2=0.540 F7_distr5=0.473 F7_gap2=0.553 F7_gap5=0.503 blindF0=0.751 blindF1=0.750 blindF2=0.739 blindF3=0.755 blindF4=0.835 blindF5=0.829 blindF6=0.832 blindF7=0.833 
+TRAIN_DONE spec=F1 mode=pad seed=1 ex=50000 secs=683

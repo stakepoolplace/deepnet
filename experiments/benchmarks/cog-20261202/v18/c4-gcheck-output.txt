@@ -1,0 +1,7 @@
+n env primaires: 20
+B3 moyenne des ratios (n=18, préenregistré): 0.545 | ratio des moyennes sur ces 18 env: 0.517 | ratio des moyennes sur les 20 env: 0.522
+   ratios min/med/max 0.0 0.4730860114848093 1.1357897153536627
+C moyenne des ratios (n=18, préenregistré): 0.320 | ratio des moyennes sur ces 18 env: 0.345 | ratio des moyennes sur les 20 env: 0.272
+   ratios min/med/max -0.7372009209939538 0.29221114082374855 0.8652475299368032
+F moyenne des ratios (n=18, préenregistré): 0.558 | ratio des moyennes sur ces 18 env: 0.518 | ratio des moyennes sur les 20 env: 0.480
+   ratios min/med/max 0.054577087098607376 0.4398188871774868 1.2613906904195054

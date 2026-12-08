@@ -1,0 +1,9 @@
+DEVSEG D=D3 lib=S4 init=1 lex=17 upd=3000 triplets=4000 epoques=8 elements_distincts_vus=12000 K_triplets=1-6
+COUTS secs_entrainement=106 exemples_T1=96000 experiences_T2=48000 compositions=441866
+BIBLIOTHEQUE candidats_actifs=15 vrais_mots_actifs=15/15
+DECOUPAGE F1_frontieres=1.000 unites/mots=1.000
+T3_BUDGET8 reussite=1.000 hasard=0.326
+SUBSTITUTION meme_effet_inchange=1.000 ressemblant_effet_different_correct=1.000
+ACC_K_EXACT[aleatoire/gauche/equilibre] K1=1.000/1.000/1.000 K2=1.000/1.000/1.000 K3=1.000/1.000/1.000 K4=1.000/1.000/1.000 K6=1.000/0.995/1.000 K8=0.995/0.995/1.000 K10=1.000/0.995/1.000
+PROFONDEUR_ARBRE profondeur<=4=1.000 5-6=1.000 >=7=1.000 (n 645/331/24)
+TOTAL_SECS 107

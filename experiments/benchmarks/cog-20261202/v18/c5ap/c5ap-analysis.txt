@@ -1,0 +1,188 @@
+structure : eq | mondes : 36 | T : {'col': 12, 'shpr': 12, 'ori': 12} | θ : {'C': 0.15, 'D': 0.15}
+
+== Génération fonctionnelle (hyp6, Δ=16) : 0.444 [0.278 ; 0.611] | positifs de porte observés (moy.) : 8.2
+== Conservation fonctionnelle de la bonne hypothèse (monde à chimère) :
+   A    0.278 [0.139 ; 0.417]   (fam. C5a : 0.722 [0.583 ; 0.861])
+   B    0.444 [0.278 ; 0.611]   (fam. C5a : 0.806 [0.667 ; 0.917])
+   Z    0.361 [0.194 ; 0.528]
+   G    0.361 [0.222 ; 0.528]
+   C    0.361 [0.222 ; 0.528]
+   D    0.361 [0.194 ; 0.528]
+   Dor  0.444 [0.278 ; 0.611]
+   Cor  0.444 [0.278 ; 0.611]
+   n familles / modèles (hyp6) : 10.6 / 20.5 ; variantes dans Δ par famille (moy., max) : 51.4 / 141
+== Top-1 discriminant (états où une expérience discriminante existe ; rétention/sélection ratée comptée 0) et espérance du hasard :
+   hasard : 0.077 [0.077 ; 0.077]
+   A    0.032 [0.009 ; 0.062] ; AUC 0.562 [0.523 ; 0.604] ; actif 0.722 [0.583 ; 0.861] ; parasite 0.913 [0.883 ; 0.942] ; gain sur hasard -0.045 [-0.068 ; -0.014]
+   B    0.380 [0.241 ; 0.519] ; AUC 0.705 [0.640 ; 0.772] ; actif 0.660 [0.500 ; 0.806] ; parasite 0.788 [0.720 ; 0.841] ; gain sur hasard 0.303 [0.164 ; 0.442]
+   Z    0.389 [0.259 ; 0.519] ; AUC 0.689 [0.625 ; 0.755] ; actif 0.590 [0.438 ; 0.743] ; parasite 0.790 [0.716 ; 0.847] ; gain sur hasard 0.312 [0.182 ; 0.442]
+   G    0.389 [0.259 ; 0.519] ; AUC 0.693 [0.628 ; 0.759] ; actif 0.569 [0.417 ; 0.722] ; parasite 0.669 [0.542 ; 0.777] ; gain sur hasard 0.312 [0.182 ; 0.451]
+   C    0.394 [0.269 ; 0.528] ; AUC 0.693 [0.627 ; 0.760] ; actif 0.569 [0.417 ; 0.722] ; parasite 0.669 [0.538 ; 0.777] ; gain sur hasard 0.317 [0.187 ; 0.451]
+   D    0.222 [0.102 ; 0.352] ; AUC 0.677 [0.617 ; 0.742] ; actif 0.569 [0.417 ; 0.722] ; parasite 0.669 [0.542 ; 0.778] ; gain sur hasard 0.145 [0.025 ; 0.275]
+   Dor  0.231 [0.114 ; 0.364] ; AUC 0.684 [0.623 ; 0.747] ; actif 0.653 [0.500 ; 0.799] ; parasite 0.698 [0.577 ; 0.798] ; gain sur hasard 0.155 [0.037 ; 0.287]
+   Cor  0.403 [0.275 ; 0.531] ; AUC 0.700 [0.637 ; 0.764] ; actif 0.653 [0.500 ; 0.799] ; parasite 0.698 [0.582 ; 0.798] ; gain sur hasard 0.326 [0.198 ; 0.460]
+== Top-1 conditionnel à la présence de la bonne hypothèse (sous-ensemble 4 : présente ET expérience disponible) :
+   A    0.089 [0.011 ; 0.178] (n=10 mondes)
+   B    0.688 [0.500 ; 0.854] (n=16 mondes)
+   Z    0.821 [0.692 ; 0.923] (n=13 mondes)
+   G    0.821 [0.667 ; 0.949] (n=13 mondes)
+   C    0.833 [0.705 ; 0.949] (n=13 mondes)
+   D    0.513 [0.256 ; 0.769] (n=13 mondes)
+   Dor  0.438 [0.215 ; 0.674] (n=16 mondes)
+   Cor  0.698 [0.521 ; 0.861] (n=16 mondes)
+== Différences appariées de top-1 (états discriminants) :
+   B − A : 0.347 [0.224 ; 0.478]
+   C − B : 0.014 [-0.023 ; 0.056]
+   D − B : -0.157 [-0.278 ; -0.046]
+   D − C : -0.171 [-0.273 ; -0.079]
+   C − Z : 0.005 [-0.014 ; 0.028]
+   G − Z : 0.000 [-0.028 ; 0.028]
+   C − G : 0.005 [0.000 ; 0.014]
+   Dor − D : 0.009 [0.000 ; 0.022]
+   Cor − C : 0.009 [0.000 ; 0.022]
+== Désaccord à deux niveaux (D2/D1 : masse interne aux familles / masse entre familles, moyenne sur états actifs) :
+   D1 max moyen 0.107 ; D2 max moyen 0.006
+== Fausses annonces (monde sans expérience discriminante ; part d'états avec désaccord > 0 ; et décision E = maxD ≥ θ) :
+   A    actif 0.556 [0.389 ; 0.722]
+   B    actif 0.583 [0.417 ; 0.750]
+   Z    actif 0.375 [0.222 ; 0.528]
+   G    actif 0.292 [0.153 ; 0.444]
+   C    actif 0.292 [0.153 ; 0.444]
+   D    actif 0.292 [0.153 ; 0.444]
+   Dor  actif 0.417 [0.250 ; 0.583]
+   Cor  actif 0.417 [0.250 ; 0.583]
+   E[C] (θ=0.150) : fausses annonces 0.056 [0.000 ; 0.139] ; rappel sur états discriminants 0.435 [0.296 ; 0.574] ; couverture (engagements/états) 0.194 [0.128 ; 0.267] ; précision de l'engagement 0.929 [0.838 ; 1.000]
+        top-1 conditionnel à l'engagement : 0.925 [0.813 ; 1.000]
+   E[D] (θ=0.150) : fausses annonces 0.042 [0.000 ; 0.111] ; rappel sur états discriminants 0.315 [0.167 ; 0.463] ; couverture (engagements/états) 0.149 [0.083 ; 0.222] ; précision de l'engagement 0.834 [0.668 ; 0.964]
+        top-1 conditionnel à l'engagement : 0.744 [0.513 ; 0.949]
+== Hold-out interne (précision équilibrée de la famille de tête sur le dernier tiers des vies) : 0.914 [0.844 ; 0.969] ; < 0,8 : 0.167 [0.056 ; 0.306]
+== Oracle de sélection : une expérience discriminante existe ET le registre D voit un désaccord sur elle : 0.407 [0.278 ; 0.537]
+== Par T (conservation D / top-1 D / top-1 B) : {'col': (np.float64(0.33), np.float64(0.25), np.float64(0.31)), 'shpr': (np.float64(0.5), np.float64(0.25), np.float64(0.36)), 'ori': (np.float64(0.25), np.float64(0.17), np.float64(0.47))}
+== Calcul (évaluations, secondes) : A 77625/2.6 ; B 77635/3.3 ; hyp6 77723/5.9
+
+######## AND
+structure : and | mondes : 24 | T : {'col': 8, 'shpr': 8, 'ori': 8} | θ : {'C': 0.15, 'D': 0.15}
+
+== Génération fonctionnelle (hyp6, Δ=16) : 0.625 [0.417 ; 0.792] | positifs de porte observés (moy.) : 7.5
+== Conservation fonctionnelle de la bonne hypothèse (monde à chimère) :
+   A    0.458 [0.250 ; 0.667]   (fam. C5a : 0.667 [0.458 ; 0.833])
+   B    0.625 [0.417 ; 0.792]   (fam. C5a : 0.833 [0.667 ; 0.958])
+   Z    0.458 [0.250 ; 0.667]
+   G    0.458 [0.250 ; 0.667]
+   C    0.458 [0.250 ; 0.667]
+   D    0.458 [0.250 ; 0.667]
+   Dor  0.625 [0.417 ; 0.792]
+   Cor  0.625 [0.417 ; 0.792]
+   n familles / modèles (hyp6) : 11.5 / 27.2 ; variantes dans Δ par famille (moy., max) : 60.4 / 196
+== Top-1 discriminant (états où une expérience discriminante existe ; rétention/sélection ratée comptée 0) et espérance du hasard :
+   hasard : 0.077 [0.077 ; 0.077]
+   A    0.023 [0.005 ; 0.046] ; AUC 0.561 [0.516 ; 0.606] ; actif 0.583 [0.375 ; 0.792] ; parasite 0.899 [0.860 ; 0.940] ; gain sur hasard -0.054 [-0.072 ; -0.031]
+   B    0.278 [0.139 ; 0.431] ; AUC 0.673 [0.605 ; 0.745] ; actif 0.625 [0.417 ; 0.833] ; parasite 0.826 [0.796 ; 0.856] ; gain sur hasard 0.201 [0.062 ; 0.368]
+   Z    0.292 [0.153 ; 0.444] ; AUC 0.648 [0.577 ; 0.723] ; actif 0.458 [0.250 ; 0.667] ; parasite 0.816 [0.779 ; 0.853] ; gain sur hasard 0.215 [0.062 ; 0.368]
+   G    0.292 [0.153 ; 0.444] ; AUC 0.650 [0.579 ; 0.728] ; actif 0.458 [0.250 ; 0.667] ; parasite 0.754 [0.701 ; 0.811] ; gain sur hasard 0.215 [0.076 ; 0.368]
+   C    0.292 [0.152 ; 0.444] ; AUC 0.650 [0.579 ; 0.727] ; actif 0.458 [0.250 ; 0.667] ; parasite 0.754 [0.697 ; 0.811] ; gain sur hasard 0.215 [0.076 ; 0.368]
+   D    0.153 [0.028 ; 0.306] ; AUC 0.638 [0.571 ; 0.712] ; actif 0.458 [0.250 ; 0.667] ; parasite 0.754 [0.697 ; 0.811] ; gain sur hasard 0.076 [-0.049 ; 0.229]
+   Dor  0.153 [0.028 ; 0.306] ; AUC 0.624 [0.551 ; 0.703] ; actif 0.625 [0.417 ; 0.792] ; parasite 0.819 [0.753 ; 0.886] ; gain sur hasard 0.076 [-0.049 ; 0.229]
+   Cor  0.292 [0.153 ; 0.444] ; AUC 0.636 [0.558 ; 0.718] ; actif 0.625 [0.417 ; 0.792] ; parasite 0.819 [0.750 ; 0.886] ; gain sur hasard 0.215 [0.076 ; 0.368]
+== Top-1 conditionnel à la présence de la bonne hypothèse (sous-ensemble 4 : présente ET expérience disponible) :
+   A    0.030 [0.000 ; 0.076] (n=11 mondes)
+   B    0.444 [0.244 ; 0.644] (n=15 mondes)
+   Z    0.636 [0.455 ; 0.818] (n=11 mondes)
+   G    0.636 [0.455 ; 0.788] (n=11 mondes)
+   C    0.636 [0.455 ; 0.788] (n=11 mondes)
+   D    0.333 [0.091 ; 0.606] (n=11 mondes)
+   Dor  0.244 [0.067 ; 0.467] (n=15 mondes)
+   Cor  0.467 [0.267 ; 0.667] (n=15 mondes)
+== Différences appariées de top-1 (états discriminants) :
+   B − A : 0.255 [0.113 ; 0.403]
+   C − B : 0.014 [0.000 ; 0.042]
+   D − B : -0.125 [-0.236 ; -0.028]
+   D − C : -0.139 [-0.250 ; -0.042]
+   C − Z : 0.000 [0.000 ; 0.000]
+   G − Z : 0.000 [0.000 ; 0.000]
+   C − G : 0.000 [0.000 ; 0.000]
+   Dor − D : 0.000 [0.000 ; 0.000]
+   Cor − C : 0.000 [0.000 ; 0.000]
+== Désaccord à deux niveaux (D2/D1 : masse interne aux familles / masse entre familles, moyenne sur états actifs) :
+   D1 max moyen 0.076 ; D2 max moyen 0.006
+== Fausses annonces (monde sans expérience discriminante ; part d'états avec désaccord > 0 ; et décision E = maxD ≥ θ) :
+   A    actif 0.583 [0.375 ; 0.792]
+   B    actif 0.625 [0.417 ; 0.833]
+   Z    actif 0.458 [0.250 ; 0.667]
+   G    actif 0.375 [0.167 ; 0.583]
+   C    actif 0.375 [0.167 ; 0.583]
+   D    actif 0.375 [0.208 ; 0.583]
+   Dor  actif 0.500 [0.292 ; 0.708]
+   Cor  actif 0.500 [0.292 ; 0.708]
+   E[C] (θ=0.150) : fausses annonces 0.052 [0.000 ; 0.146] ; rappel sur états discriminants 0.319 [0.167 ; 0.486] ; couverture (engagements/états) 0.151 [0.073 ; 0.245] ; précision de l'engagement 0.885 [0.754 ; 1.000]
+        top-1 conditionnel à l'engagement : 0.933 [0.800 ; 1.000]
+   E[D] (θ=0.150) : fausses annonces 0.052 [0.000 ; 0.146] ; rappel sur états discriminants 0.194 [0.042 ; 0.361] ; couverture (engagements/états) 0.104 [0.036 ; 0.182] ; précision de l'engagement 0.736 [0.403 ; 0.958]
+        top-1 conditionnel à l'engagement : 0.800 [0.400 ; 1.000]
+== Hold-out interne (précision équilibrée de la famille de tête sur le dernier tiers des vies) : 0.919 [0.851 ; 0.976] ; < 0,8 : 0.167 [0.042 ; 0.333]
+== Oracle de sélection : une expérience discriminante existe ET le registre D voit un désaccord sur elle : 0.333 [0.181 ; 0.500]
+== Par T (conservation D / top-1 D / top-1 B) : {'col': (np.float64(0.38), np.float64(0.12), np.float64(0.21)), 'shpr': (np.float64(0.62), np.float64(0.12), np.float64(0.33)), 'ori': (np.float64(0.38), np.float64(0.21), np.float64(0.29))}
+== Calcul (évaluations, secondes) : A 76910/2.7 ; B 76897/3.3 ; hyp6 76945/5.5
+
+######## CTX
+structure : ctx | mondes : 24 | T : {'col': 8, 'shpr': 8, 'ori': 8} | θ : {'C': 0.15, 'D': 0.15}
+
+== Génération fonctionnelle (hyp6, Δ=16) : 0.000 [0.000 ; 0.000] | positifs de porte observés (moy.) : 7.3
+== Conservation fonctionnelle de la bonne hypothèse (monde à chimère) :
+   A    0.000 [0.000 ; 0.000]   (fam. C5a : 0.667 [0.458 ; 0.833])
+   B    0.000 [0.000 ; 0.000]   (fam. C5a : 0.875 [0.750 ; 1.000])
+   Z    0.000 [0.000 ; 0.000]
+   G    0.000 [0.000 ; 0.000]
+   C    0.000 [0.000 ; 0.000]
+   D    0.000 [0.000 ; 0.000]
+   Dor  0.000 [0.000 ; 0.000]
+   Cor  0.000 [0.000 ; 0.000]
+   n familles / modèles (hyp6) : 12.0 / 27.2 ; variantes dans Δ par famille (moy., max) : 77.9 / 219
+== Top-1 discriminant (états où une expérience discriminante existe ; rétention/sélection ratée comptée 0) et espérance du hasard :
+   hasard : 0.107 [0.107 ; 0.107]
+   A    0.024 [0.005 ; 0.049] ; AUC 0.575 [0.531 ; 0.622] ; actif 0.417 [0.208 ; 0.625] ; parasite 0.753 [0.702 ; 0.820] ; gain sur hasard -0.083 [-0.102 ; -0.059]
+   B    0.271 [0.115 ; 0.438] ; AUC 0.646 [0.568 ; 0.730] ; actif 0.458 [0.250 ; 0.667] ; parasite 0.693 [0.628 ; 0.770] ; gain sur hasard 0.164 [0.007 ; 0.330]
+   Z    0.307 [0.146 ; 0.490] ; AUC 0.650 [0.568 ; 0.740] ; actif 0.417 [0.208 ; 0.625] ; parasite 0.679 [0.596 ; 0.769] ; gain sur hasard 0.200 [0.039 ; 0.382]
+   G    0.312 [0.146 ; 0.500] ; AUC 0.657 [0.575 ; 0.745] ; actif 0.375 [0.208 ; 0.583] ; parasite 0.523 [0.449 ; 0.602] ; gain sur hasard 0.205 [0.039 ; 0.382]
+   C    0.312 [0.146 ; 0.500] ; AUC 0.657 [0.575 ; 0.743] ; actif 0.375 [0.208 ; 0.583] ; parasite 0.523 [0.454 ; 0.602] ; gain sur hasard 0.205 [0.039 ; 0.382]
+   D    0.208 [0.042 ; 0.375] ; AUC 0.649 [0.569 ; 0.736] ; actif 0.375 [0.208 ; 0.583] ; parasite 0.523 [0.449 ; 0.602] ; gain sur hasard 0.101 [-0.065 ; 0.268]
+   Dor  0.208 [0.042 ; 0.375] ; AUC 0.649 [0.569 ; 0.736] ; actif 0.375 [0.208 ; 0.583] ; parasite 0.523 [0.449 ; 0.602] ; gain sur hasard 0.101 [-0.065 ; 0.268]
+   Cor  0.312 [0.146 ; 0.500] ; AUC 0.657 [0.574 ; 0.748] ; actif 0.375 [0.167 ; 0.583] ; parasite 0.523 [0.454 ; 0.602] ; gain sur hasard 0.205 [0.039 ; 0.382]
+== Top-1 conditionnel à la présence de la bonne hypothèse (sous-ensemble 4 : présente ET expérience disponible) :
+   A    nan [nan ; nan] (n=0 mondes)
+   B    nan [nan ; nan] (n=0 mondes)
+   Z    nan [nan ; nan] (n=0 mondes)
+   G    nan [nan ; nan] (n=0 mondes)
+   C    nan [nan ; nan] (n=0 mondes)
+   D    nan [nan ; nan] (n=0 mondes)
+   Dor  nan [nan ; nan] (n=0 mondes)
+   Cor  nan [nan ; nan] (n=0 mondes)
+== Différences appariées de top-1 (états discriminants) :
+   B − A : 0.247 [0.101 ; 0.411]
+   C − B : 0.042 [0.000 ; 0.104]
+   D − B : -0.062 [-0.198 ; 0.062]
+   D − C : -0.104 [-0.229 ; 0.000]
+   C − Z : 0.005 [0.000 ; 0.016]
+   G − Z : 0.005 [0.000 ; 0.016]
+   C − G : 0.000 [0.000 ; 0.000]
+   Dor − D : 0.000 [0.000 ; 0.000]
+   Cor − C : 0.000 [0.000 ; 0.000]
+== Désaccord à deux niveaux (D2/D1 : masse interne aux familles / masse entre familles, moyenne sur états actifs) :
+   D1 max moyen 0.085 ; D2 max moyen 0.005
+== Hold-out interne (précision équilibrée de la famille de tête sur le dernier tiers des vies) : 0.896 [0.806 ; 0.972] ; < 0,8 : 0.167 [0.042 ; 0.333]
+== Oracle de sélection : une expérience discriminante existe ET le registre D voit un désaccord sur elle : 0.344 [0.167 ; 0.531]
+== Par T (conservation D / top-1 D / top-1 B) : {'col': (np.float64(0.0), np.float64(0.12), np.float64(0.25)), 'shpr': (np.float64(0.0), np.float64(0.12), np.float64(0.19)), 'ori': (np.float64(0.0), np.float64(0.38), np.float64(0.38))}
+== Calcul (évaluations, secondes) : A 78056/2.8 ; B 78080/3.8 ; hyp6 78252/7.0
+
+######## FAM
+mondes : 36
+FAM-01/06 best_flat    action changée 0.000 ; décalage de D max 0.116113
+FAM-01/06 best_fam     action changée 0.000 ; décalage de D max 0.000000
+FAM-01/06 best_famcx   action changée 0.000 ; décalage de D max 0.000000
+FAM-01/06 worst_flat   action changée 0.046 ; décalage de D max 0.030794
+FAM-01/06 worst_fam    action changée 0.000 ; décalage de D max 0.000000
+FAM-01/06 worst_famcx  action changée 0.000 ; décalage de D max 0.000000
+R1 invariance (fam, famcx) : True ; sensibilité du test (flat) : True
+FAM-12 ordre : même action 1.000 ; renommage : 1.000 ; R2 (≥0,95 les deux) : True
+Fuite (registre identique sous perturbation des `after` des sondes) : 36 / 36 ; R0 fuite : True
+FAM-02/03/04 : familles 10.6 ; modèles 20.5 ; variantes dans Δ 744 ; familles de même extension (équivalence observationnelle séparée) 8.6 ; familles avec ≥ 2 variantes distinctes conservées 4.9
+FAM-10 : actions exécutées 21 ; vraies discriminantes 0 ; vraie famille avant/après : 13/12 ; ouverture observée 1

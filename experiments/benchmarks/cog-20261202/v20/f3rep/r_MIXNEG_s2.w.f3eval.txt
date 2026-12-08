@@ -1,0 +1,1 @@
+F3EVAL f3rep/r_MIXNEG_s2.w F3=0.660 F3_mask=0.492 F3_quad=0.112 F3_polE_N_at_eqmask=0.240 F3_combo=0.670 F3_newv=0.598 F3_eqonly=0.684 F3_neqonly=0.662 F1=0.670 F4=0.738 blindF3=0.755

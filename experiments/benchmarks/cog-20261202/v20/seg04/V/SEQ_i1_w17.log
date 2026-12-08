@@ -1,0 +1,10 @@
+SEG05 cond=SEQ init=1 monde(lex)=17 upd=3000 N=60 candidats_initiaux=0 dont_vrais_mots=0 params_operateur=30950
+COUVERTURE_PROPOSITION (rappel des 15 mots d'entrainement) N15=0.600 N30=1.000 N60=1.000 N120=1.000 N240=1.000 | aleatoires N60=0.467
+BIBLIOTHEQUE candidats_actifs=0 vrais_mots_actifs=0/15
+COUTS secs_entrainement=109 exemples_T1=96000 experiences_T2=48000 requetes_env=48000 compositions=144000
+ACC_T1 K1=1.000 K2=0.955 K3=0.480 K4=0.280 K6=0.135 K8=0.170 inedites_K3=0.305
+T3_SELECTION_BUT (transfert, non entraine) reussite=0.990 hasard=0.244 | MOTS_ISOLES (eval. privilegiee)=1.000
+DECOUPAGE F1_frontieres=0.000 unites/mots=0.333 compositions/flux(K3)=1.000
+SUBSTITUTION meme_effet_inchange=0.545 ressemblant_effet_different_correct=0.315
+NOUVELLES_REALISATIONS identifiabilite(effets coherents par variante retenue): variante_16=1 variante_17=1 variante_18=1 | unites_ajoutees=0 variantes_retenues_dans_bibliotheque=false flux_experience=20 experiences_T2=60 | K2 avant=0.130 apres=0.130 K3 apres=0.145
+TOTAL_SECS 115

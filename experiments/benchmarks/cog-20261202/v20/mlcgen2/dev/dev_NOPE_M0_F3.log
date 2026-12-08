@@ -1,0 +1,28 @@
+MLCGEN2 pos=NOPE obj=M0 format=F3 monde=0 graine=1 upd=12000 mode=developpement params=204344
+ACC upd=250 np3=0.430 np4=0.405 np5=0.415
+ACC upd=500 np3=0.435 np4=0.375 np5=0.350
+ACC upd=750 np3=0.390 np4=0.345 np5=0.360
+ACC upd=1000 np3=0.475 np4=0.470 np5=0.385
+ACC upd=1250 np3=0.440 np4=0.460 np5=0.370
+ACC upd=1500 np3=0.465 np4=0.450 np5=0.320
+ACC upd=1750 np3=0.430 np4=0.370 np5=0.310
+ACC upd=2000 np3=0.470 np4=0.455 np5=0.415
+ACC upd=2250 np3=0.435 np4=0.390 np5=0.360
+ACC upd=2500 np3=0.455 np4=0.400 np5=0.370
+ACC upd=2750 np3=0.430 np4=0.460 np5=0.375
+ACC upd=3000 np3=0.440 np4=0.465 np5=0.360
+ACC upd=3250 np3=0.475 np4=0.455 np5=0.430
+ACC upd=3500 np3=0.455 np4=0.460 np5=0.335
+ACC upd=3750 np3=0.515 np4=0.465 np5=0.365
+ACC upd=4000 np3=0.525 np4=0.525 np5=0.415
+ACC upd=4250 np3=0.640 np4=0.510 np5=0.430
+ACC upd=4500 np3=0.735 np4=0.595 np5=0.535
+ACC upd=4750 np3=0.885 np4=0.820 np5=0.690
+ACC upd=5000 np3=0.905 np4=0.845 np5=0.735
+ACC upd=5250 np3=0.955 np4=0.895 np5=0.815
+ACC upd=5500 np3=1.000 np4=0.960 np5=0.955
+ACC upd=5750 np3=0.970 np4=0.950 np5=0.915
+ACC upd=6000 np3=0.990 np4=0.990 np5=0.955
+ACC upd=6250 np3=0.995 np4=0.975 np5=0.990
+MAITRISE stable=6000 premiere=5500 secs=1985
+TOTAL_SECS 1985

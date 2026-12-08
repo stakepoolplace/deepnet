@@ -1,0 +1,25 @@
+| encodage × objectif | n | maîtrise stable (maj.) | généralise np6–8 (toutes) | parmi maîtrisées | np5 | np6 | np7 | np8 | o32 | f24 | g2 (clé–valeur) | d2 (distracteurs) | np8 décalé 16 | ordre inchangé np4 | échange suivi np4 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ABS M3 | 9 | [500, 500, 500, 750, 750, 750, 750, 750, 750] | 0/9 | 0/9 | 1.00–1.00 | 0.30–0.49 | 0.07–0.47 | 0.24–0.45 | 0.20–0.43 | 0.31–0.93 | 0.27–0.40 | 0.26–0.48 | 0.20–0.31 | 1.00–1.00 | 1.00–1.00 |
+| REL M3 | 9 | [750, 750, 750, 750, 1000, 1000, 1250, 1500, 1500] | 9/9 | 9/9 | 1.00–1.00 | 0.99–1.00 | 0.99–1.00 | 0.98–1.00 | 1.00–1.00 | 0.99–1.00 | 0.73–0.98 | 0.99–1.00 | 0.99–1.00 | 1.00–1.00 | 1.00–1.00 |
+| NOPE M3 | 9 | [750, 750, 1000, 1000, 1000, 1000, 1250, 1250, 1500] | 6/9 | 6/9 | 0.94–1.00 | 0.93–1.00 | 0.83–1.00 | 0.80–1.00 | 1.00–1.00 | 0.83–1.00 | 0.50–0.91 | 0.83–1.00 | 0.79–1.00 | 0.98–1.00 | 0.99–1.00 |
+
+REL M3: C1 9/9 généralisent, par monde {w1: 3/3, w2: 3/3, w3: 3/3} → satisfait ; C2 (vs ABS 0.00) → satisfait ; C3 → satisfait ; C4 → satisfait
+NOPE M3: C1 6/9 généralisent, par monde {w1: 2/3, w2: 1/3, w3: 3/3} → non ; C2 (vs ABS 0.00) → satisfait ; C3 → satisfait ; C4 → satisfait
+
+Contribution de l'objectif (M3 − M0), par encodage : proportion de généralisation et maîtrise médiane
+
+Dissection par facteur (moyennes ; « toutes » puis « maîtrisées »)
+| cellule | sous-ensemble | n | NP:np6 | NP:np7 | NP:np8 | POS:o8 | POS:o16 | POS:o32 | POS:o64 | LEN:f8 | LEN:f16 | LEN:f24 | KV:g1 | KV:g2 | KV:g4 | DIS:d1 | DIS:d2 | DIS:d3 | NPO:np6 | NPO:np8 | PERM:np7_ordre_inchange | PERM:np7_echange_suit |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ABS M3 | toutes | 9 | 0.40 | 0.35 | 0.34 | 0.37 | 0.35 | 0.32 | 0.31 | 0.81 | 0.53 | 0.53 | 0.38 | 0.35 | 0.31 | 0.46 | 0.39 | 0.34 | 0.30 | 0.25 | 0.46 | 0.30 |
+| ABS M3 | maîtrisées | 9 | 0.40 | 0.35 | 0.34 | 0.37 | 0.35 | 0.32 | 0.31 | 0.81 | 0.53 | 0.53 | 0.38 | 0.35 | 0.31 | 0.46 | 0.39 | 0.34 | 0.30 | 0.25 | 0.46 | 0.30 |
+| REL M3 | toutes | 9 | 1.00 | 1.00 | 0.99 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.89 | 0.86 | 0.67 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| REL M3 | maîtrisées | 9 | 1.00 | 1.00 | 0.99 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.89 | 0.86 | 0.67 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| NOPE M3 | toutes | 9 | 0.98 | 0.96 | 0.93 | 1.00 | 1.00 | 1.00 | 0.99 | 1.00 | 0.98 | 0.96 | 0.89 | 0.77 | 0.58 | 0.99 | 0.97 | 0.94 | 0.98 | 0.94 | 0.94 | 0.96 |
+| NOPE M3 | maîtrisées | 9 | 0.98 | 0.96 | 0.93 | 1.00 | 1.00 | 1.00 | 0.99 | 1.00 | 0.98 | 0.96 | 0.89 | 0.77 | 0.58 | 0.99 | 0.97 | 0.94 | 0.98 | 0.94 | 0.94 | 0.96 |
+
+Fiabilité et coût d'apprentissage (maîtrise stable np3–5 ≥ 0,95 deux évaluations)
+ ABS M3: maîtrise 9/9 ; mises à jour médiane 750 (min 500, max 750)
+ REL M3: maîtrise 9/9 ; mises à jour médiane 1000 (min 750, max 1500)
+ NOPE M3: maîtrise 9/9 ; mises à jour médiane 1000 (min 750, max 1500)

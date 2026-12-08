@@ -1,0 +1,6 @@
+# MLC-GEN2 — budget fixé par la règle figée (PREREGISTRATION_V21_MLCGEN2.md), phase A (dev, monde 0, graine 1)
+# B = 1,5 × max(maîtrise stable) parmi les 9 exécutions dev qui maîtrisent, arrondi au 500 supérieur, borné à [1500, 12000] ; < 6/9 maîtrisent → B = 12000 (« limité par l'apprentissage »)
+M3: B=2000 (9/9 maîtrisent ; maîtrise stable ABS 500/500/500, REL 750/750/750, NOPE 750/1000/1250 ; max 1250 → 1875 → 2000). Fixé le 2026-12-06 à 21:25, avant toute exécution de la phase B.
+
+M0: B=12000 (7/9 maîtrisent ; maîtrise stable ABS 7500/3250/5000, REL −/8000/3500, NOPE 6000/−/6000 ; max 8000 → 1,5 × 8000 = 12000 → borne 12000). Le budget égal à la borne résulte de la formule, pas de la clause « limité par l'apprentissage » (7/9 ≥ 6/9). Fixé le 2026-12-07 à 00:01, avant toute exécution M0 de la phase B.
+Note d'exécution : 5 des 9 dev M0 ont été relancées depuis zéro après interruption (même graine) : NOPE F1/F2 en local, ABS F1, REL F1 et REL F2 sur le PC distant (`dev_r2`). La reproduction exacte est vérifiée sur les premières évaluations (NOPE F1/F2 : identiques). Les journaux interrompus sont conservés (`*.interrompu.log`).

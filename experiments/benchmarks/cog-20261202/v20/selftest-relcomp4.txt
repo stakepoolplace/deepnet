@@ -1,0 +1,6 @@
+PASS cn3L4 : sortie 1×V, gradient non nul, params=143045
+PASS cn3L4r3 : sortie 1×V, gradient non nul, params=192773
+PASS cn3L8 : sortie 1×V, gradient non nul, params=143301
+PASS cn3B4 : sortie 1×V, gradient non nul, params=176133
+PASS cn3L4 : la sortie dépend des jetons d'entrée (écart 0.0467)
+SELFTEST_OK

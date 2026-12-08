@@ -1,0 +1,1 @@
+F3EVAL fact/cur_MIX_s1.w F3=0.906 F3_mask=0.932 F3_quad=0.612 F3_polE_N_at_eqmask=0.928 F3_combo=0.856 F3_newv=0.800 F3_eqonly=0.996 F3_neqonly=0.852 F1=0.998 F4=0.914 blindF3=0.755

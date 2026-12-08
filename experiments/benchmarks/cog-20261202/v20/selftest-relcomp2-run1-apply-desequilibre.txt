@@ -1,0 +1,13 @@
+PASS IDENT : cible = valeur de la propriété désignée
+FAIL APPLY : cible = opération appliquée aux bits fournis ; P(OK)=0.420
+PASS embedding partagé : jetons de valeur ramenés à la propriété 0, REL/OP inchangés
+PASS CNet learn : sortie 1×V, lignes d'assignation normalisées (learn : non triviales au départ), params=118597
+PASS CNet rand : sortie 1×V, lignes d'assignation normalisées (learn : non triviales au départ), params=118597
+PASS CNet impose : sortie 1×V, lignes d'assignation normalisées (learn : non triviales au départ), params=118597
+PASS impose = structure {REL},{OP},{x},{y} ; rand = mêmes tailles, membres différents
+PASS CNet : gradient non nul jusqu'aux requêtes de regroupement et à l'embedding
+PASS flat : forward instrumenté = forward ; auto-transplantation = identité
+PASS CNet : auto-transplantation d'unité = identité
+paramètres : flat=118917 flat5=108309 cnL4=118597 cnR4=118597 cnI4=118597 cnL10=119365
+PASS partitions confirmatoires C1–C4 refusées par le programme d'entraînement
+SELFTEST_ECHEC 1

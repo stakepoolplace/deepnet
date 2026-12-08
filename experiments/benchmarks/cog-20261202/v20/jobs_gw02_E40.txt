@@ -1,0 +1,6 @@
+sh run_gw02.sh E1b G3 1 40000 FINAL 1e-3 gw02/E40
+sh run_gw02.sh E1b G3 2 40000 FINAL 1e-3 gw02/E40
+sh run_gw02.sh E1b G3 3 40000 FINAL 1e-3 gw02/E40
+sh run_gw02.sh E1b G0 2 40000 FINAL 1e-3 gw02/E40
+sh run_gw02.sh E1a G3 2 40000 FINAL 1e-3 gw02/E40
+sh run_gw02.sh E1c G3 2 40000 FINAL 1e-3 gw02/E40

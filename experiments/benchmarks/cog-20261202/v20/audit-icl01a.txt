@@ -1,0 +1,3 @@
+information mutuelle famille × premier jeton de disposition : 0.0071 bit (biais d'échantillonnage attendu ≈ 0.0083)
+borne du modèle sans information d'instance (meilleure séquence fixe sur positions, ≤ 4 macro-actions, F1–F3) : 0.395 (séquence [4, 5, 2, 1])
+paires contrefactuelles valides : 1477 ; séquences optimales différentes : 1.000 ; fraction des séquences réussissant dans les deux (rapportée au moins fréquent des deux) : 0.620

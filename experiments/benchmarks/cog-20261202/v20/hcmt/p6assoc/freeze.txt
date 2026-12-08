@@ -1,0 +1,13 @@
+# P6-ASSOC gel 2026-12-08T02:06:39+01:00
+6bd1c56a2bd3cc2d3f63dac19132f1b4c5fe3140dc7104aaff820ef03d36aded  experiments/benchmarks/cog-20261202/v20/PREREGISTRATION_V21_HCMT_P6ASSOC.md
+d37a3cdfde578b5063b24a72aefb28a89ae41e6482a85f2c5cf49a610ad2720e  src/main/java/fr/rcrn/icl/Hcmt.java
+289f134654d501bf5e275b39a692942c48afa1d3f16c079dcf3a61ea878e2aff  src/main/java/fr/rcrn/icl/HcmtRun.java
+fe92f6285b5f3d79fa897aa5f67ecc1a79388fbf8bd978eda33d5aa62d12b6a5  src/main/java/fr/rcrn/icl/HcmtDiag2.java
+ff77ecb5bdd74137b59e61224db20776e750bea861d79d71e8238737481f45c2  src/main/java/fr/rcrn/icl/HcmtSubst.java
+73f00b82506c8b8519b8c325c3588a3e8b5c2adf610b754fcda507d86eefba6e  src/main/java/fr/rcrn/icl/HcmtClosure.java
+29a3a9ec0eb1eefd1cd5cd80782f2b243f30c819d3999caee724dc9a50d26358  src/main/java/fr/rcrn/icl/HcmtWorld.java
+d5dd5e84b38e7295bf6f017b902c357cb783431ba7a83900c5cec7e8a3b0b049  experiments/benchmarks/cog-20261202/v20/hcmt/p6assoc/jobs_local.txt
+c1b6334ad731faeffc2470effa9cc01996d8addcbc1b829d4b0b43b35a1cfcbb  experiments/benchmarks/cog-20261202/v20/hcmt/p6assoc/jobs_remote.txt
+e55a99b60a1a2105b6f5148fbf48ff38b6df9defcfe525ee36357c066723a206  experiments/benchmarks/cog-20261202/v20/hcmt/p6assoc/run_local.sh
+83c299bb0ff549f7eee0ba9fa168ca86101df870202ae2b4cd292afd65fb06f7  icl-rel81 (Hcmt*.class)
+6a5724e80b5e3fa781eb177060cab7432493794d52eed4164d81efcc36a0a43d  icl-rel81r (Hcmt*.class)

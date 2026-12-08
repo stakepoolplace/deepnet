@@ -1,0 +1,18 @@
+MLCGEN2 pos=ABS obj=M3 format=F2 monde=2 graine=101 upd=2000 mode=confirmation params=212536
+ACC upd=250 np3=0.405 np4=0.455 np5=0.390
+ACC upd=500 np3=0.555 np4=0.530 np5=0.450
+ACC upd=750 np3=1.000 np4=1.000 np5=1.000
+ACC upd=1000 np3=1.000 np4=1.000 np5=1.000
+ACC upd=1250 np3=1.000 np4=1.000 np5=1.000
+ACC upd=1500 np3=1.000 np4=1.000 np5=1.000
+ACC upd=1750 np3=1.000 np4=1.000 np5=1.000
+ACC upd=2000 np3=1.000 np4=1.000 np5=1.000
+MAITRISE stable=750 premiere=750 secs=1381
+NP np1=1.000 np2=1.000 np3=1.000 np4=1.000 np5=1.000 np6=0.310 np7=0.067 np8=0.303
+POSITIONS_INEDITES (np4, longueur inchangee, decalage de depart) o0=1.000 o8=0.413 o16=0.433 o32=0.350 o64=0.343
+LONGUEUR_CONTEXTE (np3, intercalaires avant la requete) f0=1.000 f8=1.000 f12=0.587 f16=0.520 f24=0.543
+DISTANCE_CLE_VALEUR (np4, intercalaires entre les deux elements) g0=1.000 g1=0.287 g2=0.277 g4=0.373
+DISTRACTEURS (np4, intercalaires apres chaque paire) d0=1.000 d1=0.443 d2=0.370 d3=0.253
+NP_ET_DECALAGE (np6-8 a partir de la position 16) np6=0.350 np7=0.270 np8=0.280
+PERMUTATION np4_ordre_inchange=1.000 np4_echange_suit=1.000 np7_ordre_inchange=0.417 np7_echange_suit=0.052
+TOTAL_SECS 1465

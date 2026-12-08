@@ -1,0 +1,68 @@
+lignes : 1176 | ensemble primaire (succ constant) : 20 environnements ; régimes : 8
+
+== PRIMAIRE (succ constant) == Q moyen par condition et N (environnements évaluables)
+  N=100 : C00 0.572(n=19)  C10 0.535(n=19)  C01 0.576(n=19)  C11 0.529(n=19)  W 0.596(n=19)  B 0.580(n=19)  GATE 0.708(n=19)
+  N=400 : C00 0.595(n=19)  C10 0.684(n=19)  C01 0.594(n=19)  C11 0.676(n=19)  W 0.630(n=19)  B 0.714(n=19)  GATE 0.926(n=19)
+ Hypothèses (N=400)
+  H-O(a) GATE − C00                        n=19  +0.331 [+0.244 ; +0.408]  seuil +0.15 -> CONFIRMEE
+  H-O(b) C10 − C00                         n=19  +0.089 [+0.012 ; +0.169]  seuil +0.10 -> REFUTEE
+  H-S    C01 − C00 (effet de S)            n=19  -0.001 [-0.012 ; +0.007]  seuil +0.05 -> REFUTEE
+  H-D    B − C00                           n=19  +0.119 [+0.043 ; +0.203]  seuil +0.10 -> CONFIRMEE
+  H-R    W − C00                           n=19  +0.034 [-0.007 ; +0.089]  seuil +0.05 -> REFUTEE
+  (info) C11 − C00                         n=19  +0.081 [+0.002 ; +0.163]  seuil +0.00 -> CONFIRMEE
+  (info) GATE − C11                        n=19  +0.250 [+0.174 ; +0.324]  seuil +0.00 -> CONFIRMEE
+  effet principal de O +0.085 [+0.009 ; +0.164] ; de S -0.005 [-0.014 ; +0.001] ; interaction O×S -0.007 [-0.014 ; -0.002] (n=19)
+  H-F  C11 : Q ≥ 0,85 dans 21 % (n=19 ; seuil 50 %) ; règles à égalité n=32 : attribut d'appariement 0.44 (≥ 0,70), leurre seul 0.19 (≤ 0,15) ; écart-type médian 0.053 (≤ 0,10) -> REFUTEE
+  répartition Q ≥ 0,85 : {'C00': '3/19', 'C10': '5/19', 'C01': '3/19', 'C11': '4/19', 'W': '3/19', 'B': '7/19', 'GATE': '17/19'}
+   C00   TPR 0.56 TNR 0.63 couverture 1.00 | règle relationnelle 0.77 ; attribut d'appariement 0.20 ; leurre seul 0.18 ; littéral positionnel parasite 0.12 | évaluations 131667 ; temps 10.9 s ; part de poids des portes 0.45 (fréquence 0.28)
+   C10   TPR 0.61 TNR 0.75 couverture 1.00 | règle relationnelle 0.52 ; attribut d'appariement 0.18 ; leurre seul 0.10 ; littéral positionnel parasite 0.25 | évaluations 131667 ; temps 10.9 s ; part de poids des portes 0.45 (fréquence 0.28)
+   C01   TPR 0.55 TNR 0.63 couverture 1.00 | règle relationnelle 0.72 ; attribut d'appariement 0.18 ; leurre seul 0.15 ; littéral positionnel parasite 0.12 | évaluations 127549 ; temps 10.6 s ; part de poids des portes 0.45 (fréquence 0.28)
+   C11   TPR 0.60 TNR 0.75 couverture 1.00 | règle relationnelle 0.53 ; attribut d'appariement 0.23 ; leurre seul 0.10 ; littéral positionnel parasite 0.27 | évaluations 130043 ; temps 10.7 s ; part de poids des portes 0.45 (fréquence 0.28)
+   W     TPR 0.57 TNR 0.69 couverture 1.00 | règle relationnelle 0.78 ; attribut d'appariement 0.25 ; leurre seul 0.20 ; littéral positionnel parasite 0.27 | évaluations 375686 ; temps 29.4 s ; part de poids des portes 0.45 (fréquence 0.28)
+   B     TPR 0.69 TNR 0.74 couverture 1.00 | règle relationnelle 0.82 ; attribut d'appariement 0.28 ; leurre seul 0.23 ; littéral positionnel parasite 0.50 | évaluations 141667 ; temps 11.8 s ; part de poids des portes 0.47 (fréquence 0.43)
+   GATE  TPR 0.94 TNR 0.91 couverture 1.00 | règle relationnelle 0.80 ; attribut d'appariement 0.52 ; leurre seul 0.17 ; littéral positionnel parasite 0.72 | évaluations 103333 ; temps 8.7 s ; part de poids des portes 0.45 (fréquence 0.28)
+  H-S (volet parasites) : part de règles relationnelles à littéral positionnel : C01 0.16 contre C00 0.15 (seuil : C01 ≤ C00 − 0,05) -> REFUTEE
+  courbe C00 : Q(100) 0.572 → Q(400) 0.595 ; N* = non atteint
+  courbe C11 : Q(100) 0.529 → Q(400) 0.676 ; N* = non atteint
+
+== SECONDAIRE (régimes, tâches 6 et 16) == Q moyen par condition et N (environnements évaluables)
+  N=100 : C00 0.609(n=7)  C10 0.559(n=7)  C01 0.607(n=7)  C11 0.557(n=7)  W 0.597(n=7)  B 0.565(n=7)  GATE 0.577(n=7)
+  N=400 : C00 0.531(n=7)  C10 0.543(n=7)  C01 0.542(n=7)  C11 0.548(n=7)  W 0.553(n=7)  B 0.578(n=7)  GATE 0.717(n=7)
+ Hypothèses (N=400)
+  H-O(a) GATE − C00                        n= 7  +0.186 [+0.099 ; +0.273]  seuil +0.15 -> CONFIRMEE
+  H-O(b) C10 − C00                         n= 7  +0.013 [-0.024 ; +0.055]  seuil +0.10 -> REFUTEE
+  H-S    C01 − C00 (effet de S)            n= 7  +0.011 [-0.003 ; +0.036]  seuil +0.05 -> REFUTEE
+  H-D    B − C00                           n= 7  +0.047 [-0.027 ; +0.142]  seuil +0.10 -> REFUTEE
+  H-R    W − C00                           n= 7  +0.022 [+0.002 ; +0.048]  seuil +0.05 -> REFUTEE
+  (info) C11 − C00                         n= 7  +0.017 [-0.019 ; +0.057]  seuil +0.00 -> REFUTEE
+  (info) GATE − C11                        n= 7  +0.169 [+0.072 ; +0.271]  seuil +0.00 -> CONFIRMEE
+  effet principal de O +0.009 [-0.022 ; +0.041] ; de S +0.008 [+0.000 ; +0.020] ; interaction O×S -0.007 [-0.033 ; +0.011] (n=7)
+  H-F  C11 : Q ≥ 0,85 dans 0 % (n=7 ; seuil 50 %) ; règles à égalité n=7 : attribut d'appariement 0.14 (≥ 0,70), leurre seul 0.29 (≤ 0,15) ; écart-type médian 0.005 (≤ 0,10) -> REFUTEE
+  répartition Q ≥ 0,85 : {'C00': '0/7', 'C10': '0/7', 'C01': '0/7', 'C11': '0/7', 'W': '0/7', 'B': '1/7', 'GATE': '2/7'}
+   C00   TPR 0.30 TNR 0.76 couverture 1.00 | règle relationnelle 0.62 ; attribut d'appariement 0.12 ; leurre seul 0.12 ; littéral positionnel parasite 0.04 | évaluations 135417 ; temps 9.2 s ; part de poids des portes 0.42 (fréquence 0.29)
+   C10   TPR 0.20 TNR 0.88 couverture 1.00 | règle relationnelle 0.29 ; attribut d'appariement 0.04 ; leurre seul 0.08 ; littéral positionnel parasite 0.00 | évaluations 122917 ; temps 8.4 s ; part de poids des portes 0.42 (fréquence 0.29)
+   C01   TPR 0.33 TNR 0.76 couverture 1.00 | règle relationnelle 0.58 ; attribut d'appariement 0.08 ; leurre seul 0.12 ; littéral positionnel parasite 0.04 | évaluations 131303 ; temps 9.0 s ; part de poids des portes 0.42 (fréquence 0.29)
+   C11   TPR 0.19 TNR 0.90 couverture 1.00 | règle relationnelle 0.29 ; attribut d'appariement 0.04 ; leurre seul 0.08 ; littéral positionnel parasite 0.00 | évaluations 120863 ; temps 8.1 s ; part de poids des portes 0.42 (fréquence 0.29)
+   W     TPR 0.36 TNR 0.75 couverture 1.00 | règle relationnelle 0.62 ; attribut d'appariement 0.17 ; leurre seul 0.12 ; littéral positionnel parasite 0.42 | évaluations 389194 ; temps 24.8 s ; part de poids des portes 0.42 (fréquence 0.29)
+   B     TPR 0.33 TNR 0.83 couverture 1.00 | règle relationnelle 0.54 ; attribut d'appariement 0.17 ; leurre seul 0.25 ; littéral positionnel parasite 0.38 | évaluations 147917 ; temps 9.7 s ; part de poids des portes 0.41 (fréquence 0.43)
+   GATE  TPR 0.56 TNR 0.87 couverture 1.00 | règle relationnelle 0.38 ; attribut d'appariement 0.08 ; leurre seul 0.12 ; littéral positionnel parasite 0.08 | évaluations 108333 ; temps 7.0 s ; part de poids des portes 0.42 (fréquence 0.29)
+  H-S (volet parasites) : part de règles relationnelles à littéral positionnel : C01 0.07 contre C00 0.07 (seuil : C01 ≤ C00 − 0,05) -> REFUTEE
+  courbe C00 : Q(100) 0.609 → Q(400) 0.531 ; N* = non atteint
+  courbe C11 : Q(100) 0.557 → Q(400) 0.548 ; N* = non atteint
+
+== Régimes, sous-tranche succ ≠ 0 (N=400) ==
+  C00   Q(succ≠0) 0.529 (n=6 ; évaluable si ≥ 3)
+  C10   Q(succ≠0) 0.554 (n=6 ; évaluable si ≥ 3)
+  C01   Q(succ≠0) 0.543 (n=6 ; évaluable si ≥ 3)
+  C11   Q(succ≠0) 0.555 (n=6 ; évaluable si ≥ 3)
+  GATE  Q(succ≠0) 0.702 (n=6 ; évaluable si ≥ 3)
+
+R (plafond de représentabilité, primaire) : moyenne 0.949 ; ≥ 0,90 dans 90 % (n=20) ; R − C11 = +0.272 [+0.199 ; +0.343]
+Audit C00 (primaire, 60 couples environnement×graine) : 1:non_generee : 23 (38 %), 2:evaluee_mais_non_positive : 5 (8 %), 2:evaluee_non_competitive : 18 (30 %), 3:evaluee_puis_eliminee : 9 (15 %), ok:selectionnee_a_l_etage_2 : 5 (8 %)
+
+== Dissociation (mondes minimaux, 12 graines) ==
+  C00 : Q phase 1 0.43 ; Q phases 1+2 1.00 ; explications avec poids ≥ 0,2 après phase 1 : 1.00 ; poids couleur+position après phase 2 : 0.00 ; poids forme : 1.00
+  C10 : Q phase 1 0.43 ; Q phases 1+2 1.00 ; explications avec poids ≥ 0,2 après phase 1 : 1.00 ; poids couleur+position après phase 2 : 0.00 ; poids forme : 1.00
+  C01 : Q phase 1 0.43 ; Q phases 1+2 1.00 ; explications avec poids ≥ 0,2 après phase 1 : 1.00 ; poids couleur+position après phase 2 : 0.00 ; poids forme : 1.00
+  C11 : Q phase 1 0.43 ; Q phases 1+2 1.00 ; explications avec poids ≥ 0,2 après phase 1 : 1.00 ; poids couleur+position après phase 2 : 0.00 ; poids forme : 1.00
+  H-X1 (≥ 1,5 explications ≥ 0,2) : 1.00 -> REFUTEE ; H-X2 (Q ≥ 0,90 et poids parasites ≤ 0,15) : Q 1.00, poids 0.00 -> CONFIRMEE ; H-X3 (position pertinente : Q ≥ 0,85 et conservée ≥ 70 %) : Q 1.00, conservée 0.92 -> CONFIRMEE

@@ -1,0 +1,1 @@
+arrêt de la file COMP2 sur demande de l'utilisateur (revue de conception de CNet), 2026-12-05 00:41:08 ; entraînements en cours laissés finir : flat5, cnL4 ; non lancés/interrompus : cnL10, flat (B_uni), tout D2, B_rep, B_mid, D (embedding partagé), diagnostics

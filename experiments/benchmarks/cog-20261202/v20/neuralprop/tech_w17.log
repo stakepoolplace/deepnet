@@ -1,0 +1,4 @@
+NEURALPROP monde=17 graine=1 upd=1500 q=0.65 perte_LM avant/arriere=0.720/0.566 (initiale 2.320, entropie uniforme 2.303)
+AUC_frontieres (evaluation) entraine=0.987 non_entraine=0.518
+RAPPEL_VRAIS_MOTS N15 neuronal=0.333 statistique=0.600 non_entraine=0.000 N30 neuronal=0.600 statistique=1.000 non_entraine=0.200 N60 neuronal=0.933 statistique=1.000 non_entraine=0.467 N120 neuronal=0.933 statistique=1.000 non_entraine=0.733
+TOTAL_SECS 22

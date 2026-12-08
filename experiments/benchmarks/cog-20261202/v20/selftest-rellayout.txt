@@ -1,0 +1,25 @@
+params flat = 118917
+params pad = 118917
+params objB = 151877
+params objRand = 151877
+params rel = 108677
+F1 SEEN : P(ok)=0.502 ; dispositions (n:i-j) = [2:0-1, 3:0-1, 3:0-2, 3:1-2, 4:0-1, 4:1-2, 4:2-3]
+F1 NL : P(ok)=0.507 ; dispositions (n:i-j) = [4:0-2, 4:1-3]
+F1 ND : P(ok)=0.502 ; dispositions (n:i-j) = [4:0-3]
+F1 LONG : P(ok)=0.497 ; dispositions (n:i-j) = 25 distinctes
+F1 DISTR : P(ok)=0.509 ; dispositions (n:i-j) = [5:0-1, 5:1-2, 5:2-3, 5:3-4, 6:0-1, 6:1-2, 6:2-3, 6:3-4, 6:4-5]
+F1 PPNEW : P(ok)=0.499 ; dispositions (n:i-j) = [2:0-1, 3:0-1, 3:0-2, 3:1-2, 4:0-1, 4:1-2, 4:2-3]
+F1 MPNEW : P(ok)=0.511 ; dispositions (n:i-j) = [2:0-1, 3:0-1, 3:0-2, 3:1-2, 4:0-1, 4:1-2, 4:2-3]
+F4 SEEN : P(ok)=0.488 ; dispositions (n:i-j) = [2:0-1, 3:0-1, 3:0-2, 3:1-2, 4:0-1, 4:1-2, 4:2-3]
+F4 NL : P(ok)=0.503 ; dispositions (n:i-j) = [4:0-2, 4:1-3]
+F4 ND : P(ok)=0.512 ; dispositions (n:i-j) = [4:0-3]
+F4 LONG : P(ok)=0.490 ; dispositions (n:i-j) = 25 distinctes
+F4 DISTR : P(ok)=0.502 ; dispositions (n:i-j) = [5:0-1, 5:1-2, 5:2-3, 5:3-4, 6:0-1, 6:1-2, 6:2-3, 6:3-4, 6:4-5]
+F4 PPNEW : P(ok)=0.513 ; dispositions (n:i-j) = [2:0-1, 3:0-1, 3:0-2, 3:1-2, 4:0-1, 4:1-2, 4:2-3]
+F4 MPNEW : P(ok)=0.480 ; dispositions (n:i-j) = [2:0-1, 3:0-1, 3:0-2, 3:1-2, 4:0-1, 4:1-2, 4:2-3]
+PASS aucune disposition NL/ND dans l'entraînement
+PASS libellé = ET des égalités sur le masque (indépendant de la disposition)
+exemple N3(0,2)p1m2 : [1, 14, 46, 63, 24, 22, 45, 59, 24, 44, 60, 31, 9, 7]
+PASS causalité objB
+premier OBJ idx 5 : écart logits 1.6904617458201052 (PASS dépendance)
+PASS rel sans embedding de position absolu

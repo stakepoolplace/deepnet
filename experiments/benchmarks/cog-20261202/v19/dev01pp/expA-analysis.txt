@@ -1,0 +1,23 @@
+graines : 60
+   V0     grip 1.000 [1.000 ; 1.000] | lit acquis 0.650 [0.533 ; 0.767] | lit utile 0.400 [0.283 ; 0.533] | domaine exact (parmi acquis) 0.85 | nslots 2.15 | temps médian 1459
+   Vh     grip 1.000 [1.000 ; 1.000] | lit acquis 0.767 [0.650 ; 0.867] | lit utile 0.267 [0.167 ; 0.383] | domaine exact (parmi acquis) 0.50 | nslots 2.65 | temps médian 1188
+   Vs     grip 1.000 [1.000 ; 1.000] | lit acquis 0.817 [0.717 ; 0.917] | lit utile 0.550 [0.417 ; 0.683] | domaine exact (parmi acquis) 0.78 | nslots 2.22 | temps médian 1393
+   Vr     grip 1.000 [1.000 ; 1.000] | lit acquis 0.717 [0.600 ; 0.833] | lit utile 0.467 [0.350 ; 0.583] | domaine exact (parmi acquis) 0.86 | nslots 2.14 | temps médian 1407
+   Vcu    grip 0.983 [0.950 ; 1.000] | lit acquis 0.583 [0.450 ; 0.700] | lit utile 0.400 [0.283 ; 0.517] | domaine exact (parmi acquis) 0.86 | nslots 2.14 | temps médian 1392
+   Vcp    grip 1.000 [1.000 ; 1.000] | lit acquis 0.650 [0.533 ; 0.767] | lit utile 0.367 [0.250 ; 0.483] | domaine exact (parmi acquis) 0.72 | nslots 2.31 | temps médian 1440
+   Vall   grip 1.000 [1.000 ; 1.000] | lit acquis 0.817 [0.717 ; 0.917] | lit utile 0.567 [0.450 ; 0.700] | domaine exact (parmi acquis) 0.84 | nslots 2.18 | temps médian 1520
+
+== Différences appariées vs V0 (acquisition d'une compétence d'allumage UTILE) :
+   Vh     utile -0.133 [-0.283 ; 0.017] | acquis 0.117 [-0.017 ; 0.250] | saisie 0.000 [0.000 ; 0.000]
+   Vs     utile 0.150 [0.017 ; 0.283] | acquis 0.167 [0.050 ; 0.300] | saisie 0.000 [0.000 ; 0.000]
+   Vr     utile 0.067 [-0.017 ; 0.167] | acquis 0.067 [-0.017 ; 0.167] | saisie 0.000 [0.000 ; 0.000]
+   Vcu    utile 0.000 [-0.117 ; 0.117] | acquis -0.067 [-0.217 ; 0.083] | saisie -0.017 [-0.050 ; 0.000]
+   Vcp    utile -0.033 [-0.183 ; 0.117] | acquis 0.000 [-0.150 ; 0.150] | saisie 0.000 [0.000 ; 0.000]
+   Vall   utile 0.167 [0.033 ; 0.300] | acquis 0.167 [0.050 ; 0.283] | saisie 0.000 [0.000 ; 0.000]
+   Vcp − Vcu : -0.033 [-0.150 ; 0.083]
+   Vall − Vh : 0.300 [0.150 ; 0.450]
+
+== Entonnoir (candidats d'allumage : nombre de vérifications par réussites 0..5) V0 : [130, 16, 12, 14, 15, 24] | moyenne de candidats par graine 3.52
+
+Mécanismes satisfaisant le critère (utile ≥ +0,15, IC>0, saisie non dégradée) : ['Vs', 'Vall']
+Calcul (s/graine, toutes variantes) : 6.8

@@ -1,0 +1,6 @@
+COUT H0B@PROVIDED params=187790 inference_ms_par_episode=2.36 pas_entrainement_ms=129
+COUT T0@PROVIDED params=187790 inference_ms_par_episode=2.02 pas_entrainement_ms=117
+COUT T0P@PROVIDED params=189918 inference_ms_par_episode=1.97 pas_entrainement_ms=210
+COUT H3+local+nocpt@PROVIDED params=184998 inference_ms_par_episode=2.20 pas_entrainement_ms=125
+COUT H3+local@PROVIDED params=184998 inference_ms_par_episode=2.21 pas_entrainement_ms=247
+COUT H3+local@SURPRISAL params=184998 inference_ms_par_episode=2.19 pas_entrainement_ms=249

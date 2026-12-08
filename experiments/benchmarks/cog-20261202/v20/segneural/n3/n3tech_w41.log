@@ -1,0 +1,7 @@
+N3_TECH lex=41 init=1 maj_politique=400 requetes_experiences=26072 recompense(par 50 maj)=0.616,0.662,0.762,0.847,0.763,0.676,0.811,0.826
+AUC_coupure_apprise (evaluation) avant=0.591 apres=0.946 | score_concu(N2)=0.953
+PROPOSITIONS N3_avant n=60 rappel_vrais_mots=0.600 mots_exacts=10 regroupements=0 fragments=50 precision_valide=0.167 longueurs[2..8]=32,8,11,6,3,0,0
+PROPOSITIONS N3_apres n=60 rappel_vrais_mots=1.000 mots_exacts=15 regroupements=21 fragments=24 precision_valide=0.600 longueurs[2..8]=6,6,12,10,10,9,7
+PROPOSITIONS N2 n=60 rappel_vrais_mots=1.000 mots_exacts=15 regroupements=0 fragments=45 precision_valide=0.250 longueurs[2..8]=19,18,12,7,4,0,0
+PROPOSITIONS N1 n=60 rappel_vrais_mots=1.000 mots_exacts=15 regroupements=32 fragments=13 precision_valide=0.783 longueurs[2..8]=7,5,8,10,13,12,5
+TOTAL_SECS 25

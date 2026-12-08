@@ -1,0 +1,22 @@
+PARAMS 46780 arch=SHARED seed=1 updates=1500 examples=48000 sup=final wi=1.00 cur=none org=D4 ktr=4 enc=learned tf=false clos=false
+FINAL secs=19
+ACC_K K1=1.000(vu) K2=1.000(vu) K3=1.000(vu) K4=1.000(vu) K5=1.000(inedit) K6=1.000(inedit) K8=1.000(inedit)
+BAG_REF K3=0.708 K4=0.509 K6=0.258
+COMP_RETENUES K3=0.955 K4=0.975
+STEP_ACC K4 etat1=1.000 etat2=1.000 etat3=1.000
+STEP_ACC K6 etat1=1.000 etat2=1.000 etat3=1.000 etat4=1.000 etat5=1.000
+PERMUTATION_ADJACENTE K=3 n=200 suit_nouvelle_reponse=0.980 inertie=0.015
+PERMUTATION_ADJACENTE K=4 n=200 suit_nouvelle_reponse=0.995 inertie=0.005
+PERMUTATION_ADJACENTE K=6 n=200 suit_nouvelle_reponse=1.000 inertie=0.000
+EQUIV_MOTIF K=3 meme_prediction=1.000 exactitude=1.000
+EQUIV_COMPOSITION K=3 n=200 meme_prediction=0.990 exactitude=0.990
+EQUIV_MOTIF K=6 meme_prediction=1.000 exactitude=1.000
+EQUIV_COMPOSITION K=6 n=200 meme_prediction=0.995 exactitude=0.995
+Z_COSINUS produit_egal=0.567 produit_different=-0.046
+INTERVENTION_Z transplant_meme_produit(n=79)=1.000 ; transplant_produit_different(n=321) suit_donneur=1.000 suit_origine=0.000 ; neutralisation_z_nul_exactitude=0.165
+INJECTION_FEUILLE resultat_compose_comme_unite=0.653 controle_unite_primitive=0.988 n=400
+INJECTION_FORMES p2u2=0.670 p1u2=0.683 p1u3=0.630 p3u2=0.590 p3u3=0.607 p2u4=0.590
+FERMETURE_EMPLACEMENTS uxu=0.963 c2xu=0.993 uxc2=0.680 c2xc2=0.603 c3xu=0.983 uxc3=0.597 c3xc3=0.610 c4xc4=0.550
+PARENTHESAGE_ALEATOIRE K4=0.617 K6=0.417 K8=0.227
+INTERCHANGEABILITE meme_produit_meme_prediction=0.637 produit_different_prediction_change=0.853 n=300
+PROBE_IDENTITE_FONCTIONNELLE=1.000

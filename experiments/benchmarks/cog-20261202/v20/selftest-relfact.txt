@@ -1,0 +1,13 @@
+params flat/pad/objB/objRand = 118917/118917/151877/151877
+len plat 13 objet 16 OBJ=3
+forward objB 16x69
+forward rand 16
+PASS causalité objB (écart 0.0)
+F0 : P(ok)=0.500 ; écart max P(ok|masque)-0,5 = 0.000 ; référence aveugle au masque 0.745
+F1 : P(ok)=0.489 ; écart max P(ok|masque)-0,5 = 0.021 ; référence aveugle au masque 0.751
+F2 : P(ok)=0.497 ; écart max P(ok|masque)-0,5 = 0.006 ; référence aveugle au masque 0.745
+F3 : P(ok)=0.512 ; écart max P(ok|masque)-0,5 = 0.042 ; référence aveugle au masque 0.753
+F4 : P(ok)=0.497 ; écart max P(ok|masque)-0,5 = 0.045 ; référence aveugle au masque 0.835
+F5 : P(ok)=0.495 ; écart max P(ok|masque)-0,5 = 0.031 ; référence aveugle au masque 0.833
+F6 : P(ok)=0.477 ; écart max P(ok|masque)-0,5 = 0.039 ; référence aveugle au masque 0.843
+F7 : P(ok)=0.497 ; écart max P(ok|masque)-0,5 = 0.012 ; référence aveugle au masque 0.830

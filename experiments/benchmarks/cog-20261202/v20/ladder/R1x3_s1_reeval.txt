@@ -1,0 +1,1 @@
+EVAL R0=0.000 R0held=0.000 R1std=0.857 R1combo=0.680 R1newv=0.750 R1far=0.317 R1neg=0.797 R1multi=0.863 R1mask_joint=0.680 R1mask_eq=0.857 R1mask_diff=0.807 R2pair=0.487 R2dec=0.150 R3S=0.075 R4D=0.125 R4N=0.175 R4M=0.025 R2newv_pair=0.457 R2newv_dec=0.075 D_MASK=0.100 D_PERM=0.125 S_MASK=0.075 M_MASK=0.025 D_decoy=0.075 D_newv=

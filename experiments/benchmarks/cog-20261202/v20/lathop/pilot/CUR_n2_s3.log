@@ -1,0 +1,8 @@
+PARAMS 79557 cond=CUR n=2 K=3 seed=3 total=120000
+EV ex=24000 secs=358 loss=4.5957 ACC_train_dist=0.193
+EV ex=48000 secs=722 loss=0.9002 ACC_train_dist=0.743
+EV ex=72000 secs=1081 loss=0.0054 ACC_train_dist=0.887
+EV ex=96000 secs=1451 loss=0.1292 ACC_train_dist=1.000
+EV ex=120000 secs=1805 loss=0.0003 ACC_train_dist=1.000
+FINAL cond=CUR n=2 ACC=1.000 ACC_ETATS_LATENTS_D_UN_AUTRE_EXEMPLE=0.159 secs=1819
+COUT_INFERENCE_ms_par_exemple=3.32 mises_a_jour=3750

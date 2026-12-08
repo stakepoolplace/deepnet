@@ -1,0 +1,9 @@
+Oracle (réponse = op(f[s],g[s]), toutes vues) : 1.000 (par construction ; vérifié par recalcul)
+Vue C seule (s, op) → majorité par clé : 0.173 (plancher 1/6 = 0.167)
+Vues A et C (f[s], op), sans g : 0.174
+Vues B et C (g[s], op), sans f : 0.174
+Valeurs f[s], g[s] sans op (A,B + s sans le code d'opération) : 0.676
+Vues A et B (tables) sans C : meilleure réponse constante par exemple = 0.346
+Cellules retenues [[0, 1], [1, 4]] présentes à l'entraînement : 0 (doit valoir 0)
+Résolubilité : tous les ingrédients (f[s], g[s], s, op) sont dans l'entrée ; la réponse est une fonction déterministe de l'entrée ; deux cycles sont structurellement nécessaires pour des systèmes séparés (A et B ne connaissent pas s).
+

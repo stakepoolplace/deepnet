@@ -1,0 +1,50 @@
+erreurs de tâches : []
+environnements EXU dans main : 28 | lignes 2016
+
+Courbes d'acquisition (Q moyen sur environnements évaluables ; n) — graines moyennées
+  P0-L0  N=10  0.508(n=26)  N=20  0.501(n=26)  N=50  0.503(n=26)  N=100 0.507(n=26)  N=200 0.514(n=26)  N=400 0.515(n=26)
+  P1-L0  N=10  0.507(n=26)  N=20  0.500(n=26)  N=50  0.506(n=26)  N=100 0.507(n=26)  N=200 0.518(n=26)  N=400 0.516(n=26)
+  P0-L1  N=10  0.502(n=26)  N=20  0.500(n=26)  N=50  0.505(n=26)  N=100 0.553(n=26)  N=200 0.554(n=26)  N=400 0.585(n=26)
+  P1-L1  N=10  0.504(n=26)  N=20  0.498(n=26)  N=50  0.525(n=26)  N=100 0.568(n=26)  N=200 0.570(n=26)  N=400 0.592(n=26)
+
+H1 effet de la perception / H1b effet du langage / interaction (N=400)
+  H1  P1-L1 − P0-L1                            n=26  +0.006 [-0.003 ; +0.017]  -> REFUTEE
+  H1b P1-L1 − P1-L0                            n=26  +0.076 [+0.010 ; +0.147]  -> REFUTEE
+  interaction (P1−P0 | L1) − (P1−P0 | L0) = +0.005 [-0.005 ; +0.017] n=26 (sans seuil)
+  perception sous L0 : P1-L0 − P0-L0 = +0.001 [-0.003 ; +0.006]
+H2 induction fiable : Q(P1-L1,400) ≥ 0,85 dans 15 % (n=26 ; seuil 60 %) ; écart-type médian entre graines 0.000 (seuil 0,10) -> REFUTEE
+H3 attribut : règles P1-L1 N=400 avec égalité (n=41) : exclusivement pairing 0.41 (seuil 0,70), exclusivement leurre 0.34 (seuil ≤ 0,15) ; détail {'Q': 14, 'other': 10, 'P': 17} ; sans égalité 43 -> REFUTEE
+H4 écart d'induction : R ≥ 0,90 dans 61 % (n=28 ; seuil 70 %) ; R − Q(P1-L1,400) = +0.294 [+0.218 ; +0.366] n=26 -> REFUTEE
+  H5  P1-O1(N=2000) − P1-L1(N=400) [situation C] n=25  -0.009 [-0.071 ; +0.051]  -> REFUTEE
+  Q médian P1-L1 par N : {10: 0.5, 20: 0.492, 50: 0.519, 100: 0.532, 200: 0.513, 400: 0.5} | N* (médiane ≥ 0,85) = None
+  N de stabilisation de la règle principale (P1-L1) : médiane 200.0 ; répartition {100: 12, 200: 29, 50: 5, 400: 37, 20: 1}
+  stabilité entre graines (N=400) : part d'environnements à règle principale identique : 0.46
+  coûts P1-L1 N=400 : évaluations moyennes 134524 ; littéraux candidats 3936 ; attributs 11 ; temps moyen 10.3 s ; TPR moyen 0.43 ; TNR moyen 0.75 ; couverture 1.00
+    N=20 : gate-événements dans l'entraînement 5.9 (sur N) ; TPR 0.32 ; TNR 0.68
+    N=100 : gate-événements dans l'entraînement 29.0 (sur N) ; TPR 0.57 ; TNR 0.57
+    N=400 : gate-événements dans l'entraînement 112.2 (sur N) ; TPR 0.43 ; TNR 0.75
+H6 généralisation : médiane |Q mixte − Q aléatoire| = 0.000 (n=25 ; seuil 0,10) ; Q(niv ≥ 2) − Q(niv 0-1) = -0.009 [-0.025 ; +0.002] n=24 (seuil ≥ −0,10) -> CONFIRMEE
+H7 régimes succ≠0 : environnements évaluables n=7 (minimum 3) | Q(P1-L1,400, succ≠0) moyen 0.569 -> REFUTEE
+    contrôles privilégiés sur succ≠0 : {'R_succ1': (0.74, 8), 'Rreg_succ1': (0.804, 8), 'Rmap_succ1': (0.908, 8)} | D si Rreg ≥ 0,80 et moteur < 0,80 ; E si Rreg < 0,80 et Rmap ≥ 0,90
+
+H9 suffisance de l'état instantané (EXU) : environnements couverts 28/28 (≥ 500 couples, ≥ 20 multi-historiques) ; régimes ≥ 2 dans 8 environnements (minimum 5)
+    conflits instantanés (état perçu+clic, issue différente) : total 0 dans 0 environnements ; avec 2 clics d'historique : 0
+    couverture moyenne : 18500 événements, 2940 couples distincts, 1384 répétés, 1372 à historiques multiples ; niveaux atteints [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    H9 -> CONFIRMEE (0 conflit)
+H8 suffisance expressive de L1 (EXU) : fraction non séparable médiane 0.000 ; ≤ 0,02 dans 100 % des environnements (n=28 ; seuil 80 %) -> CONFIRMEE
+
+H10 SEQ : environnements SEQ avec état/couverture : 10 | conflits instantanés total 0 (0 environnements) | non séparable médian 0.000
+   L0 : exactitude 0.880 (base majorité 0.877) ; Q 0.681 ; strates : {'ordre_correct': 0.5, 'ordre_incorrect': 0.95, 'sans_effet': 0.97, 'premier_element': 0.89, 'elements_suivants': 0.85, 'changement': 0.39, 'absence_changement': 0.95, 'discriminant': 0.78, 'memes_etats_historiques_differents': 0.89, 'rare': 0.57}
+   L1 : exactitude 0.871 (base majorité 0.877) ; Q 0.688 ; strates : {'ordre_correct': 0.5, 'ordre_incorrect': 0.94, 'sans_effet': 0.92, 'premier_element': 0.89, 'elements_suivants': 0.82, 'changement': 0.41, 'absence_changement': 0.94, 'discriminant': 0.78, 'memes_etats_historiques_differents': 0.88, 'rare': 0.71}
+   critères : Q(L1) 0.688 (seuil 0,75) ; non séparable 0.000 (seuil 0,05) ; conflits instantanés 0 ; environnements SEQ évaluables 10 (minimum 6) -> pas d'extension démontrée | pas de conflit instantané
+
+H11 Unlock2/Exch : faux positifs P1-L1 N=400 par catégorie (somme des graines)
+  Unlock2 : {'FN': 455, 'FP:F1_main_vide': 427, 'FP:F2_jeton_mauvaise_etape': 279, 'FP:F3_deja_ouvert': 2, 'FP:F4_non_apparie_egalite_percue': 61, 'FP:F5_apparie_sans_progres': 25, 'TN': 7145, 'TP': 192} ; faux positifs 794
+  Exch : {'FN': 157, 'FP:F3_deja_ouvert': 150, 'FP:F4_non_apparie_egalite_percue': 1315, 'FP:F5_apparie_sans_progres': 10, 'TN': 1766, 'TP': 290} ; faux positifs 1475
+    contre-exemple minimal FP:F4_non_apparie_egalite_percue (env 02-0 graine 11) : {'level': 1, 'role': 'gate', 'state': '(3, (1, 0, 2, 4), 2)', 'X': {'col': 13, 'shp': 11105559, 'w': 3, 'h': 3, 'n': 6, 'shpn': 4060609, 'shpr': 2565962, 'ori': 3, 'sz': 1}, 'hand': [{'col': 5, 'shp': 5606507, 'w': 3, 'h': 3, 'n': 9, 'shpn': 5474387, 'shpr': 5474387, 'ori': 0, 'sz': 3}], 'p': 0.7}
+    contre-exemple minimal FP:F3_deja_ouvert (env 02-0 graine 11) : {'level': 1, 'role': 'gate', 'state': '(3, (1, 0, 2, 4), 2)', 'X': {'col': 7, 'shp': 7536695, 'w': 3, 'h': 3, 'n': 5, 'shpn': 691460, 'shpr': 325534, 'ori': 2, 'sz': 1}, 'hand': [{'col': 5, 'shp': 5606507, 'w': 3, 'h': 3, 'n': 9, 'shpn': 5474387, 'shpr': 5474387, 'ori': 0, 'sz': 3}], 'p': 0.7}
+    contre-exemple minimal FP:F2_jeton_mauvaise_etape (env 02-5 graine 11) : {'level': 1, 'role': 'gate', 'state': '(1, 0, 0, 0, 0)', 'X': {'col': 9, 'shp': 9852188, 'w': 3, 'h': 3, 'n': 5, 'shpn': 3851372, 'shpr': 3851372, 'ori': 0, 'sz': 1}, 'hand': [{'col': 9, 'shp': 330225, 'w': 6, 'h': 6, 'n': 20, 'shpn': 3851372, 'shpr': 3851372, 'ori': 0, 'sz': 2}], 'p': 0.59}
+    contre-exemple minimal FP:F1_main_vide (env 02-5 graine 11) : {'level': 1, 'role': 'gate', 'state': '(-1, 1, 1, 0, 0)', 'X': {'col': 9, 'shp': 9852188, 'w': 3, 'h': 3, 'n': 5, 'shpn': 3851372, 'shpr': 3851372, 'ori': 0, 'sz': 1}, 'hand': [], 'p': 0.52}
+    contre-exemple minimal FP:F5_apparie_sans_progres (env 02-5 graine 11) : {'level': 3, 'role': 'chest', 'state': '(0, 0, 0, 0, 0)', 'X': {'col': 15, 'shp': 15087150, 'w': 3, 'h': 3, 'n': 5, 'shpn': 7993240, 'shpr': 7353351, 'ori': 1, 'sz': 1}, 'hand': [{'col': 8, 'shp': 11862896, 'w': 6, 'h': 6, 'n': 20, 'shpn': 7353351, 'shpr': 7353351, 'ori': 0, 'sz': 2}], 'p': 0.58}
+
+RÈGLES DE DÉCISION (§6) : A = H1∧H2∧H3 -> False ; B = H4 -> False ; C = H5 -> False

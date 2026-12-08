@@ -1,0 +1,8 @@
+sh run_abs01.sh H0 H0 2 64000 abs01/P1
+sh run_abs01.sh H1 H1 2 64000 abs01/P1
+sh run_abs01.sh H2 H2 2 64000 abs01/P1
+sh run_abs01.sh H3 H3 2 64000 abs01/P1
+sh run_abs01.sh H4 H4 2 64000 abs01/P1
+sh run_abs01.sh H5 H5 2 64000 abs01/P1
+sh run_abs01.sh H6 H6 2 64000 abs01/P1
+sh run_abs01.sh H6n H6 2 64000 abs01/P1 l1=0 rec=0

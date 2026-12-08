@@ -1,0 +1,13 @@
+équivalence : mêmes poids ⇒ mêmes logits que SequenceTransformer (entrées par jetons)        OK écart max 0.0
+états cachés accessibles : forme [T × d], finis                                              OK 12×16
+causalité : injecter un vecteur continu à la position T ne change pas les logits des positions < T OK écart max 0.0
+positions des étapes latentes : étape k = position T+k (reconstruction manuelle identique)   OK écart 0.0
+gradients à travers 2 étapes latentes (coconut) = différences finies (20 composantes)        OK erreur relative max 2.9954666728159665E-9
+gradients à travers 2 étapes latentes (soft) = différences finies (20 composantes) [le choix des n meilleurs est un indice discret : gradient du mélange seulement] OK erreur relative max 2.91144490850724E-9
+Soft Thinking : probabilités = softmax tronquée aux n meilleurs puis renormalisée (somme 1, support ≤ n) OK somme 0.9999999999999998 ; support 4
+mélange pondéré : norme ≤ plus grande norme d'embedding de jeton (enveloppe convexe)         OK norme du mélange 0.538 ≤ 1.512
+température → 0 : le mélange tend vers l'embedding du jeton le plus probable                 OK écart 0.0
+information : norme de l'état caché (après LayerNorm) vs norme moyenne d'un embedding de jeton (écart d'échelle attendu à l'entraînement) — 4.00 contre 1.22 (rapport 3.3)
+stabilité numérique : 8 étapes latentes (COCONUT et Soft Thinking), logits finis             OK 
+action discrète finale : argmax restreint aux actions légales après les étapes latentes      OK action 4
+TESTS LAT : 11 OK, 0 échec

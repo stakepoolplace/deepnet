@@ -1,0 +1,6 @@
+MLCGEN2 pos=ABS obj=M3 format=F2 monde=0 graine=1 upd=12000 mode=developpement params=212536
+ACC upd=250 np3=0.455 np4=0.450 np5=0.385
+ACC upd=500 np3=0.970 np4=0.970 np5=0.975
+ACC upd=750 np3=1.000 np4=0.995 np5=1.000
+MAITRISE stable=500 premiere=500 secs=288
+TOTAL_SECS 288

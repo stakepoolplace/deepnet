@@ -1,0 +1,19 @@
+références anti-raccourcis (autonomes : mêmes observations que le Transformer ; ORACLES : inférence exhaustive d'espace d'hypothèses, expert) — succès moyen
+catégorie	variante	n	aléatoire	copie exacte (mêmes objets que la dernière réussite)	copie adaptée (dernière réussite)	copie adaptée (première réussite)	plus proche voisin (réussites)	fréquence des indices réussis	association propriétés–réussite (décompte)	une seule expérience (la dernière)	une seule expérience (la plus informative)	inférence exhaustive (ORACLE d'espace d'hypothèses)	expert (ORACLE, connaît P)
+S	std	400	0.073	0.048	0.535	0.523	0.518	0.080	1.000	0.773	1.000	1.000	1.000   | hyp. cohérentes (tout) 1.00 ; une seule expérience : max 2.01 ; dernière expérience suffit 0.65 ; première 0.68
+S	leurre	400	0.068	0.063	0.500	0.505	0.503	0.080	1.000	0.795	1.000	1.000	1.000   | hyp. cohérentes (tout) 1.00 ; une seule expérience : max 1.94 ; dernière expérience suffit 0.63 ; première 0.72
+S	valeurs inédites	400	0.075	0.050	0.508	0.515	0.520	0.080	1.000	0.783	1.000	1.000	1.000   | hyp. cohérentes (tout) 1.00 ; une seule expérience : max 2.06 ; dernière expérience suffit 0.64 ; première 0.66
+D	std	400	0.070	0.068	0.500	0.525	0.338	0.053	1.000	0.495	0.508	1.000	1.000   | hyp. cohérentes (tout) 1.00 ; une seule expérience : max 2.27 ; dernière expérience suffit 0.00 ; première 0.00
+D	leurre	400	0.080	0.035	0.515	0.478	0.330	0.050	1.000	0.428	0.510	1.000	1.000   | hyp. cohérentes (tout) 1.00 ; une seule expérience : max 2.29 ; dernière expérience suffit 0.00 ; première 0.00
+D	valeurs inédites	400	0.068	0.053	0.508	0.470	0.338	0.053	1.000	0.483	0.525	1.000	1.000   | hyp. cohérentes (tout) 1.00 ; une seule expérience : max 2.30 ; dernière expérience suffit 0.00 ; première 0.00
+N	std	400	0.053	0.095	0.058	0.083	0.075	0.068	1.000	0.445	0.513	1.000	1.000   | hyp. cohérentes (tout) 1.00 ; une seule expérience : max 2.30 ; dernière expérience suffit 0.00 ; première 0.00
+N	leurre	400	0.055	0.080	0.075	0.075	0.055	0.068	1.000	0.480	0.500	1.000	1.000   | hyp. cohérentes (tout) 1.00 ; une seule expérience : max 2.29 ; dernière expérience suffit 0.00 ; première 0.00
+N	valeurs inédites	400	0.060	0.065	0.050	0.075	0.075	0.063	1.000	0.455	0.480	1.000	1.000   | hyp. cohérentes (tout) 1.00 ; une seule expérience : max 2.24 ; dernière expérience suffit 0.00 ; première 0.00
+M	std	400	0.053	0.080	0.530	0.568	0.498	0.073	1.000	0.505	0.493	1.000	1.000   | hyp. cohérentes (tout) 1.00 ; une seule expérience : max 2.00 ; dernière expérience suffit 0.00 ; première 0.00
+M	leurre	400	0.068	0.058	0.508	0.503	0.478	0.050	1.000	0.495	0.493	1.000	1.000   | hyp. cohérentes (tout) 1.00 ; une seule expérience : max 2.00 ; dernière expérience suffit 0.00 ; première 0.00
+M	valeurs inédites	400	0.070	0.075	0.493	0.513	0.515	0.083	1.000	0.470	0.538	1.000	1.000   | hyp. cohérentes (tout) 1.00 ; une seule expérience : max 2.00 ; dernière expérience suffit 0.00 ; première 0.00
+A	std	400	0.065	0.080	0.498	0.513	0.533	0.080	0.488	0.478	0.475	0.460	1.000   | hyp. cohérentes (tout) 2.00 ; une seule expérience : max 2.29 ; dernière expérience suffit 0.00 ; première 0.00
+A	leurre	400	0.083	0.055	0.460	0.440	0.495	0.075	0.530	0.473	0.508	0.525	1.000   | hyp. cohérentes (tout) 2.00 ; une seule expérience : max 2.28 ; dernière expérience suffit 0.00 ; première 0.00
+A	valeurs inédites	400	0.080	0.053	0.480	0.518	0.503	0.063	0.510	0.493	0.515	0.523	1.000   | hyp. cohérentes (tout) 2.00 ; une seule expérience : max 2.29 ; dernière expérience suffit 0.00 ; première 0.00
+équilibre de P : [2027, 1957, 2016] ; part des requêtes dont une valeur apparaît dans le contexte (hors leurre) : 0/6000 ; part de contextes dont la DERNIÈRE expérience est une réussite : [D=0.90, M=0.51, N=0.00, S=0.35]
+violations des contraintes d'identifiabilité (D,N,M : identifiable par l'ensemble, ambigu pour chaque expérience seule ; S : une expérience suffit ; A : 2 hypothèses) : 0

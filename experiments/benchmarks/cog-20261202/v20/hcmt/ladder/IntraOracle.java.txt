@@ -1,0 +1,8 @@
+package fr.rcrn.icl;
+import java.util.*;
+public class IntraOracle { public static void main(String[] a) { for (long ws = 0; ws < 4; ws++) { HcmtWorld w = new HcmtWorld(ws);
+  Map<String, Map<Integer,Integer>> cnt = new HashMap<>(); Random r = new Random(1);
+  for (int i = 0; i < 20000; i++) { HcmtWorld.Episode e = w.gen(r, HcmtWorld.Split.TRAIN); String pre = ""; for (int t = 0; t + 1 < e.length(); t++) { if (e.wordIds[t] < 0) { pre = ""; continue; } pre += e.tokens[t] + "."; if (e.unitEnds[t] == 0) cnt.computeIfAbsent(pre, k -> new HashMap<>()).merge(e.tokens[t + 1], 1, Integer::sum); if (e.unitEnds[t] == 1) pre = ""; } }
+  Random rv = new Random(13); int n = 0, ok = 0;
+  for (int i = 0; i < 5000; i++) { HcmtWorld.Episode e = w.gen(rv, HcmtWorld.Split.VAL); String pre = ""; for (int t = 0; t + 1 < e.length(); t++) { if (e.wordIds[t] < 0) { pre = ""; continue; } pre += e.tokens[t] + "."; if (e.unitEnds[t] == 0) { n++; Map<Integer,Integer> m = cnt.getOrDefault(pre, Map.of()); int b = -1, bc = -1; for (var en : m.entrySet()) if (en.getValue() > bc) { bc = en.getValue(); b = en.getKey(); } if (b == e.tokens[t + 1]) ok++; } if (e.unitEnds[t] == 1) pre = ""; } }
+  System.out.printf(Locale.ROOT, "monde %d : plafond intra-mot (oracle préfixe du mot, fréquences TRAIN) = %.3f sur %d positions VAL%n", ws, ok / (double) n, n); } } }

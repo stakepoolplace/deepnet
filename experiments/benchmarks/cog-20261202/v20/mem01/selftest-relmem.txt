@@ -1,0 +1,29 @@
+PASS partitions E1–E4 : différentes de C1–C4, D1, D2 (ensembles S distincts)
+PASS E1–E4 : 6 cellules tenues à part (une par relation, ID jamais), 12 d'entraînement
+PASS E1–E4 : chaque relation tenue à part en NEG dans exactement 2 partitions sur 4 (équilibre NEG/SWP)
+PASS le code refuse C1–C4, D1, D2 (partitions réservées / déjà utilisées)
+PASS E1–E4 : aucune cellule tenue à part dans TRAIN/IID, oracle = étiquette partout
+PASS E1 : une seule hypothèse de la famille partagée est compatible avec l'entraînement et elle généralise à 1,00 : n=1 acc=1.000
+exactitude de Bayes selon z (moyenne sur les 6 relations) :
+  op=ID : z=∅ 0.502 | z=a (1 bit, R(x,y)) 1.000 | z=(a,b) (2 bits) 1.000
+  op=NEG : z=∅ 0.502 | z=a (1 bit, R(x,y)) 1.000 | z=(a,b) (2 bits) 1.000
+  op=SWP : z=∅ 0.502 | z=a (1 bit, R(x,y)) 0.760 | z=(a,b) (2 bits) 1.000
+PASS suffisance : 1 bit R(x,y) suffit pour ID et NEG (1,00) mais PAS pour SWP (<0,90) ; 2 bits (a,b) suffisent
+PASS M2 : sortie 1×V, gradient non nul, dec(enc(t)) = logits(t), params=226693, zRel 4×64, zOp 1×64
+PASS M3 : sortie 1×V, gradient non nul, dec(enc(t)) = logits(t), params=265477, zRel 4×64, zOp 1×64
+PASS M4 : sortie 1×V, gradient non nul, dec(enc(t)) = logits(t), params=265477, zRel 4×64, zOp 1×64
+PASS M5 : sortie 1×V, gradient non nul, dec(enc(t)) = logits(t), params=265562, zRel 4×64, zOp 1×64
+PASS M6 : sortie 1×V, gradient non nul, dec(enc(t)) = logits(t), params=248837, zRel 4×64, zOp 1×64
+PASS M3 : paramètres des systèmes associatif et procédural distincts (70 / 49 tableaux)
+PASS M4 : paramètres des systèmes associatif et procédural distincts (70 / 49 tableaux)
+PASS M5 : paramètres des systèmes associatif et procédural distincts (70 / 49 tableaux)
+PASS M6 : paramètres des systèmes associatif et procédural distincts (70 / 49 tableaux)
+PASS M2 : encodeur partagé (s.enc) et aucun encodeur procédural distinct
+PASS M4 : zRelation indépendant du jeton d'opération ; zOperation indépendant de la relation et des arguments (séparation imposée effective) : écarts 0.0 / 0.0
+PASS M3 : zRelation dépend de l'entrée entière (non séparé a priori : la spécialisation doit être apprise) : écart 1.24
+PASS M5 : portes initiales non informatives (moyenne ≈ 0,5, aucune séparation sémantique fournie) : moyenne 0.475
+PASS harnais : interface factice factorisée parfaite → transplantation d'opération et de relation = 1,00 (tenue/vue, strict), copie du donneur 0, inertie 0 : op_tenue_strict=1.00 op_vue=1.00 rel_tenue_strict=1.00 opid=1.00 n=300
+PASS harnais : interface factice à fuite de réponse → transplantation stricte ≈ 0 et copie du donneur ≈ 1 (la fuite est détectée) : exactitude 0.00 copie 1.00
+   sondes sur interface factice : PROBES (test sur cellules tenues à part ; majoritaire entre parenthèses) : zRel→op 0.00(0.51) zRel→a=R(x,y) 1.00(0.61) zRel→b=R(y,x) 1.00(0.61) zOp→op 1.00(0.51) zOp→a=R(x,y) 0.66(0.61) zOp→b=R(y,x) 0.61(0.61)
+PASS harnais : cas de retrait d'opération (donneur ID) cohérent
+SELFTEST_OK

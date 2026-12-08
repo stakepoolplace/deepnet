@@ -1,0 +1,12 @@
+PARAMS 118917 mode=flat spec=F2 seed=1 exemples=50000
+EV F2 flat seed=1 ex=5000 secs=65 F2=0.680 F2_mask=0.100 
+EV F2 flat seed=1 ex=10000 secs=130 F2=0.850 F2_mask=0.320 
+EV F2 flat seed=1 ex=15000 secs=192 F2=0.950 F2_mask=0.320 
+EV F2 flat seed=1 ex=20000 secs=254 F2=0.990 F2_mask=0.360 
+EV F2 flat seed=1 ex=25000 secs=320 F2=1.000 F2_mask=0.260 
+EV F2 flat seed=1 ex=30000 secs=384 F2=1.000 F2_mask=0.310 
+EV F2 flat seed=1 ex=35000 secs=443 F2=1.000 F2_mask=0.330 
+EV F2 flat seed=1 ex=40000 secs=476 F2=0.990 F2_mask=0.330 
+EV F2 flat seed=1 ex=45000 secs=510 F2=1.000 F2_mask=0.320 
+EV F2 flat seed=1 ex=50000 secs=537 F2=1.000 F2_mask=0.343 xF0=0.527 xF1=0.510 xF2=1.000 xF3=0.520 xF4=0.547 xF5=0.853 xF6=0.477 xF7=0.510 F1_combo=0.457 F1_newv=0.460 F1_distr0=0.507 F1_distr2=0.997 F1_distr5=0.513 F1_gap2=0.980 F1_gap5=0.487 F7_combo=0.513 F7_newv=0.497 F7_distr0=0.507 F7_distr2=0.547 F7_distr5=0.543 F7_gap2=0.507 F7_gap5=0.500 blindF0=0.751 blindF1=0.750 blindF2=0.739 blindF3=0.755 blindF4=0.835 blindF5=0.829 blindF6=0.832 blindF7=0.833 
+TRAIN_DONE spec=F2 mode=flat seed=1 ex=50000 secs=548

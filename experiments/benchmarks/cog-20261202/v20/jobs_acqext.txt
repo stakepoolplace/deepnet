@@ -1,0 +1,9 @@
+sh run_acqext.sh i1_w11 1 11 8000 1500
+sh run_acqext.sh i2_w11 2 11 8000 1500
+sh run_acqext.sh i3_w11 3 11 8000 1500
+sh run_acqext.sh i1_w22 1 22 8000 1500
+sh run_acqext.sh i2_w22 2 22 8000 1500
+sh run_acqext.sh i3_w22 3 22 8000 1500
+sh run_acqext.sh i1_w33 1 33 8000 1500
+sh run_acqext.sh i2_w33 2 33 8000 1500
+sh run_acqext.sh i3_w33 3 33 8000 1500

@@ -1,0 +1,10 @@
+MLCS1REP cond=M0L seed=3 upd=2000 W_OBS=0.5
+ACC_UNIQUE upd=500 np1=0.853 np2=0.613 np3=0.437 np4=0.390 np5=0.357 np6=0.310 jetons_vus=513360 secs=416
+ACC_UNIQUE upd=1000 np1=1.000 np2=0.603 np3=0.470 np4=0.437 np5=0.357 np6=0.287 jetons_vus=1027456 secs=860
+ACC_UNIQUE upd=1500 np1=1.000 np2=0.617 np3=0.390 np4=0.410 np5=0.387 np6=0.317 jetons_vus=1540728 secs=1266
+ACC_UNIQUE upd=2000 np1=1.000 np2=0.593 np3=0.437 np4=0.470 np5=0.377 np6=0.283 jetons_vus=2050896 secs=1652
+COUTS mises_a_jour=2000 episodes_uniques=64000 jetons=2050896 jetons_par_episode=32.045 presentations_par_paire=1
+INTERVENTIONS cle_changee_suit=0.280 liaison_interrogee_changee_suit=0.417 autre_liaison_changee_inchange=0.520 permutation_inchange=0.773
+PATCHING position_cle entree_couche0=0.355 entree_couche1=0.355 entree_couche2=0.365 entree_couche3=0.365 entree_couche4=0.360
+PATCHING position_ANS entree_couche0=0.360 entree_couche1=0.355 entree_couche2=0.340 entree_couche3=0.345 entree_couche4=0.355
+TOTAL_SECS 1666

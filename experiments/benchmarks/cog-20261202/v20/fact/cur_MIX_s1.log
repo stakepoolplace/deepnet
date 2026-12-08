@@ -1,0 +1,12 @@
+PARAMS 118917 mode=flat spec=MIX:F1,F4,F3,F6,F7 seed=1 exemples=250000
+EV MIX:F1,F4,F3,F6,F7 flat seed=1 ex=25000 secs=343 F1=0.560 F1_mask=0.240 F4=0.690 F4_mask=0.240 F3=0.550 F3_mask=0.240 F6=0.580 F6_mask=0.240 F7=0.460 F7_mask=0.160 
+EV MIX:F1,F4,F3,F6,F7 flat seed=1 ex=50000 secs=692 F1=0.690 F1_mask=0.260 F4=0.770 F4_mask=0.260 F3=0.610 F3_mask=0.260 F6=0.670 F6_mask=0.260 F7=0.480 F7_mask=0.310 
+EV MIX:F1,F4,F3,F6,F7 flat seed=1 ex=75000 secs=905 F1=0.610 F1_mask=0.310 F4=0.770 F4_mask=0.310 F3=0.530 F3_mask=0.310 F6=0.690 F6_mask=0.310 F7=0.530 F7_mask=0.110 
+EV MIX:F1,F4,F3,F6,F7 flat seed=1 ex=100000 secs=1078 F1=0.810 F1_mask=0.590 F4=0.750 F4_mask=0.590 F3=0.670 F3_mask=0.590 F6=0.740 F6_mask=0.590 F7=0.530 F7_mask=0.380 
+EV MIX:F1,F4,F3,F6,F7 flat seed=1 ex=125000 secs=1245 F1=0.850 F1_mask=0.740 F4=0.770 F4_mask=0.740 F3=0.800 F3_mask=0.740 F6=0.820 F6_mask=0.740 F7=0.600 F7_mask=0.400 
+EV MIX:F1,F4,F3,F6,F7 flat seed=1 ex=150000 secs=1417 F1=0.990 F1_mask=0.930 F4=0.860 F4_mask=0.930 F3=0.900 F3_mask=0.930 F6=0.810 F6_mask=0.930 F7=0.630 F7_mask=0.490 
+EV MIX:F1,F4,F3,F6,F7 flat seed=1 ex=175000 secs=1592 F1=0.970 F1_mask=0.810 F4=0.810 F4_mask=0.810 F3=0.830 F3_mask=0.810 F6=0.770 F6_mask=0.810 F7=0.610 F7_mask=0.440 
+EV MIX:F1,F4,F3,F6,F7 flat seed=1 ex=200000 secs=1730 F1=0.990 F1_mask=0.890 F4=0.910 F4_mask=0.890 F3=0.930 F3_mask=0.890 F6=0.850 F6_mask=0.890 F7=0.600 F7_mask=0.480 
+EV MIX:F1,F4,F3,F6,F7 flat seed=1 ex=225000 secs=1923 F1=0.990 F1_mask=0.920 F4=0.860 F4_mask=0.920 F3=0.900 F3_mask=0.920 F6=0.830 F6_mask=0.920 F7=0.590 F7_mask=0.450 
+EV MIX:F1,F4,F3,F6,F7 flat seed=1 ex=250000 secs=2071 F1=0.997 F1_mask=0.940 F4=0.873 F4_mask=0.940 F3=0.897 F3_mask=0.940 F6=0.843 F6_mask=0.940 F7=0.640 F7_mask=0.467 xF0=0.997 xF1=0.993 xF2=0.493 xF3=0.920 xF4=0.937 xF5=0.517 xF6=0.800 xF7=0.680 F1_combo=0.947 F1_newv=0.903 F1_distr0=0.997 F1_distr2=0.503 F1_distr5=0.543 F1_gap2=0.540 F1_gap5=0.483 F7_combo=0.600 F7_newv=0.597 F7_distr0=0.843 F7_distr2=0.560 F7_distr5=0.487 F7_gap2=0.497 F7_gap5=0.497 blindF0=0.751 blindF1=0.750 blindF2=0.739 blindF3=0.755 blindF4=0.835 blindF5=0.829 blindF6=0.832 blindF7=0.833 
+TRAIN_DONE spec=MIX:F1,F4,F3,F6,F7 mode=flat seed=1 ex=250000 secs=2089

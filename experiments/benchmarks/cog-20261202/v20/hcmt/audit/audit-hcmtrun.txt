@@ -1,0 +1,106 @@
+
+=== H0 (unités fournies) — paramètres 187662
+PARAMS tok.=1792 ctx.=192 s0.=182688 head0.=1820 cons0.=390 ans.=780
+GRAD tok      tok.=2.44 ctx.=  0   s0.=10.8 head0.=2.82 cons0.=  0   ans.=  0  
+GRAD ans      tok.=8.12 ctx.=  0   s0.=33.6 head0.=  0   cons0.=  0   ans.=7.84
+INTERV plat : pas de niveau conceptuel
+
+=== H0+cons (unités fournies) — paramètres 187662
+PARAMS tok.=1792 ctx.=192 s0.=182688 head0.=1820 cons0.=390 ans.=780
+GRAD tok      tok.=2.44 ctx.=  0   s0.=10.8 head0.=2.82 cons0.=  0   ans.=  0  
+GRAD cons0    tok.=1.37 ctx.=  0   s0.=5.56 head0.=  0   cons0.=1.19 ans.=  0  
+GRAD ans      tok.=8.12 ctx.=  0   s0.=33.6 head0.=  0   cons0.=  0   ans.=7.84
+INTERV plat : pas de niveau conceptuel
+
+=== H1 (unités fournies) — paramètres 184998
+PARAMS tok.=1792 ctx.=192 s0.=66640 head0.=1820 cons0.=390 ans.=780 lv1.bnd=65 lv1.proj=4160 lv1.lnz=128 lv1.lv=512 lv1.st=66640 lv1.pred=16576 lv1.cons=390 lv1.tree=24768 lv1.policy=145
+GRAD tok      tok.=1.75 ctx.=  0   s0.=6.36 head0.=2.44 cons0.=  0   ans.=  0   lv1.bnd=  0   lv1.proj=  0   lv1.lnz=  0   lv1.lv=  0   lv1.st=  0   lv1.pred=  0   lv1.cons=  0   lv1.tree=  0   lv1.policy=  0  
+GRAD ans      tok.=6.25 ctx.=  0   s0.=24.1 head0.=  0   cons0.=  0   ans.=8.27 lv1.bnd=  0   lv1.proj=10.8 lv1.lnz=1.91 lv1.lv=1.43 lv1.st=17.1 lv1.pred=  0   lv1.cons=  0   lv1.tree=  0   lv1.policy=  0  
+INTERV attention_conceptuelle J=4 : concept 0 → C_{≥1} Δ=3.69 ; dernier concept → C_{<J−1} Δ=  0   (doit être 0 : causalité) ; réponse Δ=1.73
+INTERV relais_niveau0 : lettre du 1er mot modifiée → E(dernière unité) Δ=1.46 (0 = unités locales : la combinatoire inter-unités passe par le niveau conceptuel)
+INTERV neutralisation : réponse Δ=2.79 ; seule la dernière unité gardée : réponse Δ=3.08
+INTERV tree : utilisé pour la réponse=false ; compositions effectuées=0 (gradient : ligne GRAD ans lv1.tree)
+
+=== H2 (unités fournies) — paramètres 184998
+PARAMS tok.=1792 ctx.=192 s0.=66640 head0.=1820 cons0.=390 ans.=780 lv1.bnd=65 lv1.proj=4160 lv1.lnz=128 lv1.lv=512 lv1.st=66640 lv1.pred=16576 lv1.cons=390 lv1.tree=24768 lv1.policy=145
+GRAD tok      tok.=1.75 ctx.=  0   s0.=6.36 head0.=2.44 cons0.=  0   ans.=  0   lv1.bnd=  0   lv1.proj=  0   lv1.lnz=  0   lv1.lv=  0   lv1.st=  0   lv1.pred=  0   lv1.cons=  0   lv1.tree=  0   lv1.policy=  0  
+GRAD concept  tok.=2.58 ctx.=  0   s0.=10.7 head0.=  0   cons0.=  0   ans.=  0   lv1.bnd=  0   lv1.proj=4.74 lv1.lnz=0.855 lv1.lv=0.630 lv1.st=7.29 lv1.pred=8.42 lv1.cons=  0   lv1.tree=  0   lv1.policy=  0  
+GRAD ans      tok.=6.25 ctx.=  0   s0.=24.1 head0.=  0   cons0.=  0   ans.=8.27 lv1.bnd=  0   lv1.proj=10.8 lv1.lnz=1.91 lv1.lv=1.43 lv1.st=17.1 lv1.pred=  0   lv1.cons=  0   lv1.tree=  0   lv1.policy=  0  
+INTERV attention_conceptuelle J=4 : concept 0 → C_{≥1} Δ=3.69 ; dernier concept → C_{<J−1} Δ=  0   (doit être 0 : causalité) ; réponse Δ=1.73
+INTERV relais_niveau0 : lettre du 1er mot modifiée → E(dernière unité) Δ=1.46 (0 = unités locales : la combinatoire inter-unités passe par le niveau conceptuel)
+INTERV neutralisation : réponse Δ=2.79 ; seule la dernière unité gardée : réponse Δ=3.08
+INTERV tree : utilisé pour la réponse=false ; compositions effectuées=0 (gradient : ligne GRAD ans lv1.tree)
+
+=== H2+local (unités fournies) — paramètres 184998
+PARAMS tok.=1792 ctx.=192 s0.=66640 head0.=1820 cons0.=390 ans.=780 lv1.bnd=65 lv1.proj=4160 lv1.lnz=128 lv1.lv=512 lv1.st=66640 lv1.pred=16576 lv1.cons=390 lv1.tree=24768 lv1.policy=145
+GRAD tok      tok.=1.75 ctx.=  0   s0.=6.36 head0.=2.44 cons0.=  0   ans.=  0   lv1.bnd=  0   lv1.proj=  0   lv1.lnz=  0   lv1.lv=  0   lv1.st=  0   lv1.pred=  0   lv1.cons=  0   lv1.tree=  0   lv1.policy=  0  
+GRAD concept  tok.=2.80 ctx.=  0   s0.=12.2 head0.=  0   cons0.=  0   ans.=  0   lv1.bnd=  0   lv1.proj=5.43 lv1.lnz=0.963 lv1.lv=0.675 lv1.st=7.71 lv1.pred=7.66 lv1.cons=  0   lv1.tree=  0   lv1.policy=  0  
+GRAD ans      tok.=5.33 ctx.=  0   s0.=22.6 head0.=  0   cons0.=  0   ans.=7.86 lv1.bnd=  0   lv1.proj=11.7 lv1.lnz=2.12 lv1.lv=1.53 lv1.st=16.5 lv1.pred=  0   lv1.cons=  0   lv1.tree=  0   lv1.policy=  0  
+INTERV attention_conceptuelle J=4 : concept 0 → C_{≥1} Δ=3.27 ; dernier concept → C_{<J−1} Δ=  0   (doit être 0 : causalité) ; réponse Δ=2.33
+INTERV relais_niveau0 : lettre du 1er mot modifiée → E(dernière unité) Δ=  0   (0 = unités locales : la combinatoire inter-unités passe par le niveau conceptuel)
+INTERV neutralisation : réponse Δ=1.97 ; seule la dernière unité gardée : réponse Δ=2.12
+INTERV tree : utilisé pour la réponse=false ; compositions effectuées=0 (gradient : ligne GRAD ans lv1.tree)
+
+=== H3+local (unités fournies) — paramètres 184998
+PARAMS tok.=1792 ctx.=192 s0.=66640 head0.=1820 cons0.=390 ans.=780 lv1.bnd=65 lv1.proj=4160 lv1.lnz=128 lv1.lv=512 lv1.st=66640 lv1.pred=16576 lv1.cons=390 lv1.tree=24768 lv1.policy=145
+GRAD tok      tok.=1.75 ctx.=  0   s0.=6.36 head0.=2.44 cons0.=  0   ans.=  0   lv1.bnd=  0   lv1.proj=  0   lv1.lnz=  0   lv1.lv=  0   lv1.st=  0   lv1.pred=  0   lv1.cons=  0   lv1.tree=  0   lv1.policy=  0  
+GRAD concept  tok.=2.80 ctx.=  0   s0.=12.2 head0.=  0   cons0.=  0   ans.=  0   lv1.bnd=  0   lv1.proj=5.43 lv1.lnz=0.963 lv1.lv=0.675 lv1.st=7.71 lv1.pred=7.66 lv1.cons=  0   lv1.tree=  0   lv1.policy=  0  
+GRAD ans      tok.=9.20 ctx.=  0   s0.=38.9 head0.=  0   cons0.=  0   ans.=11.8 lv1.bnd=  0   lv1.proj=20.2 lv1.lnz=3.61 lv1.lv=1.77 lv1.st=18.5 lv1.pred=  0   lv1.cons=  0   lv1.tree=39.6 lv1.policy=  0  
+INTERV attention_conceptuelle J=4 : concept 0 → C_{≥1} Δ=3.27 ; dernier concept → C_{<J−1} Δ=  0   (doit être 0 : causalité) ; réponse Δ=3.11
+INTERV relais_niveau0 : lettre du 1er mot modifiée → E(dernière unité) Δ=  0   (0 = unités locales : la combinatoire inter-unités passe par le niveau conceptuel)
+INTERV neutralisation : réponse Δ=2.99 ; seule la dernière unité gardée : réponse Δ=3.08
+INTERV tree : utilisé pour la réponse=true ; compositions effectuées=252 (gradient : ligne GRAD ans lv1.tree)
+
+=== H4+local (unités fournies) — paramètres 205606
+PARAMS tok.=1792 ctx.=192 s0.=66640 head0.=1820 cons0.=390 ans.=780 td.=20608 lv1.bnd=65 lv1.proj=4160 lv1.lnz=128 lv1.lv=512 lv1.st=66640 lv1.pred=16576 lv1.cons=390 lv1.tree=24768 lv1.policy=145
+GRAD tok      tok.=2.00 ctx.=  0   s0.=7.64 head0.=3.09 cons0.=  0   ans.=  0   td.=3.57 lv1.bnd=  0   lv1.proj=1.67 lv1.lnz=0.322 lv1.lv=0.246 lv1.st=2.74 lv1.pred=3.03 lv1.cons=  0   lv1.tree=  0   lv1.policy=  0  
+GRAD concept  tok.=2.80 ctx.=  0   s0.=12.2 head0.=  0   cons0.=  0   ans.=  0   td.=  0   lv1.bnd=  0   lv1.proj=5.43 lv1.lnz=0.963 lv1.lv=0.675 lv1.st=7.71 lv1.pred=7.66 lv1.cons=  0   lv1.tree=  0   lv1.policy=  0  
+GRAD ans      tok.=9.20 ctx.=  0   s0.=38.9 head0.=  0   cons0.=  0   ans.=11.8 td.=  0   lv1.bnd=  0   lv1.proj=20.2 lv1.lnz=3.61 lv1.lv=1.77 lv1.st=18.5 lv1.pred=  0   lv1.cons=  0   lv1.tree=39.6 lv1.policy=  0  
+INTERV attention_conceptuelle J=4 : concept 0 → C_{≥1} Δ=3.27 ; dernier concept → C_{<J−1} Δ=  0   (doit être 0 : causalité) ; réponse Δ=3.11
+INTERV relais_niveau0 : lettre du 1er mot modifiée → E(dernière unité) Δ=  0   (0 = unités locales : la combinatoire inter-unités passe par le niveau conceptuel)
+INTERV neutralisation : réponse Δ=2.99 ; seule la dernière unité gardée : réponse Δ=3.08
+INTERV tree : utilisé pour la réponse=true ; compositions effectuées=252 (gradient : ligne GRAD ans lv1.tree)
+INTERV descendant : sans descendant, prédictions de jetons du segment 0 Δ=1.45 (doit être 0) ; segments ≥ 1 Δ=3.23 ; réponse Δ=  0  
+INTERV descendant : concept 0 transplanté → prédictions de jetons des segments ≥ 1 Δ=2.15, segment 0 Δ=  0  
+
+=== H5+local (unités fournies) — paramètres 226190
+PARAMS tok.=1792 ctx.=192 s0.=66640 head0.=1820 cons0.=390 ans.=780 td.=20608 lv1.bnd=65 lv1.proj=4160 lv1.lnz=128 lv1.lv=512 lv1.st=66640 lv1.pred=16576 lv1.cons=390 lv1.tree=24768 lv1.assoc=20584 lv1.policy=145
+GRAD tok      tok.=2.15 ctx.=  0   s0.=8.29 head0.=3.11 cons0.=  0   ans.=  0   td.=3.73 lv1.bnd=  0   lv1.proj=2.40 lv1.lnz=0.449 lv1.lv=0.245 lv1.st=2.68 lv1.pred=3.77 lv1.cons=  0   lv1.tree=  0   lv1.assoc=2.72 lv1.policy=  0  
+GRAD concept  tok.=3.48 ctx.=  0   s0.=15.1 head0.=  0   cons0.=  0   ans.=  0   td.=  0   lv1.bnd=  0   lv1.proj=7.16 lv1.lnz=1.18 lv1.lv=0.666 lv1.st=7.95 lv1.pred=8.80 lv1.cons=  0   lv1.tree=  0   lv1.assoc=7.07 lv1.policy=  0  
+GRAD ans      tok.=11.9 ctx.=  0   s0.=50.9 head0.=  0   cons0.=  0   ans.=13.6 td.=  0   lv1.bnd=  0   lv1.proj=26.1 lv1.lnz=4.75 lv1.lv=2.34 lv1.st=24.6 lv1.pred=  0   lv1.cons=  0   lv1.tree=39.1 lv1.assoc=17.6 lv1.policy=  0  
+INTERV attention_conceptuelle J=4 : concept 0 → C_{≥1} Δ=3.25 ; dernier concept → C_{<J−1} Δ=  0   (doit être 0 : causalité) ; réponse Δ=2.53
+INTERV relais_niveau0 : lettre du 1er mot modifiée → E(dernière unité) Δ=  0   (0 = unités locales : la combinatoire inter-unités passe par le niveau conceptuel)
+INTERV neutralisation : réponse Δ=4.26 ; seule la dernière unité gardée : réponse Δ=4.12
+INTERV tree : utilisé pour la réponse=true ; compositions effectuées=252 (gradient : ligne GRAD ans lv1.tree)
+INTERV descendant : sans descendant, prédictions de jetons du segment 0 Δ=2.03 (doit être 0) ; segments ≥ 1 Δ=2.20 ; réponse Δ=  0  
+INTERV descendant : concept 0 transplanté → prédictions de jetons des segments ≥ 1 Δ=4.48, segment 0 Δ=  0  
+INTERV assoc_REL (épisode ASSOC) : sans lecture associative, réponse Δ=1.70 ; C Δ=4.32
+
+=== H6+local (unités fournies) — paramètres 242834
+PARAMS tok.=1792 ctx.=192 s0.=66640 head0.=1820 cons0.=390 ans.=780 td.=20608 lv1.bnd=65 lv1.proj=4160 lv1.lnz=128 lv1.lv=512 lv1.st=66640 lv1.pred=16576 lv1.cons=390 lv1.tree=24768 lv1.assoc=20584 lv1.cp=16644 lv1.policy=145
+GRAD tok      tok.=2.24 ctx.=0.0481 s0.=8.52 head0.=2.78 cons0.=  0   ans.=  0   td.=3.10 lv1.bnd=  0   lv1.proj=2.68 lv1.lnz=0.495 lv1.lv=0.266 lv1.st=2.89 lv1.pred=3.67 lv1.cons=  0   lv1.tree=  0   lv1.assoc=2.83 lv1.cp=0.569 lv1.policy=  0  
+GRAD concept  tok.=3.59 ctx.=0.235 s0.=15.4 head0.=  0   cons0.=  0   ans.=  0   td.=  0   lv1.bnd=  0   lv1.proj=7.43 lv1.lnz=1.19 lv1.lv=0.640 lv1.st=7.85 lv1.pred=8.77 lv1.cons=  0   lv1.tree=  0   lv1.assoc=7.14 lv1.cp=1.76 lv1.policy=  0  
+GRAD ans      tok.=12.5 ctx.=0.940 s0.=53.6 head0.=  0   cons0.=  0   ans.=13.7 td.=  0   lv1.bnd=  0   lv1.proj=27.3 lv1.lnz=4.84 lv1.lv=2.56 lv1.st=25.8 lv1.pred=  0   lv1.cons=  0   lv1.tree=39.6 lv1.assoc=18.7 lv1.cp=7.11 lv1.policy=  0  
+INTERV attention_conceptuelle J=4 : concept 0 → C_{≥1} Δ=3.25 ; dernier concept → C_{<J−1} Δ=  0   (doit être 0 : causalité) ; réponse Δ=2.53
+INTERV relais_niveau0 : lettre du 1er mot modifiée → E(dernière unité) Δ=  0   (0 = unités locales : la combinatoire inter-unités passe par le niveau conceptuel)
+INTERV neutralisation : réponse Δ=4.26 ; seule la dernière unité gardée : réponse Δ=4.12
+INTERV tree : utilisé pour la réponse=true ; compositions effectuées=252 (gradient : ligne GRAD ans lv1.tree)
+INTERV descendant : sans descendant, prédictions de jetons du segment 0 Δ=1.40 (doit être 0) ; segments ≥ 1 Δ=3.21 ; réponse Δ=  0  
+INTERV descendant : concept 0 transplanté → prédictions de jetons des segments ≥ 1 Δ=3.04, segment 0 Δ=  0  
+INTERV assoc_REL (épisode ASSOC) : sans lecture associative, réponse Δ=1.70 ; C Δ=4.32
+INTERV projections_contexte (épisode CTX) : contexte changé → identité E Δ=  0   (doit être 0) ; vue Ev Δ=0.884 ; réponse Δ=1.18
+
+=== H6+local+lv2 (unités fournies) — paramètres 393446
+PARAMS tok.=1792 ctx.=192 s0.=66640 head0.=1820 cons0.=390 ans.=780 td.=20608 lv1.bnd=65 lv1.proj=4160 lv1.lnz=128 lv1.lv=512 lv1.st=66640 lv1.pred=16576 lv1.cons=390 lv1.tree=24768 lv1.assoc=20584 lv1.cp=16644 lv1.policy=145 lv2.proj=4160 lv2.st=66640 lv2.pred=16576 lv2.tree=24768
+GRAD tok      tok.=2.09 ctx.=0.0812 s0.=8.07 head0.=3.08 cons0.=  0   ans.=  0   td.=3.33 lv1.bnd=  0   lv1.proj=1.95 lv1.lnz=0.369 lv1.lv=0.197 lv1.st=2.23 lv1.pred=3.10 lv1.cons=  0   lv1.tree=  0   lv1.assoc=2.42 lv1.cp=0.600 lv1.policy=  0   lv2.proj=  0   lv2.st=  0   lv2.pred=  0   lv2.tree=  0  
+GRAD concept  tok.=6.12 ctx.=0.586 s0.=26.9 head0.=  0   cons0.=  0   ans.=  0   td.=  0   lv1.bnd=  0   lv1.proj=13.7 lv1.lnz=2.63 lv1.lv=1.33 lv1.st=14.7 lv1.pred=9.22 lv1.cons=  0   lv1.tree=  0   lv1.assoc=14.8 lv1.cp=3.35 lv1.policy=  0   lv2.proj=8.72 lv2.st=9.12 lv2.pred=14.8 lv2.tree=  0  
+GRAD ans      tok.=13.4 ctx.=1.61 s0.=58.9 head0.=  0   cons0.=  0   ans.=15.1 td.=  0   lv1.bnd=  0   lv1.proj=30.7 lv1.lnz=6.16 lv1.lv=3.33 lv1.st=35.1 lv1.pred=  0   lv1.cons=  0   lv1.tree=  0   lv1.assoc=31.5 lv1.cp=7.36 lv1.policy=  0   lv2.proj=23.2 lv2.st=19.7 lv2.pred=  0   lv2.tree=29.1
+INTERV attention_conceptuelle J=4 : concept 0 → C_{≥1} Δ=3.25 ; dernier concept → C_{<J−1} Δ=  0   (doit être 0 : causalité) ; réponse Δ=3.41
+INTERV relais_niveau0 : lettre du 1er mot modifiée → E(dernière unité) Δ=  0   (0 = unités locales : la combinatoire inter-unités passe par le niveau conceptuel)
+INTERV neutralisation : réponse Δ=3.52 ; seule la dernière unité gardée : réponse Δ=4.59
+INTERV tree : utilisé pour la réponse=true ; compositions effectuées=0 (gradient : ligne GRAD ans lv1.tree)
+INTERV descendant : sans descendant, prédictions de jetons du segment 0 Δ=1.59 (doit être 0) ; segments ≥ 1 Δ=1.99 ; réponse Δ=  0  
+INTERV descendant : concept 0 transplanté → prédictions de jetons des segments ≥ 1 Δ=1.60, segment 0 Δ=  0  
+INTERV assoc_REL (épisode ASSOC) : sans lecture associative, réponse Δ=3.23 ; C Δ=4.32
+INTERV projections_contexte (épisode CTX) : contexte changé → identité E Δ=  0   (doit être 0) ; vue Ev Δ=0.884 ; réponse Δ=1.52
+INTERV niveau2 : J1=4 → J2=2 ; concept 0 du niveau 1 transplanté → E du niveau 2 Δ=2.68 ; réponse lue au niveau 2 Δ=3.41 ; prédiction propre au niveau 2 : perte concept calculée sur J2 ≥ 2 = true

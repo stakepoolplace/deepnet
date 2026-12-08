@@ -1,0 +1,27 @@
+PASS solveur symbolique exact sur tous les épisodes NEW/ELEM/DEEP/FAM (1200/1200) — identifiabilité vérifiée par énumération
+PASS la requête n'est jamais un exemple d'étude (hors COPY)
+PASS jetons dans le vocabulaire, réponses ≤ 24 jetons
+PASS épisode privé des exemples de fonctions : détecté ambigu (non évaluable)
+PASS familles réservées : présentes dans tous les épisodes FAM, absentes de ceux d'entraînement
+PASS NEW : copie voisine/dernier/premier/fréquence ≤ 10 % ([5, 0, 3, 24]/500)
+PASS COPY : la copie voisine résout (contrôle favorable à la copie, 492/500)
+PASS paires minimales : même requête et mêmes mots, règle différente → réponse différente et résoluble (200/200)
+PASS D0–D3 : exactement les mêmes 120 épisodes, organisés différemment
+PASS D1 : difficulté non décroissante
+PASS D2 : paires consécutives de même structure et de surface variée (40/40)
+PASS D3 : paires consécutives de même requête et de réponses différentes (40/40)
+PASS perte finie et gradients non nuls (paramètres 223132)
+PASS causalité : sorties inchangées avant la modification (écart 0.0)
+PASS surapprentissage de 6 épisodes (6/6)
+PASS monde statique : combinaison retenue (f2∘f0) absente de l'entraînement, présente au test
+RESUME 16 PASS, 0 FAIL
+NEW  niveau=1 : solveur exact 1.000 | copie voisine 0.008 dernier 0.005 premier 0.000 fréquence 0.033 | requête dans l'étude 0.000 | longueur moyenne 3.6
+NEW  niveau=2 : solveur exact 1.000 | copie voisine 0.013 dernier 0.003 premier 0.003 fréquence 0.038 | requête dans l'étude 0.000 | longueur moyenne 4.0
+ELEM niveau=1 : solveur exact 1.000 | copie voisine 0.015 dernier 0.008 premier 0.003 fréquence 0.048 | requête dans l'étude 0.000 | longueur moyenne 2.2
+ELEM niveau=2 : solveur exact 1.000 | copie voisine 0.008 dernier 0.008 premier 0.013 fréquence 0.065 | requête dans l'étude 0.000 | longueur moyenne 2.5
+DEEP niveau=1 : solveur exact 1.000 | copie voisine 0.000 dernier 0.000 premier 0.000 fréquence 0.000 | requête dans l'étude 0.000 | longueur moyenne 10.7
+DEEP niveau=2 : solveur exact 1.000 | copie voisine 0.003 dernier 0.000 premier 0.000 fréquence 0.000 | requête dans l'étude 0.000 | longueur moyenne 11.8
+FAM  niveau=1 : solveur exact 1.000 | copie voisine 0.058 dernier 0.040 premier 0.025 fréquence 0.028 | requête dans l'étude 0.000 | longueur moyenne 3.4
+FAM  niveau=2 : solveur exact 1.000 | copie voisine 0.033 dernier 0.020 premier 0.028 fréquence 0.035 | requête dans l'étude 0.000 | longueur moyenne 3.3
+COPY niveau=1 : solveur exact 1.000 | copie voisine 0.990 dernier 0.093 premier 0.093 fréquence 0.095 | requête dans l'étude 1.000 | longueur moyenne 1.8
+COPY niveau=2 : solveur exact 1.000 | copie voisine 0.980 dernier 0.098 premier 0.080 fréquence 0.033 | requête dans l'étude 1.000 | longueur moyenne 2.4

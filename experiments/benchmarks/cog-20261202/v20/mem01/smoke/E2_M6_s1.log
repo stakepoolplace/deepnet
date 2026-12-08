@@ -1,0 +1,14 @@
+PARAMS 248837 part=E2 arch=M6 seed=1 total=30000 pool=25000 batch=32 lr=0.001000
+EV ex=25024 secs=379 loss_fenetre=0.7314 TRAIN=0.719 IID=0.698 CF_IID=0.575
+FINAL TRAIN=0.817 IID=0.766 COMP=0.469 CF_IID=0.561 CF_COMP=0.261
+EXEMPLES_JUSQU_A_MAITRISE(TRAIN≥0,97 et IID≥0,95 aux jalons)=-1
+CELLS LT0_SWP=0.46 LT1_SWP=0.42 LT2_NEG=0.42 SUC0_SWP=0.54 SUC1_NEG=0.51 SUC2_NEG=0.46 
+IID_PAR_RELATION LT0=0.852 LT1=0.727 LT2=0.982 SUC0=0.645 SUC1=0.533 SUC2=0.860 | IID_PAR_OPERATION ID=0.716 NEG=0.809 SWP=0.826 
+COUT_INFERENCE_us_par_exemple=5051 ; mises_a_jour=937 ; secs_entrainement=437
+TRANSPLANT OP_vue : tout=0.497 (copieDonneur 0.66, inertie 0.50) | strict=0.233 (copieDonneur 0.77, inertie 0.77) n=300/300
+TRANSPLANT OP_tenue : tout=0.387 (copieDonneur 0.74, inertie 0.61) | strict=0.220 (copieDonneur 0.78, inertie 0.78) n=300/300
+TRANSPLANT REL_vue : tout=0.510 (copieDonneur 0.47, inertie 0.75) | strict=0.303 (copieDonneur 0.70, inertie 0.70) n=300/300
+TRANSPLANT REL_tenue : tout=0.443 (copieDonneur 0.53, inertie 0.75) | strict=0.287 (copieDonneur 0.71, inertie 0.71) n=300/300
+TRANSPLANT OPID_seen : tout=0.450 (copieDonneur 0.71, inertie 0.58) | strict=0.237 (copieDonneur 0.76, inertie 0.76) n=300/300
+PROBES (test sur cellules tenues à part ; majoritaire entre parenthèses) : zRel→op 0.70(0.53) zRel→a=R(x,y) 0.62(0.57) zRel→b=R(y,x) 0.68(0.67) zOp→op 0.84(0.53) zOp→a=R(x,y) 0.51(0.57) zOp→b=R(y,x) 0.51(0.67)
+TRAIN_DONE secs=551

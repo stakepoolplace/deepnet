@@ -1,0 +1,15 @@
+HCMTRUN cond=T0P unites=PROVIDED monde=3 graine=1 maj=4000 types=COMP params=189918 pos=REL local=false niveaux=0
+EVAL maj=500 exemples=8000 VAL/COMP=0.187 | intra_mot=0.774 pred_concept=0.137 ref_bigramme=0.377 E_sd=NaN E_cos=NaN cible_sd=0.556 cible_cos=0.526 | pertes tok=1.583 concept=4.621 ans=1.965 secs=83
+EVAL maj=1000 exemples=16000 VAL/COMP=0.293 | intra_mot=0.801 pred_concept=0.157 ref_bigramme=0.377 E_sd=NaN E_cos=NaN cible_sd=0.542 cible_cos=0.529 | pertes tok=1.107 concept=4.604 ans=1.795 secs=168
+EVAL maj=1500 exemples=24000 VAL/COMP=0.327 | intra_mot=0.849 pred_concept=0.155 ref_bigramme=0.377 E_sd=NaN E_cos=NaN cible_sd=0.583 cible_cos=0.453 | pertes tok=1.109 concept=4.609 ans=1.590 secs=252
+EVAL maj=2000 exemples=32000 VAL/COMP=0.420 | intra_mot=0.815 pred_concept=0.164 ref_bigramme=0.377 E_sd=NaN E_cos=NaN cible_sd=0.564 cible_cos=0.528 | pertes tok=1.097 concept=4.608 ans=1.425 secs=337
+EVAL maj=2500 exemples=40000 VAL/COMP=0.413 | intra_mot=0.813 pred_concept=0.137 ref_bigramme=0.377 E_sd=NaN E_cos=NaN cible_sd=0.571 cible_cos=0.496 | pertes tok=1.095 concept=4.596 ans=1.305 secs=423
+EVAL maj=3000 exemples=48000 VAL/COMP=0.433 | intra_mot=0.835 pred_concept=0.168 ref_bigramme=0.377 E_sd=NaN E_cos=NaN cible_sd=0.578 cible_cos=0.479 | pertes tok=1.086 concept=4.585 ans=1.232 secs=507
+EVAL maj=3500 exemples=56000 VAL/COMP=0.453 | intra_mot=0.817 pred_concept=0.182 ref_bigramme=0.377 E_sd=NaN E_cos=NaN cible_sd=0.560 cible_cos=0.510 | pertes tok=1.085 concept=4.587 ans=1.139 secs=592
+EVAL maj=4000 exemples=64000 VAL/COMP=0.540 | intra_mot=0.822 pred_concept=0.170 ref_bigramme=0.377 E_sd=NaN E_cos=NaN cible_sd=0.602 cible_cos=0.382 | pertes tok=1.082 concept=4.584 ans=1.083 secs=677
+FINAL_PAR_TYPE TRAIN/COMP=0.550 TRAIN/ASSOC=0.115 TRAIN/CTX=0.095 TRAIN/ASSOC_COMP=0.140 VAL/COMP=0.505 VAL/ASSOC=0.130 VAL/CTX=0.090 VAL/ASSOC_COMP=0.150 TEST_COMBOS/COMP=0.300 TEST_COMBOS/CTX=0.035 TEST_COMBOS/ASSOC_COMP=0.190 TEST_STRUCT/COMP=0.155 TEST_STRUCT/ASSOC=0.105 TEST_STRUCT/CTX=0.140 TEST_STRUCT/ASSOC_COMP=0.130 NEW_REALIZ/COMP=0.220 NEW_REALIZ/ASSOC=0.080 NEW_REALIZ/CTX=0.065 NEW_REALIZ/ASSOC_COMP=0.140 NEW_WORLD/COMP=0.155 NEW_WORLD/ASSOC=0.060 NEW_WORLD/CTX=0.065 NEW_WORLD/ASSOC_COMP=0.165
+SONDES identite_forme=NaN identite_fonctionnelle_synonyme_retenu=NaN
+INTERVENTIONS baisse_VAL sans_TREE=0.003
+SUBSTITUTION(COMP) reponse_inchangee_synonyme=0.575 reponse_inchangee_autre_fonction=0.235 cos_E_synonymes=NaN cos_E_autres=NaN
+CTX_COHERENCE_CONTREFACTUELLE=0.000
+TOTAL_SECS 701

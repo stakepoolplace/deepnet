@@ -1,0 +1,15 @@
+CFOUND tick=24 A=0|3f33e3e5962816c7|6|6|0 B=1|efba9ea813519d9e|3|3|0 candidates=8
+CFOUND tick=24 A=1|3f33e3e5962816c7|6|6|0 B=1|efba9ea813519d9e|3|3|0 candidates=8
+CFOUND tick=8 A=0|c7648e9acb46c81f|6|6|0 B=0|c16b313afbd92629|3|3|0 candidates=4
+CFOUND tick=13 A=7|cb2c8a948b467b27|6|6|0 B=5|f8035478f015b9c4|3|3|0 candidates=8
+CFOUND tick=13 A=0|c7648e9acb46c81f|6|6|0 B=5|f8035478f015b9c4|3|3|0 candidates=8
+CFOUND tick=13 A=0|c16b313afbd92629|3|3|0 B=5|f8035478f015b9c4|3|3|0 candidates=8
+CFOUND tick=13 A=11|e40ce4bc77c37464|3|3|0 B=5|f8035478f015b9c4|3|3|0 candidates=8
+CFOUND tick=13 A=11|dbe6d20762802387|6|6|0 B=5|f8035478f015b9c4|3|3|0 candidates=8
+CFOUND tick=13 A=5|dbe6d20762802387|6|6|0 B=5|f8035478f015b9c4|3|3|0 candidates=8
+CFOUND tick=6 A=7|e40ce4bc77c37464|3|3|0 B=7|c449bfd55338a86f|6|6|0 candidates=4
+CFOUND tick=13 A=15|dbe6d20762802387|6|6|0 B=15|c16b313afbd92629|3|3|0 candidates=8
+CFOUND tick=5 A=12|dbe6d20762802387|6|6|0 B=12|f8035478f015b9c4|3|3|0 candidates=2
+CFOUND tick=6 A=12|e40ce4bc77c37464|3|3|0 B=12|c7648e9acb46c81f|6|6|0 candidates=2
+CFOUND tick=17 A=15|c16b313afbd92629|3|3|0 B=15|c449bfd55338a86f|6|6|0 candidates=6
+CFOUND tick=20 A=15|35331cbeeb29c0b4|3|3|0 B=15|c7648e9acb46c81f|6|6|0 candidates=8

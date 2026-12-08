@@ -1,0 +1,17 @@
+HCMTRUN cond=H3+local unites=SURPRISAL monde=2 graine=1 maj=4000 types=COMP params=184998 pos=REL local=true niveaux=1
+EVAL maj=500 exemples=8000 VAL/COMP=0.213 | intra_mot=0.662 pred_concept=0.226 ref_bigramme=0.126 E_sd=0.702 E_cos=0.421 cible_sd=0.604 cible_cos=0.570 | pertes tok=1.715 concept=3.589 ans=1.963 secs=143
+EVAL maj=1000 exemples=16000 VAL/COMP=0.380 | intra_mot=0.733 pred_concept=0.253 ref_bigramme=0.111 E_sd=0.785 E_cos=0.343 cible_sd=0.731 cible_cos=0.430 | pertes tok=1.184 concept=3.382 ans=1.601 secs=286
+EVAL maj=1500 exemples=24000 VAL/COMP=0.480 | intra_mot=0.756 pred_concept=0.254 ref_bigramme=0.117 E_sd=0.831 E_cos=0.233 cible_sd=0.815 cible_cos=0.266 | pertes tok=1.125 concept=3.368 ans=1.335 secs=423
+EVAL maj=2000 exemples=32000 VAL/COMP=0.400 | intra_mot=0.771 pred_concept=0.259 ref_bigramme=0.075 E_sd=0.825 E_cos=0.268 cible_sd=0.821 cible_cos=0.287 | pertes tok=1.102 concept=3.343 ans=1.031 secs=566
+EVAL maj=2500 exemples=40000 VAL/COMP=0.527 | intra_mot=0.783 pred_concept=0.250 ref_bigramme=0.078 E_sd=0.837 E_cos=0.254 cible_sd=0.827 cible_cos=0.286 | pertes tok=1.088 concept=3.324 ans=1.031 secs=706
+EVAL maj=3000 exemples=48000 VAL/COMP=0.513 | intra_mot=0.794 pred_concept=0.284 ref_bigramme=0.100 E_sd=0.837 E_cos=0.246 cible_sd=0.843 cible_cos=0.241 | pertes tok=1.077 concept=3.336 ans=0.960 secs=864
+EVAL maj=3500 exemples=56000 VAL/COMP=0.553 | intra_mot=0.797 pred_concept=0.262 ref_bigramme=0.082 E_sd=0.850 E_cos=0.237 cible_sd=0.879 cible_cos=0.182 | pertes tok=1.069 concept=3.318 ans=0.892 secs=1007
+EVAL maj=4000 exemples=64000 VAL/COMP=0.713 | intra_mot=0.790 pred_concept=0.273 ref_bigramme=0.090 E_sd=0.893 E_cos=0.155 cible_sd=0.870 cible_cos=0.194 | pertes tok=1.069 concept=3.295 ans=0.772 secs=1139
+FINAL_PAR_TYPE TRAIN/COMP=0.700 TRAIN/ASSOC=0.105 TRAIN/CTX=0.090 TRAIN/ASSOC_COMP=0.165 VAL/COMP=0.660 VAL/ASSOC=0.065 VAL/CTX=0.065 VAL/ASSOC_COMP=0.125 TEST_COMBOS/COMP=0.345 TEST_COMBOS/CTX=0.095 TEST_COMBOS/ASSOC_COMP=0.185 TEST_STRUCT/COMP=0.300 TEST_STRUCT/ASSOC=0.060 TEST_STRUCT/CTX=0.095 TEST_STRUCT/ASSOC_COMP=0.165 NEW_REALIZ/COMP=0.200 NEW_REALIZ/ASSOC=0.060 NEW_REALIZ/CTX=0.045 NEW_REALIZ/ASSOC_COMP=0.155 NEW_WORLD/COMP=0.165 NEW_WORLD/ASSOC=0.090 NEW_WORLD/CTX=0.050 NEW_WORLD/ASSOC_COMP=0.165
+SONDES identite_forme=0.833 identite_fonctionnelle_synonyme_retenu=0.812
+INTERVENTIONS baisse_VAL neutralisation=0.157 seule_derniere_unite=0.087 sans_TREE=0.163
+Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: arraycopy: last source index 320 out of bounds for double[256]
+	at java.base/java.lang.System.arraycopy(Native Method)
+	at fr.rcrn.neural.ad.Mat.copyOfRow(Mat.java:45)
+	at fr.rcrn.icl.HcmtRun.substitution(HcmtRun.java:86)
+	at fr.rcrn.icl.HcmtRun.main(HcmtRun.java:124)

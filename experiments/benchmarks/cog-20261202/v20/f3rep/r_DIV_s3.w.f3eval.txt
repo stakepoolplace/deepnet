@@ -1,0 +1,1 @@
+F3EVAL f3rep/r_DIV_s3.w F3=0.496 F3_mask=0.000 F3_quad=0.000 F3_polE_N_at_eqmask=0.000 F3_combo=0.480 F3_newv=0.498 F3_eqonly=0.496 F3_neqonly=0.498 F1=0.484 F4=0.516 blindF3=0.755

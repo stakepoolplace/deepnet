@@ -1,0 +1,4 @@
+sh run_comp3b.sh MAIN:D1 cn3L4 1 400000 32 0.001 0
+sh run_comp3b.sh MAIN:D1 cn3L4r3 1 400000 32 0.001 0
+sh run_comp3b.sh MAIN:D1 cn3L8 1 400000 32 0.001 0
+sh run_comp3b.sh MAIN:D1 cn3B4 1 400000 32 0.001 0

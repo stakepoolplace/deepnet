@@ -1,0 +1,19 @@
+PROJNET modele=MHA monde=1 graine=2 maj=3000 params=38033 lot=32 lr=1e-3
+EVAL maj=500 perte=0.700 VAL=0.980 TEST_PAIR=0.307 TEST_CTX=0.353 TEST_N6=0.930 cf_VAL=0.875 secs=71
+EVAL maj=1000 perte=0.030 VAL=0.997 TEST_PAIR=0.377 TEST_CTX=0.377 TEST_N6=0.997 cf_VAL=0.990 secs=141
+EVAL maj=1500 perte=0.001 VAL=1.000 TEST_PAIR=0.340 TEST_CTX=0.343 TEST_N6=1.000 cf_VAL=1.000 secs=204
+EVAL maj=2000 perte=0.000 VAL=1.000 TEST_PAIR=0.337 TEST_CTX=0.343 TEST_N6=1.000 cf_VAL=1.000 secs=270
+EVAL maj=2500 perte=0.000 VAL=1.000 TEST_PAIR=0.340 TEST_CTX=0.343 TEST_N6=1.000 cf_VAL=1.000 secs=336
+EVAL maj=3000 perte=0.000 VAL=1.000 TEST_PAIR=0.343 TEST_CTX=0.340 TEST_N6=1.000 cf_VAL=1.000 secs=403
+ACC_PAR_CONTEXTE VAL{0}=1.000 VAL{1}=1.000 VAL{2}=1.000 VAL{0,1}=1.000 VAL{0,2}=1.000 TEST_PAIR{0}=0.573 TEST_PAIR{1}=0.287 TEST_PAIR{2}=0.277 TEST_CTX{1,2}=0.393
+CONTREFACTUEL coherence_VAL=1.000 coherence_TEST_PAIR=0.380 transplant_suit_VAL=1.000 (hasard ~0,25)
+VUES (MHA : sortie à la position de la sonde de la suite [ctx] e)
+SELECTIVITE (ligne = contexte des vues ; colonnes = propriété mesurée P0 P1 P2)
+  vues{0}: P0=0.080 P1=-0.002 P2=-0.001 conj{0}=0.080
+  vues{1}: P0=0.077 P1=0.239 P2=-0.009 conj{1}=0.239
+  vues{2}: P0=0.015 P1=-0.030 P2=0.282 conj{2}=0.282
+  vues{0,1}: P0=0.077 P1=0.143 P2=-0.007 conj{0,1}=0.196
+  vues{0,2}: P0=0.174 P1=0.010 P2=0.027 conj{0,2}=0.196
+  vues{1,2}: P0=0.011 P1=0.121 P2=0.113 conj{1,2}=0.184
+SYNTHESE dSel_contexte=0.192 identite_inter_contextes=0.393 (hasard 0,037) vues_distinctes=1.000
+TOTAL_SECS 409

@@ -1,0 +1,12 @@
+PASS stockage : logits (V) et état (d) conservés avec chaque expérience
+PASS distillation : perte ≈ 0 quand le modèle n'a pas changé (0.00e+00)
+PASS distillation : perte > 0 après changement du modèle (5.515e+00), gradient non nul 4.10e+00
+PASS cibles constantes : tableaux stockés inchangés après entraînement
+PASS les deux distillations (logits / état) produisent chacune un gradient (3.64e+00, 1.58e+00)
+PASS coût de stockage compté (jetons+étiquette+logits+état)
+PASS priorisé : probabilités normalisées, plancher ≥ ε/N (0.0092 ≥ 0.005), maximum borné (0.093 < 0.6)
+PASS priorisé : aucune expérience jamais rejouée (0 exclue sur 40000 tirages ; observé 0)
+PASS diversifié : stratification par cellule (écart max−min ≤ 1 ; cellules 6 vs uniforme 6)
+PASS IDENT_REV : mêmes entrées, étiquettes exactement inversées
+PASS retrait des expériences d'une tâche déclarée erronée
+SELFTEST_REPDIST_OK

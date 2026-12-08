@@ -1,0 +1,19 @@
+SEG05 cond=RAND_iter init=3 lex=5 upd=3000 N=60 candidats_initiaux=60 vrais_mots=3
+RONDE 1 apres_maj=500 garder=18 abandonner=42 (vrais_mots 0, deja_valides 0) fusionner=0 subdiviser=0 (moities_nouvelles 0) reviser_domaine=0 modifier_representation=0 requetes_validation=160 candidats_actifs=18 vrais_mots_actifs=3
+RONDE 2 apres_maj=1000 garder=10 abandonner=8 (vrais_mots 0, deja_valides 8) fusionner=0 subdiviser=0 (moities_nouvelles 0) reviser_domaine=0 modifier_representation=0 requetes_validation=160 candidats_actifs=10 vrais_mots_actifs=3
+RONDE 3 apres_maj=1500 garder=8 abandonner=2 (vrais_mots 0, deja_valides 2) fusionner=0 subdiviser=0 (moities_nouvelles 0) reviser_domaine=0 modifier_representation=0 requetes_validation=160 candidats_actifs=8 vrais_mots_actifs=3
+RONDE 4 apres_maj=2000 garder=8 abandonner=0 (vrais_mots 0, deja_valides 0) fusionner=0 subdiviser=0 (moities_nouvelles 0) reviser_domaine=0 modifier_representation=0 requetes_validation=160 candidats_actifs=8 vrais_mots_actifs=3
+RONDE 5 apres_maj=2500 garder=8 abandonner=0 (vrais_mots 0, deja_valides 0) fusionner=0 subdiviser=0 (moities_nouvelles 0) reviser_domaine=0 modifier_representation=0 requetes_validation=160 candidats_actifs=8 vrais_mots_actifs=3
+COUTS secs_entrainement=223 requetes_env=48400 requetes_experiences_reorganisation=0 compositions=694634
+BIBLIOTHEQUE candidats_actifs=8 vrais_mots_actifs=3/15
+DECOUPAGE F1_frontieres=0.435 unites/mots=2.677
+T3_BUDGET8 reussite=0.430 hasard=0.202
+SUBSTITUTION meme_effet_inchange=0.310 ressemblant_effet_different_correct=0.260
+ACC_K_EXACT[aleatoire/gauche/equilibre] K1=0.995/0.985/1.000 K2=0.550/0.580/0.605 K3=0.310/0.300/0.285 K4=0.140/0.150/0.200 K6=0.145/0.140/0.165 K8=0.200/0.140/0.165 K10=0.175/0.115/0.160
+PROFONDEUR_ARBRE profondeur<=4=0.748 5-6=0.221 >=7=0.161 (n 206/267/527)
+NOUVELLES_REALISATIONS identifiabilite(effets coherents par variante retenue): variante_16=1 variante_17=1 variante_18=1 | unites_ajoutees=8 abandonnees_apres_validation=3 variantes_retenues_dans_bibliotheque=true flux_experience=20 experiences_T2=60 | K2 avant=0.190 apres=0.440 K3 apres=0.205
+CHANGEMENT_RONDE 1 garder=8 abandonner=5 (vrais_mots 4, deja_valides 5) fusionner=0 subdiviser=0 (moities_nouvelles 0) reviser_domaine=0 modifier_representation=0 requetes_validation=160 candidats_actifs=8 vrais_mots_actifs=3
+CHANGEMENT_RONDE 2 garder=7 abandonner=1 (vrais_mots 0, deja_valides 1) fusionner=0 subdiviser=0 (moities_nouvelles 0) reviser_domaine=0 modifier_representation=0 requetes_validation=160 candidats_actifs=7 vrais_mots_actifs=3
+CHANGEMENT_RONDE 3 garder=7 abandonner=0 (vrais_mots 0, deja_valides 0) fusionner=0 subdiviser=0 (moities_nouvelles 0) reviser_domaine=0 modifier_representation=0 requetes_validation=160 candidats_actifs=7 vrais_mots_actifs=3
+CHANGEMENT_MONDE motifs=[2, 3, 8] K3_avant_adaptation=0.180 K3_apres=0.285 | unites_non_touchees: conservees=6/11 fonctionnellement_correctes=6 | unites_touchees: conservees=1/2 correctes_si_conservees=1 | T3_BUDGET8=0.365 vrais_mots_actifs=3
+TOTAL_SECS 294

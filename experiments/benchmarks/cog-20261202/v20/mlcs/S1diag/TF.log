@@ -1,0 +1,12 @@
+MLCS1DIAG mode=train arch=TF pos=learned bind=false qry=false layers=4 np=2-5 upd=2000 seed=1
+GRAD_NORMES tok=6.12e+00 pos=5.33e+00 b0=2.80e+01 b1=2.29e+01 b2=1.67e+01 b3=1.34e+01 out=1.33e+01 kq=0.00e+00 kk=0.00e+00 kv=0.00e+00
+ACC upd=500 np1=1.000 np2=0.530 np3=0.493 np4=0.367 np5=0.360 np6=0.300 secs=357
+ACC upd=1000 np1=1.000 np2=0.550 np3=0.427 np4=0.417 np5=0.357 np6=0.287 secs=708
+ACC upd=1500 np1=1.000 np2=0.530 np3=0.467 np4=0.393 np5=0.330 np6=0.307 secs=1092
+ACC upd=2000 np1=1.000 np2=0.560 np3=0.457 np4=0.440 np5=0.383 np6=0.350 secs=1467
+GRAD_NORMES tok=2.25e-01 pos=2.16e-01 b0=8.52e-01 b1=7.55e-01 b2=6.56e-01 b3=1.38e+00 out=4.02e+00 kq=0.00e+00 kk=0.00e+00 kv=0.00e+00
+AUDIT couche=0 sonde_mot_interroge@ANS=0.389 sonde_mot_lie@couleur=0.183 sonde_couleur_correcte@ANS=0.428 attention_ANS->couleur_correcte=0.148 ->mot_correct=0.021 ->autres_couleurs(moy)=0.143
+AUDIT couche=1 sonde_mot_interroge@ANS=0.278 sonde_mot_lie@couleur=0.200 sonde_couleur_correcte@ANS=0.406 attention_ANS->couleur_correcte=0.124 ->mot_correct=0.018 ->autres_couleurs(moy)=0.125
+AUDIT couche=2 sonde_mot_interroge@ANS=0.256 sonde_mot_lie@couleur=0.228 sonde_couleur_correcte@ANS=0.372 attention_ANS->couleur_correcte=0.126 ->mot_correct=0.026 ->autres_couleurs(moy)=0.136
+AUDIT couche=3 sonde_mot_interroge@ANS=0.289 sonde_mot_lie@couleur=0.244 sonde_couleur_correcte@ANS=0.333 attention_ANS->couleur_correcte=0.099 ->mot_correct=0.029 ->autres_couleurs(moy)=0.101
+TOTAL_SECS 1476

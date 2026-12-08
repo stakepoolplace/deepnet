@@ -1,0 +1,29 @@
+OK   F1 : longueur = 1 + 4·np + 3 (20)
+OK   F1 : positions des paires et ordre clé/valeur corrects
+OK   F1 : réponse = valeur liée au mot interrogé
+OK   F2 : longueur = 1 + 4·np + 3 (20)
+OK   F2 : positions des paires et ordre clé/valeur corrects
+OK   F2 : réponse = valeur liée au mot interrogé
+OK   F3 : longueur = 1 + 3·np + 3 (16)
+OK   F3 : positions des paires et ordre clé/valeur corrects
+OK   F3 : réponse = valeur liée au mot interrogé
+OK   intercalaires : longueur = 1 + np(4 + g + d) + f + 3
+OK   NOPE : invariant au décalage de position
+OK   NOPE : plongement de position absent des paramètres
+OK   NOPE : biais relatif absent
+OK   REL : invariant au décalage de position
+OK   REL : plongement de position absent des paramètres
+OK   REL : biais relatif présent
+OK   ABS : sensible au décalage de position
+OK   ABS : plongement de position présent des paramètres
+OK   ABS : biais relatif absent
+OK   caractéristiques relatives : une classe par paire causale, aucune au-delà
+OK   REL : le biais relatif reçoit un gradient
+OK   initialisation commune entre modes (plongements de jetons identiques)
+OK   M0 : tête auxiliaire sans gradient ; M3 : avec
+OK   REL : la perte baisse (13.274 → 3.078)
+OK   NOPE : la perte baisse (11.171 → 3.418)
+OK   permutation de l'ordre : même réponse, autres positions
+OK   mondes : réétiquetage = permutation des jetons mots+couleurs, différent entre mondes
+OK   évaluation hors bornes de position → NA
+TOTAL ok=28 echecs=0

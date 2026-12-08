@@ -1,0 +1,11 @@
+PARAMS 5816 arch=HRR seed=2 steps=3000 dim_etat=128
+TRAIN secs=5
+N=2 role->entite=0.755 entite->role=0.518 (entrainement)
+N=3 role->entite=0.613 entite->role=0.353 (entrainement)
+N=4 role->entite=0.473 entite->role=0.245 (entrainement)
+N=5 role->entite=0.413 entite->role=0.248 (hors entrainement)
+N=6 role->entite=0.380 entite->role=0.183 (hors entrainement)
+N=7 role->entite=0.275 entite->role=0.130 (hors entrainement)
+N=8 role->entite=0.230 entite->role=0.128 (hors entrainement)
+SUBSTITUTION n=3 suit_nouvelle_entite=0.605 autres_roles_inchanges=0.195 ; PERMUTATION_ROLES=0.621
+SUBSTITUTION n=6 suit_nouvelle_entite=0.325 autres_roles_inchanges=0.307 ; PERMUTATION_ROLES=0.354

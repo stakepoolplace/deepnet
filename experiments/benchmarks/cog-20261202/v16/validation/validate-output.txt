@@ -1,0 +1,10 @@
+V1 regression v16-x000 == v15-x00 : 16/16 -> OK
+V2 absence d'information privilegiee (x111 avec/sans fichier d'oracle) : 16/16 -> OK
+V3 R : part des plans echoues dont la confiance monte : X100 0.000 contre X000 0.767 (seuil 0,5 x) -> OK
+V4 F : part de plans non pertinents : X010 0.353 contre X000 0.762 (seuil 0,5 x) -> OK
+V5 M : plans repris apres echec / plans : X001 0.152 contre X000 0.813 (seuil 0,2 x) -> OK
+V6 relations fausses actives : part de plans faux en W000 0.992 (seuil 0,5) -> OK
+(descriptif) resolution A 0.981
+V7 controle positif : l'oracle X-oracle (v15-x11) n'est pas dans la validation (v15 le valide : 100 % de resolution) -> verifie dans le run principal ; N15 present pour V1
+V8 descriptif : plans non pertinents {'X000': 0.762, 'X100': 0.443, 'X010': 0.353, 'X001': 0.426, 'X111': 0.638, 'BAN': 0.419} | confiance qui monte (echecs) {'X000': 0.767, 'X100': 0.0, 'X010': 0.827, 'X001': 0.858, 'X111': 0.0} | repetitions {'X000': 0.813, 'X100': 0.075, 'X010': 0.558, 'X001': 0.152, 'X111': 0.049, 'BAN': 0.0}
+cout censure (seed 21) : {'A': 111.1, 'X100': 98.3, 'X000': 242.0, 'X010': 156.6, 'X001': 105.9, 'X111': 111.2, 'BAN': 86.2, 'X111n': 111.2, 'N15': 242.0, 'W000': 307.6, 'W111': 114.5}

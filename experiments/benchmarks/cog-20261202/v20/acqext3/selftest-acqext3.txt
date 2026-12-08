@@ -1,0 +1,14 @@
+OK   MIX : chaque expérience exactement E=262 fois (47946)
+OK   SEQ : chaque expérience exactement E=262 fois (47946)
+OK   SEQ : strictement par étape
+OK   CUM : chaque expérience exactement E=262 fois (47946)
+OK   CUM : la dernière étape contient des expériences de toutes les étapes [0, 1, 2, 3, 4], l'étape 5 n'apparaît qu'à la fin
+OK   CUM : frontières croissantes, dernière = total [31, 180, 581, 1534, 2997]
+OK   ensembles d'évaluation non vides (H, résultat connu, mixtes, plusieurs c)
+OK   produits connus et H disjoints (H absent de l'entraînement, y compris intermédiaires)
+ETAPE TEST fin_etape=1 maj=3 | c_seul=0.000 nouvelle_1c=0.003 compositions_2-3c=0.003 anciennes=0.003 fermeture_min=0.000 mixtes_inedites=0.000 plusieurs_c_inedites=0.003 inedites_resultat_connu=0.000 absentes_H=0.003 | par_etape=0.000/0.000/0.000/0.021/0.000
+ETAPE TEST fin_etape=2 maj=6 | c_seul=0.000 nouvelle_1c=0.003 compositions_2-3c=0.003 anciennes=0.003 fermeture_min=0.000 mixtes_inedites=0.000 plusieurs_c_inedites=0.003 inedites_resultat_connu=0.000 absentes_H=0.003 | par_etape=0.000/0.000/0.000/0.021/0.000
+ETAPE TEST fin_etape=3 maj=8 | c_seul=0.000 nouvelle_1c=0.003 compositions_2-3c=0.003 anciennes=0.000 fermeture_min=0.000 mixtes_inedites=0.000 plusieurs_c_inedites=0.003 inedites_resultat_connu=0.000 absentes_H=0.000 | par_etape=0.000/0.000/0.000/0.021/0.000
+ETAPE TEST fin_etape=4 maj=9 | c_seul=0.000 nouvelle_1c=0.003 compositions_2-3c=0.003 anciennes=0.000 fermeture_min=0.000 mixtes_inedites=0.000 plusieurs_c_inedites=0.003 inedites_resultat_connu=0.000 absentes_H=0.000 | par_etape=0.000/0.000/0.000/0.021/0.000
+OK   coûts comptés (10 maj, 160 nouvelles, 160 anciennes rejouées)
+TOTAL ok=9 echecs=0

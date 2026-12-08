@@ -1,0 +1,13 @@
+COND B seed=99 upd=3000 pre=1500 look=0 params=47254
+TRAIN_SECS 73
+ACC_K K1=1.000(vu) K2=0.995(vu) K3=0.870(vu) K4=0.645(vu) K5=0.485(inedit) K6=0.210(inedit) K8=0.205(inedit)
+COMP_RETENUES K3=0.490 K4=0.365 LOOK K3=0.880
+FRONTIERES K=2 precision=0.145 rappel=0.235 F1=0.179 compatible_grossissement=0.145 segments_pred/vrais=1.31 acc_aligne=1.000 acc_grossi=nan acc_autre=1.000 parts(aligne,grossi,autre)=0.15,0.00,0.86
+FRONTIERES K=3 precision=0.188 rappel=0.245 F1=0.213 compatible_grossissement=0.045 segments_pred/vrais=1.20 acc_aligne=1.000 acc_grossi=nan acc_autre=0.832 parts(aligne,grossi,autre)=0.05,0.00,0.96
+FRONTIERES K=4 precision=0.248 rappel=0.302 F1=0.272 compatible_grossissement=0.020 segments_pred/vrais=1.16 acc_aligne=1.000 acc_grossi=nan acc_autre=0.668 parts(aligne,grossi,autre)=0.02,0.00,0.98
+FRONTIERES K=6 precision=0.249 rappel=0.293 F1=0.269 compatible_grossissement=0.000 segments_pred/vrais=1.15 acc_aligne=nan acc_grossi=nan acc_autre=0.360 parts(aligne,grossi,autre)=0.00,0.00,1.00
+PERMUTATION_ADJACENTE K=4 n=200 suit_nouvelle_reponse=0.535 inertie=0.075
+INVARIANCE_VARIANTE K=3 meme_prediction=0.855
+SUBSTITUABILITE_MOTIF K=3 meme_prediction=0.750 exactitude=0.830
+PROBE_IDENTITE_FONCTIONNELLE=0.855 (n_test=1290)
+TOTAL_SECS 77

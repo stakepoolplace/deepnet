@@ -1,0 +1,10 @@
+A_H0 H0 1 32000 kmin=1 kmax=1
+A_H6n H6 1 32000 kmin=1 kmax=1 l1=0 rec=0
+B_H0 H0 1 64000 cur4=1
+B_H6n H6 1 64000 cur4=1 l1=0 rec=0
+C_H6nc H6 1 64000 l1=0 rec=0 cons=0.5
+A_H0 H0 2 32000 kmin=1 kmax=1
+A_H6n H6 2 32000 kmin=1 kmax=1 l1=0 rec=0
+B_H0 H0 2 64000 cur4=1
+B_H6n H6 2 64000 cur4=1 l1=0 rec=0
+C_H6nc H6 2 64000 l1=0 rec=0 cons=0.5

@@ -1,0 +1,9 @@
+JOINT etape 0 gel 2026-12-07T22:57:34+01:00
+60792ae2984adcc30e162c90ecbfe6644657a0dc51996f7c092132cc17d374b8  src/main/java/fr/rcrn/icl/Hcmt.java
+0abd39cc46ab53997c24f1839b3cf69265ce4d01d17aa6b6eb0edf6056bce41c  src/main/java/fr/rcrn/icl/HcmtRun.java
+fe92f6285b5f3d79fa897aa5f67ecc1a79388fbf8bd978eda33d5aa62d12b6a5  src/main/java/fr/rcrn/icl/HcmtDiag2.java
+29a3a9ec0eb1eefd1cd5cd80782f2b243f30c819d3999caee724dc9a50d26358  src/main/java/fr/rcrn/icl/HcmtWorld.java
+7e424373739fb32918d25e2e4842d9f1e8261ac9080a48fc8638f8613911236e  src/main/java/fr/rcrn/neural/ad/AdamState.java
+cb7971cb9bd58dd19f946aee0fd7a5ad12bdd476fdab553ace1350ad407486d9  src/main/java/fr/rcrn/icl/HcmtAuditFixTest.java
+50fcd79a7ba33c48dc9ea99ab4480b175ef37ff8b79f4e98e70cd845f0d2e89a  experiments/benchmarks/cog-20261202/v20/PREREGISTRATION_V21_HCMT_JOINT_STEP0.md
+/tmp/icl-rel78 1b53ba19a7737af74254ded213cb4ce93cc3c026fc451a4cc5148f1690f255f1  -

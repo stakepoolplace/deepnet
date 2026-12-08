@@ -1,0 +1,18 @@
+OK   gel exact : lv1.tree et lv1.assoc inchangés après 3 pas (Δ=0.0, 0.0) ; lv1.st modifié (Δ=0.003)
+OK   dégel : lv1.tree modifié, lv1.assoc toujours gelé
+OK   sauvegarde/chargement complet : sorties identiques au bit près (226190 valeurs = 226190)
+OK   chargement par préfixe : seul lv1.tree copié (24768 valeurs)
+OK   chargement incompatible (tailles différentes) refusé
+OK   gradient par type : non nul, reproductible (sans banque InfoNCE), différent entre types (cos COMP/ASSOC=0.127)
+OK   audit des gradients : une ligne par groupe avec normes, cosinus et référence intra-type
+OK   tC : capacité appariée à L0 (184998 contre 184998)
+OK   tEC : capacité appariée à L0 (183998 contre 184998)
+OK   tSK : capacité appariée à L0 (186094 contre 184998)
+OK   L0 : chemin d'origine (aucun vecteur T stocké, entrée de TREE = lnc(E))
+OK   L1 : entrée de TREE = lnc(C)
+OK   L3 : objectif de stabilité actif à la 2e occurrence des mêmes formes ; gradient vers le noyau S (0.930) et l'attention conceptuelle, pas vers K (0.0)
+OK   repDiag L0 à l'initialisation : même mot identique dans tous les contextes (unités locales), contamination nulle
+OK   repDiag L1 : contamination > 0 (contextualisation détectée)
+OK   p6Diag : frontières fournies → précision = rappel = 1 et paires clé–valeur toutes propres ; surprise → précision ou rappel < 1
+P6DIAG frontieres precision=0.366 rappel=0.260 | exact=0.083 oracle_frontieres_test=0.100 | cle_valeur (n=60) fusionnees=0.367(exact 0.045) scindees=0.617(exact 0.108) propres=0.017(exact 0.000) | exact_par_distance_unites d3=0.000(10) d5=0.000(6) d6=0.000(5) d8=0.000(13) d9=1.000(1) d10=0.111(9) d11=0.188(16) | transplantation_requete n=4 exact_avant=0.000 apres=0.000
+TOTAL ok=16 echecs=0 secs=16

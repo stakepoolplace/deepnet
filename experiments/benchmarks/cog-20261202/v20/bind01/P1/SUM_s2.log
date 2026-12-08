@@ -1,0 +1,11 @@
+PARAMS 12024 arch=SUM seed=2 steps=3000 dim_etat=128
+TRAIN secs=8
+N=2 role->entite=0.495 entite->role=0.528 (entrainement)
+N=3 role->entite=0.308 entite->role=0.330 (entrainement)
+N=4 role->entite=0.263 entite->role=0.235 (entrainement)
+N=5 role->entite=0.228 entite->role=0.245 (hors entrainement)
+N=6 role->entite=0.165 entite->role=0.160 (hors entrainement)
+N=7 role->entite=0.163 entite->role=0.135 (hors entrainement)
+N=8 role->entite=0.145 entite->role=0.115 (hors entrainement)
+SUBSTITUTION n=3 suit_nouvelle_entite=0.315 autres_roles_inchanges=0.000 ; PERMUTATION_ROLES=0.337
+SUBSTITUTION n=6 suit_nouvelle_entite=0.140 autres_roles_inchanges=0.010 ; PERMUTATION_ROLES=0.158

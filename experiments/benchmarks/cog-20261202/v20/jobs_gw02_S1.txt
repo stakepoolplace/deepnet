@@ -1,0 +1,14 @@
+sh run_gw02.sh F G0 1 45000 FINAL 1e-3 gw02/S1
+sh run_gw02.sh F G0 1 45000 ORACLE 1e-3 gw02/S1
+sh run_gw02.sh F G0 1 45000 AUX 1e-3 gw02/S1
+sh run_gw02.sh F G0 1 45000 CURR 1e-3 gw02/S1
+sh run_gw02.sh F G0 1 45000 PRE 1e-3 gw02/S1
+sh run_gw02.sh F G0 1 45000 PREFZ 1e-3 gw02/S1
+sh run_gw02.sh F G0 1 45000 FINAL 3e-4 gw02/S1
+sh run_gw02.sh F G3 1 45000 FINAL 1e-3 gw02/S1
+sh run_gw02.sh F G3 1 45000 ORACLE 1e-3 gw02/S1
+sh run_gw02.sh F G3 1 45000 AUX 1e-3 gw02/S1
+sh run_gw02.sh F G3 1 45000 CURR 1e-3 gw02/S1
+sh run_gw02.sh F G3 1 45000 PRE 1e-3 gw02/S1
+sh run_gw02.sh F G3 1 45000 PREFZ 1e-3 gw02/S1
+sh run_gw02.sh F G3 1 45000 FINAL 3e-4 gw02/S1

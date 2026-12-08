@@ -1,0 +1,15 @@
+FUSION_NECESSAIRE_EXISTANTE lex=43 init=2 type=PAIRE_CTX s=[6,6,4,7,2,3,3,2] deja_indexee=false active=false
+FUSION_NECESSAIRE_EXISTANTE lex=43 init=2 type=IDIOME s=[2,0,3,0,8,3,9,1] deja_indexee=true active=false
+FUSION_NECESSAIRE_EXISTANTE lex=43 init=2 type=PAIRE_CTX s=[6,6,4,7,1,7,4,0,8] deja_indexee=false active=false
+FUSION_NECESSAIRE_EXISTANTE lex=43 init=2 type=IDIOME s=[2,5,3,0,1] deja_indexee=true active=false
+FUSION_NECESSAIRE_EXISTANTE lex=43 init=2 type=PAIRE_CTX s=[6,1,0,1,7,4,0,8] deja_indexee=false active=false
+FUSION_NECESSAIRE_EXISTANTE lex=43 init=2 type=PAIRE_CTX s=[6,1,0,2,3,3,2] deja_indexee=false active=false
+FUSION_NECESSAIRE_EXISTANTE lex=43 init=2 type=PAIRE_CTX s=[9,6,2,3,3,2] deja_indexee=false active=false
+FUSION_NECESSAIRE_EXISTANTE lex=43 init=2 type=PAIRE_CTX s=[6,1,0,9,5] deja_indexee=false active=false
+FUSION_NECESSAIRE_EXISTANTE lex=43 init=2 type=PAIRE_CTX s=[1,9,3,9,5] deja_indexee=false active=false
+FUSION_NECESSAIRE_EXISTANTE lex=43 init=2 type=PAIRE_CTX s=[6,6,4,7,9,5] deja_indexee=true active=false
+FUSION_NECESSAIRE_EXISTANTE lex=43 init=2 type=PAIRE_CTX s=[1,9,3,1,7,4,0,8] deja_indexee=false active=false
+FUSION_NECESSAIRE_EXISTANTE lex=43 init=2 type=PAIRE_CTX s=[1,9,3,2,3,3,2] deja_indexee=false active=false
+FUSION_NECESSAIRE_EXISTANTE lex=43 init=2 type=PAIRE_CTX s=[9,6,1,7,4,0,8] deja_indexee=false active=false
+FUSION_NECESSAIRE_EXISTANTE lex=43 init=2 type=PAIRE_CTX s=[9,6,9,5] deja_indexee=true active=false
+BILAN lex=43 init=2 necessaires=14 deja_indexees=4 dont_inactives=4

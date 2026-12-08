@@ -1,0 +1,10 @@
+entités : 150066 dont main : 6296
+égalité de constantes sur y (coin haut)      : 2 constantes ([np.float64(56.0), np.float64(57.0)]), dont 0 partagées avec des entités hors main (précision < 1)
+égalité de constantes sur y + h (bord bas)   : 2 constantes ([np.float64(60.0), np.float64(62.0)]), dont 0 partagées avec des entités hors main (précision < 1)
+égalité de constantes sur y + h/2 (centre)   : 2 constantes ([np.float64(58.5), np.float64(59.0)]), dont 0 partagées avec des entités hors main (précision < 1)
+seuil ≥ sur y        (≥ 56.0) : 1 littéral ; précision 1.000 rappel 1.000
+intervalle [56.0 ; 57.0] sur y        : 1 littéral ; précision 1.000 rappel 1.000
+seuil ≥ sur y + h/2  (≥ 58.5) : 1 littéral ; précision 1.000 rappel 1.000
+intervalle [58.5 ; 59.0] sur y + h/2  : 1 littéral ; précision 1.000 rappel 1.000
+seuil < (seul disponible en L1) : le complément de la main (y < 54) a précision 0.000 rappel 0.000 pour la zone de main : non exprimable sans négation
+x de la main (colonnes) : [np.float64(3.0), np.float64(4.0)] → constantes nécessaires : 2

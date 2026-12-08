@@ -1,0 +1,81 @@
+mondes : eq 24, and 12, ctx 12
+
+== §8 Chaîne de capacités (eq ; fraction de mondes où l'étape est satisfaite — l'échec d'une étape n'est pas propagé aux suivantes) :
+   eq
+     1-2 règle correcte dans l'espace exhaustif (VS, ≤3 littéraux)  0.958 [0.875 ; 1.000]
+     3 générée par le moteur (corps ; Δ non limité)                 0.958 [0.875 ; 1.000]
+     3b générée par le moteur (prédiction binaire C5a′)             0.500 [0.292 ; 0.708]
+     4 conservée R0 (corps)                                         0.500 [0.292 ; 0.708]
+     4 conservée R1 complet                                         0.958 [0.875 ; 1.000]
+     4 conservée R2 adaptatif                                       0.917 [0.792 ; 1.000]
+     4 conservée VS (≤12 familles)                                  0.750 [0.583 ; 0.917]
+     5 correction binaire p≥0,5 des conservées R0                   0.458 [0.250 ; 0.667]
+     6 divergence visible (R0/D2 actif sur état discriminant)       0.875 [0.708 ; 1.000]
+     7 intervention discriminante disponible                        1.000 [1.000 ; 1.000]
+     8 sélection top-1 > 0 (R0/D2)                                  0.833 [0.667 ; 0.958]
+   and
+     1-2 règle correcte dans l'espace exhaustif (VS, ≤3 littéraux)  1.000 [1.000 ; 1.000]
+     3 générée par le moteur (corps ; Δ non limité)                 0.917 [0.750 ; 1.000]
+     3b générée par le moteur (prédiction binaire C5a′)             0.667 [0.417 ; 0.917]
+     4 conservée R0 (corps)                                         0.667 [0.417 ; 0.917]
+     4 conservée R1 complet                                         0.917 [0.750 ; 1.000]
+     4 conservée R2 adaptatif                                       0.917 [0.750 ; 1.000]
+     4 conservée VS (≤12 familles)                                  0.667 [0.417 ; 0.917]
+     5 correction binaire p≥0,5 des conservées R0                   0.667 [0.417 ; 0.917]
+     6 divergence visible (R0/D2 actif sur état discriminant)       0.833 [0.583 ; 1.000]
+     7 intervention discriminante disponible                        1.000 [1.000 ; 1.000]
+     8 sélection top-1 > 0 (R0/D2)                                  0.833 [0.583 ; 1.000]
+
+== ÉTAPE A — désaccord à registre constant (R0 ; top-1 sur états discriminants, rétention/visibilité ratées comptées 0 ; eq+and) :
+   D0 : 0.519 [0.370 ; 0.667] ; AUC 0.755 [0.681 ; 0.830] ; hasard 0.077 [0.077 ; 0.077]
+   D1 : 0.519 [0.370 ; 0.667] ; AUC 0.764 [0.690 ; 0.837] ; hasard 0.077 [0.077 ; 0.077]
+   D2 : 0.536 [0.395 ; 0.675] ; AUC 0.765 [0.693 ; 0.839] ; hasard 0.077 [0.077 ; 0.077]
+   D1 − D0 : 0.000 [0.000 ; 0.000]
+   D2 − D0 : 0.017 [0.006 ; 0.028]
+   D2 − D1 : 0.017 [0.006 ; 0.028]
+   hypothèses correctes (corps) conservées mais neutralisées par le seuil binaire : 0.028 [0.000 ; 0.083] des mondes
+   meilleur désaccord (règle préenregistrée : moyenne la plus haute, égalité → D2) : D2
+   -> A1 meilleur(D1,D2) − D0 ≥ +0,15, IC > 0                    NON
+
+== ÉTAPE B — rétention (désaccord = D2 ; eq+and) :
+   R0  conservation (corps) 0.556 [0.389 ; 0.722] ; top-1 0.536 [0.391 ; 0.675] ; AUC 0.765 [0.693 ; 0.838] ; familles 10.9/34.9 ; modèles 19.4 ; mémoire 20 ko ; secondes registre 0.00
+   R1  conservation (corps) 0.944 [0.861 ; 1.000] ; top-1 0.474 [0.326 ; 0.625] ; AUC 0.887 [0.842 ; 0.927] ; familles 66.9/66.9 ; modèles 109.5 ; mémoire 119 ko ; secondes registre 0.01
+   R2  conservation (corps) 0.917 [0.806 ; 1.000] ; top-1 0.493 [0.345 ; 0.641] ; AUC 0.880 [0.836 ; 0.922] ; familles 16.7/66.9 ; modèles 37.2 ; mémoire 40 ko ; secondes registre 0.01
+   VS  conservation (corps) 0.722 [0.583 ; 0.861] ; top-1 0.541 [0.389 ; 0.697] ; AUC 0.849 [0.777 ; 0.914] ; familles 10.5/36.0 ; modèles 13.2 ; mémoire 0 ko ; secondes registre 0.00
+   R1 − R0 (troncature) : 0.389 [0.222 ; 0.556] ; R2 − R0 : 0.361 [0.194 ; 0.528] ; mémoire R2/R0 : 1.96
+   -> B1 R1 − R0 ≥ +0,20, IC > 0 (troncature explicative)        OK
+   -> B2 R2 ≥ 0,80 et R2 − R0 ≥ +0,15 (IC > 0) et mémoire ≤ 3×R0 OK
+   top-1 conditionnel à la présence de la bonne hypothèse (R2) : 0.535 [0.384 ; 0.687] ; (R1) 0.500 [0.343 ; 0.657] ; (R0) 0.867 [0.733 ; 0.967]
+
+== ÉTAPE V — référence d'induction alternative (espace de versions exhaustif ≤3 littéraux, mêmes observations) :
+   règle correcte présente dans l'espace cohérent : eq 0.958 [0.875 ; 1.000] ; and 1.000 [1.000 ; 1.000] ; épuisement de budget (recherche incomplète) : 0.083 [0.000 ; 0.194] ; nombre de règles cohérentes (moy.) 3089
+   génération moteur (corps) : 0.944 [0.861 ; 1.000] ; VS − moteur : 0.028 [0.000 ; 0.083]
+   top-1 VS − R0 : 0.006 [-0.120 ; 0.142] ; VS − R2 : 0.048 [-0.093 ; 0.201]
+   -> V1 VS : règle correcte dans l'espace exhaustif ≥ 0,90 et VS − moteur ≥ +0,20 (IC>0) NON
+   -> V2 top-1 VS − R0 ≥ +0,15, IC > 0                           NON
+
+== INSUFFISANCE DU REGISTRE (§6 ; signaux autonomes) : S1 = aucune règle cohérente couvrant ≥ 80 % des positifs (VS vide) ; S3 = hold-out C5a′ (non rejoué ici) ; eq/and représentables, ctx non :
+   S1 : eq 0.042 [0.000 ; 0.125] ; and 0.000 [0.000 ; 0.000] ; ctx 0.000 [0.000 ; 0.000]
+   règle correcte dans l'espace exhaustif (instrument) : ctx 0.000 [0.000 ; 0.000]
+   -> R9′ S1 : ≥ 0,50 des mondes ctx et ≤ 0,20 des mondes eq+and NON
+
+== RÉFÉRENCES POUR C5b (fonctionnelles, corps ; meilleure condition parmi R0/R1/R2/VS × D0/D1/D2 sur eq, choisie sur la moyenne du top-1) :
+   meilleure condition : R0 D2
+   -> Réf. génération ≥ 0,90 (moteur)                            OK
+   -> Réf. génération ≥ 0,90 (espace exhaustif VS, diagnostic)   OK
+   -> Réf. conservation ≥ 0,80 (meilleure condition)             NON
+   -> Réf. top-1 ≥ 0,60 (meilleure condition)                    NON
+   -> Réf. AUC ≥ 0,70 (meilleure condition)                      OK
+   -> Gain sur le hasard ≥ +0,20, IC > 0 (meilleure condition)   OK
+   -> Abstention : fausses annonces ≤ 0,20                       OK
+   -> Abstention : rappel ≥ 0,40                                 OK
+   -> Abstention : top-1 conditionnel à l'engagement ≥ 0,60      OK
+   -> Fuite : registres identiques (nouvelles graines)           OK
+   -> Invariance duplication (fam)                               OK
+   -> Invariance ordre/renommage ≥ 0,95                          OK
+
+PASSAGE C5b : False
+non satisfaits : ['Réf. conservation ≥ 0,80 (meilleure condition)', 'Réf. top-1 ≥ 0,60 (meilleure condition)']
+
+== Calcul : moteur (mine_all) 6.5 s ; VS 12.8 s ; évaluations moteur 77072 ; VS 444150
+== Par T (eq) conservation R0/R2/VS (corps) : {'col': (np.float64(0.75), np.float64(1.0), np.float64(0.75)), 'shpr': (np.float64(0.5), np.float64(0.88), np.float64(0.75)), 'ori': (np.float64(0.25), np.float64(0.88), np.float64(0.75))}

@@ -1,0 +1,6 @@
+23b59664d352cd6e5581d224509a92c4115c8623451444591a41c13d7f9684a7  PREREGISTRATION_V20_COMP3B.md
+6d2d4db877594ac3caf5f89ad0ccd1e529af82729934a9f674e5a404aa1f70fe  selftest-relcomp4.txt
+8c9316d2e33a5884187dbafc0c5080e14f508be4f14e4b94dfe82d096bee6355  run_comp3b.sh
+70aaf85c7a1521c3d89bd5a658128d125649d0ebb10c42c390c8a7ca3867ffcb  jobs_comp3b.txt
+32670352026bf58afe7abddd632b5e501c2421ce8e72e684686f92d18595c8b8  /home/eric/git/deepnet/src/main/java/fr/rcrn/icl/RelComp4.java
+287005ff716faa304d2aa2370ca41b67acc89018d3bc971e6ba42fc36a4e4371  /home/eric/git/deepnet/src/main/java/fr/rcrn/icl/RelComp3.java

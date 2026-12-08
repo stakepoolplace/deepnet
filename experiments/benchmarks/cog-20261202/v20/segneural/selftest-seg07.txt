@@ -1,0 +1,14 @@
+OK   catégorie : mot exact
+OK   catégorie : regroupement de deux mots
+OK   catégorie : fragment chevauchant
+OK   N0 : budget N=60 (60), distincts, longueurs 2–8
+OK   N1 : budget N=60 (60), distincts, longueurs 2–8
+OK   N2 : budget N=60 (60), distincts, longueurs 2–8
+OK   N0n : budget N=60 (60), distincts, longueurs 2–8
+OK   N0n : longueurs tirées de la distribution de N2
+OK   N0 : longueur moyenne proche de N1 (5.300 vs 5.383)
+OK   N1 : rappel des vrais mots ≥ N0
+OK   N3 récompense : vraies frontières = 1 (1.000), sans coupure = 0 (0.000), coupures aléatoires < vraies (0.483)
+OK   N3 : requêtes d'expérience comptées
+OK   N3 : la récompense augmente ([0.685, 0.726, 0.789])
+TOTAL ok=13 echecs=0
