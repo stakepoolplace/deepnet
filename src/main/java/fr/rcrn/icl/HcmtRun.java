@@ -11,7 +11,7 @@ import java.util.*;
  */
 public final class HcmtRun {
     /** conversion d'un épisode : contenu = [1, queryPos) ; frontières de contenu = unitEnds ; réponse en 12 classes ; contexte. */
-    static Hcmt.In toIn(HcmtWorld.Episode e) { Hcmt.In x = new Hcmt.In(); x.tok = e.tokens.clone(); x.from = 1; int m = x.tok.length - 2; x.ends = new boolean[m]; for (int i = 0; i < m; i++) x.ends[i] = e.unitEnds[1 + i] == 1;
+    static Hcmt.In toIn(HcmtWorld.Episode e) { Hcmt.In x = new Hcmt.In(); x.tok = e.tokens.clone(); x.from = 1; x.kind = Arrays.asList(HcmtWorld.KINDS).indexOf(e.kind); int m = x.tok.length - 2; x.ends = new boolean[m]; for (int i = 0; i < m; i++) x.ends[i] = e.unitEnds[1 + i] == 1;
         x.state = e.state.clone(); x.answer = e.answer; x.ctx = e.context; x.offset = 0;
         if (e.phraseEnds != null) { List<Boolean> l = new ArrayList<>(); for (int i = 0; i < m; i++) if (x.ends[i] || i == m - 1) l.add(e.phraseEnds[1 + i] == 1); x.ends2 = new boolean[l.size()]; for (int j = 0; j < l.size(); j++) x.ends2[j] = l.get(j); } return x; }
     /** exécuteur fonctionnel du monde (pour la récompense de N3) : lecture des lettres par le lexique, application des fonctions affines ; autres jetons ignorés. */
@@ -24,14 +24,20 @@ public final class HcmtRun {
     static Hcmt.Cfg cfg(String spec, String units) { String[] f = spec.split("\\+"); String cond = f[0]; Set<String> o = new HashSet<>(Arrays.asList(f).subList(1, f.length));
         Hcmt.Cfg c = new Hcmt.Cfg(); c.V = HcmtWorld.VOCAB; c.nAns = HcmtWorld.NF; c.nState = HcmtWorld.NS; c.nCtx = HcmtWorld.NCTX; c.seg1 = Hcmt.Seg.valueOf(units); c.pos0 = Hcmt.Pos.REL; c.posL = Hcmt.Pos.REL;
         if (o.contains("cons")) c.wCons0 = 0.5; if (o.contains("notok")) c.wTok = 0; if (o.contains("noans")) c.wAns = 0;
+        if (cond.startsWith("T5")) { c.flat = true; c.flatBnd = true; c.treeAns = true; if (!o.contains("nocpt")) { c.wConcept = 1; c.emaTarget = true; } for (String x : o) if (x.startsWith("loop")) c.flatLoops = Integer.parseInt(x.substring(4)); return c; } // témoin plat apparié à H5+local (paramètres actifs ; calcul via +loopK) : frontières, TREE de réponse, prédiction conceptuelle sauf +nocpt
         if (cond.startsWith("T0")) { c.flat = true; c.flatBnd = true; c.treeAns = true; if (cond.equals("T0P")) { c.wConcept = 1; c.emaTarget = true; } if (cond.equals("T0M")) c.flatPool = true; return c; } // témoin plat + frontières + TREE sur les états de fin d'unité (sans niveau conceptuel)
         int h = Integer.parseInt(cond.substring(1, 2)); if (h == 0) { c.flat = true; if (cond.startsWith("H0B")) c.flatBnd = true; if (cond.startsWith("H0BP")) { c.wConcept = 1; c.emaTarget = true; } return c; }
+        if (o.contains("route1")) c.route = 1; if (o.contains("route1g")) c.route = 2; // ROUTE-01 : routage oracle (1) ou contrôle « gradient seul » (2)
         if (h >= 2) { c.wConcept = 1; c.emaTarget = true; } if (h >= 3) c.treeAns = true; if (h >= 4) c.td = true; if (h >= 5) c.assoc = true; if (h >= 6) c.ctxProj = true;
         if (o.contains("cons")) c.wConsL = 0.5; if (o.contains("var")) c.wVar = 0.1; if (o.contains("local")) c.localUnits = true; if (o.contains("lv2")) { c.levels = 2; c.segUp = Hcmt.Seg.FIXED; c.fixedW = 2; } if (o.contains("lv2p")) { c.levels = 2; c.segUp = Hcmt.Seg.PROVIDED; } if (o.contains("nocpt")) { c.wConcept = 0; c.emaTarget = false; } if (o.contains("tC")) c.treeIn = "C"; if (o.contains("tEC")) c.treeIn = "EC"; if (o.contains("tSK")) { c.treeIn = "SK"; c.wStab = 1; } if (o.contains("selfc")) c.selfConcept = true; if (o.contains("fold")) c.fold = 0.5; if (o.contains("tSE")) c.treeIn = "SE"; if (o.contains("stab")) c.wStab = 1; return c; }
     /** H0 : largeur du MLP choisie pour apparier le nombre de paramètres de la condition hiérarchique de référence (H2 mêmes options). */
     static Hcmt make(String spec, String units, long seed) { Hcmt.Cfg c = cfg(spec, units);
         if (!c.flat && !c.treeIn.equals("E")) { Hcmt.Cfg c0 = c.copy(); c0.treeIn = "E"; c0.wStab = 0; int target = new Hcmt(c0, seed).params(); Hcmt best = null; for (int dff = 32; dff <= 128; dff += 4) { Hcmt.Cfg cf = c.copy(); cf.dff = dff; Hcmt mm = new Hcmt(cf, seed); if (best == null || Math.abs(mm.params() - target) < Math.abs(best.params() - target)) best = mm; } return best; } // L1–L3 : capacité appariée à L0 (dff réduit)
         if (!c.flat) return new Hcmt(c, seed);
+        if (spec.startsWith("T5")) { // appariement sur les paramètres ACTIFS de H5+local (mêmes options nocpt), recherche de dff ; boucles sans paramètres supplémentaires
+            Hcmt.Cfg rc = cfg("H5+local" + (spec.contains("+nocpt") ? "+nocpt" : ""), units); long target = activeParams(new Hcmt(rc, seed)); Hcmt best = null; long bestA = 0;
+            for (int dff = 64; dff <= 1024; dff += 16) { Hcmt.Cfg cf = c.copy(); cf.dff = dff; Hcmt m = new Hcmt(cf, seed); long ap = activeParams(m); if (best == null || Math.abs(ap - target) < Math.abs(bestA - target)) { best = m; bestA = ap; } if (ap > target * 1.1) break; }
+            return best; }
         String ref = (spec.startsWith("T0") ? "H3+local" : "H2") + spec.substring(spec.startsWith("H0BP") ? 4 : spec.startsWith("T0P") || spec.startsWith("T0M") ? 3 : spec.startsWith("H0B") || spec.startsWith("T0") ? (spec.startsWith("T0") ? 2 : 3) : 2); int target = new Hcmt(cfg(ref, units), seed).params(); Hcmt best = null; for (int dff = 64; dff <= 1024; dff += 16) { Hcmt.Cfg cf = c.copy(); cf.dff = dff; Hcmt m = new Hcmt(cf, seed); if (best == null || Math.abs(m.params() - target) < Math.abs(best.params() - target)) best = m; } return best; }
 
     static double acc(Hcmt m, HcmtWorld w, HcmtWorld.Split s, String kind, int N, long seed) { Random r = new Random(seed); int ok = 0; for (int i = 0; i < N; i++) { HcmtWorld.Episode e = kind == null ? w.gen(r, s) : w.gen(r, s, kind); if (m.predictAns(toIn(e), null) == e.answer) ok++; } return ok / (double) N; }
@@ -93,16 +99,34 @@ public final class HcmtRun {
 
     /** FLATCTL (directive « fermeture fonctionnelle » §2) : capacité réellement active et calcul, mesurés sur un modèle JUMEAU (même spécification, même graine) et 16 épisodes TRAIN d'une graine propre ;
      *  alloués = tous les tenseurs ; actifs = éléments de tenseurs ayant reçu un gradient non nul sur ces 16 épisodes (empirique, local aux données) ; nœuds = taille moyenne du ruban par épisode ; ms = passe avant + arrière moyenne (après 20 épisodes d'échauffement). */
+    /** paramètres ACTIFS (gradient non nul sur 16 épisodes TRAIN de tous types, monde 0 de développement) ; ne modifie pas le modèle (copie des gradients restaurée à zéro). */
+    static long activeParams(Hcmt t) { HcmtWorld w = new HcmtWorld(0); boolean hadEma = t.ema != null; if (t.cfg.emaTarget && !hadEma) t.initEma(); Object[] aux = t.auxState(); Random r = new Random(4242); t.ps.zeroGrad(); for (int i = 0; i < 16; i++) { Hcmt.In e = toIn(w.gen(r, HcmtWorld.Split.TRAIN)); Tape.reset(); Mat l = t.loss(e, new Random(1), null); if (l != null) Tape.backward(l); }
+        long act = 0; for (Param p : t.ps.all()) { for (double g : p.g) if (g != 0) { act += p.g.length; break; } } t.ps.zeroGrad(); Tape.reset(); t.restoreAux(aux); if (!hadEma) t.ema = null; return act; }
     static String activeCost(String cond, String units, long seed, HcmtWorld w) { Hcmt t = make(cond, units, seed); if (t.cfg.emaTarget) t.initEma(); Random r = new Random(4242); List<Hcmt.In> eps = new ArrayList<>(); for (int i = 0; i < 16; i++) eps.add(toIn(w.gen(r, HcmtWorld.Split.TRAIN)));
         t.ps.zeroGrad(); long nodes = 0; for (Hcmt.In e : eps) { Tape.reset(); Mat l = t.loss(e, new Random(1), null); nodes += Tape.size(); if (l != null) Tape.backward(l); }
         long alloc = 0, act = 0, actT = 0, nT = 0; StringBuilder inact = new StringBuilder(); for (Param p : t.ps.all()) { alloc += p.g.length; nT++; boolean any = false; for (double g : p.g) if (g != 0) { any = true; break; } if (any) { act += p.g.length; actT++; } else inact.append(p.name).append(','); }
         t.ps.zeroGrad(); for (int k = 0; k < 20; k++) { Hcmt.In e = eps.get(k % 16); Tape.reset(); Mat l = t.loss(e, new Random(1), null); if (l != null) Tape.backward(l); } t.ps.zeroGrad();
         long t0 = System.nanoTime(); for (int k = 0; k < 48; k++) { Hcmt.In e = eps.get(k % 16); Tape.reset(); Mat l = t.loss(e, new Random(1), null); if (l != null) Tape.backward(l); } double ms = (System.nanoTime() - t0) / 48e6; t.ps.zeroGrad(); Tape.reset();
         return "COUT parametres_alloues=" + alloc + " parametres_actifs=" + act + " tenseurs_actifs=" + actT + "/" + nT + " noeuds_par_episode=" + (nodes / 16) + " ms_avant_arriere=" + Hcmt.f3(ms) + " inactifs=" + inact; }
+    /** J2 : phases explicites (voir main). */
+    static final class Phases implements java.io.Serializable { private static final long serialVersionUID = 1L; final int[] end; final String[][] types; final Map<String, List<Hcmt.In>> buf = new HashMap<>(); final Map<String, Integer> seen = new HashMap<>(), fresh = new TreeMap<>(), replay = new TreeMap<>(); final Random rr = new Random(424242); static final int CAP = 1000;
+        Phases(String spec, int upd) { String[] p = spec.split("/"); end = new int[p.length]; types = new String[p.length][]; int acc = 0;
+            for (int i = 0; i < p.length; i++) { String[] q = p[i].split("="); acc += Integer.parseInt(q[0]); end[i] = acc; types[i] = q[1].split("\\+"); for (String t : types[i]) { String k = t.startsWith("r") ? t.substring(1) : t; if (!Arrays.asList(HcmtWorld.KINDS).contains(k)) throw new IllegalArgumentException("type inconnu " + t); } }
+            if (acc != upd) throw new IllegalArgumentException("somme des phases " + acc + " != maj " + upd); }
+        int phase(int s) { int i = 0; while (s >= end[i]) i++; return i; }
+        Hcmt.In draw(int s, HcmtWorld w, Random r) { String[] ts = types[phase(s)]; String t = ts[r.nextInt(ts.length)];
+            if (t.startsWith("r")) { String k = t.substring(1); List<Hcmt.In> b = buf.get(k); if (b == null || b.isEmpty()) throw new IllegalStateException("rejeu de " + k + " sans épisode stocké"); replay.merge(k, 1, Integer::sum); return b.get(r.nextInt(b.size())); }
+            Hcmt.In x = toIn(w.gen(r, HcmtWorld.Split.TRAIN, t)); fresh.merge(t, 1, Integer::sum); int n = seen.merge(t, 1, Integer::sum); List<Hcmt.In> b = buf.computeIfAbsent(t, k -> new ArrayList<>());
+            if (b.size() < CAP) b.add(x); else { int j = rr.nextInt(n); if (j < CAP) b.set(j, x); } return x; }
+        String report() { return "EXPOSITION frais=" + fresh + " rejeu=" + replay + " (episodes ; maj-equivalents = /16)"; } }
+
     /** usage : HcmtRun spec unites monde graine maj [evalEvery] [régime : ALL | types | CUM:types | SEQ:types | SEQR:types] */
     public static void main(String[] a) throws java.io.IOException { String cond = a[0], units = a[1]; long world = Long.parseLong(a[2]), seed = Long.parseLong(a[3]); int upd = Integer.parseInt(a[4]); int every = a.length > 5 ? Integer.parseInt(a[5]) : 500; String kinds = a.length > 6 ? a[6] : "ALL"; long t0 = System.currentTimeMillis();
         // régime : ALL | types (mélange) | CUM:types (étapes égales, types cumulés) | SEQ:types (un type par étape) | SEQR:types (un type par étape + rejeu de 20 % d'épisodes STOCKÉS des étapes antérieures, tampon 1 000)
-        String mode = kinds.contains(":") ? kinds.substring(0, kinds.indexOf(':')) : "MIX"; String[] ks = kinds.equals("ALL") ? null : (kinds.contains(":") ? kinds.substring(kinds.indexOf(':') + 1) : kinds).split(",");
+        String mode = kinds.contains(":") ? kinds.substring(0, kinds.indexOf(':')) : "MIX"; String[] ks = kinds.equals("ALL") || mode.equals("PH") ? null : (kinds.contains(":") ? kinds.substring(kinds.indexOf(':') + 1) : kinds).split(",");
+        // J2 (directive 2026-12-08, §7) : régime à phases explicites « PH:L1=T+T/L2=T+rT/… » ; chaque phase tire uniformément parmi ses types ; « rX » = épisode STOCKÉ de X
+        // (réservoir de 1 000 épisodes frais de X par type, échantillonnage par réservoir avec un générateur séparé) ; la somme des L doit valoir maj. Comptage exposition / uniques / répétitions.
+        Phases ph = mode.equals("PH") ? new Phases(kinds.substring(3), upd) : null;
         List<List<Hcmt.In>> buffer = new ArrayList<>(); final int BUF = 1000; if (ks != null) for (int i = 0; i < ks.length; i++) buffer.add(new ArrayList<>());
         HcmtWorld w = new HcmtWorld(world); if (cond.contains("+idiom")) w.idiomRate = 0.3; Hcmt m = make(cond, units, seed); if (m.cfg.emaTarget) m.initEma(); Hcmt.Executor ex = executor(w); Bigram bg = new Bigram(w, 3000, 5);
         System.out.println("HCMTRUN cond=" + cond + " unites=" + units + " monde=" + world + " graine=" + seed + " maj=" + upd + " types=" + kinds + " params=" + m.params() + " pos=REL local=" + m.cfg.localUnits + " niveaux=" + (m.cfg.flat ? 0 : m.cfg.levels));
@@ -111,12 +135,27 @@ public final class HcmtRun {
         String load = System.getProperty("hcmt.load", ""); for (String spec : load.split(";")) if (!spec.isBlank()) { String[] pp = spec.split(":"); String[] pref = pp.length > 1 ? pp[1].split(",") : new String[0]; System.out.println("CHARGEMENT " + pp[0] + " prefixes=" + Arrays.toString(pref) + " valeurs=" + m.loadParams(pp[0], pref)); }
         String[] frz = System.getProperty("hcmt.freeze", "").isBlank() ? new String[0] : System.getProperty("hcmt.freeze").split(","); String[] unf = System.getProperty("hcmt.unfreeze", "").isBlank() ? new String[0] : System.getProperty("hcmt.unfreeze").split(",");
         if (frz.length > 0) { m.freeze(frz); System.out.println("GEL " + Arrays.toString(frz) + " degel_maj=" + Arrays.toString(unf) + " parametres_geles=" + m.frozen.stream().mapToInt(p -> p.v.length).sum()); }
+        m.localAdamClock = Boolean.getBoolean("hcmt.localAdamClock"); m.suspendAdam = Boolean.getBoolean("hcmt.suspendAdam"); // §8 : contrat SUSPEND (moments et âge repris au dégel) // J5 : horloge d'Adam locale au dégel (désactivée par défaut)
+        // J4 (§4) : instantané INDÉPENDANT du mécanisme de gel (valeurs + moments d'Adam), comparé à chaque évaluation ; un gradient nul n'est pas un gel suffisant
+        List<fr.rcrn.neural.ad.Param> gelP = new ArrayList<>(m.frozen); List<double[][]> gelS = new ArrayList<>(); for (fr.rcrn.neural.ad.Param p : gelP) gelS.add(fr.rcrn.neural.ad.AdamState.save(p));
+        if (!load.isBlank()) { StringBuilder pc = new StringBuilder("AVANT_ENTRAINEMENT maj=0"); for (String k : HcmtWorld.KINDS) for (HcmtWorld.Split sp : new HcmtWorld.Split[] { HcmtWorld.Split.VAL, HcmtWorld.Split.TEST_STRUCT }) pc.append(" ").append(sp).append("/").append(k).append("=").append(Hcmt.f3(acc(m, w, sp, k, 200, 31 + sp.ordinal() * 7 + k.length()))); System.out.println(pc);
+            if (Boolean.getBoolean("hcmt.repdiag")) System.out.println("AVANT_ENTRAINEMENT " + HcmtDiag2.repDiag(m, w, 300, 501)); }
+        int saEvery = Integer.parseInt(System.getProperty("hcmt.stepaudit", "0"));
         int gaEvery = Integer.parseInt(System.getProperty("hcmt.gradaudit", "0")); String[] gaGroups = (m.cfg.flat ? ",s0.,treeF,predF,ans.,tok." : ",s0.,lv1.proj,lv1.st,lv1.tree,lv1.assoc,lv1.cp,lv1.pred,ans.,tok.").split(",", -1);
         if (gaEvery > 0) System.out.println("maj=0 " + HcmtDiag2.gradAudit(m, w, new Random(777), 16, gaGroups));
-        Random r = new Random(seed * 1000 + world); long examples = 0; double[] comp = new double[Hcmt.COMP.length]; int nb = 0;
-        for (int s = 0; s < upd; s++) { List<Hcmt.In> b = new ArrayList<>(); int stage = ks == null ? 0 : Math.min(ks.length - 1, s * ks.length / upd);
+        Random r = new Random(seed * 1000 + world); long examples = 0; double[] comp = new double[Hcmt.COMP.length]; int nb = 0; int s0 = 0;
+        // §9 (2026-12-08, deuxième audit Codex) : sauvegarde COMPLÈTE optionnelle (HcmtCheckpoint, fichier .full distinct du .bin) et reprise exacte de la trajectoire
+        String fullAt = System.getProperty("hcmt.fullSaveAt", ""), resume = System.getProperty("hcmt.resume", ""); int stopAt = Integer.parseInt(System.getProperty("hcmt.stopAt", "0"));
+        if (!resume.isBlank()) try { HcmtCheckpoint ck = HcmtCheckpoint.load(resume); ck.checkArgs(a); ck.restoreModel(m); r = ck.loopRandom(); examples = ck.examples; nb = ck.nb; System.arraycopy(ck.comp, 0, comp, 0, comp.length); s0 = ck.nextStep;
+                if (ph != null) ph = (Phases) ck.phases(); buffer = ck.seqrBuffer(); gelP = ck.gelParams(m); gelS = ck.gelState();
+                if (!ck.classesSha256.equals(HcmtCheckpoint.classesDigest(System.getProperty("java.class.path")))) System.out.println("AVERTISSEMENT classes différentes de la sauvegarde");
+                System.out.println("REPRISE " + resume + " maj=" + s0 + " gel=" + m.frozen.size() + " horloge_globale=" + HcmtCheckpoint.clock(m.ps) + " ages_locaux=" + m.localAge.size()); }
+            catch (ClassNotFoundException ex4) { throw new java.io.IOException(ex4); }
+        if (s0 == 0) for (String fa : fullAt.split(",")) if (fa.trim().equals("0")) { String f = System.getProperty("hcmt.save", "hcmt") + ".maj0.full"; HcmtCheckpoint.capture(m, a, 0, examples, nb, comp, r, ph, buffer, gelP, gelS).save(f); System.out.println("SAUVEGARDE_COMPLETE maj=0 " + f); } // avant apprentissage (GRADDIAG-2)
+        for (int s = s0; s < upd; s++) { List<Hcmt.In> b = new ArrayList<>(); int stage = ks == null ? 0 : Math.min(ks.length - 1, s * ks.length / upd);
             for (int i = 0; i < 16; i++) { Hcmt.In x;
-                if (ks == null) x = toIn(w.gen(r, HcmtWorld.Split.TRAIN));
+                if (ph != null) x = ph.draw(s, w, r);
+                else if (ks == null) x = toIn(w.gen(r, HcmtWorld.Split.TRAIN));
                 else if (mode.equals("MIX")) x = toIn(w.gen(r, HcmtWorld.Split.TRAIN, ks[r.nextInt(ks.length)]));
                 else if (mode.equals("CUM")) x = toIn(w.gen(r, HcmtWorld.Split.TRAIN, ks[r.nextInt(stage + 1)]));
                 else if (mode.equals("SEQR") && stage > 0 && r.nextDouble() < 0.2) { List<Hcmt.In> bs = buffer.get(r.nextInt(stage)); x = bs.get(r.nextInt(bs.size())); }
@@ -125,11 +164,18 @@ public final class HcmtRun {
             if (m.cfg.seg1 == Hcmt.Seg.POLICY) m.policyStep(b, ex, r, 3e-3);
             m.step(b, r, 1e-3 * Math.min(1, (s + 1) / 100.0), comp); nb++;
             for (int u = 0; u < unf.length && u < frz.length; u++) if (Integer.parseInt(unf[u].trim()) == s + 1) { m.unfreeze(frz[u]); System.out.println("DEGEL maj=" + (s + 1) + " " + frz[u]); }
+            if (saEvery > 0 && (s + 1) % saEvery == 0) System.out.println(HcmtStepAudit.audit(m, w, s + 1, 1e-3 * Math.min(1, (s + 2) / 100.0), 90000L + s)); // §9 : audit des pas sur un jumeau (n'affecte pas l'entraînement)
             if (gaEvery > 0 && (s + 1) % gaEvery == 0) System.out.println("maj=" + (s + 1) + " " + HcmtDiag2.gradAudit(m, w, new Random(777 + s), 16, gaGroups));
+            for (String sa : System.getProperty("hcmt.saveAt", "").split(",")) if (!sa.isBlank() && Integer.parseInt(sa.trim()) == s + 1) try { String f = System.getProperty("hcmt.save") + ".maj" + (s + 1); m.saveParams(f); System.out.println("SAUVEGARDE_INTERMEDIAIRE maj=" + (s + 1) + " " + f); } catch (java.io.IOException ex3) { throw new RuntimeException(ex3); } // points de contrôle intermédiaires (audit J0), sans tirage aléatoire
             if ((s + 1) % every == 0 || s + 1 == upd) { StringBuilder sb = new StringBuilder("EVAL maj=" + (s + 1) + " exemples=" + examples);
                 for (String k : HcmtWorld.KINDS) if (ks == null || Arrays.asList(ks).contains(k)) sb.append(" VAL/").append(k).append("=").append(Hcmt.f3(acc(m, w, HcmtWorld.Split.VAL, k, 150, 11 + k.length())));
                 double[] d = diag(m, w, bg, 60, 13); sb.append(" | intra_mot=").append(Hcmt.f3(d[0])).append(" pred_concept=").append(Hcmt.f3(d[1])).append(" ref_bigramme=").append(Hcmt.f3(d[2])).append(" E_sd=").append(Hcmt.f3(d[3])).append(" E_cos=").append(Hcmt.f3(d[4])).append(" cible_sd=").append(Hcmt.f3(d[5])).append(" cible_cos=").append(Hcmt.f3(d[6]));
-                sb.append(" | pertes"); for (int k = 0; k < comp.length; k++) if (comp[k] != 0) sb.append(" ").append(Hcmt.COMP[k]).append("=").append(Hcmt.f3(comp[k] / (16.0 * nb))); Arrays.fill(comp, 0); nb = 0; sb.append(" secs=").append((System.currentTimeMillis() - t0) / 1000); System.out.println(sb); } }
+                if (!gelP.isEmpty()) { double dv = 0, dm = 0; for (int i = 0; i < gelP.size(); i++) { if (!m.frozen.contains(gelP.get(i))) continue; double[][] now = fr.rcrn.neural.ad.AdamState.save(gelP.get(i)), was = gelS.get(i); for (int k = 0; k < now[0].length; k++) { dv = Math.max(dv, Math.abs(now[0][k] - was[0][k])); dm = Math.max(dm, Math.max(Math.abs(now[1][k] - was[1][k]), Math.abs(now[2][k] - was[2][k]))); } }
+                    sb.append(" | GEL_VERIF ecart_max_valeurs=").append(dv).append(" ecart_max_moments=").append(dm).append(" groupes_geles=").append(m.frozen.size()); }
+                if (ph != null) sb.append(" | ").append(ph.report());
+                sb.append(" | pertes"); for (int k = 0; k < comp.length; k++) if (comp[k] != 0) sb.append(" ").append(Hcmt.COMP[k]).append("=").append(Hcmt.f3(comp[k] / (16.0 * nb))); Arrays.fill(comp, 0); nb = 0; sb.append(" secs=").append((System.currentTimeMillis() - t0) / 1000); System.out.println(sb); }
+            for (String fa : fullAt.split(",")) if (!fa.isBlank() && Integer.parseInt(fa.trim()) == s + 1) { String f = System.getProperty("hcmt.save", "hcmt") + ".maj" + (s + 1) + ".full"; HcmtCheckpoint.capture(m, a, s + 1, examples, nb, comp, r, ph, buffer, gelP, gelS).save(f); System.out.println("SAUVEGARDE_COMPLETE maj=" + (s + 1) + " " + f); }
+            if (stopAt > 0 && s + 1 == stopAt) { System.out.println("ARRET_DEMANDE maj=" + stopAt); return; } }
         StringBuilder sb = new StringBuilder("FINAL_PAR_TYPE"); for (HcmtWorld.Split sp : HcmtWorld.Split.values()) for (String k : HcmtWorld.KINDS) { if (sp == HcmtWorld.Split.TEST_COMBOS && k.equals(HcmtWorld.ASSOC)) continue; sb.append(" ").append(sp).append("/").append(k).append("=").append(Hcmt.f3(acc(m, w, sp, k, 200, 31 + sp.ordinal() * 7 + k.length()))); } System.out.println(sb);
         double[] pr = probes(m, w, 300, 150); System.out.println("SONDES identite_forme=" + Hcmt.f3(pr[0]) + " identite_fonctionnelle_synonyme_retenu=" + Hcmt.f3(pr[1]));
         if (m.cfg.flat && m.cfg.treeAns) { Hcmt.Interv nt = new Hcmt.Interv(); nt.noTree = true; System.out.println("INTERVENTIONS baisse_VAL sans_TREE=" + Hcmt.f3(drop(m, w, nt, null, 300, 99))); }
@@ -145,6 +191,7 @@ public final class HcmtRun {
         System.out.println("CTX_COHERENCE_CONTREFACTUELLE=" + Hcmt.f3(ctxCoherence(m, w, 150, 96)));
         if (Boolean.getBoolean("hcmt.repdiag")) System.out.println(HcmtDiag2.repDiag(m, w, 300, 501));
         if (Boolean.getBoolean("hcmt.subst2")) System.out.println(HcmtSubst.subst(m, w, 200, 504));
+        if (Boolean.getBoolean("hcmt.closuregen")) { System.out.println(HcmtClosureGen.run(m, w, 200, 505, true)); System.out.println(HcmtClosureGen.run(m, w, 200, 506, true, new String[] { HcmtWorld.COMP })); } // CLOSURE-GEN + partage du lexique entre tâches (J0)
         if (Boolean.getBoolean("hcmt.closure")) System.out.println(HcmtClosure.closure(m, w, 400, 503));
         if (Boolean.getBoolean("hcmt.p6diag")) System.out.println(HcmtDiag2.p6Diag(m, w, 400, 502));
         String save = System.getProperty("hcmt.save", ""); if (!save.isBlank()) try { m.saveParams(save); System.out.println("SAUVEGARDE " + save); } catch (java.io.IOException ex2) { throw new RuntimeException(ex2); }

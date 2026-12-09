@@ -1,0 +1,5 @@
+# ACTION NOOP · Distinguer faisabilité et changement d'état
+
+Le générateur historique exclut les actions légales sans effet. Ce contrôle prolonge le même checkpoint DELTA 1200 de 400 mises à jour dans deux bras. EXTRA continue le flux précédent. NOOP_MIX remplace deux transitions par lot de huit par des transitions légales sans effet, obtenues dans des scènes d'entraînement et à partir d'états atteints par le générateur. L'augmentation change volontairement les données. Le budget, les poids initiaux, l'encodeur et la perte sont identiques. Les cibles des no-op proviennent du simulateur de formation et ne passent pas à l'inférence. Les compteurs et moments Adam continuent.
+
+Panneaux fixés avant prolongement, 128 actions légales sans effet et 512 cas mixtes avec changements légaux et impossibles, scènes retenues et graines inédites. Rapporter le score joint, l'exactitude de l'effet et la faisabilité par classe. Vérifier la rétention sur le mélange historique et le seuil élémentaire inchangé. Aucun réglage après lecture. La réussite décrit ce monde et ce type de support. Le plan ne lance pas de planification.

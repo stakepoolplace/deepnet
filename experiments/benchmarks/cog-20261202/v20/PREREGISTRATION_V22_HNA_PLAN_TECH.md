@@ -1,0 +1,5 @@
+# ACTION PLAN · Préparation technique
+
+Recherche de même algorithme, inventaire public d'actions, limite de profondeur et budget de transitions pour chaque modèle. Un plan satisfaisant le but dans le modèle est validé indépendamment sur le simulateur. Le rapport sépare succès simulé, faisabilité réelle, but atteint, longueur et nombre de prédictions. La recherche ne reçoit ni plan cible ni distances oracle. Les tests de bas niveau utilisent 64 buts explicites en un pas (oracle peut les construire pour le banc) et un modèle constant comme contrôle. L'outil compare techniquement deux prédicteurs interchangeables, sans ouvrir de campagne de planification par modèle appris.
+
+Les procédures auront une interface de paramètres, des conditions sur états publics, une transition d'effet, une organisation d'appels et une validation à exécution. Le premier contraste modèle exact contre FRAME appris attend la porte multi-mondes. NAV et transfert garderont des observations superficielles et splits distincts. Aucune conclusion linguistique ou évolutionnaire ne découle de cet instrument.

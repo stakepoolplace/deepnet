@@ -1,0 +1,12 @@
+# HNA-REINJECT-01 · Résultats de développement du 9 décembre 2026
+
+[Rapport complet, calcul effectif et limites](/home/eric/hna-reinject-01-20261209/REPORT_V22_HNA_REINJECT_01.md) · [Validation indépendante](/home/eric/hna-reinject-01-20261209/independent/REPORT_VALIDATION_HNA_REINJECT.md) · [Reproduction et formats](/home/eric/hna-reinject-01-20261209/README.md)
+
+- D6 reproduit. Sous les mêmes poids reconstitués, 76/192 séquences longues avec le latent brut contre 192/192 avec réencodage des prédictions. Les 96 transitions mot–état sont exactes. Le code historique est conservé et `HnaStateScan` expose le réencodage comme option.
+- E0 préenregistré. Sur trois mondes locaux et des lettres à frontières fournies, R2 (intervention sur R0) et R3 (apprentissage différentiable) réussissent chaque trajectoire à 51–100 mots et les 96 paires d'ordre de cette bande. Le latent brut obtient 34/192 états finaux et aucune trajectoire exacte. R1 et R5 restent sous la porte. [Protocole](PREREGISTRATION_V22_HNA_REINJECT_01.md) · [CSV](/home/eric/hna-reinject-01-20261209/results-E0.csv)
+- E1 préenregistré. Les deux mondes atteignent 64/64 trajectoires chacun à 50 pas avec trois facteurs binaires et aucun code d'identité conjointe. Toutes les combinaisons sont vues. [Protocole](PREREGISTRATION_V22_HNA_REINJECT_E1.md) · [CSV](/home/eric/hna-reinject-01-20261209/results-E1.csv)
+- ASSOC et CTX restent sous leurs portes mono-tâche. Le contrôle par deuxième lecture donne 26/96 sur VAL en ASSOC et 66–67/96 en CTX. [Protocole](PREREGISTRATION_V22_HNA_MONO_R.md) · [CSV](/home/eric/hna-reinject-01-20261209/results-mono.csv)
+- À poids R3 fixes, les séquences longues donnent 96/96 avec frontières exactes, 17/96 avec ENTROPY_CAUSAL et 60/96 avec le classifieur de suffixes supervisé. [Protocole](PREREGISTRATION_V22_HNA_BOUNDARIES.md) · [CSV](/home/eric/hna-reinject-01-20261209/segmentation/results/boundaries.csv)
+- ACTION-GRAMMAR dispose d'un instrument de simulation et d'un prédicteur HNA vérifié techniquement. Les entraînements de comparaison restent à geler. [Instrument](PREREGISTRATION_V22_HNA_ACTION_MIN.md) · [Prédicteur](PREREGISTRATION_V22_HNA_ACTION_NET_TECH.md)
+
+Ces pilotes portent sur la compatibilité fonctionnelle de l'argument d'une transition observable. Les groupes autonomes, les combinaisons inédites de facteurs, le transfert et la réutilisation d'une transformation composée sur de nouveaux arguments ont des contrôles séparés. [Préparation du conjoint et du transfert](PREPARATION_V22_HNA_JOINT_TRANSFERT.md)

@@ -1,0 +1,15 @@
+# HNA · Suites conditionnelles de convergence
+
+## Rôles d'objet, paramètres et prédiction d'effet
+
+Comparer à information brute identique deux organisations inversibles de la scène. Un paquet conserve l'ordre des objets et porte les arguments visibles par masques. L'autre réordonne les mêmes fiches avec les arguments dans des emplacements cohérents, et conserve les rôles et les autres objets. Conserver même lecture des effets et même réinjection. Croiser cette organisation avec un bloc d'objets partagé ou indépendant. Rapporter un contraste à largeur locale égale et un contraste à paramètres totaux appariés, car la duplication d'un bloc par objet ne conserve pas ces deux coûts. Enfin, comparer DIRECT et DELTA dans chaque configuration. Prévoir des objets de rôle ou de type inédit clairement découplés d'un simple quadruplet de scène retenu. Le pilote de duplication et de permutation ne doit pas servir de référence de nouveauté individuelle.
+
+## Simplicité et capacités réutilisables
+
+La compétition actuelle normalise la masse par dimension. Ajouter un candidat de conservation ou de non-allocation pour permettre à tous les slots de rester inactifs. Contrôler à pénalité identique l'absence de préférence, un coût de portes actives et un coût de nouvelles transformations après exposition à des exemples exigeant une interaction. Garder mêmes exemples et multiplicités. Mesurer coût par sortie, faux négatifs sur les changements et effets parasites sur les propriétés invariantes. Une chute de porte moyenne qui laisse la capacité sous sa référence est un effondrement fonctionnel possible. Comparer partage de canal, allocation dans un petit ensemble de canaux et extension de cet ensemble sur nouvelles observations. Associer une unité à sa fonctionnalité seulement après tests de transfert et d'intervention.
+
+## Représentations, procédures et transfert
+
+Sur O3, conditionner le code par le contexte observable et tester la perte causale lorsque le même opérateur change d'effet entre deux contextes. Sur O4, la composition de fonctions partielles doit composer les préconditions de façon ordonnée. Le second opérateur doit rester défini pour le résultat du premier. Apprendre la faisabilité séparément et contrôler son rôle dans le passage d'information. Sur O5, conserver l'organisation d'appels et une signature d'arguments plutôt que forcer une fermeture à taille fixe. Comparer réexécution, code composé et distillation avec un budget clair.
+
+Transfert à préparer séparément de l'homogénéité du code. Conditions proposées avec bloc gelé source, adaptateur cible appris à données appariées, même architecture initialisée sans apprentissage et bloc ajusté depuis source. L'exécution répétée d'un même bloc partage effectivement ses poids ; l'utilisation du même type Java dans deux entraînements indépendants ne le fait pas. Comparer réemploi de contextes d'action, d'effets et de procédure sur navigation et structures non motrices après maîtrise. Les exemples linguistiques devront dissocier ordre des mots et ordre d'exécution. La planification sur modèle appris et le conjoint sont encore conditionnés à l'évaluabilité.

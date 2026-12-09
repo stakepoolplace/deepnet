@@ -1,0 +1,9 @@
+world,regime,seed_id,allowed_triples,observed_triples,observed_transitions,fit_cand_min,fit_cand_max,oracle_correct,oracle_n
+42103,conditional,41,671,671,93,1,1,128,128
+42103,conditional,73,671,671,93,1,1,128,128
+42103,independent,41,578,578,86,1,1,128,128
+42103,independent,73,578,578,86,1,1,128,128
+42117,conditional,41,671,671,93,1,1,128,128
+42117,conditional,73,671,671,93,1,1,128,128
+42117,independent,41,595,595,87,1,1,128,128
+42117,independent,73,595,595,87,1,1,128,128

@@ -1,0 +1,5 @@
+stage,category,n,joint,feas,effect
+BASE,feas_switch,128,98,99,116
+BASE,effect_switch,128,122,128,122
+ADJACENT,feas_switch,128,94,94,119
+ADJACENT,effect_switch,128,127,128,127

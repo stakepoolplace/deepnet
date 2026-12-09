@@ -181,3 +181,5 @@ Discipline : jeux ARC-AGI-3 réservés (cd82 cn04 lf52 m0r0 re86 s5i5 sb26 sk48 
   - **P6-ASSOC** : préenregistré, non lancé ; attend l'analyse complète des campagnes en cours (aucune campagne lourde avant).
   - Défaut d'appariement T0 / H5+local documenté (`NOTE_V21_JOINT0_APPARIEMENT_ET_SUITE.md`) ; T0 reste la référence historique ; CLOSURE-GEN conditionnel aux critères de CLOSURE/STAB.
   - **CPRED** : préparation seulement ; prédiction conceptuelle optionnelle, sans bénéfice démontré.
+
+- **HNA convergence (handoff §52)** : validation indépendante du patch et clôture V21 à verdicts gelés. E2‑B CLAUSES_PRIOR 8/8 cellules, HNA N3 et SELECTIVE sous la porte. O1 supérieur au linéaire mais sous la porte ; O2 réussit par organisation d’appels. ACTION DELTA réplique les effets légaux, faisabilité impossible limite et planification conditionnelle. Prototype UNIFIED et sondes SIMPLICITY sur support vu. Dossier `/home/eric/hna-convergence-20261209/`.

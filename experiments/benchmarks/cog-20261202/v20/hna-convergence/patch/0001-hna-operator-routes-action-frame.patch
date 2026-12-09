@@ -1,0 +1,891 @@
+diff --git a/src/main/java/fr/rcrn/icl/HnaOperatorPilot.java b/src/main/java/fr/rcrn/icl/HnaOperatorPilot.java
+new file mode 100644
+index 0000000..842ccf2
+--- /dev/null
++++ b/src/main/java/fr/rcrn/icl/HnaOperatorPilot.java
+@@ -0,0 +1,166 @@
++package fr.rcrn.icl;
++
++import fr.rcrn.neural.ad.*;
++import java.nio.file.*;
++import java.util.*;
++
++public final class HnaOperatorPilot {
++    static final int UPDATES = 900, BATCH = 6, ACTIONS = 6;
++    private static final int COUNT = 64;
++    final Hna model;
++
++    HnaOperatorPilot(long seed) {
++        model = new Hna(new Hna.Config(3, 2, 24, 48, false, Hna.Exchange.FIXED), seed);
++    }
++
++    /** Coefficients are produced by N3. Only primitive input/output consequences supervise them. */
++    Mat primitive(int action) {
++        Mat scores = model.forward(new int[]{action,HcmtWorld.Q},null).logits();
++        Mat row = Ops.sliceRows(scores,1,2);
++        return Ops.concatRows(List.of(Ops.sliceCols(row,0,3),Ops.sliceCols(row,3,6),Ops.sliceCols(row,6,9)));
++    }
++
++    static Mat then(Mat first,Mat second) { return Ops.matmul(second,first); }
++    static Mat apply(Mat operator,double[] x) { return Ops.matmul(Mat.row(x),Ops.transpose(operator)); }
++
++    private static double[] sample(Random r, boolean outer) {
++        double[] x = r.doubles(3,-1,1).toArray();
++        double radii = Math.sqrt(HnaContinuousWorld.squared(x));
++        while(radii==0 || radii>1){
++            x=r.doubles(3,-1,1).toArray();
++            radii=Math.sqrt(HnaContinuousWorld.squared(x));
++        }
++        double norm=outer?r.nextDouble(.85,1):r.nextDouble(.15,.70);
++        for(int j=0;j<3;j++)x[j]*=norm/radii;
++        return x;
++    }
++
++    private void update(HnaContinuousWorld w,long seed,int step){
++        Random r=new Random(seed*1583+step*19991L);
++        model.params.zeroGrad();
++        for(int i=0;i<BATCH;i++){
++            int action=r.nextInt(ACTIONS);
++            double[] x=sample(r,false);
++            Tape.reset();
++            Tape.backward(Ops.mse(apply(primitive(action),x),Mat.row(w.step(x,action))));
++        }
++        model.params.scaleGrad(1.0/BATCH);
++        model.params.clipGlobalNorm(1);
++        model.params.adamStep(.001*Math.min(1,(step+1)/100.0));
++        if(!model.params.allFinite())throw new ArithmeticException("Nonfinite parameters");
++        Tape.reset();
++    }
++
++    private static double squared(double[] a,double[] b){
++        double result=0;
++        for(int i=0;i<3;i++){double d=a[i]-b[i];result+=d*d;}
++        return result/3;
++    }
++
++    private static Mat construct(Mat[] bank,int[] a,boolean right){
++        if(a.length==4)return then(then(bank[a[0]],bank[a[1]]),then(bank[a[2]],bank[a[3]]));
++        if(a.length==3)return right?then(bank[a[0]],then(bank[a[1]],bank[a[2]]))
++                :then(then(bank[a[0]],bank[a[1]]),bank[a[2]]);
++        return bank[a[0]];
++    }
++
++    private record Case(int[] program,int[] reverse,double[][] arguments) {}
++
++    private static List<Case> panel(HnaContinuousWorld w,List<HnaFunctionPilot.Program> programs, String name,int length,boolean outer){
++        Random r = new Random(23310+name.hashCode());
++        var cases=new ArrayList<Case>();
++        for(int tries=0;cases.size()<COUNT&&tries<10000;tries++){
++            int[] a=programs.get(r.nextInt(programs.size())).actions();
++            int[] reverse=new int[a.length];
++            for(int j=0;j<a.length;j++)reverse[j]=a[a.length-1-j];
++            if(a.length!=length)throw new IllegalStateException("Bad panel length");
++            double[][] xs=new double[4][];
++            boolean separates=false;
++            for(int j=0;j<4;j++){
++                double[] x=sample(r,outer);xs[j]=x;
++                double[] exact=HnaFunctionPilot.exact(w,x,a);
++                separates |= Math.sqrt(squared(exact,HnaFunctionPilot.exact(w,x,reverse)))>.15
++                        && Math.sqrt(squared(exact,w.step(x,a[0])))>.15;
++            }
++            if(separates)cases.add(new Case(a,reverse,xs));
++        }
++        if(cases.size()!=COUNT)throw new IllegalStateException("Insufficient discriminating cases");
++        return cases;
++    }
++
++    private void evaluate(long world,HnaFunctionPilot.Instrument source){
++        Mat[] bank=new Mat[ACTIONS];
++        for(int a=0;a<ACTIONS;a++){Tape.reset();bank[a]=primitive(a).detach();}
++        System.out.println("world,panel,arm,n,correct,codes,all_four,rmse,construct_calls,reuse_calls");
++        for(String name:List.of("held_operator","held_radius","balanced_four")){
++            int length=name.equals("balanced_four")?4:3;
++            var panel=panel(source.world(),length==4?source.deep():source.held(),name,length,name.equals("held_radius"));
++            for(String arm:List.of("PRODUCT_LEFT","PRODUCT_RIGHT","SEQUENTIAL","REVERSED","CONSTITUENT")){
++                double total=0;int correct=0,all=0;
++                for(Case c:panel){
++                    Tape.reset();
++                    var code=switch(arm){
++                        case "PRODUCT_LEFT"->construct(bank,c.program,false).detach();
++                        case "PRODUCT_RIGHT"->construct(bank,c.program,true).detach();
++                        case "REVERSED"->construct(bank,c.reverse,false).detach();
++                        case "CONSTITUENT"->bank[c.program[0]];
++                        default->null;
++                    };
++                    boolean valid=true;
++                    for(double[] x:c.arguments){
++                        Tape.reset();
++                        double[] prediction=x;
++                        if(code==null)for(int a:c.program)prediction=apply(bank[a],prediction).v;
++                        else prediction=apply(code,prediction).v;
++                        double err=squared(prediction,HnaFunctionPilot.exact(source.world(),x,c.program));
++                        total+=err;
++                        if(Math.sqrt(err)<=.075)correct++;else valid=false;
++                    }
++                    if(valid)all++;
++                }
++                int construction=arm.equals("SEQUENTIAL")||arm.equals("CONSTITUENT")?0:length-1;
++                System.out.printf(Locale.ROOT,"%d,%s,%s,256,%d,64,%d,%.9f,%d,%d%n",world,name,arm,correct,all,
++                        Math.sqrt(total/256),construction,arm.equals("SEQUENTIAL")?length:1);
++            }
++        }
++        Tape.reset();
++    }
++
++    private static void test(){
++        Mat a=Mat.of(new double[][]{{1,2,0},{0,1,0},{0,0,1}});
++        Mat b=Mat.of(new double[][]{{1,0,0},{0,2,0},{0,0,1}});
++        double[] x={2,3,1};
++        if(!Arrays.equals(apply(then(a,b),x).v,apply(b,apply(a,x).v).v)
++                || Arrays.equals(apply(then(a,b),x).v,apply(then(b,a),x).v))
++            throw new AssertionError("Order or composition contract incorrect");
++        var p=new Param("op",3,3);
++        System.arraycopy(a.v,0,p.v,0,a.v.length);
++        Tape.reset();
++        Tape.backward(Ops.mse(apply(then(p,b),x),Mat.row(0,0,0)));
++        double expected=p.g[1], old=p.v[1], h=1e-5;
++        p.v[1]=old+h; double plus=squared(apply(then(p,b),x).v,new double[3]);
++        p.v[1]=old-h; double minus=squared(apply(then(p,b),x).v,new double[3]);p.v[1]=old;
++        if(Math.abs((plus-minus)/(2*h)-expected)>1e-7||Math.abs(expected)<1e-8)throw new AssertionError("Gradient");
++        System.out.println("OPERATOR: composition direction, order sensitivity and analytic/finite gradients passed");
++    }
++
++    public static void main(String[] args)throws Exception{
++        if(args.length==1&&args[0].equals("test")){test();return;}
++        if(args.length!=4)throw new IllegalArgumentException("world seed output classpath-signature");
++        long world=Long.parseLong(args[0]),seed=Long.parseLong(args[1]);
++        var data=HnaFunctionPilot.instrument(world);
++        var net=new HnaOperatorPilot(seed);
++        Path output=Path.of(args[2]);Files.createDirectories(output);
++        String signature="OPERATOR/"+args[0]+"/"+args[1]+"/"+args[3];
++        int start=0;
++        for(int step:new int[]{900,450}){
++            Path p=output.resolve("state-"+step+".bin");
++            if(Files.exists(p)){if(HnaReinjectState.load(p,signature,net.model.params)!=step)throw new IllegalStateException();start=step;break;}
++        }
++        for(int t=start;t<UPDATES;t++){
++            net.update(data.world(),seed,t);
++            if((t+1)%450==0)HnaReinjectState.save(output.resolve("state-"+(t+1)+".bin"),signature,net.model.params);
++        }
++        net.evaluate(world,data);
++    }
++}
+diff --git a/src/main/java/fr/rcrn/icl/HnaBilinearComposition.java b/src/main/java/fr/rcrn/icl/HnaBilinearComposition.java
+new file mode 100644
+index 0000000..67d9a71
+--- /dev/null
++++ b/src/main/java/fr/rcrn/icl/HnaBilinearComposition.java
+@@ -0,0 +1,137 @@
++package fr.rcrn.icl;
++
++import fr.rcrn.neural.ad.*;
++import java.nio.file.*;
++import java.util.*;
++
++public final class HnaBilinearComposition {
++    static final int UPDATES=900,BATCH=6;
++    final ParamStore params=new ParamStore();
++    private final Param[] channel=new Param[3];
++
++    HnaBilinearComposition(long seed){
++        Random r=new Random(seed);
++        for(int k=0;k<channel.length;k++)
++            channel[k]=params.add(Param.normal("bilinear.channel."+k,3,3,.05,r));
++    }
++
++    Mat then(Mat first,Mat second){
++        Mat sum=new Mat(3,3);
++        for(int k=0;k<3;k++){
++            Mat outer=Ops.matmul(Ops.sliceCols(second,k,k+1),Ops.sliceRows(first,k,k+1));
++            sum=Ops.add(sum,Ops.mul(channel[k],outer));
++        }
++        return sum;
++    }
++
++    private static double[] sample(Random r,boolean outer){
++        double[] x;double d;
++        do{x=r.doubles(3,-1,1).toArray();d=Math.sqrt(HnaContinuousWorld.squared(x));}while(d==0||d>1);
++        double radius=outer?r.nextDouble(.85,1):r.nextDouble(.15,.70);
++        for(int j=0;j<3;j++)x[j]*=radius/d;
++        return x;
++    }
++
++    private void update(Mat[] bank,HnaContinuousWorld world,long seed,int step){
++        Random random=new Random(seed*81389+step*19531L);
++        params.zeroGrad();
++        for(int i=0;i<BATCH;i++){
++            int a=random.nextInt(6),b=random.nextInt(6);
++            double[] x=sample(random,false);
++            Tape.reset();
++            var prediction=HnaOperatorPilot.apply(then(bank[a],bank[b]),x);
++            var expected=Mat.row(world.step(world.step(x,a),b));
++            Tape.backward(Ops.mse(prediction,expected));
++        }
++        params.scaleGrad(1.0/BATCH);
++        params.clipGlobalNorm(1);
++        params.adamStep(.015);
++        if(!params.allFinite())throw new ArithmeticException("Nonfinite parameters");
++        Tape.reset();
++    }
++
++    private static double mse(double[] actual,double[] expected){
++        double error=0;
++        for(int j=0;j<3;j++){double d=actual[j]-expected[j];error+=d*d;}
++        return error/3;
++    }
++
++    private interface Compose {Mat then(Mat a,Mat b);}
++
++    private static void evaluate(String arm,HnaFunctionPilot.Instrument data,Mat[] bank,Compose f){
++        for(String panel:List.of("held_left","held_right","held_radius","balanced_four")){
++            Random random=new Random(64021+(panel.equals("balanced_four")?1:0));
++            int correct=0,all=0;
++            double error=0;
++            List<HnaFunctionPilot.Program> programs=panel.equals("balanced_four")?data.deep():data.held();
++            for(int i=0;i<64;i++){
++                Tape.reset();
++                int[] a=programs.get(random.nextInt(programs.size())).actions();
++                Mat code=switch(panel){
++                    case "held_right"->f.then(bank[a[0]],f.then(bank[a[1]],bank[a[2]]));
++                    case "balanced_four"->f.then(f.then(bank[a[0]],bank[a[1]]),f.then(bank[a[2]],bank[a[3]]));
++                    default->f.then(f.then(bank[a[0]],bank[a[1]]),bank[a[2]]);
++                };
++                code=code.detach();
++                boolean every=true;
++                for(int j=0;j<4;j++){
++                    Tape.reset();
++                    double[] x=sample(random,panel.equals("held_radius"));
++                    double mse=mse(HnaOperatorPilot.apply(code,x).v,HnaFunctionPilot.exact(data.world(),x,a));
++                    error+=mse;
++                    if(Math.sqrt(mse)<=.075)correct++;else every=false;
++                }
++                if(every)all++;
++            }
++            System.out.printf(Locale.ROOT,"%s,%s,256,%d,64,%d,%.9f%n",arm,panel,correct,all,Math.sqrt(error/256));
++        }
++        Tape.reset();
++    }
++
++    private static void test(){
++        Mat a=Mat.of(new double[][]{{1,2,0},{0,1,1},{0,0,1}}),b=Mat.of(new double[][]{{1,0,0},{0,2,0},{1,0,1}});
++        var m=new HnaBilinearComposition(1);
++        for(Param p:m.channel)Arrays.fill(p.v,1);
++        if(!Arrays.equals(HnaOperatorPilot.then(a,b).v,m.then(a,b).v))throw new AssertionError("Bilinear contraction");
++        Tape.reset();
++        Tape.backward(Ops.mse(m.then(a,b),new Mat(3,3)));
++        int i=4;Param p=m.channel[1];
++        double d=p.g[i],h=1e-5;
++        p.v[i]=1+h;double plus=Ops.mse(m.then(a,b),new Mat(3,3)).scalar();
++        p.v[i]=1-h;double minus=Ops.mse(m.then(a,b),new Mat(3,3)).scalar();
++        if(Math.abs((plus-minus)/(2*h)-d)>1e-7||Math.abs(d)<1e-8)throw new AssertionError("Gradient");
++        System.out.println("BILINEAR: product compatibility and finite-difference gradient passed");
++    }
++
++    public static void main(String[] args)throws Exception{
++        if(args.length==1&&args[0].equals("test")){test();return;}
++        if(args.length!=6)throw new IllegalArgumentException("world seed base base-digest output signature");
++        long world=Long.parseLong(args[0]),seed=Long.parseLong(args[1]);
++        var data=HnaFunctionPilot.instrument(world);
++        var source=new HnaOperatorPilot(seed);
++        if(HnaReinjectState.load(Path.of(args[2]),"OPERATOR/"+args[0]+"/"+args[1]+"/"+args[3],source.model.params)!=900)
++            throw new IllegalStateException("Expected trained primitive bank");
++        Mat[] bank=new Mat[6];
++        for(int a=0;a<6;a++){Tape.reset();bank[a]=source.primitive(a).detach();}
++        var learned=new HnaBilinearComposition(seed);
++        Path output=Path.of(args[4]);Files.createDirectories(output);
++        String id="BILINEAR/"+world+"/"+seed+"/"+args[3]+"/"+args[5];
++        int start=0;
++        for(int t:new int[]{900,450}){
++            Path p=output.resolve("state-"+t+".bin");
++            if(Files.exists(p)){if(HnaReinjectState.load(p,id,learned.params)!=t)throw new IllegalStateException();start=t;break;}
++        }
++        for(int t=start;t<UPDATES;t++){
++            learned.update(bank,data.world(),seed,t);
++            if((t+1)%450==0)HnaReinjectState.save(output.resolve("state-"+(t+1)+".bin"),id,learned.params);
++        }
++        var random=new HnaBilinearComposition(seed);
++        System.out.println("arm,panel,n,correct,codes,all_four,rmse");
++        evaluate("FIXED",data,bank,HnaOperatorPilot::then);
++        evaluate("RANDOM",data,bank,random::then);
++        evaluate("LEARNED",data,bank,learned::then);
++        double deviation=0;
++        for(Param p:learned.channel)for(double v:p.v)deviation=Math.max(deviation,Math.abs(1-v));
++        System.err.printf(Locale.ROOT,"max_coefficient_deviation_from_fixed=%.9f%n",deviation);
++    }
++}
+diff --git a/src/main/java/fr/rcrn/icl/HnaLearnedRoutes.java b/src/main/java/fr/rcrn/icl/HnaLearnedRoutes.java
+new file mode 100644
+index 0000000..0399918
+--- /dev/null
++++ b/src/main/java/fr/rcrn/icl/HnaLearnedRoutes.java
+@@ -0,0 +1,203 @@
++package fr.rcrn.icl;
++
++import fr.rcrn.neural.ad.*;
++import java.nio.file.*;
++import java.util.*;
++
++public final class HnaLearnedRoutes {
++    private static final int ACTIONS=8, UPDATES=1200, BATCH=8;
++    enum Family { LITERALS, CLAUSES, CLAUSES_PRIOR }
++    record Trial(int input,int first,int middle,int second,int end) {}
++    record Evaluation(int[][] truth,boolean[] held) {}
++    final ParamStore params=new ParamStore();
++    final Param routes;
++    private final Mat[] observe;
++    private final int width;
++    private final Mat complexity;
++
++    HnaLearnedRoutes(int width,Family family,long seed){
++        this.width=width;
++        int[] candidates=dictionary(width,family);
++        routes=params.add(Param.normal("out.route",ACTIONS*width,candidates.length,.05,new Random(seed)));
++        if(family==Family.CLAUSES_PRIOR){
++            var simple=new HashSet<Integer>();
++            for(int literal:dictionary(width,Family.LITERALS))simple.add(literal);
++            complexity=new Mat(candidates.length,1);
++            for(int j=0;j<candidates.length;j++){
++                if(simple.contains(candidates[j])){
++                    for(int i=0;i<routes.r;i++)routes.v[i*routes.c+j]+=Math.log(5);
++                }else complexity.v[j]=1;
++            }
++        }else complexity=null;
++        observe=new Mat[1<<width];
++        for(int x=0;x<observe.length;x++){
++            observe[x]=new Mat(candidates.length,2);
++            for(int j=0;j<candidates.length;j++)observe[x].set(j,bit(candidates[j],x),1);
++        }
++    }
++
++    private static int bit(int x,int j){return (x>>j)&1;}
++
++    private static int[] dictionary(int width,Family family){
++        var result=new TreeSet<Integer>();
++        int states=1<<width, mask=(1<<states)-1;
++        int[] literals=new int[width];
++        for(int j=0;j<width;j++){
++            for(int x=0;x<states;x++)literals[j]|=bit(x,j)<<x;
++            result.add(literals[j]);result.add(literals[j]^mask);
++        }
++        if(family!=Family.LITERALS){
++            result.add(0);result.add(mask);
++            for(int p=0;p<width;p++)for(int s1:new int[]{0,mask}){
++                int first=literals[p]^s1;
++                addRule(result,literals,mask,first,p,-1);
++                for(int q=p+1;q<width;q++)for(int s2:new int[]{0,mask})
++                    addRule(result,literals,mask,first&(literals[q]^s2),p,q);
++            }
++        }
++        return result.stream().mapToInt(Integer::intValue).toArray();
++    }
++
++    private static void addRule(Set<Integer> out,int[] inputs,int mask,int condition,int p,int q){
++        out.add(condition);
++        for(int j=0;j<inputs.length;j++)if(j!=p&&j!=q){
++            out.add(inputs[j]^condition);out.add(inputs[j]^condition^mask);
++        }
++    }
++
++    Mat probabilities(int x,int a){
++        return Ops.matmul(Ops.softmaxRows(Ops.sliceRows(routes,a*width,(a+1)*width)),observe[x]);
++    }
++
++    private Mat loss(int x,int a,int y){
++        Mat p=probabilities(x,a);
++        Mat sum=new Mat(1,1);
++        for(int j=0;j<width;j++)sum=Ops.add(sum,Ops.nll(Ops.sliceRows(p,j,j+1),bit(y,j)));
++        if(complexity!=null){
++            Mat distribution=Ops.softmaxRows(Ops.sliceRows(routes,a*width,(a+1)*width));
++            sum=Ops.add(sum,Ops.scale(Ops.sumAll(Ops.matmul(distribution,complexity)),.02));
++        }
++        return Ops.scale(sum,1.0/width);
++    }
++
++    private int predict(int x,int a){
++        Tape.reset();
++        Mat p=probabilities(x,a);
++        int y=0;
++        for(int j=0;j<width;j++)if(p.get(j,1)>.5)y|=1<<j;
++        return y;
++    }
++
++    private void update(List<Trial> data,long stream,int step){
++        Random r=new Random(stream*7211+step*8177);
++        params.zeroGrad();
++        for(int i=0;i<BATCH;i++){
++            Trial t=data.get(r.nextInt(data.size()));
++            Tape.reset();
++            Tape.backward(Ops.scale(Ops.add(loss(t.input,t.first,t.middle),loss(t.middle,t.second,t.end)),.5));
++        }
++        params.scaleGrad(1.0/BATCH);
++        params.clipGlobalNorm(1);
++        params.adamStep(.015);
++        if(!params.allFinite())throw new ArithmeticException("Nonfinite parameters");
++        Tape.reset();
++    }
++
++    private static Evaluation readEval(Path file,int width)throws Exception{
++        int states=1<<width;
++        var truth=new int[ACTIONS][states];
++        var held=new boolean[states];
++        for(String line:Files.readAllLines(file)){
++            int[] p=Arrays.stream(line.split(" ")).mapToInt(Integer::parseInt).toArray();
++            truth[p[0]][p[1]]=p[2];
++            held[p[1]]=p[3]!=0;
++        }
++        return new Evaluation(truth,held);
++    }
++
++    private void evaluate(Evaluation e){
++        int[][] n=new int[2][2],correct=new int[2][2],bits=new int[2][2];
++        int states=1<<width;
++        int[][] predicted=new int[ACTIONS][states];
++        for(int x=0;x<states;x++)for(int a=0;a<ACTIONS;a++){
++            int y=e.truth[a][x], guess=predict(x,a);
++            predicted[a][x]=guess;
++            int i=e.held[x]?1:0,j=e.held[y]?1:0;
++            n[i][j]++;
++            if(y==guess)correct[i][j]++;
++            bits[i][j]+=width-Integer.bitCount(y^guess);
++        }
++        System.out.println("panel,input_hold,output_hold,n,correct,bits,n_bits");
++        for(int i=0;i<2;i++)for(int j=0;j<2;j++)
++            System.out.printf("one,%d,%d,%d,%d,%d,%d%n",i,j,n[i][j],correct[i][j],bits[i][j],width*n[i][j]);
++        for(int length:new int[]{2,20})for(int held=0;held<2;held++){
++            int good=0;
++            Random r=new Random(85921+length+held);
++            for(int i=0;i<64;i++){
++                int x;
++                do x=r.nextInt(states);while(e.held[x]!=(held!=0));
++                int y=x,p=x;
++                boolean valid=true;
++                for(int j=0;j<length;j++){
++                    int a=r.nextInt(ACTIONS);
++                    y=e.truth[a][y];p=predicted[a][p];valid&=y==p;
++                }
++                if(valid)good++;
++            }
++            System.out.printf("trajectory%d,%d,-1,64,%d,0,0%n",length,held,good);
++        }
++        Tape.reset();
++    }
++
++    private static void test(){
++        if(dictionary(4,Family.LITERALS).length!=8||dictionary(4,Family.CLAUSES).length<=8)throw new AssertionError();
++        var net=new HnaLearnedRoutes(3,Family.LITERALS,17);
++        Tape.reset();
++        Tape.backward(net.loss(2,1,7));
++        int index=net.routes.c*3;
++        double expected=net.routes.g[index], old=net.routes.v[index], h=1e-5;
++        Tape.reset();net.routes.v[index]=old+h;double plus=net.loss(2,1,7).scalar();
++        Tape.reset();net.routes.v[index]=old-h;double minus=net.loss(2,1,7).scalar();net.routes.v[index]=old;
++        if(Math.abs((plus-minus)/(2*h)-expected)>1e-7||Math.abs(expected)<1e-8)throw new AssertionError("Route gradient");
++        System.out.println("ROUTES: dictionary coverage and analytic/finite gradient comparison passed");
++    }
++
++    public static void main(String[] args)throws Exception{
++        if(args.length==1&&args[0].equals("test")){test();return;}
++        if(args.length!=6)throw new IllegalArgumentException("width world family input output signature");
++        int width=Integer.parseInt(args[0]), w=Integer.parseInt(args[1]);
++        var family=Family.valueOf(args[2]);
++        Path input=Path.of(args[3]),output=Path.of(args[4]);
++        Files.createDirectories(output);
++        long stream=width==3?(34101L+w)*351+17+w:w*351L+17;
++        var net=new HnaLearnedRoutes(width,family,17L+w);
++        List<Trial> data=new ArrayList<>();
++        if(width==3){
++            for(var t:HnaFactorReferences.support(new HnaFactorPilot.World(34101+w),w,"STRICT"))
++                data.add(new Trial(t.x(),t.a(),t.y(),t.b(),t.z()));
++        }else for(String line:Files.readAllLines(input.resolve("train.tsv"))){
++            int[] p=Arrays.stream(line.split(" ")).mapToInt(Integer::parseInt).toArray();
++            data.add(new Trial(p[0],p[1],p[2],p[3],p[4]));
++        }
++        String id="ROUTES/"+args[0]+"/"+args[1]+"/"+args[2]+"/"+input.getFileName()+"/"+args[5];
++        int start=0;
++        for(int step:new int[]{1200,600}){
++            Path p=output.resolve("state-"+step+".bin");
++            if(Files.exists(p)){if(HnaReinjectState.load(p,id,net.params)!=step)throw new IllegalStateException();start=step;break;}
++        }
++        for(int step=start;step<UPDATES;step++){
++            net.update(data,stream,step);
++            if((step+1)%600==0)HnaReinjectState.save(output.resolve("state-"+(step+1)+".bin"),id,net.params);
++        }
++        if(width==4)net.evaluate(readEval(input.resolve("eval.tsv"),width));
++        else{
++            var world=new HnaFactorPilot.World(34101+w);
++            int[][] truth=new int[ACTIONS][8];boolean[] held=new boolean[8];
++            for(int x=0;x<8;x++){
++                held[x]=HnaFactorReferences.held(w,x);
++                for(int a=0;a<ACTIONS;a++)truth[a][x]=world.apply(x,a);
++            }
++            net.evaluate(new Evaluation(truth,held));
++        }
++    }
++}
+diff --git a/src/main/java/fr/rcrn/icl/HnaActionFrame.java b/src/main/java/fr/rcrn/icl/HnaActionFrame.java
+new file mode 100644
+index 0000000..8644c51
+--- /dev/null
++++ b/src/main/java/fr/rcrn/icl/HnaActionFrame.java
+@@ -0,0 +1,121 @@
++package fr.rcrn.icl;
++
++import fr.rcrn.neural.Mlp;
++import fr.rcrn.neural.ad.*;
++import java.util.*;
++
++final class HnaActionFrame {
++    enum Mode { DIRECT, DELTA }
++    private static final int RECORD=ActWorld.NKIND+ActWorld.NF+(ActWorld.LMAX+1)+1;
++    private static final int GLOBAL=ActWorld.NA+4+2*RECORD;
++    final ParamStore params=new ParamStore();
++    private final Mlp common, object;
++    private final Mode mode;
++    private record Read(Mat global, Mat[] object, int oldHand, int first, int second) {}
++
++    HnaActionFrame(int seed,Mode mode){
++        this.mode=mode;
++        Random r=new Random(seed);
++        common=new Mlp(params,"frame.global",GLOBAL,96,7,r);
++        object=new Mlp(params,"frame.object",GLOBAL+2+RECORD,96,14,r);
++    }
++
++    private static int handRole(int hand,int first,int second){
++        if(hand<0)return 0;
++        if(hand==first)return 1;
++        if(hand==second)return 2;
++        return 3;
++    }
++
++    private static void objectFeatures(double[] out,int pos,int[] scene,int[] state,int id){
++        if(id<0)return;
++        out[pos+scene[id]]=1;
++        for(int j=0;j<ActWorld.NF;j++)out[pos+ActWorld.NKIND+j]=(state[id+1]>>j)&1;
++        out[pos+ActWorld.NKIND+ActWorld.NF+state[ActWorld.NOBJ+1+id]]=1;
++        out[pos+RECORD-1]=1;
++    }
++
++    private Read read(int[] scene,int[] state,int[] action){
++        if(scene.length!=ActWorld.NOBJ||action.length<2||action.length>3)
++            throw new IllegalArgumentException("Expected public scene and grounded action");
++        int a=action[0]-ActWorld.TOK_ACT, first=action[1]-ActWorld.TOK_OBJ;
++        int second=action.length==3?action[2]-ActWorld.TOK_OBJ:-1;
++        if(a<0||a>=ActWorld.NA||first<0||first>=ActWorld.NOBJ||second<-1||second>=ActWorld.NOBJ)
++            throw new IllegalArgumentException("Unknown visible action token");
++        double[] global=new double[GLOBAL];global[a]=1;
++        global[ActWorld.NA+handRole(state[0],first,second)]=1;
++        objectFeatures(global,ActWorld.NA+4,scene,state,first);
++        objectFeatures(global,ActWorld.NA+4+RECORD,scene,state,second);
++        Mat[] output=new Mat[ActWorld.NOBJ];
++        for(int j=0;j<output.length;j++){
++            double[] local=Arrays.copyOf(global,GLOBAL+2+RECORD);
++            local[GLOBAL]=j==first?1:0;local[GLOBAL+1]=j==second?1:0;
++            objectFeatures(local,GLOBAL+2,scene,state,j);
++            output[j]=object.forward(Mat.row(local));
++        }
++        return new Read(common.forward(Mat.row(global)),output,state[0],first,second);
++    }
++
++    private static Mat field(Mat row,int at,int n){return Ops.sliceCols(row,at,at+n);}
++    private static int argmax(Mat row,int at,int n){return HnaStateScan.argmax(field(row,at,n),n);}
++    private int categories(int absolute){return absolute+(mode==Mode.DELTA?1:0);}
++
++    private record Local(int at,int classes,int oldValue,int newValue) {}
++    private static Local bitField(int currentMask,int expectedMask,int j){
++        return new Local(3*j,2,(currentMask>>j)&1,(expectedMask>>j)&1);
++    }
++    private static Local counterField(int[] state,int[] expected,int j){
++        return new Local(9,4,state[ActWorld.NOBJ+1+j],expected[ActWorld.NOBJ+1+j]);
++    }
++
++    private Mat lossField(Mat row,Local f,double changeWeight){
++        boolean changes=f.oldValue!=f.newValue;
++        int target=mode==Mode.DELTA&&!changes?f.classes:f.newValue;
++        return Ops.scale(Ops.crossEntropy(field(row,f.at,categories(f.classes)),target),changes?changeWeight:1.0);
++    }
++
++    Mat loss(int[] scene,int[] state,int[] action,HnaActionRollout.Prediction expected){
++        Read p=read(scene,state,action);
++        int[] next=expected.state();
++        int old=handRole(state[0],p.first,p.second), target=handRole(next[0],p.first,p.second);
++        if(next[0]!=state[0]&&target==3)throw new IllegalArgumentException("New hand target outside action roles");
++        Mat feasibility=Ops.crossEntropy(field(p.global,0,2),expected.feasible()?1:0);
++        Mat hand=lossField(p.global,new Local(2,4,old,target),2);
++        Mat objects=new Mat(1,1);
++        for(int j=0;j<ActWorld.NOBJ;j++){
++            for(int bit=0;bit<ActWorld.NF;bit++)
++                objects=Ops.add(objects,lossField(p.object[j],bitField(state[j+1],next[j+1],bit),8));
++            objects=Ops.add(objects,lossField(p.object[j],counterField(state,next,j),8));
++        }
++        return Ops.add(Ops.add(feasibility,hand),Ops.scale(objects,1.0/(ActWorld.NOBJ*(ActWorld.NF+1))));
++    }
++
++    private int readField(Mat row,Local f){
++        int choice=argmax(row,f.at,categories(f.classes));
++        return choice==f.classes?f.oldValue:choice;
++    }
++
++    HnaActionRollout.Prediction predict(int[] scene,int[] state,int[] action,boolean gate){
++        Tape.reset();
++        var outputs=read(scene,state,action);
++        boolean feasible=argmax(outputs.global,0,2)==1;
++        int[] next=state.clone();
++        if(feasible||!gate){
++            int hand=readField(outputs.global,new Local(2,4,handRole(state[0],outputs.first,outputs.second),0));
++            next[0]=switch(hand){
++                case 0 -> -1;
++                case 1 -> outputs.first;
++                case 2 -> outputs.second;
++                default -> outputs.oldHand;
++            };
++            for(int j=0;j<ActWorld.NOBJ;j++){
++                next[j+1]=0;
++                for(int bit=0;bit<ActWorld.NF;bit++)
++                    next[j+1]|=readField(outputs.object[j],bitField(state[j+1],0,bit))<<bit;
++                next[ActWorld.NOBJ+1+j]=readField(outputs.object[j],counterField(state,state,j));
++            }
++        }
++        Tape.reset();
++        return new HnaActionRollout.Prediction(feasible,next);
++    }
++}
+diff --git a/src/main/java/fr/rcrn/icl/HnaActionFramePilot.java b/src/main/java/fr/rcrn/icl/HnaActionFramePilot.java
+new file mode 100644
+index 0000000..86d1e87
+--- /dev/null
++++ b/src/main/java/fr/rcrn/icl/HnaActionFramePilot.java
+@@ -0,0 +1,124 @@
++package fr.rcrn.icl;
++
++import fr.rcrn.neural.ad.*;
++import java.nio.file.*;
++import java.util.*;
++
++public final class HnaActionFramePilot {
++    private static final int FIRST=480,TOTAL=1200,BATCH=4;
++    private static final long WORLD=36101;
++    enum Arm { DIRECT,DELTA }
++
++    private static void update(HnaActionFrame net,ActWorld world,int step){
++        Random random=new Random(38131L+step*8899L);
++        net.params.zeroGrad();
++        for(int i=0;i<BATCH;i++){
++            var e=HnaActionTraining.example(world,random,false,2);
++            var obs=e.observations();
++            int[] current=obs.initial();
++            for(int j=0;j<2;j++){
++                Tape.reset();
++                var outcome=e.truth().get(j);
++                Tape.backward(net.loss(obs.scene(),current,obs.actions().get(j),outcome));
++                current=outcome.state();
++            }
++        }
++        net.params.scaleGrad(1.0/(BATCH*2));
++        net.params.clipGlobalNorm(1);
++        net.params.adamStep(.001*Math.min(1,(step+1)/100.0));
++        if(!net.params.allFinite())throw new ArithmeticException("Nonfinite parameters");
++        Tape.reset();
++    }
++
++    private static void evaluate(HnaActionFrame net,ActWorld w,Arm arm,int step){
++        for(int length:new int[]{1,2,4,8})for(String mode:List.of("NATIVE","RAW","ORACLE_INPUT")){
++            Random random=new Random(41719+length);
++            int steps=0,legal=0,illegal=0,legalFeas=0,illegalFeas=0,legalState=0,joint=0,fin=0,complete=0;
++            int preserved=0,preserveCorrect=0,changes=0,changeCorrect=0;
++            for(int i=0;i<64;i++){
++                var e=HnaActionTraining.example(w,random,true,length);
++                var preds=switch(mode){
++                    case "NATIVE"->HnaActionRollout.autonomous(e.observations(),(s,x,a)->net.predict(s,x,a,true));
++                    case "RAW"->HnaActionRollout.autonomous(e.observations(),(s,x,a)->net.predict(s,x,a,false));
++                    default->HnaActionRollout.oracleInput(e,(s,x,a)->net.predict(s,x,a,true),-1);
++                };
++                var score=HnaActionRollout.score(e,preds);
++                steps+=score.steps();
++                joint+=score.jointCorrect();
++                if(score.finalCorrect())fin++;
++                if(score.firstError()==-1)complete++;
++                for(int j=0;j<length;j++){
++                    var t=e.truth().get(j);var p=preds.get(j);
++                    if(t.feasible()){
++                        legal++;if(p.feasible())legalFeas++;
++                        if(Arrays.equals(t.state(),p.state()))legalState++;
++                    }else{illegal++;if(!p.feasible())illegalFeas++;}
++                    int[] prev=j==0?e.observations().initial():e.truth().get(j-1).state();
++                    int[] next=t.state(),pred=p.state();
++                    for(int k=0;k<prev.length;k++)if(prev[k]==next[k]){
++                        preserved++;if(pred[k]==next[k])preserveCorrect++;
++                    }else{
++                        changes++;if(pred[k]==next[k])changeCorrect++;
++                    }
++                }
++            }
++            System.out.printf("%s,%d,%s,%d,64,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d%n",arm,step,mode,length,steps,legal,illegal,
++                    legalFeas,illegalFeas,legalState,joint,fin,complete,preserved,preserveCorrect,changes,changeCorrect);
++        }
++    }
++
++    private static void test(){
++        var w=new ActWorld(WORLD,false);
++        var e=HnaActionTraining.example(w,new Random(441),false,2);
++        var obs=e.observations();
++        for(var mode:HnaActionFrame.Mode.values()){
++            var model=new HnaActionFrame(39,mode);
++            Tape.reset();
++            Tape.backward(model.loss(obs.scene(),obs.initial(),obs.actions().getFirst(),e.truth().getFirst()));
++            if(!model.params.allFinite()||!(model.params.gradNorm()>0))throw new AssertionError("Training graph");
++            var p=model.predict(obs.scene(),obs.initial(),obs.actions().getFirst(),true);
++            if(!p.feasible()&&!Arrays.equals(p.state(),obs.initial()))throw new AssertionError("Invalid visible-state carry");
++            int[] perm={2,0,3,1}, scene=new int[4], state=obs.initial().clone();
++            for(int j=0;j<4;j++){
++                scene[perm[j]]=obs.scene()[j];
++                state[1+perm[j]]=obs.initial()[1+j];state[5+perm[j]]=obs.initial()[5+j];
++            }
++            if(state[0]>=0)state[0]=perm[state[0]];
++            int[] action=obs.actions().getFirst().clone();
++            for(int j=1;j<action.length;j++)action[j]=ActWorld.TOK_OBJ+perm[action[j]-ActWorld.TOK_OBJ];
++            var q=model.predict(scene,state,action,true);
++            if(p.feasible()!=q.feasible()||(p.state()[0]<0?-1:perm[p.state()[0]])!=q.state()[0])
++                throw new AssertionError("Hand equivariance");
++            for(int j=0;j<4;j++)if(p.state()[1+j]!=q.state()[1+perm[j]]||p.state()[5+j]!=q.state()[5+perm[j]])
++                throw new AssertionError("Local prediction is not equivariant");
++        }
++        System.out.println("ACTION FRAME: forward/backward, public-only gate and object permutation equivariance passed");
++    }
++
++    public static void main(String[] args)throws Exception{
++        if(args.length==1&&args[0].equals("test")){test();return;}
++        if(args.length!=3)throw new IllegalArgumentException("arm output classpath-signature");
++        Arm arm=Arm.valueOf(args[0]);
++        var net=new HnaActionFrame(39,HnaActionFrame.Mode.valueOf(arm.name()));
++        var world=new ActWorld(WORLD,false);
++        Path output=Path.of(args[1]);Files.createDirectories(output);
++        String id="ACTION_FRAME/"+args[0]+"/"+args[2];
++        int start=0;
++        for(int step:new int[]{TOTAL,FIRST}){
++            Path p=output.resolve("state-"+step+".bin");
++            if(Files.exists(p)){if(HnaReinjectState.load(p,id,net.params)!=step)throw new IllegalStateException();start=step;break;}
++        }
++        System.out.println("arm,updates,run,length,n,steps,legal,illegal,legal_feas_correct,illegal_feas_correct,legal_state_correct,joint_correct,final_state_correct,complete,preserved,preserve_correct,changes,change_correct");
++        if(start>=FIRST){
++            var early=new HnaActionFrame(39,HnaActionFrame.Mode.valueOf(arm.name()));
++            HnaReinjectState.load(output.resolve("state-"+FIRST+".bin"),id,early.params);
++            evaluate(early,world,arm,FIRST);
++        }
++        for(int step=start;step<TOTAL;step++){
++            update(net,world,step);
++            if(step+1==FIRST||step+1==TOTAL)HnaReinjectState.save(output.resolve("state-"+(step+1)+".bin"),id,net.params);
++            if(step+1==FIRST)evaluate(net,world,arm,FIRST);
++        }
++        evaluate(net,world,arm,TOTAL);
++    }
++}
+diff --git a/src/main/java/fr/rcrn/icl/HnaActionNoopPilot.java b/src/main/java/fr/rcrn/icl/HnaActionNoopPilot.java
+new file mode 100644
+index 0000000..53e3749
+--- /dev/null
++++ b/src/main/java/fr/rcrn/icl/HnaActionNoopPilot.java
+@@ -0,0 +1,104 @@
++package fr.rcrn.icl;
++
++import fr.rcrn.neural.ad.Tape;
++import java.nio.file.*;
++import java.util.*;
++
++public final class HnaActionNoopPilot {
++    private static final int UPDATES=400,BATCH=4;
++    enum Arm { EXTRA, NOOP_MIX }
++
++    private static HnaActionRollout.Episode noop(ActWorld world,Random random,boolean test){
++        int[] inverse=new int[ActWorld.NKIND];
++        for(int i=0;i<inverse.length;i++)inverse[world.kindTok[i]]=i;
++        for(int attempts=0;attempts<500;attempts++){
++            var seed=HnaActionTraining.example(world,random,test,1).observations();
++            int[] current=seed.initial();
++            var scene=new ActWorld.Scene(Arrays.stream(seed.scene()).map(k->inverse[k]).toArray());
++            var options=world.grounds(scene).stream().filter(a->Arrays.equals(current,world.step(scene,current,a))).toList();
++            if(!options.isEmpty())
++                return HnaActionRollout.episode(world,scene,current,List.of(options.get(random.nextInt(options.size()))));
++        }
++        throw new IllegalStateException("No valid no-op reachable");
++    }
++
++    private static void update(HnaActionFrame net,ActWorld w,Arm arm,int step){
++        Random base=new Random(38131L+(1200+step)*8899L);
++        Random additional=new Random(531503L+step*3271L);
++        net.params.zeroGrad();
++        for(int i=0;i<BATCH;i++){
++            var e=HnaActionTraining.example(w,base,false,2);
++            var obs=e.observations();
++            int[] state=obs.initial();
++            for(int j=0;j<2;j++){
++                Tape.reset();
++                var outcome=e.truth().get(j);
++                if(arm==Arm.NOOP_MIX && i%2==0 && j==1){
++                    var n=noop(w,additional,false);
++                    var v=n.observations();
++                    Tape.backward(net.loss(v.scene(),v.initial(),v.actions().getFirst(),n.truth().getFirst()));
++                } else Tape.backward(net.loss(obs.scene(),state,obs.actions().get(j),outcome));
++                state=outcome.state();
++            }
++        }
++        net.params.scaleGrad(1.0/(BATCH*2));
++        net.params.clipGlobalNorm(1);
++        net.params.adamStep(.001);
++        if(!net.params.allFinite())throw new ArithmeticException("Nonfinite parameters");
++        Tape.reset();
++    }
++
++    private static void evaluate(HnaActionFrame net,ActWorld world,Arm arm,int step){
++        for(String panel:List.of("VALID_NOOP","MIXED")){
++            int n=panel.equals("VALID_NOOP")?128:512;
++            Random r=new Random(61703+(panel.equals("VALID_NOOP")?1:0));
++            int legal=0,illegal=0,legalFeas=0,illegalFeas=0,legalState=0,joint=0;
++            for(int i=0;i<n;i++){
++                var e=panel.equals("VALID_NOOP")?noop(world,r,true):HnaActionTraining.example(world,r,true,1);
++                var obs=e.observations();
++                var p=net.predict(obs.scene(),obs.initial(),obs.actions().getFirst(),true);
++                var t=e.truth().getFirst();
++                if(t.feasible()){
++                    legal++;if(p.feasible())legalFeas++;
++                    if(Arrays.equals(t.state(),p.state()))legalState++;
++                }else{illegal++;if(!p.feasible())illegalFeas++;}
++                if(p.feasible()==t.feasible()&&Arrays.equals(p.state(),t.state()))joint++;
++            }
++            System.out.printf("%s,%d,%s,%d,%d,%d,%d,%d,%d,%d%n",arm,step,panel,n,legal,illegal,legalFeas,illegalFeas,legalState,joint);
++        }
++    }
++
++    public static void main(String[] args)throws Exception{
++        var w=new ActWorld(36101,false);
++        if(args.length==1&&args[0].equals("test")){
++            Random random=new Random(331);
++            for(boolean test:new boolean[]{false,true})for(int i=0;i<128;i++){
++                var n=noop(w,random,test);
++                var o=n.observations();
++                if(!n.truth().getFirst().feasible()||!Arrays.equals(n.truth().getFirst().state(),o.initial()))
++                    throw new AssertionError("Invalid no-op generator");
++                var independent=HnaActionRollout.oracle(w).next(o.scene(),o.initial(),o.actions().getFirst());
++                if(!independent.feasible()||!Arrays.equals(independent.state(),o.initial()))throw new AssertionError("Oracle disagreement");
++            }
++            System.out.println("ACTION NOOP: 256 isolated feasible no-op observations and oracle parity passed");
++            return;
++        }
++        if(args.length!=5)throw new IllegalArgumentException("arm base base-signature output classpath-signature");
++        Arm arm=Arm.valueOf(args[0]);
++        var net=new HnaActionFrame(39,HnaActionFrame.Mode.DELTA);
++        Path output=Path.of(args[3]);Files.createDirectories(output);
++        String id="ACTION_NOOP/"+arm+"/"+args[2]+"/"+args[4];
++        if(HnaReinjectState.load(Path.of(args[1]),"ACTION_FRAME/DELTA/"+args[2],net.params)!=1200)
++            throw new IllegalStateException("Wrong starting checkpoint");
++        System.out.println("arm,updates,panel,n,legal,illegal,legal_feas_correct,illegal_feas_correct,legal_state_correct,joint_correct");
++        evaluate(net,w,arm,1200);
++        Path finalFile=output.resolve("state-1600.bin");
++        if(Files.exists(finalFile)){
++            if(HnaReinjectState.load(finalFile,id,net.params)!=1200+UPDATES)throw new IllegalStateException("Wrong resumed checkpoint");
++        }else{
++            for(int step=0;step<UPDATES;step++)update(net,w,arm,step);
++            HnaReinjectState.save(finalFile,id,net.params);
++        }
++        evaluate(net,w,arm,1200+UPDATES);
++    }
++}

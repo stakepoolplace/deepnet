@@ -52,10 +52,10 @@ public final class Hcmt {
         Mat fwd(Mat x, double[][] mask, double[][][] rf) { Mat h = l1.forward(x); x = Ops.add(x, at.forward(h, h, rel ? rf : null, null, null, null, mask).out); return Ops.add(x, ff.forward(l2.forward(x))); } }
 
     /** Pile causale d'un niveau, avec son propre encodage positionnel (offset : décalage absolu, ignoré par REL et NOPE). */
-    static final class Stack { final Pos pos; final Embedding abs; final Blk[] b; final LayerNormLayer ln;
+    static final class Stack { final Pos pos; final Embedding abs; final Blk[] b; final LayerNormLayer ln; int loops = 1; /* témoin plat apparié en calcul : passes répétées à poids partagés (1 = comportement historique) */
         Stack(ParamStore ps, String n, Pos pos, int nb, int dff, Random r) { this.pos = pos; abs = pos == Pos.ABS ? new Embedding(ps, n + ".pos", MAXPOS, D, r) : null; b = new Blk[nb]; for (int i = 0; i < nb; i++) b[i] = new Blk(ps, n + ".b" + i, pos == Pos.REL, dff, r); ln = new LayerNormLayer(ps, n + ".ln", D); }
         Mat fwd(Mat x, int offset) { return fwd(x, offset, causal(x.r)); }
-        Mat fwd(Mat x, int offset, double[][] mk) { int n = x.r; if (abs != null) x = Ops.add(x, abs.lookup(range(Math.min(offset, MAXPOS - n), n))); double[][][] rf = pos == Pos.REL ? RelPos.causal(n) : null; for (Blk bb : b) x = bb.fwd(x, mk, rf); return ln.forward(x); } }
+        Mat fwd(Mat x, int offset, double[][] mk) { int n = x.r; if (abs != null) x = Ops.add(x, abs.lookup(range(Math.min(offset, MAXPOS - n), n))); double[][][] rf = pos == Pos.REL ? RelPos.causal(n) : null; for (int l = 0; l < loops; l++) for (Blk bb : b) x = bb.fwd(x, mk, rf); return ln.forward(x); } }
 
     /** Projections conceptuelles contextualisées (§11) : l'identité c est conservée ; la vue contextuelle est v = lnc(Σ_m α_m(ctx) · c·W_m), α = softmax(G·ctx).
      *  Les M projections ne sont pas des dimensions sémantiques programmées et ne sont pas des têtes d'attention. */
@@ -105,26 +105,26 @@ public final class Hcmt {
             if (iv != null && iv.neutral != null && iv.neutral[lvIdx]) E = Ops.constant(new double[J][D]);
             if (iv != null && iv.keepOnlyLast && lvIdx == 0 && J > 1) E = Ops.concatRows(Arrays.asList(Ops.constant(new double[J - 1][D]), Ops.sliceRows(E, J - 1, J)));
             if (iv != null && iv.ovLevel == lvIdx && iv.ovIdx >= 0 && iv.ovIdx < J) { List<Mat> parts = new ArrayList<>(); if (iv.ovIdx > 0) parts.add(Ops.sliceRows(E, 0, iv.ovIdx)); parts.add(iv.ovRow); if (iv.ovIdx + 1 < J) parts.add(Ops.sliceRows(E, iv.ovIdx + 1, J)); E = Ops.concatRows(parts); }
-            if (fold > 0 && rnd != null && iv == null && J >= 3 && rnd.nextDouble() < fold) { int kf = rnd.nextInt(J - 1); // CLOSURE-01 « +fold » : deux unités adjacentes remplacées par leur composé TREE, consommé comme une unité (réponse inchangée par associativité)
+            if (fold > 0 && rnd != null && (iv == null || iv.routeOnly) && J >= 3 && rnd.nextDouble() < fold) { int kf = rnd.nextInt(J - 1); // CLOSURE-01 « +fold » : deux unités adjacentes remplacées par leur composé TREE, consommé comme une unité (réponse inchangée par associativité)
                 List<Mat> parts = new ArrayList<>(); if (kf > 0) parts.add(Ops.sliceRows(E, 0, kf)); parts.add(tree.comp(lnc(Ops.sliceRows(E, kf, kf + 1)), lnc(Ops.sliceRows(E, kf + 1, kf + 2)))); if (kf + 2 < J) parts.add(Ops.sliceRows(E, kf + 2, J)); E = Ops.concatRows(parts); J = J - 1; o.J = J; o.folded = kf; }
             Mat Ev = (cp != null && ctx != null) ? cp.view(E, ctx) : E;
             Mat x = Ops.add(Ev, Ops.matmul(ones(J, 1), lvEmb.lookup(k)));
             Mat C = selfOnly ? st.fwd(x, offset, selfMask(J)) : st.fwd(x, offset); // selfConcept (FLATCTL) : chaque unité ne voit qu'elle-même (aucune attention entre unités ; paramètres et opérations identiques)
-            if (assoc != null && (iv == null || !iv.noAssoc)) { o.assocR = assoc.forward(C, Ev, RelPos.causal(J), null, null, null, causal(J)).out; C = Ops.add(C, assocOut.forward(o.assocR)); }
+            if (assoc != null && (iv == null || !iv.noAssoc)) { o.assocR = assoc.forward(C, Ev, RelPos.causal(J), null, null, null, causal(J)).out; Mat aT = assocOut.forward(o.assocR); if (iv != null && iv.gateA != 1) aT = iv.gateGradOnly ? aT.detach() : Ops.scale(aT, iv.gateA); C = Ops.add(C, aT); }
             o.E = E; o.Ev = Ev; o.C = C; o.Pred = pred.forward(C); return o; } }
 
     // ================================================================ configuration, interventions, entrée
-    static final class Cfg { int V = 16, nAns = 6, nState = 6, levels = 1, nb0 = 2, nbL = 2, dff = 128, fixedW = 2, nProj = 4, nCtx = 4; Pos pos0 = Pos.REL, posL = Pos.REL; Seg seg1 = Seg.PROVIDED, segUp = Seg.FIXED; Pool pool = Pool.MEAN;
-        boolean flat = false, flatBnd = false, share = false, legacyHLevel = false, localUnits = false, td = false, tdSeg = false, assoc = false, ctxProj = false, treeAns = false, emaTarget = false, flatPool = false, selfConcept = false, isolatePolicy = false; double fold = 0, emaMom = 0.99, surprZ = 0.5;
+    static final class Cfg { /** ROUTE-01 : 0 = somme systématique (historique) ; 1 = routage oracle par type (portes du forward) ; 2 = contrôle « gradient seul » (forward complet, gradient de la tâche coupé vers les mécanismes non routés). */ int route = 0; int V = 16, nAns = 6, nState = 6, levels = 1, nb0 = 2, nbL = 2, dff = 128, fixedW = 2, nProj = 4, nCtx = 4; Pos pos0 = Pos.REL, posL = Pos.REL; Seg seg1 = Seg.PROVIDED, segUp = Seg.FIXED; Pool pool = Pool.MEAN;
+        boolean flat = false, flatBnd = false, share = false, legacyHLevel = false, localUnits = false, td = false, tdSeg = false, assoc = false, ctxProj = false, treeAns = false, emaTarget = false, flatPool = false, selfConcept = false, isolatePolicy = false; int flatLoops = 1; double fold = 0, emaMom = 0.99, surprZ = 0.5;
         double wTok = 1, wCons0 = 0, wConcept = 0, wConsL = 0, wAns = 1, wComp = 0, wVar = 0, targetRate = 0.35, wStab = 0;
         /** entrée de TREE (diagnostic des représentations, directive §2/§8) : E (unités, L0 si locales), C (états conceptuels contextualisés, L1), EC (E + projection apprise de C, L2), SK (noyau stable S et composante contextuelle K séparés, L3). */
         String treeIn = "E";
-        Cfg copy() { Cfg c = new Cfg(); c.V = V; c.nAns = nAns; c.nState = nState; c.levels = levels; c.nb0 = nb0; c.nbL = nbL; c.dff = dff; c.fixedW = fixedW; c.nProj = nProj; c.nCtx = nCtx; c.pos0 = pos0; c.posL = posL; c.seg1 = seg1; c.segUp = segUp; c.pool = pool; c.flat = flat; c.flatBnd = flatBnd; c.share = share; c.legacyHLevel = legacyHLevel; c.localUnits = localUnits; c.td = td; c.tdSeg = tdSeg; c.assoc = assoc; c.ctxProj = ctxProj; c.treeAns = treeAns; c.emaTarget = emaTarget; c.emaMom = emaMom; c.surprZ = surprZ; c.wTok = wTok; c.wCons0 = wCons0; c.wConcept = wConcept; c.wConsL = wConsL; c.wAns = wAns; c.wComp = wComp; c.wVar = wVar; c.targetRate = targetRate; c.wStab = wStab; c.treeIn = treeIn; c.flatPool = flatPool; c.selfConcept = selfConcept; c.isolatePolicy = isolatePolicy; c.fold = fold; return c; } }
+        Cfg copy() { Cfg c = new Cfg(); c.flatLoops = flatLoops; c.V = V; c.nAns = nAns; c.nState = nState; c.levels = levels; c.nb0 = nb0; c.nbL = nbL; c.dff = dff; c.fixedW = fixedW; c.nProj = nProj; c.nCtx = nCtx; c.pos0 = pos0; c.posL = posL; c.seg1 = seg1; c.segUp = segUp; c.pool = pool; c.flat = flat; c.flatBnd = flatBnd; c.share = share; c.legacyHLevel = legacyHLevel; c.localUnits = localUnits; c.td = td; c.tdSeg = tdSeg; c.assoc = assoc; c.ctxProj = ctxProj; c.treeAns = treeAns; c.emaTarget = emaTarget; c.emaMom = emaMom; c.surprZ = surprZ; c.wTok = wTok; c.wCons0 = wCons0; c.wConcept = wConcept; c.wConsL = wConsL; c.wAns = wAns; c.wComp = wComp; c.wVar = wVar; c.targetRate = targetRate; c.wStab = wStab; c.treeIn = treeIn; c.flatPool = flatPool; c.selfConcept = selfConcept; c.isolatePolicy = isolatePolicy; c.fold = fold; return c; } }
     /** Interventions causales : neutralisation par niveau (vecteurs conceptuels mis à zéro), transplantation (niveau, indice, vecteur), suppression du descendant, frontières imposées au niveau 1. */
-    static final class Interv { boolean[] neutral; int ovLevel = -1, ovIdx = -1; Mat ovRow; int ovTIdx = -1; Mat ovTRow; /* ovT* : remplacement d'une ligne de l'ENTRÉE de TREE (niveau du haut), addendum CLOSURE */ boolean noTd; boolean[] forceEnds1; boolean keepOnlyLast; boolean noAssoc; boolean noTree; int ctxOverride = -2; }
+    static final class Interv { boolean[] neutral; int ovLevel = -1, ovIdx = -1; Mat ovRow; int ovTIdx = -1; Mat ovTRow; /* ovT* : remplacement d'une ligne de l'ENTRÉE de TREE (niveau du haut), addendum CLOSURE */ boolean noTd; boolean[] forceEnds1; boolean keepOnlyLast; boolean noAssoc; boolean noTree; int ctxOverride = -2; /* ROUTE-01 */ double gateT = 1, gateA = 1; boolean gateGradOnly, routeSet, routeOnly; int routeAs = -1; }
     /** Épisode : tok ; from = début du contenu (le dernier jeton est la position de réponse) ; ends[i] = frontière vraie après le jeton de contenu i (PRIVILÉGIÉ) ;
      *  state[t] = conséquence fonctionnelle observée après le jeton t (−1 sinon) ; answer ; ctx (−1 = aucun) ; offset (décalage absolu). */
-    static final class In { int[] tok; int from; boolean[] ends; boolean[] ends2; int[] state; int answer; int ctx = -1; int offset; int n() { return tok.length; } int m() { return tok.length - 1 - from; } }
+    static final class In implements java.io.Serializable { private static final long serialVersionUID = 1L; int[] tok; int from; boolean[] ends; boolean[] ends2; int[] state; int answer; int ctx = -1; int offset; int kind = -1; /* indice dans HcmtWorld.KINDS (ROUTE-01) */ int n() { return tok.length; } int m() { return tok.length - 1 - from; } }
 
     final Cfg cfg; final long seed; final ParamStore ps = new ParamStore(); final Embedding tok, ctxEmb; final Stack s0; final Linear head0, cons0, ansHead, tdOut; final ContextualAttention tdAt; final Param tdStart; final Level[] lv; final AbsNet.HLevel legacy; final Embedding bndEmb; final Mlp predF; final Tree treeF; final Linear projF; final LayerNormLayer lnzF;
     long upFallback = 0; Hcmt ema; final ArrayDeque<double[]> bank = new ArrayDeque<>(); static final int BANK = 128;
@@ -134,7 +134,8 @@ public final class Hcmt {
         legacy = (!c.flat && c.legacyHLevel) ? new AbsNet.HLevel(ps, "hl1", c.seg1 == Seg.LEARNED ? AbsNet.Group.LEARNED : AbsNet.Group.EXACT, c.nbL, c.dff, r) : null;
         bndEmb = c.flat && c.flatBnd ? new Embedding(ps, "bnd", 2, D, r) : null; predF = c.flat && c.wConcept > 0 ? new Mlp(ps, "predF", D, c.dff, D, r) : null; treeF = c.flat && c.treeAns ? new Tree(ps, "treeF", r) : null;
         projF = c.flat && c.treeAns && c.flatPool ? new Linear(ps, "projF", D, D, r) : null; lnzF = projF != null ? new LayerNormLayer(ps, "lnzF", D) : null; // créés en dernier : ordre des tirages de T0 inchangé
-        if (c.flat) { lv = new Level[0]; tdAt = null; tdOut = null; tdStart = null; }
+        if (c.flat) { lv = new Level[0]; tdAt = null; tdOut = null; tdStart = null; s0.loops = Math.max(1, c.flatLoops); }
+        else if (c.flatLoops != 1) throw new IllegalArgumentException("flatLoops : réservé au témoin plat");
         else { lv = new Level[c.levels]; for (int h = 0; h < c.levels; h++) lv[h] = (c.share && h >= 1) ? lv[0] : new Level(ps, "lv" + (h + 1), c, r); // partagé : tous les niveaux conceptuels = une seule instance (plongement de niveau distinct)
             tdAt = c.td ? new ContextualAttention(ps, "td.at", D, 4, NB, false, false, r) : null; tdOut = c.td ? new Linear(ps, "td.out", D, D, r) : null; tdStart = c.td ? ps.add(Param.normal("td.start", 1, D, 0.5, r)) : null; } }
 
@@ -186,7 +187,12 @@ public final class Hcmt {
     // ================================================================ passe avant
     static final class R { Mat U, Uq, l0, c0, ans, fq; List<Level.Out> outs = new ArrayList<>(); boolean[] ends1; double[] pol; }
     R fwd(In e, Random rnd, Interv iv) { return fwd(e, rnd, iv, false); }
-    R fwd(In e, Random rnd, Interv iv, boolean samplePolicy) {
+    /** ROUTE-01 : portes oracle (diagnostiques, privilégiées : type d'épisode) tirées des neutralisations R1 (PREPARATION_V21_ROUTE01.md §2) :
+     *  COMP → TREE seul ; ASSOC et CTX → module associatif seul ; ASSOC_COMP → les deux. Le résidu contextuel lv1.st reste toujours actif (représentation commune). */
+    static final double[][] ORACLE = { { 1, 0 }, { 0, 1 }, { 0, 1 }, { 1, 1 } }; // { gateT, gateA } dans l'ordre de HcmtWorld.KINDS
+    Interv route(In e, Interv iv) { if (cfg.route == 0) return iv; int k = iv != null && iv.routeAs >= 0 ? iv.routeAs : e.kind; if (k < 0) return iv; Interv g = iv == null ? new Interv() : iv; if (iv == null) g.routeOnly = true; g.routeSet = true;
+        if (k >= ORACLE.length) { g.gateT = 1; g.gateA = 1; g.gateGradOnly = false; return g; } g.gateT = ORACLE[k][0]; g.gateA = ORACLE[k][1]; g.gateGradOnly = cfg.route == 2; return g; }
+    R fwd(In e, Random rnd, Interv iv, boolean samplePolicy) { iv = route(e, iv);
         int n = e.n(); R r = new R(); Mat x = tok.lookup(e.tok); if (bndEmb != null) x = Ops.add(x, bndEmb.lookup(bndIdx(e))); Mat U = s0.fwd(x, e.offset); r.U = U;
         if (cfg.flat) { r.Uq = U; r.l0 = head0.forward(Ops.sliceRows(U, 0, n - 1)); r.c0 = cons0.forward(U); r.ends1 = Arrays.copyOf(e.ends, e.m());
             if (treeF != null && (iv == null || !iv.noTree)) { int[] ue = unitEndRows(e); List<Mat> xs = new ArrayList<>(); if (projF != null) { Mat Ef = flatUnits(U, e); for (int j = 0; j < Ef.r; j++) xs.add(lnc(Ops.sliceRows(Ef, j, j + 1))); } else for (int t : ue) xs.add(lnc(Ops.sliceRows(U, t, t + 1))); r.ans = ansHead.forward(Ops.add(treeF.tree(xs, 0, xs.size(), rnd), Ops.sliceRows(U, n - 1, n))); }
@@ -214,7 +220,7 @@ public final class Hcmt {
             if (cfg.treeIn.equals("E")) for (int j = 0; j < top.J; j++) xs.add(lnc(Ops.sliceRows(top.Ev, j, j + 1))); // chemin d'origine (identique bit à bit)
             else { top.T = L.treeInput(top, cfg.treeIn); for (int j = 0; j < top.J; j++) xs.add(Ops.sliceRows(top.T, j, j + 1)); }
             if (iv != null && iv.ovTIdx >= 0 && iv.ovTIdx < xs.size()) xs.set(iv.ovTIdx, iv.ovTRow);
-            hTop = L.tree.tree(xs, 0, xs.size(), rnd); hTop = Ops.add(hTop, Ops.sliceRows(top.C, top.J - 1, top.J)); }
+            hTop = L.tree.tree(xs, 0, xs.size(), rnd); if (iv != null && iv.gateT != 1) hTop = iv.gateGradOnly ? hTop.detach() : Ops.scale(hTop, iv.gateT); hTop = Ops.add(hTop, Ops.sliceRows(top.C, top.J - 1, top.J)); }
         else hTop = Ops.sliceRows(top.C, top.J - 1, top.J);
         r.ans = ansHead.forward(hTop); return r; }
 
@@ -271,7 +277,11 @@ public final class Hcmt {
     // ================================================================ entraînement, N3 (REINFORCE), diagnostics
     void step(List<In> batch, Random rnd, double lr, double[] comp) { ps.zeroGrad(); for (In e : batch) { Tape.reset(); Mat l = loss(e, rnd, comp); if (l != null) Tape.backward(l); } ps.scaleGrad(1.0 / batch.size());
         List<Param> prot = protectedParams(); List<double[][]> sv = new ArrayList<>(); for (Param p : prot) { Arrays.fill(p.g, 0); sv.add(AdamState.save(p)); } // audit Codex R2 : gel exact (valeurs, m1, m2), gradients gelés hors clipping
-        ps.clipGlobalNorm(1.0); ps.adamStep(lr); for (int i = 0; i < prot.size(); i++) AdamState.restore(prot.get(i), sv.get(i)); emaStep(); }
+        List<Param> la = new ArrayList<>(localAge.keySet()); List<double[]> lv0 = new ArrayList<>(); for (Param p : la) lv0.add(p.v.clone());
+        ps.clipGlobalNorm(1.0); ps.adamStep(lr); for (int i = 0; i < prot.size(); i++) AdamState.restore(prot.get(i), sv.get(i));
+        for (int i = 0; i < la.size(); i++) { Param p = la.get(i); if (frozen.contains(p)) continue; int age = localAge.get(p) + 1; double c1 = 1 - Math.pow(0.9, age), c2 = 1 - Math.pow(0.999, age); double[] v0 = lv0.get(i); // J5 : horloge d'Adam LOCALE (correction de biais depuis le dégel)
+            for (int k = 0; k < p.v.length; k++) p.v[k] = v0[k] - lr * (AdamState.m1(p, k) / c1) / (Math.sqrt(AdamState.m2(p, k) / c2) + 1e-8); if (age >= 20000) localAge.remove(p); else localAge.put(p, age); }
+        emaStep(); }
     /** paramètres protégés d'un pas d'Adam : gelés ; et, si cfg.isolatePolicy, la politique N3 (mise à jour seulement par policyStep). */
     List<Param> protectedParams() { List<Param> l = new ArrayList<>(frozen); if (cfg.isolatePolicy && lv.length > 0) for (Param p : ps.all()) if (p.name.startsWith(lv[0].name + ".policy") && !l.contains(p)) l.add(p); return l; }
     /** Exécuteur fonctionnel (environnement) : conséquence de l'application de la séquence tok[a, b) à l'état s. Fournit la récompense de N3 (cohérence d'exécution), jamais les frontières. */
@@ -287,8 +297,13 @@ public final class Hcmt {
             double R = cutReward(e, cut, ex, rnd); meanR += R / batch.size(); double adv = R - policyBase; double[][] w = new double[m][1]; for (int i = 0; i < m; i++) w[i][0] = -adv * gl[i]; Tape.backward(Ops.sumAll(Ops.mul(lg, Ops.constant(w)))); }
         policyBase = 0.9 * policyBase + 0.1 * meanR; double gn = 0; for (Param p : pol) for (double g : p.g) gn += g * g; for (Param p : pol) for (int i = 0; i < p.g.length; i++) p.g[i] /= batch.size();
         for (Param p : ps.all()) if (!pol.contains(p)) Arrays.fill(p.g, 0);
+        // deuxième audit Codex F3 (2026-12-08) : une politique GELÉE ne doit pas bouger dans policyStep. Paramètres gelés (y compris ceux de la politique) sauvegardés/restaurés
+        // (valeurs, m1, m2) autour du pas ; sans paramètre gelé, comportement bit à bit identique à l'historique. L'horloge globale d'Adam avance toujours (audit F2).
+        List<Param> fz = new ArrayList<>(frozen); List<double[][]> fzs = new ArrayList<>(); for (Param p : fz) { Arrays.fill(p.g, 0); fzs.add(AdamState.save(p)); }
+        try {
         if (!cfg.isolatePolicy) { ps.adamStep(lr); return meanR; } // comportement historique (Adam global : les autres paramètres bougent par leurs moments ; audit Codex R2)
-        List<Param> oth = new ArrayList<>(); List<double[][]> sv = new ArrayList<>(); for (Param p : ps.all()) if (!pol.contains(p)) { oth.add(p); sv.add(AdamState.save(p)); } ps.adamStep(lr); for (int i = 0; i < oth.size(); i++) AdamState.restore(oth.get(i), sv.get(i)); return meanR; }
+        List<Param> oth = new ArrayList<>(); List<double[][]> sv = new ArrayList<>(); for (Param p : ps.all()) if (!pol.contains(p)) { oth.add(p); sv.add(AdamState.save(p)); } ps.adamStep(lr); for (int i = 0; i < oth.size(); i++) AdamState.restore(oth.get(i), sv.get(i)); return meanR;
+        } finally { for (int i = 0; i < fz.size(); i++) AdamState.restore(fz.get(i), fzs.get(i)); } }
     /** normes de gradient par composante de perte et par groupe de paramètres (préfixe). */
     Map<String, Double> gradNorms(In e, int k, String... prefixes) { Object[] aux = auxState(); List<double[]> g0 = gradState(); try { ps.zeroGrad(); Tape.reset(); boolean[] only = new boolean[COMP.length]; only[k] = true; Mat l = loss(e, new Random(1), null, only); Map<String, Double> m = new LinkedHashMap<>(); if (l == null) return m; Tape.backward(l);
         for (String pr : prefixes) { double s = 0; for (Param p : ps.all()) if (p.name.startsWith(pr)) for (double g : p.g) s += g * g; m.put(pr, Math.sqrt(s)); } return m; } finally { restoreAux(aux); restoreGrad(g0); Tape.reset(); } }
@@ -301,8 +316,17 @@ public final class Hcmt {
     int r_levels() { return cfg.levels; }
     /** gel de groupes de paramètres (préfixes) : valeurs restaurées après chaque pas d'Adam (gel exact). */
     final List<Param> frozen = new ArrayList<>(); List<double[]> frozenVal = new ArrayList<>();
-    void freeze(String... prefixes) { frozen.clear(); frozenVal.clear(); for (Param p : ps.all()) for (String pr : prefixes) if (!pr.isEmpty() && p.name.startsWith(pr)) { frozen.add(p); frozenVal.add(p.v.clone()); break; } }
-    void unfreeze(String prefix) { for (int i = frozen.size() - 1; i >= 0; i--) if (frozen.get(i).name.startsWith(prefix)) { frozen.remove(i); frozenVal.remove(i); } }
+    void freeze(String... prefixes) { frozen.clear(); frozenVal.clear(); int t = HcmtCheckpoint.clock(ps); for (Param p : ps.all()) for (String pr : prefixes) if (!pr.isEmpty() && p.name.startsWith(pr)) { frozen.add(p); frozenVal.add(p.v.clone()); ageAtFreeze.put(p, localAge.getOrDefault(p, t)); break; } }
+    /** contrat de reprise au dégel (deuxième audit Codex F2 ; directive §8) : GLOBAL = historique (moments conservés, correction de biais à l'horloge globale) ;
+     *  RESTART = localAdamClock (moments remis à zéro, âge local 0) ; SUSPEND = suspension complète (moments conservés ET âge repris à sa valeur au gel, comme
+     *  IsolatedAdam.COMPLETE de Codex, sans changer d'optimiseur). Par défaut GLOBAL ; RESTART si localAdamClock. */
+    boolean suspendAdam = false; final Map<Param, Integer> ageAtFreeze = new LinkedHashMap<>();
+    void unfreeze(String prefix) { for (int i = frozen.size() - 1; i >= 0; i--) if (frozen.get(i).name.startsWith(prefix)) { Param p = frozen.get(i); if (suspendAdam) { if (localAdamClock) throw new IllegalStateException("contrats RESTART et SUSPEND exclusifs"); localAge.put(p, ageAtFreeze.getOrDefault(p, 0)); }
+            else if (localAdamClock) { AdamState.restore(p, new double[][] { p.v.clone(), new double[p.v.length], new double[p.v.length] }); localAge.put(p, 0); } ageAtFreeze.remove(p); frozen.remove(i); frozenVal.remove(i); } }
+    /** J4/J5 (directive 2026-12-08, §4) : l'horloge de correction de biais d'Adam est GLOBALE (ParamStore, classe Codex non modifiée) ; un paramètre dégelé après t pas
+     *  recevrait des pas jusqu'à ≈ 6,9 × lr pendant des centaines de pas (moments nuls, c1 ≈ c2 ≈ 1). Si localAdamClock : au dégel, moments remis à zéro et correction
+     *  de biais recalculée avec l'âge LOCAL du paramètre (= Adam standard redémarré pour ce groupe). Désactivé par défaut (comportement historique identique bit à bit). */
+    boolean localAdamClock = false; final Map<Param, Integer> localAge = new LinkedHashMap<>();
     /** (historique) restauration des valeurs gelées seulement ; step() protège désormais aussi les moments. */
     void restoreFrozen() { for (int i = 0; i < frozen.size(); i++) System.arraycopy(frozenVal.get(i), 0, frozen.get(i).v, 0, frozenVal.get(i).length); }
     void saveParams(String path) throws java.io.IOException { try (java.io.DataOutputStream o = new java.io.DataOutputStream(new java.io.BufferedOutputStream(new java.io.FileOutputStream(path)))) { o.writeInt(ps.all().size()); for (Param p : ps.all()) { o.writeUTF(p.name); o.writeInt(p.v.length); for (double v : p.v) o.writeDouble(v); } } }

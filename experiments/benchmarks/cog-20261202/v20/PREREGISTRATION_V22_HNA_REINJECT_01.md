@@ -1,0 +1,21 @@
+# HNA-REINJECT-01 · Pilote E0 préenregistré
+
+Pilote de développement local sans partition externe. Trois couples monde/initialisation inédits pour ce pilote, 31101/7, 31102/8, 31103/9. Une initialisation par monde. N3 (trois groupes, deux tours, échange fixe, largeur 16, caché 32), deux mots fournis sous forme de lettres et frontières exactes. Tous les bras reçoivent le même flux d'entrée de 19 200 épisodes en 2 400 mises à jour, lot de huit. Adam 0,001, préchauffage 100, clipping 1. Les états vrais ne servent qu'aux cibles des pertes et au chemin d'évaluation oracle séparé. Les douze logits historiques restent le contrat de lecture. Six classes admissibles à l'intérieur de l'interface d'état.
+
+| Condition | Formation | Réinjection à l'évaluation |
+|---|---|---|
+| R0 | CE de la première conséquence et de l'état terminal | Moyenne des groupes |
+| R1 | Mêmes CE et matrice 16×16 initialisée à l'identité, apprise par les pertes de tâche | Vecteur transformé par cette matrice |
+| R2 | Checkpoint R0 gelé | Argmax des six classes, puis plongement d'entrée |
+| R3 | Mêmes CE, réinjection différentiable dès la formation | Distribution sur six classes multipliée par la matrice des plongements |
+| R4 | Checkpoint R0 gelé | Plongement de l'état correct avant l'appel suivant, oracle séparé |
+| R5 | R0 avec une troisième CE. Un autre mot d'une autre fonction succède au premier. Le réseau doit prédire son effet à partir du vecteur brut réinjecté | Moyenne des groupes |
+| R0P | Contrôle d'information et de coût de R5, même mot, même cible, consommateur auxiliaire sur le code d'état correct | Moyenne des groupes |
+
+Pour les branches R5/R0P, la cible de probe est une conséquence contrefactuelle de l'environnement utilisée exclusivement comme objectif de formation. Le mot auxiliaire exclut les successeurs fonctionnels retenus et la fonction du second mot principal. R0P reçoit le même label auxiliaire et effectue le même nombre d'appels. Les gradients diffèrent par construction, notamment parce que seul R5 supervise le producteur par cette branche. R1 ajoute 256 paramètres. D8–D9 (MSE géométrique) restent des repères descriptifs historiques.
+
+Panneaux fixes par monde, identiques entre bras. 64 épisodes IID dans chaque bande de longueurs 2–4, 5–9, 10–20, 21–50 et 51–100. Longueur uniforme par bande, état initial uniforme, chaque mot uniforme parmi les seize, bigrammes retenus inclus. Panneau séparé de 64 bigrammes retenus à longueur deux. 32 paires d'ordre par bande, mots et état initial identiques, inversion de deux voisins uniquement, réponses finales différentes. Références marginales de rang 1 approximatives 1/6 pour un état uniforme, et zéro paire pour un prédicteur invariant à l'ordre. Table des 96 transitions mot–état. Oracle faux R4_SHUFFLED substitue l'état suivant dans l'ordre des classes. R2_PERTURB décale une seule classe prédite à mi-parcours. Dans le monde E0, chaque mot est une permutation, de sorte qu'une application ensuite exacte ne peut effacer cette perturbation.
+
+Critère descriptif de passage pour une variante. Atteindre dans chaque monde au moins 61/64 états finaux corrects et 26/32 paires correctes sur 5–9. Rapporter séparément les mêmes fractions pour 51–100, les transitions isolées, les états intermédiaires, le premier échec, les transitions correct→faux et faux→correct, et le débit CPU. Une conclusion de compatibilité apprise de R5 exige le passage et sa comparaison avec R0P aux mêmes budgets. L'analyse principale n'exclut aucun monde. On compare les branches d'inférence aux mêmes valeurs R0 et les variantes réentraînées seulement au sein d'un monde/graine. Aucun test de significativité n'est annoncé pour trois répétitions.
+
+Les substitutions par coordonnée, par groupe et sur le pool étudient une contribution causale dans les coordonnées de ce réseau. Le consommateur y reste l'appel HNA complet. Rien dans ces essais ne contrôle à lui seul un transfert à un autre niveau d'abstraction. Chaque case entraîne au plus une fois. Les checkpoints complets conservent valeurs, gradients, m1/m2 et horloge et permettent la reprise par échantillonnage déterministe indexé sur le pas. Ni sélection du meilleur pas, ni augmentation de budget après examen.
